@@ -128822,6 +128822,7 @@ var bleh = (() => {
         top2.current.addEventListener("wheel", (e4) => {
           e4.preventDefault();
           if (timeout) return;
+          console.error("wheel", e4);
           timeout = setTimeout(() => {
             timeout = null;
           }, 20);

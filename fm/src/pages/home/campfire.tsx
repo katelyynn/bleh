@@ -219,6 +219,7 @@ export function campfire() {
 				top.current.addEventListener('wheel', (e) => {
 					e.preventDefault();
 					if (timeout) return;
+					console.error('wheel', e);
 
 					timeout = setTimeout(() => {
 						timeout = null;
