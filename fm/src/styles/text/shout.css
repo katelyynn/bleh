@@ -493,6 +493,11 @@
 	margin-top: 4px;
 	margin-right: 90px;
 
+	&.no-side-margin {
+		margin-top: unset !important;
+		margin-right: unset !important;
+	}
+
 	@media (max-width: 980px) {
 		margin-top: 4px;
 		margin-right: unset;

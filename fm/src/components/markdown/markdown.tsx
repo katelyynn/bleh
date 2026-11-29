@@ -12,7 +12,7 @@ import showdown from 'showdown';
 import DOMPurify from 'dompurify';
 import { expand_avatar } from '@/components/shared/avatar';
 import { tl, trans } from '@/build/trans';
-import { dialog, dialog_rm } from '@/components/dialog/dialog';
+import { dialog, dialog_rm, modal } from '@/components/dialog/dialog';
 import { settings, settings_store } from '@/build/config';
 import { log } from '@/build/log.ts';
 import { save_profile_cache } from '@/pages/profile/profile';
@@ -367,8 +367,7 @@ export function markdown(
 		.replace(
 			/\[artist\]([^[\]]+)\[\/artist\]/g,
 			(_match, artist: string) =>
-				`[${artist}](${root}music/${redirect()}${
-					encodeURIComponent(artist)
+				`[${artist}](${root}music/${redirect()}${encodeURIComponent(artist)
 				})`,
 		)
 		.replace(
@@ -501,43 +500,26 @@ export function markdown_preview(
 ) {
 	if (!line_breaks) allow_alignment = false;
 
-	dialog({
+	modal({
 		id: 'markdown',
 		title: tl(trans.preview),
-		body: html.node`
-            <div class="shout-container">
-                <div class="shout" style="--delay: 0s">
-                    <h3 class="shout-user">
-                        <a href="${root}user/${auth.name}">${auth.name}</a>
-                    </h3>
-                    <span class="avatar shout-user-avatar">
-                        <img src=${auth.avatar} alt=${
-			tl(trans.your_avatar)
-		} loading="lazy">
-                    </span>
-                    <a class="shout-user-avatar-link js-link-block-cover-link" href="${root}user/${auth.name}" tabindex="-1" />
-                    <div class="shout-body">
-                        <p class="markdown-body">
-                            ${
-			markdown(text, {
-				allow_headers,
-				starting_header,
-				allow_links,
-				line_breaks,
-				allow_banners,
-				allow_icons,
-				allow_hue,
-				allow_socials,
-				allow_lists,
-				allow_alignment,
-				in_dialog: true,
-			})
-		}
-                        </p>
-                    </div>
-                </div>
-            </div>
-        `,
+		body: (
+			<div class={['shout-body', 'no-side-margin']}>
+				{markdown(text, {
+					allow_headers,
+					starting_header,
+					allow_links,
+					line_breaks,
+					allow_banners,
+					allow_icons,
+					allow_hue,
+					allow_socials,
+					allow_lists,
+					allow_alignment,
+					in_dialog: true,
+				})}
+			</div>
+		)
 	});
 }
 
@@ -699,40 +681,38 @@ export function markdown_field(
 							title: tl(trans.create_link),
 							body: html.node`
                                 <div class="new-scrobble-form">
-                                    <p class="generic-label">${
-								tl(trans.link)
-							}</p>
+                                    <p class="generic-label">${tl(trans.link)
+								}</p>
                                     ${link = input({
-								type: 'text',
-								placeholder: tl(trans.example, {
-									v: 'https://katelyn.moe',
-								}),
-								func: () => {
-									submit_link();
-								},
-								focus: true,
-							})}
-                                    <p class="generic-label">${
-								tl(trans.text)
-							}</p>
+									type: 'text',
+									placeholder: tl(trans.example, {
+										v: 'https://katelyn.moe',
+									}),
+									func: () => {
+										submit_link();
+									},
+									focus: true,
+								})}
+                                    <p class="generic-label">${tl(trans.text)
+								}</p>
                                     ${alt = input({
-								type: 'text',
-								func: () => {
-									submit_link();
-								},
-							})}
+									type: 'text',
+									func: () => {
+										submit_link();
+									},
+								})}
                                 </div>
                                 <div class="modal-footer">
                                 <button class="see-more cancel left-icon" onclick=${() => {
-								dialog_rm({ id: 'link' });
-								resolve(null);
-							}}>
+									dialog_rm({ id: 'link' });
+									resolve(null);
+								}}>
                                     ${tl(trans.cancel)}
                                 </button>
                                 <div class="fill" />
                                 <button class="btn primary continue" onclick=${() => {
-								submit_link();
-							}}>
+									submit_link();
+								}}>
                                     ${tl(trans.finish)}
                                 </button>
                                 </div>
@@ -794,40 +774,38 @@ export function markdown_field(
 							title: tl(trans.attach_image),
 							body: html.node`
                                 <div class="new-scrobble-form">
-                                    <p class="generic-label">${
-								tl(trans.link)
-							}</p>
+                                    <p class="generic-label">${tl(trans.link)
+								}</p>
                                     ${link = input({
-								type: 'text',
-								placeholder: tl(trans.example, {
-									v: 'https://link.to/an_image_here',
-								}),
-								func: () => {
-									submit_link();
-								},
-								focus: true,
-							})}
-                                    <p class="generic-label">${
-								tl(trans.text)
-							}</p>
+									type: 'text',
+									placeholder: tl(trans.example, {
+										v: 'https://link.to/an_image_here',
+									}),
+									func: () => {
+										submit_link();
+									},
+									focus: true,
+								})}
+                                    <p class="generic-label">${tl(trans.text)
+								}</p>
                                     ${alt = input({
-								type: 'text',
-								func: () => {
-									submit_link();
-								},
-							})}
+									type: 'text',
+									func: () => {
+										submit_link();
+									},
+								})}
                                 </div>
                                 <div class="modal-footer">
                                 <button class="see-more cancel left-icon" onclick=${() => {
-								dialog_rm({ id: 'link' });
-								resolve(null);
-							}}>
+									dialog_rm({ id: 'link' });
+									resolve(null);
+								}}>
                                     ${tl(trans.cancel)}
                                 </button>
                                 <div class="fill" />
                                 <button class="btn primary continue" onclick=${() => {
-								submit_link();
-							}}>
+									submit_link();
+								}}>
                                     ${tl(trans.finish)}
                                 </button>
                                 </div>
@@ -900,70 +878,22 @@ export function markdown_field(
 
 	const actions = html.node`
         <div class="markdown-actions">
-            ${
-		action_list.map((group, index) => {
-			const elem = html.node`
+            ${action_list.map((group, index) => {
+		const elem = html.node`
                     <div class="group">
-                        ${
-				group.map((item) => {
-					if (item.hide) return html.node``;
+                        ${group.map((item) => {
+			if (item.hide) return html.node``;
 
-					const button = html.node`
+			const button = html.node`
                                 <button class="btn markdown-action chibi icon" data-type=${item.type} aria-checked="false" type="button" onclick=${() => {
-						const sel_start = md_editor.selectionStart;
-						const sel_end = md_editor.selectionEnd;
+					const sel_start = md_editor.selectionStart;
+					const sel_end = md_editor.selectionEnd;
 
-						const val = textarea.value;
+					const val = textarea.value;
 
-						if (item.func) {
-							item.func().then((replacement) => {
-								if (!replacement) return;
-
-								textarea.value = val.slice(0, sel_start) +
-									replacement + val.slice(sel_end);
-
-								textarea.focus();
-								textarea.range = [
-									sel_start,
-									sel_start + replacement.length,
-								];
-
-								if (func) func(textarea.value);
-
-								render_overlay();
-							});
-
-							return;
-						}
-
-						if (item.end == null && item.start != null) {
-							item.end = item.start;
-						}
-
-						if (item.start != null && item.end != null) {
-							const selected = val.slice(sel_start, sel_end);
-							let replacement;
-
-							if (
-								selected.startsWith(item.start) &&
-								selected.endsWith(item.end)
-							) {
-								const replace_end = -1 * item.end.length;
-
-								if (replace_end != 0) {
-									replacement = selected.slice(
-										item.start.length,
-										replace_end,
-									);
-								} else {
-									replacement = selected.slice(
-										item.start.length,
-									);
-								}
-							} else {
-								replacement =
-									`${item.start}${selected}${item.end}`;
-							}
+					if (item.func) {
+						item.func().then((replacement) => {
+							if (!replacement) return;
 
 							textarea.value = val.slice(0, sel_start) +
 								replacement + val.slice(sel_end);
@@ -977,59 +907,104 @@ export function markdown_field(
 							if (func) func(textarea.value);
 
 							render_overlay();
+						});
 
-							log('action', 'markdown', 'info', {
-								sel_start,
-								sel_end,
-								selected,
-								val,
-								item,
-								replacement,
-							});
+						return;
+					}
+
+					if (item.end == null && item.start != null) {
+						item.end = item.start;
+					}
+
+					if (item.start != null && item.end != null) {
+						const selected = val.slice(sel_start, sel_end);
+						let replacement;
+
+						if (
+							selected.startsWith(item.start) &&
+							selected.endsWith(item.end)
+						) {
+							const replace_end = -1 * item.end.length;
+
+							if (replace_end != 0) {
+								replacement = selected.slice(
+									item.start.length,
+									replace_end,
+								);
+							} else {
+								replacement = selected.slice(
+									item.start.length,
+								);
+							}
+						} else {
+							replacement =
+								`${item.start}${selected}${item.end}`;
 						}
-					}}>
+
+						textarea.value = val.slice(0, sel_start) +
+							replacement + val.slice(sel_end);
+
+						textarea.focus();
+						textarea.range = [
+							sel_start,
+							sel_start + replacement.length,
+						];
+
+						if (func) func(textarea.value);
+
+						render_overlay();
+
+						log('action', 'markdown', 'info', {
+							sel_start,
+							sel_end,
+							selected,
+							val,
+							item,
+							replacement,
+						});
+					}
+				}}>
                                     ${item.name}
                                 </button>
                             `;
 
-					action_lookup[item.type] = {
-						type: item.type,
-						button,
-						start: item.start,
-						end: item.end,
-					};
-					console.info(
-						'markdown added to lookup',
-						action_lookup,
-						action_lookup[item.type],
-					);
+			action_lookup[item.type] = {
+				type: item.type,
+				button,
+				start: item.start,
+				end: item.end,
+			};
+			console.info(
+				'markdown added to lookup',
+				action_lookup,
+				action_lookup[item.type],
+			);
 
-					tippy(button, {
-						content: item.name,
-					});
+			tippy(button, {
+				content: item.name,
+			});
 
-					return button;
-				})
+			return button;
+		})
 			}
                     </div>
                 `;
 
-			if (elem.childElementCount == 0) {
-				return html.node``;
-			}
+		if (elem.childElementCount == 0) {
+			return html.node``;
+		}
 
-			return html.node`
+		return html.node`
                     ${elem}
-                    ${
-				index < action_list.length - 1
-					? html.node`
+                    ${index < action_list.length - 1
+				? html.node`
                         <div class="group-sep" />
                     `
-					: ''
+				: ''
 			}
                 `;
-		})
-	}
+	})
+		}
         </div>
     `;
 
@@ -1038,7 +1013,7 @@ export function markdown_field(
             ${use_md ? actions : ''}
             <div class="markdown-field-text">
                 <div class="markdown-field-overlay" ref=${(el) =>
-		overlay = el} />
+			overlay = el} />
                 ${textarea}
             </div>
         </div>
@@ -1104,13 +1079,10 @@ export function markdown_field(
 							parseFloat(split[1]) >= 0 &&
 							parseFloat(split[2]) >= 0
 						) {
-							return `<span class="md-tag">[${tag}=<span class="md-val md-accent colourful" style="--hue-over: ${
-								parseFloat(split[0])
-							}; --sat-over: ${
-								parseFloat(split[1])
-							}; --lit-over: ${
-								parseFloat(split[2])
-							}">${val}</span>]</span>`;
+							return `<span class="md-tag">[${tag}=<span class="md-val md-accent colourful" style="--hue-over: ${parseFloat(split[0])
+								}; --sat-over: ${parseFloat(split[1])
+								}; --lit-over: ${parseFloat(split[2])
+								}">${val}</span>]</span>`;
 						} else {
 							return match;
 						}

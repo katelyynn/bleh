@@ -418,7 +418,7 @@ pre {
 		--lit-over: 1;
 	}
 
-	&[disabled="true"] {
+	&[disabled] {
 		opacity: 0.8;
 		pointer-events: none;
 	}
