@@ -89,11 +89,11 @@ body {
 	--menu-item-sides: 6px;
 	--menu-item-height: 28px;
 
-	--side-action-padding: 4px 0;
+	--side-action-padding: 4px;
 	--side-action-height: 32px;
 	--side-action-vert: 7px;
-	--side-action-side: 10px;
-	--side-action-gap: 1px;
+	--side-action-side: 7px;
+	--side-action-gap: 5px;
 
 	--follow-button-size: 30px;
 

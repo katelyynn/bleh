@@ -470,7 +470,7 @@ function more_button(parent: ReactElement) {
 	const elem = (
 		<Button
 			className='side-action side-action-small icon-mask'
-			data-type='settings'
+			data-type='more'
 			type='button'
 		>
 			{tl(trans.manage)}

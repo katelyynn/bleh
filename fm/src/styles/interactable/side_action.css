@@ -16,7 +16,7 @@
 
 	margin: var(--side-action-margin) !important;
 	background-color: var(--side-action-bg) !important;
-	border-radius: var(--item-med-radius) !important;
+	border-radius: var(--radius-m) !important;
 	padding: var(--side-action-padding) !important;
 	--button-sides: var(--side-action-side);
 	box-shadow: var(--interact-shadow) !important;
@@ -49,10 +49,10 @@
 	}
 
 	&:is(section) {
-		margin: var(--side-action-margin, 0 calc(var(--card-padding) - var(--side-action-side)) 0) !important;
+		margin: var(--side-action-margin, 0 calc(var(--card-padding) - (var(--side-action-side) + var(--side-action-padding))) 0) !important;
 
 		&:not(.no-inset):first-child {
-			margin: var(--side-action-margin, calc(-1 * (2px + 7px)) calc(var(--card-padding) - var(--side-action-side)) 0) !important;
+			margin: var(--side-action-margin, calc(-1 * (2px + 7px)) calc(var(--card-padding) - (var(--side-action-side) + var(--side-action-padding))) 0) !important;
 		}
 	}
 
@@ -97,7 +97,7 @@
 
 .listening-report-promos,
 .stationlink-list {
-	margin: var(--side-action-margin, 0 calc(-1 * var(--side-action-side)) 0) !important;
+	margin: var(--side-action-margin, 0 calc(-1 * (var(--side-action-side) + var(--side-action-padding))) 0) !important;
 }
 
 .attendance-control:last-child {
@@ -113,10 +113,10 @@
 	--col: var(--side-action-colour);
 	--mask-colour: var(--side-action-icon);
 	--shadow: none;
-	border-radius: unset !important;
+	border-radius: var(--radius-m) !important;
 	overflow: unset;
 	text-overflow: ellipsis;
-	--padding: var(--side-action-vert) var(--side-action-side) var(--side-action-vert) calc(var(--side-action-side) + var(--icon-size) + 6px);
+	--padding: var(--side-action-vert) var(--side-action-side) var(--side-action-vert) calc(var(--side-action-side) + var(--icon-size) + 4px);
 	margin: unset !important;
 	width: unset !important;
 	position: relative;
@@ -183,9 +183,7 @@
 		display: var(--last-child-sep, block) !important;
 		position: absolute !important;
 		top: unset !important;
-		left: calc(var(--button-sides) + var(--icon-size) + 6px) !important;
 		right: var(--button-sides) !important;
-		bottom: calc(-1 * var(--side-action-sep-height)) !important;
 		width: unset !important;
 		height: var(--side-action-sep-height) !important;
 		background: var(--side-action-sep) !important;
@@ -241,10 +239,9 @@
 
 	position: relative;
 	--last-child-sep: none;
-	margin-bottom: var(--side-action-sep-height);
 	padding-right: var(--button-sides);
 
-	gap: 10px !important;
+	gap: 6px !important;
 	--icon-size: 14px !important;
 
 	&:after {
@@ -252,13 +249,17 @@
 		display: block !important;
 		position: absolute !important;
 		top: none !important;
-		left: calc(var(--button-sides) + var(--icon-size) + 6px) !important;
 		right: var(--button-sides) !important;
-		bottom: calc(-1 * var(--side-action-sep-height)) !important;
 		width: unset !important;
 		height: var(--side-action-sep-height) !important;
 		background: var(--side-action-sep) !important;
 	}
+}
+
+.side-action:after,
+.follow-combo:after {
+	left: calc(var(--button-sides) + var(--icon-size) + 4px) !important;
+	bottom: calc(-1 * (var(--side-action-sep-height) + 2px)) !important;
 }
 
 .side-action-small {
@@ -273,7 +274,7 @@
 	flex: unset !important;
 	--padding: 6px var(--button-sides) !important;
 
-	--icon-size: 14px !important;
+	--icon-size: 16px !important;
 
 	&:before {
 		--left: 50% !important;
@@ -281,8 +282,8 @@
 	}
 
 	&:not([data-type="close_friends"]) {
-		--bg-hov: oklch(var(--b2) / 50%) !important;
-		--bg-atv: oklch(var(--b2) / 70%) !important;
+		--bg-hov: var(--side-action-hover, var(--side-action, transparent)) !important;
+		--bg-atv: var(--side-action-active, var(--side-action-hover, var(--side-action, transparent))) !important;
 		--mask-colour: oklch(var(--c2));
 	}
 }

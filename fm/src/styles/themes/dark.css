@@ -154,6 +154,9 @@ body,
 			oklch(var(--l3-c)),
 			oklch(var(--l4-c)) 30%);
 
+	--side-action-hover: oklch(var(--b3) / 40%);
+	--side-action-active: oklch(var(--b3) / 60%);
+
 	--side-action-colour: oklch(var(--c2));
 	--side-action-icon: oklch(var(--l2-c-theme-switch));
 
@@ -161,8 +164,8 @@ body,
 	--side-action-hover-icon: var(--side-action-icon);
 
 	--side-action-selected: var(--side-action);
-	--side-action-selected-hover: var(--side-action-selected);
-	--side-action-selected-active: var(--side-action-selected);
+	--side-action-selected-hover: oklch(var(--h4) / 15%);
+	--side-action-selected-active: oklch(var(--h4) / 35%);
 
 	--side-action-selected-colour: oklch(var(--l3-c));
 	--side-action-selected-icon: color-mix(in oklch, oklch(var(--l3-c)), oklch(var(--l4-c)) 40%);
