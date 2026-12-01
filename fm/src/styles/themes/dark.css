@@ -1,5 +1,7 @@
+/* TODO: rework how 'colourful' works to be something that has an innate theme attribute */
 body,
-.theme-preview {
+.theme-preview,
+.colourful {
 	/* any additional highlights */
 	--b2: 0.47 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue);
 	--b3: 0.38 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue);

@@ -305,17 +305,17 @@ export function create_profile_top_item(
 }
 
 function friends_button(parent: ReactElement) {
-	let friend_state = settings.friends.includes(page.name);
-	let star_state = useSettings.get('starred_friend') == page.name;
+	let friendState = (useSettings.get('friends') as string[]).includes(page.name);
+	let starredState = useSettings.get('starred_friend') == page.name;
 
-	if (!friend_state && star_state) {
-		star_state = false;
-		save_setting('starred_friend', '');
+	if (!friendState && starredState) {
+		starredState = false;
+		useSettings.set('starred_friend', '');
 	}
 
 	const elem = html.node`
         <button class="btn side-action colourful icon-mask side-action-small" data-type="close_friends" type="button" onclick=${() => {
-			if (friend_state) {
+			if (friendState) {
 				dialog({
 					id: 'remove_friend',
 					title: tl(trans.remove_friend.name),
@@ -332,16 +332,16 @@ function friends_button(parent: ReactElement) {
                             </button>
                             <div class="fill" />
                             <button class="btn primary icon danger" data-type="minus" onclick=${() => {
-							friend_state = false;
-							star_state = false;
+							friendState = false;
+							starredState = false;
 
-							const new_list = settings.friends.filter(
+							const new_list = (useSettings.get('friends') as string[]).filter(
 								(item) => item != page.name,
 							);
 
-							save_setting('friends', new_list);
+							useSettings.set('friends', new_list);
 							if (page.name == useSettings.get('starred_friend')) {
-								save_setting('starred_friend', '');
+								useSettings.set('starred_friend', '');
 							}
 
 							dialog_rm({ id: 'remove_friend' });
@@ -361,11 +361,9 @@ function friends_button(parent: ReactElement) {
                     `,
 				});
 			} else {
-				friend_state = true;
+				friendState = true;
 
-				const new_list = [...settings.friends, page.name];
-
-				save_setting('friends', new_list);
+				useSettings.append('friends', page.name);
 				update_visual();
 
 				notify({
@@ -398,15 +396,15 @@ function friends_button(parent: ReactElement) {
 		appendTo: document.body,
 
 		onShow(instance) {
-			instance.popper.addEventListener('click', (event) => {
+			instance.popper.addEventListener('click', () => {
 				instance.hide();
 			});
 
 			instance.setContent(html.node`
                 <button class="dropdown-menu-clickable-item colourful" data-type="starred_friend" data-starred="true" onclick=${() => {
-					if (star_state) {
-						star_state = false;
-						save_setting('starred_friend', '');
+					if (starredState) {
+						starredState = false;
+						useSettings.set('starred_friend', '');
 						update_visual();
 
 						notify({
@@ -417,8 +415,8 @@ function friends_button(parent: ReactElement) {
 							type: 'error',
 						});
 					} else {
-						star_state = true;
-						save_setting('starred_friend', page.name);
+						starredState = true;
+						useSettings.set('starred_friend', page.name);
 						update_visual();
 
 						notify({
@@ -429,7 +427,7 @@ function friends_button(parent: ReactElement) {
 						});
 					}
 				}}>
-                    ${star_state
+                    ${starredState
 					? tl(trans.remove_as_star_friend)
 					: tl(trans.add_as_starred_friend)
 				}
@@ -443,12 +441,12 @@ function friends_button(parent: ReactElement) {
 	update_visual();
 
 	function update_visual() {
-		elem.setAttribute('data-friends', friend_state);
-		elem.setAttribute('data-starred', star_state);
+		elem.setAttribute('data-friends', friendState);
+		elem.setAttribute('data-starred', starredState);
 
-		if (star_state) {
+		if (starredState) {
 			elem.textContent = tl(trans.starred_friend.name);
-		} else if (friend_state) {
+		} else if (friendState) {
 			elem.textContent = tl(trans.close_friends);
 		} else {
 			elem.textContent = tl(trans.add_as_friend);
