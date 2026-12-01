@@ -5,10 +5,10 @@
  */
 
 import { SettingGroup } from '@/components/settings/group.tsx';
-import { createRef, ReactNode, Ref } from 'jsx-dom';
+import { createRef, CSSProperties, ReactNode, Ref } from 'jsx-dom';
 import { SettingLabel } from '@/components/settings/provider/main.tsx';
 import { tl, trans } from '@/build/trans.ts';
-import { Icon, icons, seasonalIcons } from '@/components/shared/icon.tsx';
+import { Icon, seasonalIcons } from '@/components/shared/icon.tsx';
 import {
 	colour,
 	colour_set,
@@ -27,13 +27,13 @@ import { WithChildren } from '@/types/generic.tsx';
 
 interface SettingColourProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
-	colour: colour_response;
+	colour: ColourResponse;
 	recents?: colour_set[];
 	season?: season;
-	onChange?: (val: colour_response) => void;
+	onChange?: (val: ColourResponse) => void;
 }
 
-interface colour_response {
+interface ColourResponse {
 	hue: number;
 	sat: number;
 	lit: number;
@@ -312,9 +312,9 @@ export function SettingColour({
 		update();
 	});
 
-	let custom_swatches: colour[] = [];
+	let customSwatches: colour[] = [];
 
-	const recent_swatches: colour[] = [
+	const recentSwatches: colour[] = [
 		...recents.map((recent) => ({
 			type: 'colour',
 			sets: {
@@ -340,7 +340,7 @@ export function SettingColour({
 	const sat = createRef();
 	const lit = createRef();
 
-	const default_colour: colour = {
+	const defaultColour: colour = {
 		type: 'default',
 		sets: {
 			hue: settings_store.hue.default as number,
@@ -355,7 +355,7 @@ export function SettingColour({
 		label: trans.default,
 	};
 
-	const avatar_colour: colour = {
+	const avatarColour: colour = {
 		type: 'avatar',
 		sets: {
 			hue: auth.sets.hue,
@@ -432,25 +432,25 @@ export function SettingColour({
 
 		if (
 			colour.type == 'default' && (
-				colour.hue != default_colour.sets!.hue ||
-				colour.sat != default_colour.sets!.sat ||
-				colour.lit != default_colour.sets!.lit
+				colour.hue != defaultColour.sets!.hue ||
+				colour.sat != defaultColour.sets!.sat ||
+				colour.lit != defaultColour.sets!.lit
 			)
 		) {
 			colour.type = 'customise';
 		} else if (
 			colour.type == 'avatar' && (
-				colour.hue != avatar_colour.sets!.hue ||
-				colour.sat != avatar_colour.sets!.sat ||
-				colour.lit != avatar_colour.sets!.lit
+				colour.hue != avatarColour.sets!.hue ||
+				colour.sat != avatarColour.sets!.sat ||
+				colour.lit != avatarColour.sets!.lit
 			)
 		) {
 			colour.type = 'customise';
 		}
 
-		custom_swatches = [
-			default_colour,
-			avatar_colour,
+		customSwatches = [
+			defaultColour,
+			avatarColour,
 			{
 				type: 'placeholder',
 				sets: {
@@ -486,11 +486,11 @@ export function SettingColour({
 					}}
 				>
 					<SwatchGroup>
-						{custom_swatches.map((col, i) => {
+						{customSwatches.map((col, i) => {
 							const elem = (
 								<ColourSwatch
 									colour={col}
-									active={is_active(col, colour)}
+									active={isActive(col, colour)}
 									key={i}
 									onChange={(val: colour) => {
 										set(val);
@@ -509,7 +509,7 @@ export function SettingColour({
 							const elem = (
 								<ColourSwatch
 									colour={col}
-									active={is_active(col, colour)}
+									active={isActive(col, colour)}
 									key={i}
 									onChange={(val: colour) => {
 										set(val);
@@ -548,7 +548,7 @@ export function SettingColour({
 								const elem = (
 									<ColourSwatch
 										colour={col}
-										active={is_active(col, colour)}
+										active={isActive(col, colour)}
 										key={i}
 										onChange={(val: colour) => {
 											set(val);
@@ -572,9 +572,9 @@ export function SettingColour({
 	wrap.update = update;
 
 	const preview = page.state.colour_preview;
-	const bg_colour = window.getComputedStyle(preview).backgroundColor;
+	const bgColour = window.getComputedStyle(preview).backgroundColor;
 
-	const final = formatHex(bg_colour);
+	const final = formatHex(bgColour);
 	convert.current.value = final;
 
 	return wrap;
@@ -604,9 +604,9 @@ export function SettingColour({
 		if (
 			colour.type == 'avatar' &&
 			(
-				colour.hue != avatar_colour.sets?.hue ||
-				colour.sat != avatar_colour.sets?.sat ||
-				colour.lit != avatar_colour.sets?.lit
+				colour.hue != avatarColour.sets?.hue ||
+				colour.sat != avatarColour.sets?.sat ||
+				colour.lit != avatarColour.sets?.lit
 			)
 		) {
 			colour.type = 'customise';
@@ -615,7 +615,7 @@ export function SettingColour({
 		console.info('info', colour.type);
 		console.info('setting colour to: found colour');
 		list.forEach((entry) => {
-			entry.active = is_active(entry.colour, colour);
+			entry.active = isActive(entry.colour, colour);
 		});
 
 		if (onChange) onChange(colour);
@@ -628,17 +628,17 @@ export function SettingColour({
 		const preview = page.state.colour_preview;
 
 		setTimeout(() => {
-			const bg_colour = window.getComputedStyle(preview).backgroundColor;
+			const bgColour = window.getComputedStyle(preview).backgroundColor;
 
-			const final = formatHex(bg_colour);
+			const final = formatHex(bgColour);
 			convert.current.value = final;
 		}, 0);
 	}
 }
 
-function is_active(
+function isActive(
 	entry: colour,
-	colour: colour_response,
+	colour: ColourResponse,
 ) {
 	if (
 		entry.type == 'placeholder' &&
@@ -686,6 +686,7 @@ interface ColourSwatchProps {
 
 type ColourSwatchElement = ReactNode & HTMLButtonElement & {
 	colour: colour;
+	label: ReactNode | null;
 	active: boolean;
 };
 
@@ -708,19 +709,19 @@ export function ColourSwatch({
 				data-bleh--theme='oled'
 				data-bleh--theme_type='dark'
 				style={displays &&
-				{
-					'--hue-over': displays.hue,
-					'--sat-over': displays.sat,
-					'--lit-over': displays.lit,
-				}}
+					{
+						'--hue-over': displays.hue,
+						'--sat-over': displays.sat,
+						'--lit-over': displays.lit,
+					} as CSSProperties}
 			/>
 		);
 
 		document.body.appendChild(preview);
 
-		const bg_colour = window.getComputedStyle(preview).backgroundColor;
+		const bgColour = window.getComputedStyle(preview).backgroundColor;
 
-		const final = formatHex(bg_colour);
+		const final = formatHex(bgColour);
 
 		const labelled = namer(final);
 		colour.label = labelled.pantone[0].name;
@@ -749,11 +750,11 @@ export function ColourSwatch({
 				class={['swatch', 'colourful']}
 				data-swatch-type={colour.type}
 				style={displays &&
-				{
-					'--hue-over': displays.hue,
-					'--sat-over': displays.sat,
-					'--lit-over': displays.lit,
-				}}
+					{
+						'--hue-over': displays.hue,
+						'--sat-over': displays.sat,
+						'--lit-over': displays.lit,
+					} as CSSProperties}
 			>
 				<span
 					class='swatch-icon-container'
@@ -766,11 +767,11 @@ export function ColourSwatch({
 				<strong
 					class={['swatch-name', 'colourful']}
 					style={displays &&
-					{
-						'--hue-over': displays.hue,
-						'--sat-over': displays.sat,
-						'--lit-over': displays.lit,
-					}}
+						{
+							'--hue-over': displays.hue,
+							'--sat-over': displays.sat,
+							'--lit-over': displays.lit,
+						} as CSSProperties}
 				>
 					{colour.label && tl(colour.label)}
 				</strong>
@@ -781,6 +782,14 @@ export function ColourSwatch({
 	Object.defineProperty(swatch, 'colour', {
 		get() {
 			return colour;
+		},
+	});
+
+	Object.defineProperty(swatch, 'label', {
+		get() {
+			if (!colour.label) return null;
+
+			return tl(colour.label);
 		},
 	});
 
@@ -812,7 +821,7 @@ export function ColourTile({
 	type,
 	style,
 }: ColourTileProps) {
-	let text;
+	let text: ReactNode;
 	const number = type.slice(-1);
 
 	if (type.startsWith('l')) {

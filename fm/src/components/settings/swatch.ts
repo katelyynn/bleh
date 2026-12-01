@@ -4,17 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { auth, page } from '@/build/page';
-import { stored_season } from '@/build/seasonal';
+import { page } from '@/build/page';
 import { tl, trans, translation } from '@/build/trans';
-import { version } from '@/main';
 import { html } from 'lighterhtml';
-import { ff } from './sku';
-import tippy from 'tippy.js';
-import { input } from './input';
-import { clamp_lit, clamp_sat, hex_to_oklch } from '@/build/tools';
-import { setting } from './settings';
-import { update_colour_swatches } from '@/config';
 import { formatHex } from 'culori';
 
 export interface colour {
