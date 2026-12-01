@@ -7,7 +7,7 @@
 import { SettingGroup } from '@/components/settings/group.tsx';
 import { createRef, CSSProperties, ReactNode, Ref } from 'jsx-dom';
 import { SettingLabel } from '@/components/settings/provider/main.tsx';
-import { tl, trans } from '@/build/trans.ts';
+import { tl, trans, translation } from '@/build/trans.ts';
 import { Icon, seasonalIcons } from '@/components/shared/icon.tsx';
 import {
 	colour,
@@ -529,6 +529,8 @@ export function SettingColour({
 		seasonalPresets.current.setAttribute('data-hidden', String(seasonal.length == 0 || !season));
 
 		if (seasonal.length > 0 && season) {
+			const seasonalLabel = createRef();
+
 			seasonalPresets.current.setAttribute('data-season', season.id);
 			seasonalPresets.current.replaceChildren(
 				<>
@@ -553,6 +555,12 @@ export function SettingColour({
 										onChange={(val: colour) => {
 											set(val);
 										}}
+										onActive={() => {
+											const l = seasonalLabel.current as SwatchLabelElement;
+
+											l.displays = col.sets;
+											l.label = col.label;
+										}}
 									/>
 								) as ColourSwatchElement;
 
@@ -560,6 +568,7 @@ export function SettingColour({
 
 								return elem;
 							})}
+							<SwatchLabel ref={seasonalLabel} />
 						</SwatchGroup>
 					</div>
 				</>,
@@ -674,6 +683,62 @@ function SwatchGroup({
 	);
 }
 
+type SwatchLabelElement = HTMLElement & {
+	displays: colour_set;
+	label: string | translation;
+}
+
+function SwatchLabel({
+	ref
+}: WithChildren) {
+	let displays: colour_set | null;
+	let label: string | null;
+
+	const elem = (
+		<strong
+			class={['swatch-name', 'colourful']}
+			ref={ref}
+		>
+			...
+		</strong>
+	) as SwatchLabelElement;
+
+	function update() {
+		elem.style.removeProperty('--hue-over');
+		if (displays) elem.style.setProperty('--hue-over', String(displays.hue));
+
+		elem.style.removeProperty('--sat-over');
+		if (displays) elem.style.setProperty('--sat-over', String(displays.sat));
+
+		elem.style.removeProperty('--lit-over');
+		if (displays) elem.style.setProperty('--lit-over', String(displays.lit));
+
+		if (label) {
+			elem.replaceChildren(
+				<>
+					{tl(label)}
+				</>
+			);
+		}
+	}
+
+	Object.defineProperty(elem, 'displays', {
+		set(v: colour_set) {
+			displays = v;
+			update();
+		}
+	});
+
+	Object.defineProperty(elem, 'label', {
+		set(v: string) {
+			label = v;
+			update();
+		}
+	});
+
+	return elem;
+}
+
 function SwatchSeparator() {
 	return <div class={['sep', 'swatch-sep']} />;
 }
@@ -682,6 +747,7 @@ interface ColourSwatchProps {
 	colour: colour;
 	active?: boolean;
 	onChange?: (val: colour) => void;
+	onActive?: () => void;
 }
 
 type ColourSwatchElement = ReactNode & HTMLButtonElement & {
@@ -694,6 +760,7 @@ export function ColourSwatch({
 	colour,
 	active,
 	onChange,
+	onActive,
 }: ColourSwatchProps) {
 	if (!colour.type) colour.type = 'colour';
 
@@ -742,6 +809,8 @@ export function ColourSwatch({
 							: colour.type,
 					});
 				}
+
+				onActive?.();
 
 				update();
 			}}
@@ -808,6 +877,10 @@ export function ColourSwatch({
 	}
 
 	update();
+
+	if (active) {
+		onActive?.();
+	}
 
 	return swatch;
 }

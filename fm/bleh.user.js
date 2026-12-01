@@ -53931,15 +53931,15 @@ var bleh = (() => {
       if (lang == "fae") return "hazelfae";
       return translation_fallback;
     }
-    let translation6 = key[lang] || key.en;
-    if (page.state.april && translation6.includes("Last.fm Pro")) {
-      translation6 = translation6.replaceAll("Last.fm Pro", "Verified");
+    let translation7 = key[lang] || key.en;
+    if (page.state.april && translation7.includes("Last.fm Pro")) {
+      translation7 = translation7.replaceAll("Last.fm Pro", "Verified");
     }
     if (Object.keys(replacements).length == 0) {
       if (lang == "fae") {
         return "hazelfae";
       }
-      return translation6;
+      return translation7;
     }
     string = Object.values(replacements).every(
       (v) => ["string", "number"].includes(typeof v)
@@ -53948,11 +53948,11 @@ var bleh = (() => {
       for (let [placeholder, value] of Object.entries(replacements)) {
         const regex = new RegExp(`{${placeholder}}`, "g");
         if (lang == "fae") value = "hazelfae";
-        translation6 = translation6.replace(regex, value);
+        translation7 = translation7.replace(regex, value);
       }
-      return translation6;
+      return translation7;
     }
-    const parts = translation6.split(/({[^}]+})/g);
+    const parts = translation7.split(/({[^}]+})/g);
     return parts.map((part) => {
       const match3 = part.match(/^\{(\w+)\}$/);
       if (lang == "fae") return "hazelfae";
@@ -87117,7 +87117,7 @@ var bleh = (() => {
         }
       }
     ];
-    const icons3 = () => [
+    const icons2 = () => [
       {
         type: "lang",
         regex: /🙏\s*BLESS\s*🙏/gi,
@@ -87238,7 +87238,7 @@ var bleh = (() => {
     if (!line_breaks) extensions.push(blockquotes());
     else extensions.push(invalid_blockquotes());
     if (allow_banners) extensions.push(banner());
-    if (allow_icons) extensions.push(icons3());
+    if (allow_icons) extensions.push(icons2());
     if (allow_hue) extensions.push(accent(), display_name(), status2());
     if (allow_fonts) extensions.push(font());
     if (allow_socials) extensions.push(social_links_extension(links));
@@ -92730,7 +92730,7 @@ var bleh = (() => {
             }
           }
         }
-        const is_active3 = track.classList.contains(
+        const is_active2 = track.classList.contains(
           "chartlist-row--now-scrobbling"
         );
         const track_legacy_menu = track.querySelector(
@@ -92740,7 +92740,7 @@ var bleh = (() => {
           ".chartlist-timestamp span"
         );
         let track_timestamp_contents;
-        if (track_timestamp && !is_active3) {
+        if (track_timestamp && !is_active2) {
           track_timestamp_contents = track_timestamp.getAttribute(
             "title"
           );
@@ -92769,7 +92769,7 @@ var bleh = (() => {
           );
         }
         const album_link = track.querySelector(".chartlist-image a");
-        const show_album_text = (is_active3 || settings.expand_tracks == "always") && settings.expand_tracks != "never" && useSettings.get("track_layout") == "column";
+        const show_album_text = (is_active2 || settings.expand_tracks == "always") && settings.expand_tracks != "never" && useSettings.get("track_layout") == "column";
         track.setAttribute("data-show-album-text", String(show_album_text));
         const image_wrap = track.querySelector(".chartlist-image");
         let link;
@@ -92902,9 +92902,9 @@ var bleh = (() => {
           let menu;
           const user = ["user", "overview"].includes(page.type) ? page.name : auth.name;
           const is_own_profile = user == auth.name;
-          const can_edit = is_own_profile && !is_active3 && (!is_album ? !has_bar : true) && (auth.pro || ff("non_pro_edit")) && ["user", "overview"].includes(page.type);
-          const can_delete = is_own_profile && !is_active3 && !has_bar && !is_album && ["user", "overview"].includes(page.type);
-          const can_copy_scrobble = !is_album && !has_bar && !is_active3 && ["user", "overview"].includes(page.type);
+          const can_edit = is_own_profile && !is_active2 && (!is_album ? !has_bar : true) && (auth.pro || ff("non_pro_edit")) && ["user", "overview"].includes(page.type);
+          const can_delete = is_own_profile && !is_active2 && !has_bar && !is_album && ["user", "overview"].includes(page.type);
+          const can_copy_scrobble = !is_album && !has_bar && !is_active2 && ["user", "overview"].includes(page.type);
           const timestamp = parseInt(track.getAttribute("data-timestamp")) || Math.floor(
             new Date(
               track_timestamp_contents?.replace(
@@ -93168,7 +93168,7 @@ var bleh = (() => {
           if (!useSettings.get("colourful_tracks") && !useSettings.get("colourful_tracks_all")) {
             return;
           }
-          if (!useSettings.get("colourful_tracks_all") && !is_active3) return;
+          if (!useSettings.get("colourful_tracks_all") && !is_active2) return;
           image2.setAttribute("crossorigin", "anonymous");
           try {
             image2.onload = async () => {
@@ -93177,7 +93177,7 @@ var bleh = (() => {
                 ".chartlist-count-bar, .chartlist-loved"
               );
               track.classList.add("colourful");
-              if (is_active3) {
+              if (is_active2) {
                 track.style.setProperty("--hue-over", hue4);
                 track.style.setProperty("--sat-over", sat);
                 track.style.setProperty("--lit-over", lit);
@@ -95165,19 +95165,19 @@ var bleh = (() => {
     }));
   }
   function process_badge(badge, user) {
-    const translation6 = trans.badges[badge.type];
+    const translation7 = trans.badges[badge.type];
     badge.user = user;
     if (!badge.name) {
-      if (translation6?.name) {
-        badge.name = tl2(translation6.name);
+      if (translation7?.name) {
+        badge.name = tl2(translation7.name);
       } else {
         badge.name = tl2(trans.unavailable);
         badge.reason = tl2(trans.requires_higher_bleh_version);
       }
     }
     if (badge.reason) return badge;
-    if (translation6?.reason) {
-      badge.reason = tl2(translation6.reason);
+    if (translation7?.reason) {
+      badge.reason = tl2(translation7.reason);
       return badge;
     }
     if (badge.type == "cute" || badge.type == "queen") {
@@ -117032,8 +117032,8 @@ var bleh = (() => {
       update_season();
       update();
     });
-    let custom_swatches = [];
-    const recent_swatches = [
+    let customSwatches = [];
+    const recentSwatches = [
       ...recents.map((recent) => ({
         type: "colour",
         sets: {
@@ -117055,7 +117055,7 @@ var bleh = (() => {
     const hue4 = createRef();
     const sat = createRef();
     const lit = createRef();
-    const default_colour = {
+    const defaultColour = {
       type: "default",
       sets: {
         hue: settings_store.hue.default,
@@ -117069,7 +117069,7 @@ var bleh = (() => {
       },
       label: trans.default
     };
-    const avatar_colour = {
+    const avatarColour = {
       type: "avatar",
       sets: {
         hue: auth.sets.hue,
@@ -117145,14 +117145,14 @@ var bleh = (() => {
     function update(set_after = true) {
       console.info("re-rendering");
       list = [];
-      if (colour.type == "default" && (colour.hue != default_colour.sets.hue || colour.sat != default_colour.sets.sat || colour.lit != default_colour.sets.lit)) {
+      if (colour.type == "default" && (colour.hue != defaultColour.sets.hue || colour.sat != defaultColour.sets.sat || colour.lit != defaultColour.sets.lit)) {
         colour.type = "customise";
-      } else if (colour.type == "avatar" && (colour.hue != avatar_colour.sets.hue || colour.sat != avatar_colour.sets.sat || colour.lit != avatar_colour.sets.lit)) {
+      } else if (colour.type == "avatar" && (colour.hue != avatarColour.sets.hue || colour.sat != avatarColour.sets.sat || colour.lit != avatarColour.sets.lit)) {
         colour.type = "customise";
       }
-      custom_swatches = [
-        default_colour,
-        avatar_colour,
+      customSwatches = [
+        defaultColour,
+        avatarColour,
         {
           type: "placeholder",
           sets: {
@@ -117182,12 +117182,12 @@ var bleh = (() => {
                 info.current.classList.remove("has-hover");
               },
               children: [
-                /* @__PURE__ */ jsx(SwatchGroup, { children: custom_swatches.map((col, i2) => {
+                /* @__PURE__ */ jsx(SwatchGroup, { children: customSwatches.map((col, i2) => {
                   const elem = /* @__PURE__ */ jsx(
                     ColourSwatch,
                     {
                       colour: col,
-                      active: is_active2(col, colour),
+                      active: isActive(col, colour),
                       onChange: (val) => {
                         set2(val);
                       }
@@ -117203,7 +117203,7 @@ var bleh = (() => {
                     ColourSwatch,
                     {
                       colour: col,
-                      active: is_active2(col, colour),
+                      active: isActive(col, colour),
                       onChange: (val) => {
                         set2(val);
                       }
@@ -117220,6 +117220,7 @@ var bleh = (() => {
       );
       seasonalPresets.current.setAttribute("data-hidden", String(seasonal2.length == 0 || !season));
       if (seasonal2.length > 0 && season) {
+        const seasonalLabel = createRef();
         seasonalPresets.current.setAttribute("data-season", season.id);
         seasonalPresets.current.replaceChildren(
           /* @__PURE__ */ jsx(Fragment, { children: [
@@ -117235,21 +117236,29 @@ var bleh = (() => {
                 onMouseLeave: () => {
                   seasonalInfo.current.classList.remove("has-hover");
                 },
-                children: /* @__PURE__ */ jsx(SwatchGroup, { children: seasonal2.map((col, i2) => {
-                  const elem = /* @__PURE__ */ jsx(
-                    ColourSwatch,
-                    {
-                      colour: col,
-                      active: is_active2(col, colour),
-                      onChange: (val) => {
-                        set2(val);
-                      }
-                    },
-                    i2
-                  );
-                  list.push(elem);
-                  return elem;
-                }) })
+                children: /* @__PURE__ */ jsx(SwatchGroup, { children: [
+                  seasonal2.map((col, i2) => {
+                    const elem = /* @__PURE__ */ jsx(
+                      ColourSwatch,
+                      {
+                        colour: col,
+                        active: isActive(col, colour),
+                        onChange: (val) => {
+                          set2(val);
+                        },
+                        onActive: () => {
+                          const l2 = seasonalLabel.current;
+                          l2.displays = col.sets;
+                          l2.label = col.label;
+                        }
+                      },
+                      i2
+                    );
+                    list.push(elem);
+                    return elem;
+                  }),
+                  /* @__PURE__ */ jsx(SwatchLabel, { ref: seasonalLabel })
+                ] })
               }
             )
           ] })
@@ -117259,8 +117268,8 @@ var bleh = (() => {
     update();
     wrap.update = update;
     const preview = page.state.colour_preview;
-    const bg_colour = window.getComputedStyle(preview).backgroundColor;
-    const final = formatHex(bg_colour);
+    const bgColour = window.getComputedStyle(preview).backgroundColor;
+    const final = formatHex(bgColour);
     convert2.current.value = final;
     return wrap;
     function set2(value) {
@@ -117282,13 +117291,13 @@ var bleh = (() => {
           ...value.sets
         };
       }
-      if (colour.type == "avatar" && (colour.hue != avatar_colour.sets?.hue || colour.sat != avatar_colour.sets?.sat || colour.lit != avatar_colour.sets?.lit)) {
+      if (colour.type == "avatar" && (colour.hue != avatarColour.sets?.hue || colour.sat != avatarColour.sets?.sat || colour.lit != avatarColour.sets?.lit)) {
         colour.type = "customise";
       }
       console.info("info", colour.type);
       console.info("setting colour to: found colour");
       list.forEach((entry) => {
-        entry.active = is_active2(entry.colour, colour);
+        entry.active = isActive(entry.colour, colour);
       });
       if (onChange) onChange(colour);
       useSettings.set("hue", colour.hue, uuid);
@@ -117297,13 +117306,13 @@ var bleh = (() => {
       useSettings.set("accent_type", colour.type, uuid);
       const preview2 = page.state.colour_preview;
       setTimeout(() => {
-        const bg_colour2 = window.getComputedStyle(preview2).backgroundColor;
-        const final2 = formatHex(bg_colour2);
+        const bgColour2 = window.getComputedStyle(preview2).backgroundColor;
+        const final2 = formatHex(bgColour2);
         convert2.current.value = final2;
       }, 0);
     }
   }
-  function is_active2(entry, colour) {
+  function isActive(entry, colour) {
     if (entry.type == "placeholder" && !["colour", "customise"].includes(colour.type)) return false;
     if (colour.type == "season") {
       if (!entry.sets || entry.type != "season") return false;
@@ -117320,13 +117329,54 @@ var bleh = (() => {
   }) {
     return /* @__PURE__ */ jsx("div", { class: ["swatch-group", "palette"], children });
   }
+  function SwatchLabel({
+    ref: ref2
+  }) {
+    let displays;
+    let label;
+    const elem = /* @__PURE__ */ jsx(
+      "strong",
+      {
+        class: ["swatch-name", "colourful"],
+        ref: ref2,
+        children: "..."
+      }
+    );
+    function update() {
+      elem.style.removeProperty("--hue-over");
+      if (displays) elem.style.setProperty("--hue-over", String(displays.hue));
+      elem.style.removeProperty("--sat-over");
+      if (displays) elem.style.setProperty("--sat-over", String(displays.sat));
+      elem.style.removeProperty("--lit-over");
+      if (displays) elem.style.setProperty("--lit-over", String(displays.lit));
+      if (label) {
+        elem.replaceChildren(
+          /* @__PURE__ */ jsx(Fragment, { children: tl2(label) })
+        );
+      }
+    }
+    Object.defineProperty(elem, "displays", {
+      set(v) {
+        displays = v;
+        update();
+      }
+    });
+    Object.defineProperty(elem, "label", {
+      set(v) {
+        label = v;
+        update();
+      }
+    });
+    return elem;
+  }
   function SwatchSeparator() {
     return /* @__PURE__ */ jsx("div", { class: ["sep", "swatch-sep"] });
   }
   function ColourSwatch({
     colour,
     active,
-    onChange
+    onChange,
+    onActive
   }) {
     if (!colour.type) colour.type = "colour";
     const displays = colour.displays || colour.sets;
@@ -117345,8 +117395,8 @@ var bleh = (() => {
         }
       );
       document.body.appendChild(preview);
-      const bg_colour = window.getComputedStyle(preview).backgroundColor;
-      const final = formatHex(bg_colour);
+      const bgColour = window.getComputedStyle(preview).backgroundColor;
+      const final = formatHex(bgColour);
       const labelled = (0, import_color_namer.default)(final);
       colour.label = labelled.pantone[0].name;
     }
@@ -117363,6 +117413,7 @@ var bleh = (() => {
               type: colour.type == "placeholder" ? "customise" : colour.type
             });
           }
+          onActive?.();
           update();
         },
         children: [
@@ -117406,6 +117457,12 @@ var bleh = (() => {
         return colour;
       }
     });
+    Object.defineProperty(swatch, "label", {
+      get() {
+        if (!colour.label) return null;
+        return tl2(colour.label);
+      }
+    });
     Object.defineProperty(swatch, "active", {
       get() {
         return active;
@@ -117419,6 +117476,9 @@ var bleh = (() => {
       swatch.setAttribute("aria-checked", String(active));
     }
     update();
+    if (active) {
+      onActive?.();
+    }
     return swatch;
   }
   function ColourTile({
@@ -117964,8 +118024,8 @@ var bleh = (() => {
       const content2 = message.querySelector(".inbox-message-message > span").textContent.trim();
       let valentine = false;
       if (subject.endsWith("\u2661")) {
-        for (const translation6 in trans.valentine) {
-          if (subject == trans.valentine[translation6].replace("{u}", auth.name)) {
+        for (const translation7 in trans.valentine) {
+          if (subject == trans.valentine[translation7].replace("{u}", auth.name)) {
             valentine = true;
             break;
           }
@@ -129959,8 +130019,8 @@ var bleh = (() => {
       if (page.subpage != "sent_message") {
         let valentine = false;
         if (message_subject.textContent.trim().endsWith("\u2661")) {
-          for (let translation6 in trans.valentine) {
-            if (message_subject.textContent.trim() == trans.valentine[translation6].replace(
+          for (let translation7 in trans.valentine) {
+            if (message_subject.textContent.trim() == trans.valentine[translation7].replace(
               "{u}",
               auth.name
             )) {
