@@ -529,8 +529,6 @@ export function SettingColour({
 		seasonalPresets.current.setAttribute('data-hidden', String(seasonal.length == 0 || !season));
 
 		if (seasonal.length > 0 && season) {
-			const seasonalLabel = createRef();
-
 			seasonalPresets.current.setAttribute('data-season', season.id);
 			seasonalPresets.current.replaceChildren(
 				<>
@@ -555,23 +553,6 @@ export function SettingColour({
 										onChange={(val: colour) => {
 											set(val);
 										}}
-										onActive={() => {
-											const l = seasonalLabel.current as SwatchLabelElement;
-
-											l.displays = col.sets;
-											l.label = col.label;
-										}}
-										onMouseEnter={() => {
-											const l = seasonalLabel.current as SwatchLabelElement;
-
-											l.displays = col.sets;
-											l.label = col.label;
-										}}
-										onMouseLeave={() => {
-											if (checkLabel(seasonalInfo.current)) return;
-
-
-										}}
 									/>
 								) as ColourSwatchElement;
 
@@ -579,7 +560,6 @@ export function SettingColour({
 
 								return elem;
 							})}
-							<SwatchLabel ref={seasonalLabel} />
 						</SwatchGroup>
 					</div>
 				</>,
@@ -654,12 +634,6 @@ export function SettingColour({
 			convert.current.value = final;
 		}, 0);
 	}
-}
-
-function checkLabel(ctx: HTMLElement) {
-	if (ctx.querySelector('.swatch-container:hover')) return true;
-
-	return false;
 }
 
 function isActive(

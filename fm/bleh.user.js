@@ -117220,7 +117220,6 @@ var bleh = (() => {
       );
       seasonalPresets.current.setAttribute("data-hidden", String(seasonal2.length == 0 || !season));
       if (seasonal2.length > 0 && season) {
-        const seasonalLabel = createRef();
         seasonalPresets.current.setAttribute("data-season", season.id);
         seasonalPresets.current.replaceChildren(
           /* @__PURE__ */ jsx(Fragment, { children: [
@@ -117236,37 +117235,21 @@ var bleh = (() => {
                 onMouseLeave: () => {
                   seasonalInfo.current.classList.remove("has-hover");
                 },
-                children: /* @__PURE__ */ jsx(SwatchGroup, { children: [
-                  seasonal2.map((col, i2) => {
-                    const elem = /* @__PURE__ */ jsx(
-                      ColourSwatch,
-                      {
-                        colour: col,
-                        active: isActive(col, colour),
-                        onChange: (val) => {
-                          set2(val);
-                        },
-                        onActive: () => {
-                          const l2 = seasonalLabel.current;
-                          l2.displays = col.sets;
-                          l2.label = col.label;
-                        },
-                        onMouseEnter: () => {
-                          const l2 = seasonalLabel.current;
-                          l2.displays = col.sets;
-                          l2.label = col.label;
-                        },
-                        onMouseLeave: () => {
-                          if (checkLabel(seasonalInfo.current)) return;
-                        }
-                      },
-                      i2
-                    );
-                    list.push(elem);
-                    return elem;
-                  }),
-                  /* @__PURE__ */ jsx(SwatchLabel, { ref: seasonalLabel })
-                ] })
+                children: /* @__PURE__ */ jsx(SwatchGroup, { children: seasonal2.map((col, i2) => {
+                  const elem = /* @__PURE__ */ jsx(
+                    ColourSwatch,
+                    {
+                      colour: col,
+                      active: isActive(col, colour),
+                      onChange: (val) => {
+                        set2(val);
+                      }
+                    },
+                    i2
+                  );
+                  list.push(elem);
+                  return elem;
+                }) })
               }
             )
           ] })
@@ -117320,10 +117303,6 @@ var bleh = (() => {
       }, 0);
     }
   }
-  function checkLabel(ctx) {
-    if (ctx.querySelector(".swatch-container:hover")) return true;
-    return false;
-  }
   function isActive(entry, colour) {
     if (entry.type == "placeholder" && !["colour", "customise"].includes(colour.type)) return false;
     if (colour.type == "season") {
@@ -117340,46 +117319,6 @@ var bleh = (() => {
     children
   }) {
     return /* @__PURE__ */ jsx("div", { class: ["swatch-group", "palette"], children });
-  }
-  function SwatchLabel({
-    ref: ref2
-  }) {
-    let displays;
-    let label;
-    const elem = /* @__PURE__ */ jsx(
-      "strong",
-      {
-        class: ["swatch-name", "colourful"],
-        ref: ref2,
-        children: "..."
-      }
-    );
-    function update() {
-      elem.style.removeProperty("--hue-over");
-      if (displays) elem.style.setProperty("--hue-over", String(displays.hue));
-      elem.style.removeProperty("--sat-over");
-      if (displays) elem.style.setProperty("--sat-over", String(displays.sat));
-      elem.style.removeProperty("--lit-over");
-      if (displays) elem.style.setProperty("--lit-over", String(displays.lit));
-      if (label) {
-        elem.replaceChildren(
-          /* @__PURE__ */ jsx(Fragment, { children: tl2(label) })
-        );
-      }
-    }
-    Object.defineProperty(elem, "displays", {
-      set(v) {
-        displays = v;
-        update();
-      }
-    });
-    Object.defineProperty(elem, "label", {
-      set(v) {
-        label = v;
-        update();
-      }
-    });
-    return elem;
   }
   function SwatchSeparator() {
     return /* @__PURE__ */ jsx("div", { class: ["sep", "swatch-sep"] });
