@@ -516,6 +516,11 @@
 
 	--button-height: 16px;
 
+	--bg: transparent;
+	--bg-hov: oklch(var(--b3) / 40%);
+	--bg-atv: oklch(var(--b3) / 60%);
+	--shadow: inset 0 0 0 1px var(--separator-base), var(--interactable-outer);
+
 	&[aria-checked="true"] {
 		--bg: var(--bg-atv) !important;
 		--bg-hov: var(--bg) !important;
@@ -1033,6 +1038,11 @@
 		transition-duration: 0.3s;
 		transition-timing-function: var(--trans-function);
 	}
+
+	--bg: transparent;
+	--bg-hov: oklch(var(--b3) / 40%);
+	--bg-atv: oklch(var(--b3) / 60%);
+	--shadow: inset 0 0 0 1px var(--separator-base);
 
 	&[aria-checked="true"] {
 		--bg:
