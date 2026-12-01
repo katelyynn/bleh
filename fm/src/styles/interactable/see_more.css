@@ -45,7 +45,7 @@
 		display: none;
 	}
 
-	--line-thickness: 0.06em;
+	--line-thickness: 1px;
 	--line-inset: 0.04em;
 	/*--line-colour: color-mix(in oklch, transparent 70%, currentColor);*/
 	--line-colour: transparent;
