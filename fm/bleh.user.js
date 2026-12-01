@@ -117250,6 +117250,14 @@ var bleh = (() => {
                           const l2 = seasonalLabel.current;
                           l2.displays = col.sets;
                           l2.label = col.label;
+                        },
+                        onMouseEnter: () => {
+                          const l2 = seasonalLabel.current;
+                          l2.displays = col.sets;
+                          l2.label = col.label;
+                        },
+                        onMouseLeave: () => {
+                          if (checkLabel(seasonalInfo.current)) return;
                         }
                       },
                       i2
@@ -117311,6 +117319,10 @@ var bleh = (() => {
         convert2.current.value = final2;
       }, 0);
     }
+  }
+  function checkLabel(ctx) {
+    if (ctx.querySelector(".swatch-container:hover")) return true;
+    return false;
   }
   function isActive(entry, colour) {
     if (entry.type == "placeholder" && !["colour", "customise"].includes(colour.type)) return false;
@@ -117376,7 +117388,9 @@ var bleh = (() => {
     colour,
     active,
     onChange,
-    onActive
+    onActive,
+    onMouseEnter,
+    onMouseLeave
   }) {
     if (!colour.type) colour.type = "colour";
     const displays = colour.displays || colour.sets;
@@ -117416,6 +117430,8 @@ var bleh = (() => {
           onActive?.();
           update();
         },
+        onMouseEnter,
+        onMouseLeave,
         children: [
           /* @__PURE__ */ jsx(
             "div",

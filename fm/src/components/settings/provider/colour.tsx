@@ -561,6 +561,17 @@ export function SettingColour({
 											l.displays = col.sets;
 											l.label = col.label;
 										}}
+										onMouseEnter={() => {
+											const l = seasonalLabel.current as SwatchLabelElement;
+
+											l.displays = col.sets;
+											l.label = col.label;
+										}}
+										onMouseLeave={() => {
+											if (checkLabel(seasonalInfo.current)) return;
+
+
+										}}
 									/>
 								) as ColourSwatchElement;
 
@@ -643,6 +654,12 @@ export function SettingColour({
 			convert.current.value = final;
 		}, 0);
 	}
+}
+
+function checkLabel(ctx: HTMLElement) {
+	if (ctx.querySelector('.swatch-container:hover')) return true;
+
+	return false;
 }
 
 function isActive(
@@ -748,6 +765,8 @@ interface ColourSwatchProps {
 	active?: boolean;
 	onChange?: (val: colour) => void;
 	onActive?: () => void;
+	onMouseEnter?: () => void;
+	onMouseLeave?: () => void;
 }
 
 type ColourSwatchElement = ReactNode & HTMLButtonElement & {
@@ -761,6 +780,8 @@ export function ColourSwatch({
 	active,
 	onChange,
 	onActive,
+	onMouseEnter,
+	onMouseLeave
 }: ColourSwatchProps) {
 	if (!colour.type) colour.type = 'colour';
 
@@ -814,6 +835,8 @@ export function ColourSwatch({
 
 				update();
 			}}
+			onMouseEnter={onMouseEnter}
+			onMouseLeave={onMouseLeave}
 		>
 			<div
 				class={['swatch', 'colourful']}
