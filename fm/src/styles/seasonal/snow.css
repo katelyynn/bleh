@@ -23,6 +23,7 @@
 	margin-top: -8px;
 
 	will-change: transform, opacity;
+	contain: strict;
 
 	animation-name: snow-fall;
 	animation-timing-function: linear;

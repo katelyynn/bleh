@@ -1422,7 +1422,7 @@ export function append_nav() {
                                 ${icon({ name: icons.news })}
                                 ${tl(trans.news)}
                             </button>
-                            ${settings.navigation_items.map((val) => {
+                            ${(useSettings.get('navigation_items') as string[]).map((val) => {
 						let elem;
 
 						const formal = page.state.quick_access_items[val];
