@@ -140,7 +140,7 @@ ul {
 	margin-top: unset;
 }
 
-ul:not(.sidebar-image-list, .dropdown-menu-clickable) {
+ul:not(.sidebar-image-list, .dropdown-menu-clickable, .side-actions) {
 	padding-inline: unset !important;
 	margin-block: unset !important;
 }

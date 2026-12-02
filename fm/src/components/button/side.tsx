@@ -34,9 +34,10 @@ export function SideActions({
 }
 
 interface SideActionProps {
-	type: string;
+	type?: string;
 	href?: string;
 	onClick?: () => void;
+	disabled?: boolean;
 	children: ReactNode;
 }
 
@@ -44,9 +45,14 @@ export function SideAction({
 	type,
 	href,
 	onClick,
+	disabled,
 	children,
 }: SideActionProps) {
-	const classes = ['btn', 'side-action', 'icon-mask'];
+	const classes = [
+		'btn',
+		'side-action',
+		type && 'icon-mask'
+	];
 
 	if (href) {
 		return (
@@ -56,6 +62,7 @@ export function SideAction({
 				data-type={type}
 				href={href}
 				onClick={onClick}
+				disabled={disabled}
 			>
 				{children}
 			</a>
@@ -68,6 +75,7 @@ export function SideAction({
 			class={classes}
 			data-type={type}
 			onClick={onClick}
+			disabled={disabled}
 		>
 			{children}
 		</button>

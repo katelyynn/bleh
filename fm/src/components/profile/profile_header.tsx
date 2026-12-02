@@ -32,7 +32,7 @@ import { LoadingData } from '@/components/loading/loading.tsx';
 import { MenuContents } from '@/components/menu/menu.tsx';
 import { SubText } from '@/components/text/sub.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
-import { SideActions } from '@/components/button/side.tsx';
+import { SideAction, SideActions } from '@/components/button/side.tsx';
 
 export function redesign_profile_header(
 	is_own_profile: boolean,
@@ -68,7 +68,7 @@ export function redesign_profile_header(
 
 			taste_formal = taste_meter.querySelector(
 				'span.tasteometer-compat-colour',
-			)!.textContent;
+			)?.textContent;
 
 			taste_percentage = taste_meter
 				.querySelector('.tasteometer-viz')!
@@ -93,7 +93,7 @@ export function redesign_profile_header(
 		if (follow_button) {
 			const follow_wrap = follow_button.parentElement as HTMLElement;
 
-			follow_button.classList.add('btn', 'side-action', 'icon-mask');
+			follow_button.classList.add('btn', 'side-action');
 			//follow_button.classList.remove('toggle-button', 'header-follower-btn');
 			follow_button.setAttribute('data-type', 'follow');
 			profile_header.appendChild(follow_wrap.parentElement!);
@@ -101,6 +101,13 @@ export function redesign_profile_header(
 			if (is_following) {
 				follow_button.setAttribute('data-followed', 'true');
 			}
+
+			follow_button.insertBefore(
+				(
+					<Icon />
+				),
+				follow_button.firstChild
+			);
 
 			follow_button.appendChild(
 				<i>{tl(trans.following_mutuals)}</i>
@@ -116,11 +123,12 @@ export function redesign_profile_header(
 			more_button(chibi_buttons);
 		} else {
 			// ignore list
-			profile_header.appendChild(html.node`
-                <button class="btn side-action icon-mask" data-type="follow" disabled="true" data-ignored="true">
-                    ${tl(trans.blocked)}
-                </button>
-            `);
+			profile_header.appendChild(
+				<SideAction disabled>
+					<Icon name={icons.block} />
+					{tl(trans.blocked)}
+				</SideAction>
+			);
 		}
 	}
 
@@ -129,12 +137,12 @@ export function redesign_profile_header(
 		const msg_button = document.body.querySelector('.header-message-user');
 		if (msg_button) {
 			if (page.name != sponsor_list.related.account_name) {
-				create_profile_top_item(profile_header, {
-					name: page.name,
-					type: 'message',
-					link: msg_button.getAttribute('href'),
-					text: tl(trans.send_message),
-				});
+				profile_header.appendChild(
+					<SideAction href={msg_button.getAttribute('href')}>
+						<Icon name={icons.message} />
+						{tl(trans.send_message)}
+					</SideAction>
+				);
 
 				if (
 					sponsor_list.related.special.length > 0 &&

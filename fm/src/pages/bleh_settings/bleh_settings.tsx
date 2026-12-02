@@ -33,7 +33,7 @@ import { queue_popup } from '@/components/dialog/popup';
 import { visual } from '@/pages/bleh_settings/visual';
 import { general } from '@/pages/bleh_settings/general.tsx';
 import { seasonal } from './seasonal';
-import { icon, icons } from '@/components/shared/icon.js';
+import { Icon, icon, icons } from '@/components/shared/icon.js';
 import { avatar } from '@/components/shared/avatar.js';
 import { convert_lang_to_country, flag } from '@/components/shared/flag.js';
 import { new_indicator } from '@/components/shared/indicator.js';
@@ -289,14 +289,17 @@ export function bleh_settings() {
 					)}
 			</Cta>
 			<SideActions>
-				<SideAction type='import' onClick={import_settings}>
-					{tl(trans.import)}
+				<SideAction onClick={import_settings}>
+					<Icon name={icons.import} />
+					{tl(trans.import_settings)}
 				</SideAction>
-				<SideAction type='export' onClick={export_settings}>
-					{tl(trans.export)}
+				<SideAction onClick={export_settings}>
+					<Icon name={icons.export} />
+					{tl(trans.export_settings)}
 				</SideAction>
-				<SideAction type='reset' onClick={reset_settings}>
-					{tl(trans.reset)}
+				<SideAction onClick={reset_settings}>
+					<Icon name={icons.reset} />
+					{tl(trans.reset_settings)}
 				</SideAction>
 			</SideActions>
 			<section>

@@ -116,7 +116,7 @@
 	border-radius: var(--radius-s) !important;
 	overflow: unset;
 	text-overflow: ellipsis;
-	--padding: var(--side-action-vert) var(--side-action-side) var(--side-action-vert) calc(var(--side-action-side) + var(--icon-size) + 4px);
+	--padding: var(--side-action-vert) var(--side-action-side);
 	margin: unset !important;
 	width: unset !important;
 	position: relative;
@@ -128,6 +128,14 @@
 	--interact-mask: none !important;
 
 	transform: unset !important;
+
+	&.icon-mask {
+		--padding: var(--side-action-vert) var(--side-action-side) var(--side-action-vert) calc(var(--side-action-side) + var(--icon-size) + 4px);
+	}
+
+	display: flex;
+	align-items: center;
+	gap: 4px;
 
 	&:not(.stationlink, .listening-report-promo) {
 		height: var(--side-action-height) !important;
@@ -215,6 +223,8 @@
 	&:active {
 		--col: var(--side-action-selected-colour);
 		--mask-colour: var(--side-action-selected-icon);
+
+		transition: none !important;
 	}
 }
 
@@ -329,6 +339,10 @@
 
 .header-follower-btn {
 	inset: unset !important;
+
+	&:before {
+		display: none !important;
+	}
 }
 
 .chibi-side-buttons {
