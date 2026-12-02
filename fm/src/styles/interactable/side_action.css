@@ -16,7 +16,7 @@
 
 	margin: var(--side-action-margin) !important;
 	background-color: var(--side-action-bg) !important;
-	border-radius: var(--radius-m) !important;
+	border-radius: calc(var(--radius-s) + var(--side-action-padding)) !important;
 	padding: var(--side-action-padding) !important;
 	--button-sides: var(--side-action-side);
 	box-shadow: var(--interact-shadow) !important;
@@ -113,7 +113,7 @@
 	--col: var(--side-action-colour);
 	--mask-colour: var(--side-action-icon);
 	--shadow: none;
-	border-radius: var(--radius-m) !important;
+	border-radius: var(--radius-s) !important;
 	overflow: unset;
 	text-overflow: ellipsis;
 	--padding: var(--side-action-vert) var(--side-action-side) var(--side-action-vert) calc(var(--side-action-side) + var(--icon-size) + 4px);
@@ -259,7 +259,7 @@
 .side-action:after,
 .follow-combo:after {
 	left: calc(var(--button-sides) + var(--icon-size) + 4px) !important;
-	bottom: calc(-1 * (var(--side-action-sep-height) + 2px)) !important;
+	bottom: calc(-1 * var(--side-action-sep-height)) !important;
 }
 
 .side-action-small {

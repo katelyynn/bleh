@@ -154,8 +154,8 @@ body,
 			oklch(var(--l3-c)),
 			oklch(var(--l4-c)) 30%);
 
-	--side-action-hover: oklch(var(--b3) / 40%);
-	--side-action-active: oklch(var(--b3) / 60%);
+	--side-action-hover: oklch(var(--b3) / 20%);
+	--side-action-active: oklch(var(--b3) / 40%);
 
 	--side-action-colour: oklch(var(--c2));
 	--side-action-icon: oklch(var(--l2-c-theme-switch));

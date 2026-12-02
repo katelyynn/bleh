@@ -210,6 +210,36 @@
 	}
 }
 
+.tooltip-arrow {
+	position: absolute;
+	top: calc(-1 * var(--h));
+
+	--w: 14px;
+	--h: 3px;
+
+	width: var(--w);
+	height: var(--h);
+
+	display: flex;
+
+	&[data-placement="top"] {
+		top: unset;
+		bottom: calc(-1 * var(--h));
+
+		&>.tooltip-arrow-svg {
+			rotate: 180deg;
+		}
+	}
+}
+
+.tooltip-arrow-svg {
+	width: var(--w);
+	height: var(--h);
+	rotate: 0deg;
+
+	fill: oklch(var(--tooltip) / var(--solarium-opacity, 80%));
+}
+
 [data-animation="bleh"] {
 	transition-property: visibility, opacity, translate, transform !important;
 	transition-duration: 0.22s !important;

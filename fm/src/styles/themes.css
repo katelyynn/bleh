@@ -93,7 +93,7 @@ body {
 	--side-action-height: 32px;
 	--side-action-vert: 7px;
 	--side-action-side: 7px;
-	--side-action-gap: 5px;
+	--side-action-gap: 1px;
 
 	--follow-button-size: 30px;
 
@@ -476,7 +476,7 @@ body {
 	}
 
 	--highlight-shadow: oklch(var(--b3) / 0.25) 0 0 2px 1px;
-	--menu-shadow: 0 5px 15px 11px oklch(0 0 0 / 0.4);
+	--menu-shadow: inset 0 0 0 1px var(--menu-border), 0 5px 15px 11px oklch(0 0 0 / 0.4);
 	--overlay-shadow: 0 20px 40px 20px oklch(0 0 0 / 0.4);
 	--menu-overlay-shadow: 0 -250px 10px 100px oklch(var(--b6) / 70%);
 	--avatar-shadow: 0 6px 15px 10px oklch(0 0 0 / 0.05);
@@ -567,7 +567,7 @@ body {
 	}
 
 	&[data-bleh--theme="light"] {
-		--menu-shadow: 0 4px 15px 6px oklch(0 0 0 / 0.05);
+		--menu-shadow: inset 0 0 0 1px var(--menu-border), 0 4px 15px 6px oklch(0 0 0 / 0.05);
 
 		--blur-saturate: 130%;
 		--blur-brightness: 1.1;
@@ -579,7 +579,7 @@ body {
 	&[data-bleh--theme="ink"] {
 		--blur-saturate: 130%;
 		--blur-brightness: 1;
-		--menu-shadow: 0 4px 40px oklch(0 0 0 / 0.2);
+		--menu-shadow: inset 0 0 0 1px var(--menu-border), 0 4px 40px oklch(0 0 0 / 0.2);
 
 		--solarium-compensate: unset;
 	}
@@ -587,7 +587,7 @@ body {
 	&[data-bleh--theme="rose_pine_dawn"] {
 		--blur-saturate: 130%;
 		--blur-brightness: 0.98;
-		--menu-shadow: 0 4px 40px oklch(0 0 0 / 0.2);
+		--menu-shadow: inset 0 0 0 1px var(--menu-border), 0 4px 40px oklch(0 0 0 / 0.2);
 
 		--solarium-compensate: unset;
 	}

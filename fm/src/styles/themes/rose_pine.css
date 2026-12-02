@@ -1,5 +1,6 @@
 body,
-.theme-preview {
+.theme-preview,
+.colourful {
 	&[data-bleh--theme="rose_pine"] {
 		--b2: 0.4299 0.0392 290.42;
 		/* highlight high */

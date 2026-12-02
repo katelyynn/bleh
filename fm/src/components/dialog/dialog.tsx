@@ -129,6 +129,7 @@ export function dialog({
 			data-modal-id={id}
 			data-modal-has-overlays={has_overlays}
 			data-modal-type={type}
+			data-bleh--theme={useSettings.get('theme')}
 		/>
 	);
 
@@ -218,7 +219,7 @@ export function dialog_rm({
 
 		dialog.instance.classList.add('to-remove');
 
-		setTimeout(function() {
+		setTimeout(function () {
 			page.structure.dialogs.removeChild(dialog.instance);
 		}, 400);
 

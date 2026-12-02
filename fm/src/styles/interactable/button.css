@@ -92,6 +92,7 @@ select,
 	transition-duration: var(--trans) !important;
 	transition-timing-function: var(--trans-function) !important;
 	user-select: none;
+	-webkit-user-drag: none;
 	cursor: pointer;
 
 	backdrop-filter: var(--filter);
