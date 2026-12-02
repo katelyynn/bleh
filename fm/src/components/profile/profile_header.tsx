@@ -4,126 +4,116 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { settings } from '@/build/config';
 import { log } from '@/build/log';
 import { auth, page, root } from '@/build/page';
 import { sponsor_list } from '@/build/sponsor';
-import { copy, romanise, sanitise } from '@/build/tools';
+import { romanise } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
 import { ff } from '@/components/settings/sku';
 import { correct_artist } from '@/components/music/lotus';
-import { html, render } from 'lighterhtml';
+import { html } from 'lighterhtml';
 import { sponsor } from '@/components/sponsor';
-import { redirect } from '@/components/music/music';
 import tippy from 'tippy.js';
 import { register_menu } from '@/components/menu';
 import { notify } from '@/components/dialog/notify';
 import { dialog, dialog_rm } from '@/components/dialog/dialog';
-import { save_setting } from '@/components/settings/settings';
 import { manage_user } from '@/components/profile/manage_user';
 import { queue_popup } from '@/components/dialog/popup';
-import { avatar } from '../shared/avatar';
-import { profileTaste, ProfileTaste, taste_artist, TasteArtist } from './taste';
+import { profileTaste, ProfileTaste } from './taste';
 import { beta_indicator, new_indicator } from '../shared/indicator';
 import { useSettings } from '@/page.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { ReactElement } from 'jsx-dom';
-import { LoadingData } from '@/components/loading/loading.tsx';
-import { MenuContents } from '@/components/menu/menu.tsx';
-import { SubText } from '@/components/text/sub.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { SideAction, SideActions } from '@/components/button/side.tsx';
 
 export function redesign_profile_header(
-	is_own_profile: boolean,
-	is_following: boolean,
+	isOwnProfile: boolean,
+	isFollowing: boolean,
 ) {
 	if (!auth.name) return;
 
 	const refresh = ff('header_refresh');
 
-	const is_sponsor_host = page.name == sponsor_list.related.account_name;
+	const isSponsorHost = page.name == sponsor_list.related.account_name;
 
-	const base_header = document.body.querySelector('.header-info-secondary');
-	if (!base_header) return;
+	const baseHeader = document.body.querySelector('.header-info-secondary');
+	if (!baseHeader) return;
 
 	// taste
 	let taste: profileTaste = '';
-	let taste_percentage = '';
-	const taste_artists: string[] = [];
-	let taste_formal = 'NONE';
+	let tastePercentage = '';
+	const tasteArtists: string[] = [];
+	let tasteFormal = 'NONE';
 
-	if (!is_own_profile && !is_sponsor_host) {
-		const taste_meter = base_header.querySelector('.tasteometer');
+	if (!isOwnProfile && !isSponsorHost) {
+		const tasteMeter = baseHeader.querySelector('.tasteometer');
 
-		if (taste_meter) {
-			taste = taste_meter.classList[1].replace('tasteometer-compat-', '') as profileTaste;
+		if (tasteMeter) {
+			taste = tasteMeter.classList[1].replace('tasteometer-compat-', '') as profileTaste;
 
-			const artists = taste_meter.querySelectorAll('a');
+			const artists = tasteMeter.querySelectorAll('a');
 			artists.forEach((artist) => {
-				taste_artists.push(
+				tasteArtists.push(
 					romanise(correct_artist(artist.getAttribute('title'))),
 				);
 			});
 
-			taste_formal = taste_meter.querySelector(
+			tasteFormal = tasteMeter.querySelector(
 				'span.tasteometer-compat-colour',
 			)?.textContent;
 
-			taste_percentage = taste_meter
+			tastePercentage = tasteMeter
 				.querySelector('.tasteometer-viz')!
 				.getAttribute('title')!;
-			if (taste_percentage == '99%') taste_percentage = '100%';
+			if (tastePercentage == '99%') tastePercentage = '100%';
 		}
 	}
 
 	// create new
-	const profile_header = <SideActions inset={!refresh} />;
+	const sideActions = <SideActions inset={!refresh} />;
 
 	if (
-		!is_own_profile &&
+		!isOwnProfile &&
 		page.name != sponsor_list.related.account_name &&
 		auth.name
 	) {
 		// follow
-		const follow_button = document.body.querySelector(
+		const followButton = document.body.querySelector(
 			'.header-follower-btn',
 		);
 
-		if (follow_button) {
-			const follow_wrap = follow_button.parentElement as HTMLElement;
+		if (followButton) {
+			const followWrap = followButton.parentElement as HTMLElement;
 
-			follow_button.classList.add('btn', 'side-action');
-			//follow_button.classList.remove('toggle-button', 'header-follower-btn');
-			follow_button.setAttribute('data-type', 'follow');
-			profile_header.appendChild(follow_wrap.parentElement!);
+			followButton.classList.add('btn', 'side-action');
+			//followButton.classList.remove('toggle-button', 'header-follower-btn');
+			followButton.setAttribute('data-type', 'follow');
+			followButton.toggleAttribute('data-followed', isFollowing);
+			sideActions.appendChild(followWrap.parentElement!);
 
-			if (is_following) {
-				follow_button.setAttribute('data-followed', 'true');
-			}
-
-			follow_button.insertBefore(
+			followButton.insertBefore(
 				(
 					<Icon />
 				),
-				follow_button.firstChild
+				followButton.firstChild
 			);
 
-			follow_button.appendChild(
+			followButton.appendChild(
 				<i>{tl(trans.following_mutuals)}</i>
 			);
 
-			follow_wrap.classList.add('follow-combo');
+			followWrap.classList.add('follow-combo');
 
 			const chibi_buttons = <div class='chibi-side-buttons' />;
 
-			follow_wrap.appendChild(chibi_buttons);
+			followWrap.appendChild(chibi_buttons);
 
 			friends_button(chibi_buttons);
 			more_button(chibi_buttons);
 		} else {
 			// ignore list
-			profile_header.appendChild(
+			sideActions.appendChild(
 				<SideAction disabled>
 					<Icon name={icons.block} />
 					{tl(trans.blocked)}
@@ -132,25 +122,25 @@ export function redesign_profile_header(
 		}
 	}
 
-	if (!is_own_profile) {
+	if (!isOwnProfile) {
 		// message
 		const msg_button = document.body.querySelector('.header-message-user');
 		if (msg_button) {
 			if (page.name != sponsor_list.related.account_name) {
-				profile_header.appendChild(
+				sideActions.appendChild(
 					<SideAction href={msg_button.getAttribute('href')}>
 						<Icon name={icons.message} />
 						{tl(trans.send_message)}
 					</SideAction>
 				);
 			} else {
-				profile_header.appendChild(
+				sideActions.appendChild(
 					<SideAction onClick={sponsor}>
 						<Icon name={icons.sponsor} />
 						{tl(trans.sponsor)}
 					</SideAction>
 				);
-				profile_header.appendChild(
+				sideActions.appendChild(
 					<SideAction href={msg_button.getAttribute('href')}>
 						<Icon name={icons.message_sponsor} />
 						{tl(trans.message_sponsor)}
@@ -163,7 +153,7 @@ export function redesign_profile_header(
 			sponsor_list.related.special.length > 0 &&
 			page.name == sponsor_list.related.special[0]
 		) {
-			profile_header.appendChild(
+			sideActions.appendChild(
 				<SideAction onClick={sponsor}>
 					<Icon name={icons.sponsor} />
 					{tl(trans.sponsor)}
@@ -173,7 +163,7 @@ export function redesign_profile_header(
 
 		if (page.name != sponsor_list.related.account_name) {
 			if (ff('compare')) {
-				profile_header.appendChild(
+				sideActions.appendChild(
 					<SideAction href={`${root}bleh/minis/compare?profile=${page.name}`}>
 						<Icon name={icons.compare} />
 						{tl(trans.compare_plays)}
@@ -183,25 +173,25 @@ export function redesign_profile_header(
 		}
 	} else {
 		// edit
-		profile_header.appendChild(
+		sideActions.appendChild(
 			<SideAction href={`${root}settings`}>
 				<Icon name={icons.edit} />
 				{tl(trans.edit_profile)}
 			</SideAction>
 		);
-		profile_header.appendChild(
+		sideActions.appendChild(
 			<SideAction href={`${root}bleh/minis/collage`}>
 				<Icon name={icons.collage} />
 				{tl(trans.create_collage)}
 			</SideAction>
 		);
-		profile_header.appendChild(
+		sideActions.appendChild(
 			<SideAction href={`${root}user/${page.name}/obsessions/set`}>
 				<Icon name={icons.obsession} />
 				{tl(trans.set_obsession)}
 			</SideAction>
 		);
-		profile_header.appendChild(
+		sideActions.appendChild(
 			<SideAction href={`${root}bleh/minis`}>
 				<Icon name={icons.minis} />
 				{tl(trans.explore_minis)}
@@ -211,12 +201,12 @@ export function redesign_profile_header(
 
 	if (!page.mobile) {
 		page.structure.side!.insertBefore(
-			profile_header,
+			sideActions,
 			page.structure.side!.firstElementChild,
 		);
 	} else {
 		page.structure.main!.insertBefore(
-			profile_header,
+			sideActions,
 			page.structure.main!.firstElementChild,
 		);
 	}
@@ -224,19 +214,19 @@ export function redesign_profile_header(
 	//const summary = page.structure.main!.querySelector('.profile-summary');
 
 	if (
-		!is_own_profile &&
+		!isOwnProfile &&
 		page.name != sponsor_list.related.account_name &&
 		auth.name
 	) {
 		const today = new Date();
 		const february = today.getMonth() == 1 && today.getDate() == 14;
 		const friended = (useSettings.get('friends') as string[]).includes(page.name);
-		const high_tier = ['super', 'very_high', 'high'].includes(taste);
+		const highTier = ['super', 'very_high', 'high'].includes(taste);
 
-		const valentine = ff('sandrone') && february && friended && high_tier;
+		const valentine = ff('sandrone') && february && friended && highTier;
 
-		profile_header.after(
-			<ProfileTaste tier={taste} formal={taste_formal} percentage={taste_percentage} artists={taste_artists} valentine={valentine} />
+		sideActions.after(
+			<ProfileTaste tier={taste} formal={tasteFormal} percentage={tastePercentage} artists={tasteArtists} valentine={valentine} />
 		);
 	}
 }

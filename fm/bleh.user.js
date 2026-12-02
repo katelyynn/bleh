@@ -8885,8 +8885,8 @@ var bleh = (() => {
       var assign = require_assign();
       var value = require_valid_value();
       module.exports = function(obj) {
-        var copy4 = Object(value(obj)), propertyNames = arguments[1], options = Object(arguments[2]);
-        if (copy4 !== obj && !propertyNames) return copy4;
+        var copy3 = Object(value(obj)), propertyNames = arguments[1], options = Object(arguments[2]);
+        if (copy3 !== obj && !propertyNames) return copy3;
         var result = {};
         if (propertyNames) {
           aFrom(propertyNames, function(propertyName) {
@@ -8962,7 +8962,7 @@ var bleh = (() => {
       var isValue = require_is();
       var ensureValue = require_ensure();
       var ensurePlainFunction = require_ensure2();
-      var copy4 = require_copy();
+      var copy3 = require_copy();
       var normalizeOptions = require_normalize_options();
       var map3 = require_map();
       var bind = Function.prototype.bind;
@@ -8971,7 +8971,7 @@ var bleh = (() => {
       var define2;
       define2 = function(name, desc, options) {
         var value = ensureValue(desc) && ensurePlainFunction(desc.value), dgs;
-        dgs = copy4(desc);
+        dgs = copy3(desc);
         delete dgs.writable;
         delete dgs.value;
         dgs.get = function() {
@@ -17546,8 +17546,8 @@ var bleh = (() => {
             scaleY
           };
         }
-        var render7 = {
-          render: function render8() {
+        var render6 = {
+          render: function render7() {
             this.initContainer();
             this.initCanvas();
             this.initCropBox();
@@ -19712,7 +19712,7 @@ var bleh = (() => {
             }
           }]);
         })();
-        assign(Cropper2.prototype, render7, preview, events, handlers, change, methods);
+        assign(Cropper2.prototype, render6, preview, events, handlers, change, methods);
         return Cropper2;
       }));
     }
@@ -85913,7 +85913,7 @@ var bleh = (() => {
     }
     const inner = createRef();
     const elem = /* @__PURE__ */ jsx("div", { class: "lyrics-snippet-btn", onClick: open2, children: /* @__PURE__ */ jsx("div", { class: "lyric-segment-snippet", ref: inner }) });
-    function render7() {
+    function render6() {
       inner.current.replaceChildren(
         /* @__PURE__ */ jsx(Fragment, { children: result.map((line) => {
           if (useSettings.get("romanise_lyrics")) {
@@ -85923,8 +85923,8 @@ var bleh = (() => {
         }) })
       );
     }
-    render7();
-    useSettings.on("romanise_lyrics", () => render7());
+    render6();
+    useSettings.on("romanise_lyrics", () => render6());
     return elem;
   }
   async function lyricsFromMenu(name, artist) {
@@ -85966,14 +85966,14 @@ var bleh = (() => {
       title: tl2(trans.lyrics_for_value, { v: /* @__PURE__ */ jsx("i", { children: romanise(correct_item_by_artist(name, artist)) }) }),
       body: /* @__PURE__ */ jsx(Fragment, { children: [
         /* @__PURE__ */ jsx("div", { class: "lyric-search", children: [
-          /* @__PURE__ */ jsx(Input, { className: "lyrics-search-input", placeholder: tl2(trans.search_lyrics), search: true, onSubmit: render7, onChange: render7 }),
+          /* @__PURE__ */ jsx(Input, { className: "lyrics-search-input", placeholder: tl2(trans.search_lyrics), search: true, onSubmit: render6, onChange: render6 }),
           /* @__PURE__ */ jsx(SettingCheckbox, { bind: "romanise_lyrics", standalone: true })
         ] }),
         /* @__PURE__ */ jsx("div", { class: "lyric-segments", ref: container }),
         id && /* @__PURE__ */ jsx(CardTip, { gap: false, children: tl2(trans.sourced_from, { v: /* @__PURE__ */ jsx("a", { href: `https://lrclib.net/tracks/${id}`, children: "LRCLIB" }) }) })
       ] })
     });
-    function render7(query = "") {
+    function render6(query = "") {
       query = query.trim().toLowerCase();
       if (!query) {
         container.current.replaceChildren(
@@ -85986,8 +85986,8 @@ var bleh = (() => {
         /* @__PURE__ */ jsx(Fragment, { children: filtered.map((segment) => /* @__PURE__ */ jsx(LyricSegment, { lines: segment })) })
       );
     }
-    render7();
-    useSettings.on("romanise_lyrics", () => render7());
+    render6();
+    useSettings.on("romanise_lyrics", () => render6());
   }
   function LyricSegment({
     lines
@@ -88325,60 +88325,58 @@ var bleh = (() => {
   }
 
   // src/components/profile/profile_header.tsx
-  function redesign_profile_header(is_own_profile, is_following) {
+  function redesign_profile_header(isOwnProfile, isFollowing) {
     if (!auth.name) return;
     const refresh = ff("header_refresh");
-    const is_sponsor_host = page.name == sponsor_list.related.account_name;
-    const base_header = document.body.querySelector(".header-info-secondary");
-    if (!base_header) return;
+    const isSponsorHost = page.name == sponsor_list.related.account_name;
+    const baseHeader = document.body.querySelector(".header-info-secondary");
+    if (!baseHeader) return;
     let taste = "";
-    let taste_percentage = "";
-    const taste_artists = [];
-    let taste_formal = "NONE";
-    if (!is_own_profile && !is_sponsor_host) {
-      const taste_meter = base_header.querySelector(".tasteometer");
-      if (taste_meter) {
-        taste = taste_meter.classList[1].replace("tasteometer-compat-", "");
-        const artists = taste_meter.querySelectorAll("a");
+    let tastePercentage = "";
+    const tasteArtists = [];
+    let tasteFormal = "NONE";
+    if (!isOwnProfile && !isSponsorHost) {
+      const tasteMeter = baseHeader.querySelector(".tasteometer");
+      if (tasteMeter) {
+        taste = tasteMeter.classList[1].replace("tasteometer-compat-", "");
+        const artists = tasteMeter.querySelectorAll("a");
         artists.forEach((artist) => {
-          taste_artists.push(
+          tasteArtists.push(
             romanise(correct_artist(artist.getAttribute("title")))
           );
         });
-        taste_formal = taste_meter.querySelector(
+        tasteFormal = tasteMeter.querySelector(
           "span.tasteometer-compat-colour"
         )?.textContent;
-        taste_percentage = taste_meter.querySelector(".tasteometer-viz").getAttribute("title");
-        if (taste_percentage == "99%") taste_percentage = "100%";
+        tastePercentage = tasteMeter.querySelector(".tasteometer-viz").getAttribute("title");
+        if (tastePercentage == "99%") tastePercentage = "100%";
       }
     }
-    const profile_header = /* @__PURE__ */ jsx(SideActions, { inset: !refresh });
-    if (!is_own_profile && page.name != sponsor_list.related.account_name && auth.name) {
-      const follow_button = document.body.querySelector(
+    const sideActions = /* @__PURE__ */ jsx(SideActions, { inset: !refresh });
+    if (!isOwnProfile && page.name != sponsor_list.related.account_name && auth.name) {
+      const followButton = document.body.querySelector(
         ".header-follower-btn"
       );
-      if (follow_button) {
-        const follow_wrap = follow_button.parentElement;
-        follow_button.classList.add("btn", "side-action");
-        follow_button.setAttribute("data-type", "follow");
-        profile_header.appendChild(follow_wrap.parentElement);
-        if (is_following) {
-          follow_button.setAttribute("data-followed", "true");
-        }
-        follow_button.insertBefore(
+      if (followButton) {
+        const followWrap = followButton.parentElement;
+        followButton.classList.add("btn", "side-action");
+        followButton.setAttribute("data-type", "follow");
+        followButton.toggleAttribute("data-followed", isFollowing);
+        sideActions.appendChild(followWrap.parentElement);
+        followButton.insertBefore(
           /* @__PURE__ */ jsx(Icon, {}),
-          follow_button.firstChild
+          followButton.firstChild
         );
-        follow_button.appendChild(
+        followButton.appendChild(
           /* @__PURE__ */ jsx("i", { children: tl2(trans.following_mutuals) })
         );
-        follow_wrap.classList.add("follow-combo");
+        followWrap.classList.add("follow-combo");
         const chibi_buttons = /* @__PURE__ */ jsx("div", { class: "chibi-side-buttons" });
-        follow_wrap.appendChild(chibi_buttons);
+        followWrap.appendChild(chibi_buttons);
         friends_button(chibi_buttons);
         more_button(chibi_buttons);
       } else {
-        profile_header.appendChild(
+        sideActions.appendChild(
           /* @__PURE__ */ jsx(SideAction, { disabled: true, children: [
             /* @__PURE__ */ jsx(Icon, { name: icons.block }),
             tl2(trans.blocked)
@@ -88386,24 +88384,24 @@ var bleh = (() => {
         );
       }
     }
-    if (!is_own_profile) {
+    if (!isOwnProfile) {
       const msg_button = document.body.querySelector(".header-message-user");
       if (msg_button) {
         if (page.name != sponsor_list.related.account_name) {
-          profile_header.appendChild(
+          sideActions.appendChild(
             /* @__PURE__ */ jsx(SideAction, { href: msg_button.getAttribute("href"), children: [
               /* @__PURE__ */ jsx(Icon, { name: icons.message }),
               tl2(trans.send_message)
             ] })
           );
         } else {
-          profile_header.appendChild(
+          sideActions.appendChild(
             /* @__PURE__ */ jsx(SideAction, { onClick: sponsor, children: [
               /* @__PURE__ */ jsx(Icon, { name: icons.sponsor }),
               tl2(trans.sponsor)
             ] })
           );
-          profile_header.appendChild(
+          sideActions.appendChild(
             /* @__PURE__ */ jsx(SideAction, { href: msg_button.getAttribute("href"), children: [
               /* @__PURE__ */ jsx(Icon, { name: icons.message_sponsor }),
               tl2(trans.message_sponsor)
@@ -88412,7 +88410,7 @@ var bleh = (() => {
         }
       }
       if (sponsor_list.related.special.length > 0 && page.name == sponsor_list.related.special[0]) {
-        profile_header.appendChild(
+        sideActions.appendChild(
           /* @__PURE__ */ jsx(SideAction, { onClick: sponsor, children: [
             /* @__PURE__ */ jsx(Icon, { name: icons.sponsor }),
             tl2(trans.sponsor)
@@ -88421,7 +88419,7 @@ var bleh = (() => {
       }
       if (page.name != sponsor_list.related.account_name) {
         if (ff("compare")) {
-          profile_header.appendChild(
+          sideActions.appendChild(
             /* @__PURE__ */ jsx(SideAction, { href: `${root}bleh/minis/compare?profile=${page.name}`, children: [
               /* @__PURE__ */ jsx(Icon, { name: icons.compare }),
               tl2(trans.compare_plays)
@@ -88430,25 +88428,25 @@ var bleh = (() => {
         }
       }
     } else {
-      profile_header.appendChild(
+      sideActions.appendChild(
         /* @__PURE__ */ jsx(SideAction, { href: `${root}settings`, children: [
           /* @__PURE__ */ jsx(Icon, { name: icons.edit }),
           tl2(trans.edit_profile)
         ] })
       );
-      profile_header.appendChild(
+      sideActions.appendChild(
         /* @__PURE__ */ jsx(SideAction, { href: `${root}bleh/minis/collage`, children: [
           /* @__PURE__ */ jsx(Icon, { name: icons.collage }),
           tl2(trans.create_collage)
         ] })
       );
-      profile_header.appendChild(
+      sideActions.appendChild(
         /* @__PURE__ */ jsx(SideAction, { href: `${root}user/${page.name}/obsessions/set`, children: [
           /* @__PURE__ */ jsx(Icon, { name: icons.obsession }),
           tl2(trans.set_obsession)
         ] })
       );
-      profile_header.appendChild(
+      sideActions.appendChild(
         /* @__PURE__ */ jsx(SideAction, { href: `${root}bleh/minis`, children: [
           /* @__PURE__ */ jsx(Icon, { name: icons.minis }),
           tl2(trans.explore_minis)
@@ -88457,23 +88455,23 @@ var bleh = (() => {
     }
     if (!page.mobile) {
       page.structure.side.insertBefore(
-        profile_header,
+        sideActions,
         page.structure.side.firstElementChild
       );
     } else {
       page.structure.main.insertBefore(
-        profile_header,
+        sideActions,
         page.structure.main.firstElementChild
       );
     }
-    if (!is_own_profile && page.name != sponsor_list.related.account_name && auth.name) {
+    if (!isOwnProfile && page.name != sponsor_list.related.account_name && auth.name) {
       const today = /* @__PURE__ */ new Date();
       const february = today.getMonth() == 1 && today.getDate() == 14;
       const friended = useSettings.get("friends").includes(page.name);
-      const high_tier = ["super", "very_high", "high"].includes(taste);
-      const valentine = ff("sandrone") && february && friended && high_tier;
-      profile_header.after(
-        /* @__PURE__ */ jsx(ProfileTaste, { tier: taste, formal: taste_formal, percentage: taste_percentage, artists: taste_artists, valentine })
+      const highTier = ["super", "very_high", "high"].includes(taste);
+      const valentine = ff("sandrone") && february && friended && highTier;
+      sideActions.after(
+        /* @__PURE__ */ jsx(ProfileTaste, { tier: taste, formal: tasteFormal, percentage: tastePercentage, artists: tasteArtists, valentine })
       );
     }
   }
@@ -105447,14 +105445,14 @@ var bleh = (() => {
     if (!isSelfContained(source)) return null;
     const region = filterRegion(source, box);
     if (!region) return null;
-    const copy4 = source.cloneNode(true);
-    inlinePresentation(source, copy4);
-    copy4.removeAttribute("id");
-    copy4.setAttribute("filterUnits", "userSpaceOnUse");
-    Object.keys(region).forEach((name) => copy4.setAttribute(name, String(region[name])));
+    const copy3 = source.cloneNode(true);
+    inlinePresentation(source, copy3);
+    copy3.removeAttribute("id");
+    copy3.setAttribute("filterUnits", "userSpaceOnUse");
+    Object.keys(region).forEach((name) => copy3.setAttribute(name, String(region[name])));
     const outset = Math.max(0, -region.x, -region.y, region.x + region.width - box.width, region.y + region.height - box.height);
     return {
-      element: copy4,
+      element: copy3,
       region,
       outset: Math.ceil(outset)
     };
@@ -105496,11 +105494,11 @@ var bleh = (() => {
       height
     };
   }
-  function inlinePresentation(source, copy4) {
+  function inlinePresentation(source, copy3) {
     const view = source.ownerDocument.defaultView;
     if (!view) return;
     const sources = [source, ...Array.from(source.querySelectorAll("*"))];
-    const copies = [copy4, ...Array.from(copy4.querySelectorAll("*"))];
+    const copies = [copy3, ...Array.from(copy3.querySelectorAll("*"))];
     sources.forEach((node, index3) => {
       const style2 = view.getComputedStyle(node);
       for (const property of PRESENTATION_PROPERTIES) {
@@ -126819,7 +126817,7 @@ var bleh = (() => {
       const sat = createRef();
       const lit = createRef();
       const current_preview = createRef();
-      const copy4 = createRef();
+      const copy3 = createRef();
       modal({
         id: "profile_accent",
         title: tl2(trans.profile_accent.name),
@@ -126903,7 +126901,7 @@ var bleh = (() => {
                       sat.current.value = useSettings.get("sat");
                       lit.current.value = useSettings.get("lit");
                       update_preview();
-                      copy4.current.menu.hide();
+                      copy3.current.menu.hide();
                     },
                     children: [
                       /* @__PURE__ */ jsx(
@@ -126969,7 +126967,7 @@ var bleh = (() => {
                         ],
                         persist: true
                       });
-                      copy4.current.menu.hide();
+                      copy3.current.menu.hide();
                     },
                     children: [
                       /* @__PURE__ */ jsx(
@@ -126995,7 +126993,7 @@ var bleh = (() => {
                   }
                 )
               ] }),
-              ref: copy4,
+              ref: copy3,
               children: [
                 /* @__PURE__ */ jsx(Icon, { name: icons.copy }),
                 tl2(trans.copy)
