@@ -1,5 +1,7 @@
+import { romanise } from "@/build/tools";
 import { useSettings } from "@/page";
 import { createRef } from "jsx-dom";
+import { correct_artist } from "./lotus";
 
 export const validWordmarks: Record<string, string> = {
 	'ariana grande': 'ariana',
@@ -132,7 +134,7 @@ export function Wordmark({
 	const wordmark = retrieveWordmark(name);
 	const enabled = useSettings.get('artist_wordmarks');
 
-	if (!wordmark || !enabled) return name;
+	if (!wordmark || !enabled) return romanise(correct_artist(name));
 
 	const long = longWordmarks.includes(validWordmarks[name.toLowerCase()]);
 	const coloured = colouredWordmarks.includes(validWordmarks[name.toLowerCase()]);
