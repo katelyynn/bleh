@@ -7,9 +7,10 @@
 import { log } from '@/build/log';
 import { auth } from '@/build/page';
 import { header_colour } from '../page/colour';
+import { avatar } from '../shared/avatar';
 
 export function register_auth() {
-	const handler = document.body.querySelector('.site-auth > .auth-link');
+	const handler = document.body.querySelector('.site-auth.hidden-xs > .auth-link');
 	if (handler) {
 		log('found handler', 'auth', 'info', { handler });
 
@@ -35,10 +36,10 @@ export function register_auth() {
 		);
 
 		if (auth.avatar != previous_avatar) {
-			image.setAttribute('crossorigin', 'anonymous');
-
 			image.onload = async () => {
-				const { hue, sat, lit } = await header_colour(image);
+				const { hue, sat, lit } = await header_colour(
+					<img src={avatar(image.src, 'avatar300s')} crossOrigin='anonymous' /> as HTMLImageElement
+				);
 
 				auth.sets.hue = hue;
 				auth.sets.sat = sat;

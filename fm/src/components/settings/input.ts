@@ -91,18 +91,15 @@ export function input({
 	let colour_block: HTMLElement;
 
 	const container = html.node`
-        <div class="content-form input-container colourful ${
-		type == 'textarea' ? 'textarea' : ''
-	} ${icon ? 'input-has-icon' : ''}" data-type=${type} data-has-error="false">
-            ${
-		type == 'colour'
+        <div class="content-form input-container ${type == 'textarea' ? 'textarea' : ''
+		} ${icon ? 'input-has-icon' : ''}" data-type=${type} data-has-error="false">
+            ${type == 'colour'
 			? html.node`<span class="colour-block" ref=${(
 				el,
 			) => (colour_block = el)} />`
 			: ''
-	}
-            ${
-		type == 'textarea'
+		}
+            ${type == 'textarea'
 			? html.node`
                 <textarea class="modern-input" name=${name} disabled=${disabled} autofocus=${focus} value=${value} placeholder=${placeholder} min=${min} max=${max} maxlength=${maxlength} cols=${cols} rows=${rows} required=${required} ref=${(
 				el,
@@ -113,16 +110,15 @@ export function input({
 				el,
 			) => (input_box = el)} />
             `
-	}
-            ${
-		icon
+		}
+            ${icon
 			? html.node`
                 <div class="input-icons">
                     ${icon_elem({ name: icon })}
                 </div>
             `
 			: ''
-	}
+		}
         </div>
     ` as input_element;
 

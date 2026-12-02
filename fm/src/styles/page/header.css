@@ -405,6 +405,8 @@
 
 	&[aria-expanded="true"],
 	&:hover {
+		translate: 0 -4px;
+
 		&>.page-header-avatar-glow {
 			scale: 1;
 			opacity: 0.6;
@@ -412,7 +414,8 @@
 		}
 	}
 
-	transition-property: scale;
+	transition-property: scale,
+	translate;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
