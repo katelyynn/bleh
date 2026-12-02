@@ -88396,75 +88396,64 @@ var bleh = (() => {
               tl2(trans.send_message)
             ] })
           );
-          if (sponsor_list.related.special.length > 0 && page.name == sponsor_list.related.special[0]) {
-            create_profile_top_item(profile_header, {
-              name: page.name,
-              type: "sponsor",
-              link: () => sponsor(),
-              action: "button"
-            });
-          }
         } else {
-          profile_header.appendChild(html.node`
-                    <button class="btn side-action icon-mask sponsor colourful" onclick=${() => sponsor()} data-type="sponsor">
-                        ${tl2(trans.sponsor)}
-                    </button>
-                `);
-          profile_header.appendChild(html.node`
-                    <a class="btn side-action icon-mask sponsor colourful" href=${msg_button.getAttribute("href")} data-type="message_sponsor">
-                        ${tl2(trans.message_sponsor)}
-                    </a>
-                `);
+          profile_header.appendChild(
+            /* @__PURE__ */ jsx(SideAction, { onClick: sponsor, children: [
+              /* @__PURE__ */ jsx(Icon, { name: icons.sponsor }),
+              tl2(trans.sponsor)
+            ] })
+          );
+          profile_header.appendChild(
+            /* @__PURE__ */ jsx(SideAction, { href: msg_button.getAttribute("href"), children: [
+              /* @__PURE__ */ jsx(Icon, { name: icons.message_sponsor }),
+              tl2(trans.message_sponsor)
+            ] })
+          );
         }
+      }
+      if (sponsor_list.related.special.length > 0 && page.name == sponsor_list.related.special[0]) {
+        profile_header.appendChild(
+          /* @__PURE__ */ jsx(SideAction, { onClick: sponsor, children: [
+            /* @__PURE__ */ jsx(Icon, { name: icons.sponsor }),
+            tl2(trans.sponsor)
+          ] })
+        );
       }
       if (page.name != sponsor_list.related.account_name) {
         if (ff("compare")) {
-          create_profile_top_item(profile_header, {
-            name: page.name,
-            type: "compare",
-            link: `${root}bleh/minis/compare?profile=${page.name}`,
-            text: tl2(trans.compare_plays)
-          });
+          profile_header.appendChild(
+            /* @__PURE__ */ jsx(SideAction, { href: `${root}bleh/minis/compare?profile=${page.name}`, children: [
+              /* @__PURE__ */ jsx(Icon, { name: icons.compare }),
+              tl2(trans.compare_plays)
+            ] })
+          );
         }
       }
     } else {
-      create_profile_top_item(profile_header, {
-        name: page.name,
-        type: "edit",
-        text: tl2(trans.edit_profile),
-        link: `${root}settings`
-      });
-      create_profile_top_item(profile_header, {
-        name: page.name,
-        type: "collage",
-        link: `${root}bleh/minis/collage`,
-        text: tl2(trans.create_collage)
-      });
-      create_profile_top_item(profile_header, {
-        name: page.name,
-        type: "obsession",
-        text: tl2(trans.set_obsession),
-        link: `${root}user/${page.name}/obsessions/set`
-      });
-      if (ff("minis")) {
-        create_profile_top_item(profile_header, {
-          name: page.name,
-          type: "minis",
-          link: `${root}bleh/minis`,
-          text: tl2(trans.explore_minis)
-        });
-      } else {
-        create_profile_top_item(profile_header, {
-          name: page.name,
-          type: "labs",
-          link: `${root}labs`,
-          tooltip: `
-                    <strong>${tl2(trans.labs_by_last)}</strong>
-                    <p>${tl2(trans.labs_by_last.tagline)}</p>
-                `,
-          tooltip_style: "stack"
-        });
-      }
+      profile_header.appendChild(
+        /* @__PURE__ */ jsx(SideAction, { href: `${root}settings`, children: [
+          /* @__PURE__ */ jsx(Icon, { name: icons.edit }),
+          tl2(trans.edit_profile)
+        ] })
+      );
+      profile_header.appendChild(
+        /* @__PURE__ */ jsx(SideAction, { href: `${root}bleh/minis/collage`, children: [
+          /* @__PURE__ */ jsx(Icon, { name: icons.collage }),
+          tl2(trans.create_collage)
+        ] })
+      );
+      profile_header.appendChild(
+        /* @__PURE__ */ jsx(SideAction, { href: `${root}user/${page.name}/obsessions/set`, children: [
+          /* @__PURE__ */ jsx(Icon, { name: icons.obsession }),
+          tl2(trans.set_obsession)
+        ] })
+      );
+      profile_header.appendChild(
+        /* @__PURE__ */ jsx(SideAction, { href: `${root}bleh/minis`, children: [
+          /* @__PURE__ */ jsx(Icon, { name: icons.minis }),
+          tl2(trans.explore_minis)
+        ] })
+      );
     }
     if (!page.mobile) {
       page.structure.side.insertBefore(
@@ -88487,51 +88476,6 @@ var bleh = (() => {
         /* @__PURE__ */ jsx(ProfileTaste, { tier: taste, formal: taste_formal, percentage: taste_percentage, artists: taste_artists, valentine })
       );
     }
-  }
-  function create_profile_top_item(parent, {
-    name,
-    link,
-    text: text4 = "",
-    type,
-    new_release = false,
-    updated = false,
-    action = "",
-    tooltip = "",
-    allow_html = false,
-    tooltip_theme = "",
-    beta = false
-  }) {
-    log(`creating top item of ${name}, ${link}, ${text4}`, "profile");
-    let side_action;
-    if (action == "button") {
-      side_action = html.node`
-            <button
-                class="btn side-action icon-mask"
-                data-type=${type}
-                onclick=${link}
-            >
-                ${text4 || tl2(trans[type])}
-                ${new_release ? new_indicator() : ""}
-                ${updated ? html.node`<div class="new-badge">${tl2(trans.updated)}</div>` : ""}
-                ${beta ? beta_indicator() : ""}
-            </button>
-        `;
-    } else {
-      side_action = html.node`
-            <a
-                class="btn side-action icon-mask"
-                data-type=${type}
-                href=${link}
-            >
-                ${text4 || tl2(trans[type])}
-                ${new_release ? new_indicator() : ""}
-                ${updated ? html.node`<div class="new-badge">${tl2(trans.updated)}</div>` : ""}
-                ${beta ? beta_indicator() : ""}
-            </a>
-        `;
-    }
-    parent.appendChild(side_action);
-    return side_action;
   }
   function friends_button(parent) {
     let friendState = useSettings.get("friends").includes(page.name);

@@ -143,84 +143,70 @@ export function redesign_profile_header(
 						{tl(trans.send_message)}
 					</SideAction>
 				);
-
-				if (
-					sponsor_list.related.special.length > 0 &&
-					page.name == sponsor_list.related.special[0]
-				) {
-					create_profile_top_item(profile_header, {
-						name: page.name,
-						type: 'sponsor',
-						link: () => sponsor(),
-						action: 'button',
-					});
-				}
 			} else {
-				profile_header.appendChild(html.node`
-                    <button class="btn side-action icon-mask sponsor colourful" onclick=${() =>
-						sponsor()} data-type="sponsor">
-                        ${tl(trans.sponsor)}
-                    </button>
-                `);
-				profile_header.appendChild(html.node`
-                    <a class="btn side-action icon-mask sponsor colourful" href=${msg_button.getAttribute('href')
-					} data-type="message_sponsor">
-                        ${tl(trans.message_sponsor)}
-                    </a>
-                `);
+				profile_header.appendChild(
+					<SideAction onClick={sponsor}>
+						<Icon name={icons.sponsor} />
+						{tl(trans.sponsor)}
+					</SideAction>
+				);
+				profile_header.appendChild(
+					<SideAction href={msg_button.getAttribute('href')}>
+						<Icon name={icons.message_sponsor} />
+						{tl(trans.message_sponsor)}
+					</SideAction>
+				);
 			}
+		}
+
+		if (
+			sponsor_list.related.special.length > 0 &&
+			page.name == sponsor_list.related.special[0]
+		) {
+			profile_header.appendChild(
+				<SideAction onClick={sponsor}>
+					<Icon name={icons.sponsor} />
+					{tl(trans.sponsor)}
+				</SideAction>
+			);
 		}
 
 		if (page.name != sponsor_list.related.account_name) {
 			if (ff('compare')) {
-				create_profile_top_item(profile_header, {
-					name: page.name,
-					type: 'compare',
-					link: `${root}bleh/minis/compare?profile=${page.name}`,
-					text: tl(trans.compare_plays),
-				});
+				profile_header.appendChild(
+					<SideAction href={`${root}bleh/minis/compare?profile=${page.name}`}>
+						<Icon name={icons.compare} />
+						{tl(trans.compare_plays)}
+					</SideAction>
+				);
 			}
 		}
 	} else {
 		// edit
-		create_profile_top_item(profile_header, {
-			name: page.name,
-			type: 'edit',
-			text: tl(trans.edit_profile),
-			link: `${root}settings`,
-		});
-		create_profile_top_item(profile_header, {
-			name: page.name,
-			type: 'collage',
-			link: `${root}bleh/minis/collage`,
-			text: tl(trans.create_collage),
-		});
-		create_profile_top_item(profile_header, {
-			name: page.name,
-			type: 'obsession',
-			text: tl(trans.set_obsession),
-			link: `${root}user/${page.name}/obsessions/set`,
-		});
-
-		if (ff('minis')) {
-			create_profile_top_item(profile_header, {
-				name: page.name,
-				type: 'minis',
-				link: `${root}bleh/minis`,
-				text: tl(trans.explore_minis),
-			});
-		} else {
-			create_profile_top_item(profile_header, {
-				name: page.name,
-				type: 'labs',
-				link: `${root}labs`,
-				tooltip: `
-                    <strong>${tl(trans.labs_by_last)}</strong>
-                    <p>${tl(trans.labs_by_last.tagline)}</p>
-                `,
-				tooltip_style: 'stack',
-			});
-		}
+		profile_header.appendChild(
+			<SideAction href={`${root}settings`}>
+				<Icon name={icons.edit} />
+				{tl(trans.edit_profile)}
+			</SideAction>
+		);
+		profile_header.appendChild(
+			<SideAction href={`${root}bleh/minis/collage`}>
+				<Icon name={icons.collage} />
+				{tl(trans.create_collage)}
+			</SideAction>
+		);
+		profile_header.appendChild(
+			<SideAction href={`${root}user/${page.name}/obsessions/set`}>
+				<Icon name={icons.obsession} />
+				{tl(trans.set_obsession)}
+			</SideAction>
+		);
+		profile_header.appendChild(
+			<SideAction href={`${root}bleh/minis`}>
+				<Icon name={icons.minis} />
+				{tl(trans.explore_minis)}
+			</SideAction>
+		);
 	}
 
 	if (!page.mobile) {
