@@ -11,7 +11,7 @@ import { page } from '@/build/page';
 import { DateTime } from 'luxon';
 import { season } from '@/components/seasonal';
 import { log } from '@/build/log';
-import { time_tooltip } from '@/components/date/time';
+import { timeTooltip } from '@/components/date/time';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { PanelHead } from '@/components/text/head.tsx';
 import { SettingGroup } from '@/components/settings/group.tsx';
@@ -21,6 +21,7 @@ import { useSeasons, useSettings } from '@/page.tsx';
 import { SettingRadio } from '@/components/settings/provider/radio.tsx';
 import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
 import { createRef } from 'jsx-dom';
+import { hover_tooltip, Tooltip } from '@/components/shared/tooltips';
 
 export function seasonal() {
 	register_skip_to([]);
@@ -35,12 +36,14 @@ export function seasonal() {
 		const state = useSeasons.get();
 
 		timeline.current.replaceChildren(
-			<SeasonalTimeline
-				current={state.current}
-				prev={state.previous}
-				next={state.next}
-				now={state.now}
-			/>,
+			<>
+				<SeasonalTimeline
+					current={state.current}
+					prev={state.previous}
+					next={state.next}
+					now={state.now}
+				/>
+			</>,
 		);
 
 		current_season.current.children = (
@@ -66,7 +69,7 @@ export function seasonal() {
 		if (state.current) {
 			started.current.children = (
 				<>
-					{time_tooltip(
+					{timeTooltip(
 						<p>
 							{state.current.start.toRelative({
 								base: state.now,
@@ -78,7 +81,7 @@ export function seasonal() {
 			);
 			ends_in.current.children = (
 				<>
-					{time_tooltip(
+					{timeTooltip(
 						<p>
 							{state.current.end.toRelative({
 								base: state.now,
@@ -91,7 +94,7 @@ export function seasonal() {
 		} else {
 			next_in.current.children = (
 				<>
-					{time_tooltip(
+					{timeTooltip(
 						<p>
 							{state.next!.start.toRelative({
 								base: state.now,
@@ -159,42 +162,17 @@ export function SeasonalTimeline({
 	next,
 	now,
 }: SeasonalTimelineProps) {
-	if (!useSettings.get('seasonal') || !prev || !next) return <></>;
+	if (!useSettings.get('seasonal') || !prev || !next) return;
 
 	return (
 		<div class='seasonal-timeline-wrap'>
 			<div class='seasonal-timeline'>
 				<SeasonalTimelineItem season={prev} type='prev' now={now} />
-				{current
-					? (
-						<SeasonalTimelineItem
-							season={current}
-							type='current'
-							now={now}
-						/>
-					)
-					: (
-						<div
-							class={['seasonal-timeline-item']}
-							data-season-type='current'
-						>
-							<div
-								class={['seasonal-icon', 'colourful']}
-								data-season='none'
-							>
-								<Icon data-season='none' />
-							</div>
-							<strong
-								class={['seasonal-name', 'colourful']}
-								data-season='none'
-							>
-								{tl(trans.seasonal.listing.none)}
-							</strong>
-							<p class='seasonal-desc'>
-								{tl(trans.current)}
-							</p>
-						</div>
-					)}
+				<SeasonalTimelineItem
+					season={current}
+					type='current'
+					now={now}
+				/>
 				<SeasonalTimelineItem season={next} type='next' now={now} />
 			</div>
 			<div class='seasonal-timeline-bar'>
@@ -220,30 +198,52 @@ export function SeasonalTimelineItem({
 	type,
 	now,
 }: SeasonalTimelineItemProps) {
-	let time;
+	let time = (
+		<p class='seasonal-desc'>
+			{tl(trans.current)}
+		</p>
+	);
 
 	log('creating timeline item', 'season', 'info', { season, type });
 
-	if (type == 'prev') {
-		time = time_tooltip(
-			<p class='seasonal-desc'>
-				{season.end.toRelative({ base: now })}
-			</p>,
-			season.end,
-		);
-	} else if (type == 'next') {
-		time = time_tooltip(
-			<p class='seasonal-desc'>
-				{season.start.toRelative({ base: now })}
-			</p>,
-			season.start,
-		);
-	} else {
+	if (!season) {
+		return (
+			<div
+				class={['seasonal-timeline-item']}
+				data-season-type='current'
+			>
+				<div
+					class={['seasonal-icon', 'colourful']}
+					data-season='none'
+				>
+					<Icon data-season='none' />
+				</div>
+				<strong
+					class={['seasonal-name', 'colourful']}
+					data-season='none'
+				>
+					{tl(trans.seasonal.listing.none)}
+				</strong>
+				<p class='seasonal-desc'>
+					{tl(trans.current)}
+				</p>
+			</div>
+		)
+	}
+
+	if (type != 'current') {
 		time = (
 			<p class='seasonal-desc'>
-				{tl(trans.current)}
+				{season.start.toLocaleString(DateTime.DATE_MED)}
 			</p>
 		);
+
+		hover_tooltip(time, (
+			<Tooltip>
+				<div>{tl(trans.started)}: {season.start.toRelative({ base: now })}</div>
+				<div>{tl(trans.ends_in)}: {season.end.toRelative({ base: now })}</div>
+			</Tooltip>
+		));
 	}
 
 	return (
