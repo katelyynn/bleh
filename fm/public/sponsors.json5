@@ -1,5 +1,5 @@
 {
-    version: "2026.1120",
+    version: "2026.1202",
     related: {
         account_name: "kateshapedbox",
         link: "https://katelyn.moe/sponsor",
@@ -460,6 +460,7 @@
                     lit: 0.84
                 }
             ]
-		}
+		},
+		"ymbi": {}
     }
 }
