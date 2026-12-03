@@ -162,6 +162,7 @@
 	width: 22px;
 	height: 24px;
 
+	&[data-swatch-type="season"],
 	&[data-swatch-type="placeholder"],
 	&[data-swatch-type="colour"] {
 		--icon-size: 12px;
@@ -173,9 +174,9 @@
 		--icon: var(--icon-16-themes);
 	}
 
-	&[data-swatch-type="season"] {
+	/*&[data-swatch-type="season"] {
 		--icon: var(--icon-16-season);
-	}
+		}*/
 
 	&[data-swatch-type="adaptive"] {
 		--icon: var(--icon-16-adaptive);

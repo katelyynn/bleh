@@ -1,6 +1,8 @@
 body,
 .theme-preview,
 .colourful {
+
+	&[data-theme="kanagawa_dragon"],
 	&[data-bleh--theme="kanagawa_dragon"] {
 		--b2: 0.351 0.0037 84.58;
 		/* black 5 */

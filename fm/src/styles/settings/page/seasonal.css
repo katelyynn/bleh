@@ -61,6 +61,13 @@
 	}
 
 	position: relative;
+
+	&[data-season-type="prev"],
+	&[data-season-type="next"] {
+		&>.seasonal-icon {
+			scale: 0.8;
+		}
+	}
 }
 
 .seasonal-timeline-bg {

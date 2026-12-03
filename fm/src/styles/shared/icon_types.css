@@ -638,7 +638,6 @@
 	--lit-over: var(--lit-seasonal);
 }
 
-.swatch-icon-container,
 .icon-combo,
 [data-label="bleh"] {
 	&[data-season="none"] {

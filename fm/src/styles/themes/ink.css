@@ -1,6 +1,8 @@
 body,
 .theme-preview,
 .colourful {
+
+	&[data-theme="ink"],
 	&[data-bleh--theme="ink"] {
 		--b2: 0.7 calc(var(--sat) * 0.12 * var(--sat-bg, 1)) var(--hue);
 		--b3: 0.94 calc(var(--sat) * 0.12 * var(--sat-bg, 1)) var(--hue);

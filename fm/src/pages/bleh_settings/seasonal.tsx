@@ -200,7 +200,7 @@ export function SeasonalTimelineItem({
 }: SeasonalTimelineItemProps) {
 	let time = (
 		<p class='seasonal-desc'>
-			{tl(trans.current)}
+			{now.toLocaleString(DateTime.DATE_MED)}
 		</p>
 	);
 

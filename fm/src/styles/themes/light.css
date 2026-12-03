@@ -1,6 +1,8 @@
 body,
 .theme-preview,
 .colourful {
+
+	&[data-theme="light"],
 	&[data-bleh--theme="light"] {
 		/* any additional highlights */
 		--b2: 0.82 0 0;

@@ -2341,6 +2341,9 @@ export const trans = {
 				// like the tree
 				en: 'Pine',
 			},
+			glacier: {
+				en: 'Glacier',
+			},
 		},
 		exclusive: {
 			// used as a tooltip for colours only available in certain seasons

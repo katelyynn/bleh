@@ -224,6 +224,33 @@ export function SettingColour({
 			},
 			{
 				type: 'season',
+				label: trans.seasonal.presets.chestnut,
+				sets: {
+					hue: 14,
+					sat: 1.03,
+					lit: 0.57,
+				},
+			},
+			{
+				type: 'season',
+				label: 'Mei',
+				sets: {
+					hue: 25,
+					sat: 1.49,
+					lit: 0.75,
+				},
+			},
+			{
+				type: 'season',
+				label: 'Yuzu',
+				sets: {
+					hue: 67,
+					sat: 1.35,
+					lit: 0.96,
+				},
+			},
+			{
+				type: 'season',
 				label: trans.seasonal.presets.fruitcake,
 				sets: {
 					hue: 38,
@@ -251,38 +278,20 @@ export function SettingColour({
 			},
 			{
 				type: 'season',
-				label: 'Mei',
-				sets: {
-					hue: 25,
-					sat: 1.49,
-					lit: 0.75,
-				},
-			},
-			{
-				type: 'season',
-				label: 'Yuzu',
-				sets: {
-					hue: 67,
-					sat: 1.35,
-					lit: 0.96,
-				},
-			},
-			{
-				type: 'season',
-				label: trans.seasonal.presets.chestnut,
-				sets: {
-					hue: 14,
-					sat: 1.03,
-					lit: 0.57,
-				},
-			},
-			{
-				type: 'season',
 				label: trans.seasonal.presets.festival,
 				sets: {
 					hue: 253,
-					sat: 2.24,
-					lit: 0.46,
+					sat: 2.14,
+					lit: 0.56,
+				},
+			},
+			{
+				type: 'season',
+				label: trans.seasonal.presets.glacier,
+				sets: {
+					hue: 233,
+					sat: 0.35,
+					lit: 1.27,
 				},
 			},
 		],

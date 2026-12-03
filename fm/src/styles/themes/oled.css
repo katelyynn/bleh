@@ -1,6 +1,8 @@
 body,
 .theme-preview,
 .colourful {
+
+	&[data-theme="oled"],
 	&[data-bleh--theme="oled"] {
 		/* any additional highlights */
 		--b2: 0.35 calc(var(--sat) * 0.08 * var(--sat-bg, 1)) var(--hue);

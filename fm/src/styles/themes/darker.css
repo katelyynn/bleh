@@ -1,6 +1,8 @@
 body,
 .theme-preview,
 .colourful {
+
+	&[data-theme="darker"],
 	&[data-bleh--theme="darker"] {
 		/* any additional highlights */
 		--b2: 0.36 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue);
