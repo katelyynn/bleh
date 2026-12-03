@@ -393,7 +393,7 @@ body {
 
 	--max-tooltip-width: 400px;
 
-	--grid-default-height: calc((var(--cards-main-width) - (var(--card-padding) * 2)) / 4px);
+	--grid-default-height: (calc((var(--cards-main-width) - (var(--card-padding) * 2)) / 4) * 2);
 
 	--overview-bio-size: 440px;
 	--page-header-avatar-size-default: 160px;

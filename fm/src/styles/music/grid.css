@@ -59,8 +59,6 @@
 				border-top-right-radius: 0;
 				--c3: 0.8 0 0;
 
-				content-visibility: unset;
-
 				&>.grid-items-item-main-text {
 					color: #fff;
 				}
@@ -104,7 +102,7 @@
 .grid-items--big-first:has(> .grid-items-item--big) {
 	display: grid;
 	grid-template-columns: auto auto auto auto;
-	grid-template-rows: auto auto auto auto;
+	grid-template-rows: auto auto;
 	grid-template-areas:
 		"b b . ."
 		"b b . .";
@@ -436,8 +434,6 @@
 	left: 0;
 	bottom: 0;
 	right: 0;
-
-	content-visibility: auto;
 
 	&:hover {
 		--grid-line-clamp: 3;
