@@ -19,6 +19,7 @@ import { tl, trans } from '@/build/trans.ts';
 import { SeeMore } from '@/components/text/see_more.tsx';
 import { createRef } from 'jsx-dom';
 import { link_strings } from '../markdown/links';
+import { colourful } from '../shared/theme';
 
 export function create_music_links(col_main: HTMLElement) {
 	let play_on;

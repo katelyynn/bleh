@@ -25,15 +25,15 @@
 .tags-add-cta,
 .tags-add,
 .tags-view-all {
-	--bg: transparent;
-	--bg-hov: oklch(var(--b4) / 40%);
-	--bg-atv: oklch(var(--b4) / 60%);
-	--col: oklch(var(--c3));
-	--shadow: inset 0 0 0 1px var(--separator-base);
-	--padding: 3px 7px;
-	--radius: var(--radius-s);
+	--bg: oklch(var(--b2) / 40%);
+	--bg-hov: oklch(var(--b2) / 60%);
+	--bg-atv: oklch(var(--b2) / 80%);
+	--col: oklch(var(--c2) / 80%);
+	--shadow: unset;
+	--padding: 3px 5px;
+	--radius: var(--radius-l);
 	min-width: var(--button-height) !important;
-	--button-height: 24px;
+	--button-height: 20px;
 	width: fit-content;
 	text-transform: lowercase !important;
 
@@ -44,6 +44,8 @@
 	--left: calc((var(--button-height) - var(--icon-size)) / 2);
 	--icon-size: 14px !important;
 
+	display: flex !important;
+	height: var(--button-height) !important;
 	min-height: unset;
 	margin-bottom: unset !important;
 	letter-spacing: unset !important;
@@ -59,12 +61,15 @@
 	}
 
 	&.user-created-tag {
-		--bg: oklch(var(--h3) / 5%);
-		--bg-hov: oklch(var(--h3) / 10%);
-		--bg-atv: oklch(var(--h3) / 15%);
-		color: oklch(var(--l2-c-theme-switch)) !important;
+		--shadow: inset 0 0 0 1px oklch(var(--l3-c) / 20%);
+		color: oklch(var(--l3-c)) !important;
 		/*box-shadow: 0 0 0 2px oklch(var(--h4), 30%) inset, var(--interact-shadow) !important;*/
 	}
+}
+
+.tag-item {
+	--radius: var(--radius-s);
+	align-items: center;
 }
 
 .music-label {
@@ -111,7 +116,7 @@
 	--font-size: 0;
 	--mask: var(--icon-16-plus);
 	width: unset !important;
-	height: unset !important;
+	height: var(--button-height) !important;
 }
 
 .recommended-goto {

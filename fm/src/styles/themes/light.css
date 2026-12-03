@@ -217,8 +217,8 @@ u,
 body,
 .theme-preview {
 	&[data-bleh--theme="light"] {
-		--min-l: 0.45;
-		--max-l: 2;
+		--min-l: 0.25;
+		--max-l: 1.4;
 
 		--min-s: 0;
 		--max-s: 2;

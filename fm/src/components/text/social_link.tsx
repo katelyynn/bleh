@@ -17,6 +17,8 @@ import { dialog } from '@/components/dialog/dialog.tsx';
 import { SettingGroup } from '@/components/settings/group.tsx';
 import { SettingList } from '@/components/settings/provider/list.tsx';
 import { tl, trans } from '@/build/trans.ts';
+import { useSettings } from '@/page';
+import { colourful } from '../shared/theme';
 
 interface SocialLinkProps {
 	className?: string;

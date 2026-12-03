@@ -207,6 +207,10 @@
 		--shadow: color-mix(in oklch, oklch(var(--k4)) 100%, black 40%);
 	}
 
+	--k4-l: 0.45;
+	--k4-s: 0.38;
+	--k4: calc(var(--lit) * var(--k4-l)) calc(var(--sat) * var(--k4-s)) var(--hue);
+
 	transition-property: transform,
 	translate,
 	scale,
