@@ -131,7 +131,7 @@
 	[data-toggle-button-current-state="followed"]>form>& {
 		--mask: var(--icon-16-user);
 
-		&[data-followed="true"] {
+		&[data-followed] {
 			--mask: var(--icon-16-users) !important;
 
 			i {
