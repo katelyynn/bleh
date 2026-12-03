@@ -149,6 +149,7 @@ export function bleh_albums() {
 					<PageHeaderAvatar
 						url={avatar_img}
 						paint={useSettings.get('hue_from_album') as boolean}
+						type='album'
 					/>
 				}
 				position={position?.textContent}
@@ -308,12 +309,12 @@ function album_missing_a_tracklist() {
 
 		// we need to fetch the tracklist
 		fetch(url)
-			.then(function(response) {
+			.then(function (response) {
 				console.error('returned', response, response.text);
 
 				return response.text();
 			})
-			.then(function(dom) {
+			.then(function (dom) {
 				const doc = new DOMParser().parseFromString(dom, 'text/html');
 
 				//deliver_notif(`using url ${`/user/${auth.name}/library/music/${album_url}`}`);

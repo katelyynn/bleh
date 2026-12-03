@@ -13,7 +13,7 @@
 	gap: 30px;
 
 	--page-header-avatar-size: var(--page-header-avatar-size-default);
-	--page-header-avatar-radius: var(--item-big-radius);
+	--page-header-avatar-radius: var(--radius-m);
 
 	&.page-header-stub.header-refresh {
 		--page-header-avatar-size: var(--page-header-banner-size-default);
@@ -21,6 +21,11 @@
 		&:before {
 			display: none;
 		}
+	}
+
+	&.for-track,
+	&.for-album {
+		--page-header-avatar-radius: var(--album-radius, var(--radius-m)) !important;
 	}
 
 	--page-header-font-size: 22px;
@@ -120,7 +125,7 @@
 		gap: 10px !important;
 
 		--page-header-avatar-size: 100px;
-		--page-header-avatar-radius: var(--item-big-radius);
+		--page-header-avatar-radius: var(--radius-m);
 
 		&>.page-header-info {
 			display: flex;
@@ -405,7 +410,7 @@
 
 	&[aria-expanded="true"],
 	&:hover {
-		translate: 0 -4px;
+		translate: 0 -2px;
 
 		&>.page-header-avatar-glow {
 			scale: 1;
