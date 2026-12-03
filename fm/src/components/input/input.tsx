@@ -155,7 +155,7 @@ export function Input({
 				)}
 			{search && (
 				<div class='input-actions'>
-					<Button className='input-action' tooltip={<Tooltip>{tl(trans.clear)}</Tooltip>} onClick={() => {
+					<Button className='input-action' tooltip={tl(trans.clear)} onClick={() => {
 						input.current.value = '';
 
 						if (onSubmit) onSubmit(input.current.value);
@@ -163,7 +163,7 @@ export function Input({
 						<Icon name={icons.x} />
 						{tl(trans.clear)}
 					</Button>
-					<Button className='input-action confirm-search' tooltip={<Tooltip>{tl(trans.search)}</Tooltip>} onClick={() => {
+					<Button className='input-action confirm-search' tooltip={tl(trans.search)} onClick={() => {
 						if (onSubmit) onSubmit(input.current.value);
 					}}>
 						<Icon name={icons.search} />

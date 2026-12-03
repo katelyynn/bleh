@@ -133,3 +133,27 @@
 .about-artist-tags {
 	margin-bottom: var(--card-gap);
 }
+
+.about-artist-actions {
+	position: absolute;
+	top: var(--card-padding);
+	left: 0;
+	right: 0;
+
+	z-index: 40;
+
+	display: flex;
+	justify-content: end;
+	align-items: center;
+	gap: 6px;
+}
+
+.about-artist-action {
+	--bg: transparent;
+	--bg-hov: oklch(var(--b2) / 40%);
+	--bg-atv: oklch(var(--b2) / 60%);
+	--shadow: inset 0 0 0 1px var(--separator-base);
+
+	--button-height: 32px;
+	--radius: 50px;
+}

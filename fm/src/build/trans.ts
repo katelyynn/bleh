@@ -3975,6 +3975,9 @@ export const trans = {
 		ru: 'Лучшие треки',
 		pl: 'Najpopularniejsze utwory',
 	},
+	artists_top_tracks: {
+		en: '{a}’s Top Tracks'
+	},
 	top_track: {
 		en: 'Top Track',
 		de: 'Top-Song',

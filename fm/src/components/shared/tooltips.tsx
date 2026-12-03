@@ -22,7 +22,7 @@ type AnimationPreset =
 	| 'slide-up-bottom'
 	| 'slide-down-top'
 	| 'slide-up-top';
-type TooltipConfig = Partial<
+export type TooltipConfig = Partial<
 	ComputePositionConfig & {
 		enterAnimation: AnimationPreset;
 		exitAnimation: AnimationPreset;

@@ -11,6 +11,7 @@ import {
 	hover_tooltip,
 	menu_tooltip,
 	Tooltip,
+	TooltipConfig,
 	TooltipInstance,
 } from '@/components/shared/tooltips.tsx';
 import { WithChildren } from '@/types/generic';
@@ -35,6 +36,7 @@ type ButtonProps =
 		className?: string;
 		children?: ReactNode;
 		tooltip?: ReactNode;
+		tooltipConfig?: TooltipConfig;
 		opens?: ReactElement;
 		notSelect?: boolean;
 		onUpdate?: () => void;
@@ -77,6 +79,7 @@ export function Button({
 	className,
 	children,
 	tooltip,
+	tooltipConfig,
 	opens,
 	notSelect,
 	onUpdate,
@@ -142,6 +145,7 @@ export function Button({
 			elem,
 			<Tooltip>{tooltip}</Tooltip>,
 			{
+				...tooltipConfig,
 				menu: opens ? instance! : undefined
 			}
 		);

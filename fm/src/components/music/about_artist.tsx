@@ -5,8 +5,8 @@
  */
 
 import { html, render } from 'lighterhtml';
-import { page, root } from '@/build/page';
-import { sanitise } from '@/build/tools';
+import { auth, page, root } from '@/build/page';
+import { romanise, sanitise } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
 import { avatar } from '@/components/shared/avatar';
 import { correct_artist } from '@/components/music/lotus';
@@ -15,6 +15,8 @@ import { bleh_tags_mini } from '@/pages/tag';
 import { SubText } from '../text/sub';
 import { Wordmark } from './wordmark';
 import { Icon, icons } from '../shared/icon';
+import { Button } from '../button/button';
+import { Tooltip } from '../shared/tooltips';
 
 export function bleh_about_artist() {
 	const legacy_container = page.structure.main.querySelector('.about-artist');
@@ -62,6 +64,24 @@ export function bleh_about_artist() {
 				{tags}
 				{wiki}
 				<a class='link-block-cover-link' href={`${root}music/${redirect()}${sanitise(page.sister)}`} />
+			</div>
+			<div class='about-artist-actions'>
+				<Button
+					className='about-artist-action'
+					href={`${root}music/${redirect()}${sanitise(page.sister)}/+tracks`}
+					chibi
+					tooltip={tl(trans.artists_top_tracks, { a: romanise(correct_artist(page.sister)) })}
+					tooltipConfig={{ placement: 'bottom' }}
+				>
+					<Icon name={icons.tracks} />
+					{tl(trans.artists_top_tracks, { a: romanise(correct_artist(page.sister)) })}
+				</Button>
+				{auth.name && (
+					<Button className='about-artist-action' href={`${root}user/${auth.name}/library/music/${redirect()}${sanitise(page.sister)}`} chibi tooltip={tl(trans.explore_in_library)} tooltipConfig={{ placement: 'bottom' }}>
+						<Icon name={icons.library} />
+						{tl(trans.explore_in_library)}
+					</Button>
+				)}
 			</div>
 		</div>
 	);
