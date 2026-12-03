@@ -6525,6 +6525,14 @@ export const trans = {
 			pl: 'Dotyczy wszystkich profili, widoczne tylko dla ciebie',
 		},
 	},
+	album_radius: {
+		name: {
+			en: 'Album art shape',
+		},
+		body: {
+			en: 'Applies to page headers and grids, only for you',
+		},
+	},
 	circle: {
 		en: 'Circular',
 		pt: 'Circular',

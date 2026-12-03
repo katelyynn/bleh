@@ -525,6 +525,22 @@ export const settings_store: Record<string, setting_instance> = {
 		},
 		bubble: true,
 	},
+	album_radius: {
+		default: 'squircle',
+		type: 'radio',
+		title: trans.album_radius.name,
+		body: trans.album_radius.body,
+		values: {
+			squircle: {
+				name: trans.squircle,
+			},
+			square: {
+				name: trans.square,
+			},
+		},
+		bubble: true,
+		new_release: true
+	},
 	hue_from_album: {
 		default: true,
 		type: 'checkbox',

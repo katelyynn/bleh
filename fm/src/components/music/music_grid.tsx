@@ -79,14 +79,16 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 		const is_obsession = grid.classList.contains('obsessions-item');
 		const is_comparison = grid.classList.contains('compare-item');
 
-		let is_album;
+		let isAlbum;
 		if (page.type == 'search') {
 			// search, tag pages
-			is_album = grid.querySelector('.stat-name') == null;
+			isAlbum = grid.querySelector('.stat-name') == null;
 		} else {
 			// profiles
-			is_album = grid.querySelector('.grid-items-item-aux-block') != null;
+			isAlbum = grid.querySelector('.grid-items-item-aux-block') != null;
 		}
+
+		grid.classList.toggle('album-grid-item', isAlbum);
 
 		const cover = grid.querySelector('.grid-items-cover-image');
 		const image_wrap = cover.querySelector('.grid-items-cover-image-image');
@@ -124,7 +126,7 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 
 		let plays_elem;
 		if (page.type == 'search') {
-			if (!is_album) {
+			if (!isAlbum) {
 				const aux_text = grid.querySelector(
 					'.grid-items-item-aux-text',
 				);
@@ -143,7 +145,7 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 
 			plays_elem = aux_text;
 
-			if (is_album) {
+			if (isAlbum) {
 				const artist = grid.querySelector('.grid-items-item-aux-block');
 
 				aux_text.removeChild(artist);
@@ -169,7 +171,7 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 		) {
 			const plays = int_from_string(plays_elem.textContent.trim());
 			plays_elem.classList.add('grid-item-plays', 'icon-mask');
-			if (is_album) {
+			if (isAlbum) {
 				plays_elem.textContent = plays.toLocaleString(lang);
 			} else {
 				plays_elem.textContent = tl(trans.count_plays, {
@@ -177,7 +179,7 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 				});
 			}
 
-			if (!is_album) {
+			if (!isAlbum) {
 				insights.artist.display = true;
 				insights.artist.values.push(plays);
 
@@ -197,7 +199,7 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 				plays_elem.classList.add('grid-item-listeners');
 			}
 
-			if (!is_album && settings.colourful_counts && page.type == 'user') {
+			if (!isAlbum && settings.colourful_counts && page.type == 'user') {
 				if (
 					!plays_elem.getAttribute('href').includes('?from=') &&
 					(!plays_elem
@@ -275,7 +277,7 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 
 		let artist;
 
-		if (!is_album) {
+		if (!isAlbum) {
 			name.textContent = romanise(
 				correct_artist(name.textContent.trim()),
 			);
@@ -347,7 +349,7 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 			content: html.node`
                 ${!is_obsession
 					? html.node`
-                    ${!is_album
+                    ${!isAlbum
 							? html.node`
                     <div class="button-combo">
                         ${() => {
@@ -436,13 +438,13 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 						}
                     <a class="dropdown-menu-clickable-item" data-type="gallery" href="${name.getAttribute('href')
 						}/+images">
-                        ${is_album ? tl(trans.artwork) : tl(trans.photos)}
+                        ${isAlbum ? tl(trans.artwork) : tl(trans.photos)}
                     </a>
                     <a class="dropdown-menu-clickable-item" data-type="wiki" href="${name.getAttribute('href')
 						}/+wiki">
-                        ${is_album ? tl(trans.wiki) : tl(trans.biography)}
+                        ${isAlbum ? tl(trans.wiki) : tl(trans.biography)}
                     </a>
-                    ${!is_album
+                    ${!isAlbum
 							? html.node`
                     <a class="dropdown-menu-clickable-item" data-type="listeners" href="${name.getAttribute('href')
 								}/+listeners/you-know">

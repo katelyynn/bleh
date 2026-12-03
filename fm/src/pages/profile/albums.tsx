@@ -26,6 +26,7 @@ import { Button } from '@/components/button/button.tsx';
 import { get_token, Token } from '@/components/form/token.tsx';
 import { SettingSelect } from '@/components/settings/provider/select.tsx';
 import { select_prepare } from '@/components/settings/select.ts';
+import { SettingRadio } from '@/components/settings/provider/radio';
 
 export function profile_albums() {
 	const panel = page.structure.main!.querySelector('#top-albums');
@@ -111,6 +112,7 @@ export function profile_albums() {
 						<SettingSwitch bind='grid_glow' />
 						<SettingSwitch bind='seasonal_masks' />
 						<SettingRange bind='gloss' />
+						<SettingRadio bind='album_radius' />
 					</SettingGroup>
 					<CardTip minWidth>{tl(trans.bleh_settings_notice)}</CardTip>
 				</>

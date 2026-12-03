@@ -111,6 +111,7 @@ export function profile_tracks() {
 						<SettingSwitch bind='show_guest_features' />
 						<SettingRadio bind='count_bar_style' />
 						<SettingRadio bind='count_bar_axis' />
+						<SettingRadio bind='album_radius' />
 					</SettingGroup>
 					<CardTip minWidth>{tl(trans.bleh_settings_notice)}</CardTip>
 				</>

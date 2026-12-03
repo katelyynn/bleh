@@ -73,6 +73,7 @@ export function SeeMore({
 	let elem: ReactElement;
 
 	let instance: TooltipInstance<ReactElement, ReactElement>;
+	let tip: TooltipInstance<ReactElement, ReactElement>;
 
 	if (!href && onClick) {
 		elem = (
@@ -113,18 +114,27 @@ export function SeeMore({
 		) as SeeMoreElement;
 	}
 
-	if (chibi) {
-		hover_tooltip(
-			elem,
-			<Tooltip>{children}</Tooltip>,
-		);
-	}
-
 	if (opens) {
 		instance = menu_tooltip(
 			elem,
 			opens,
 		);
+	}
+
+	if (chibi) {
+		tip = hover_tooltip(
+			elem,
+			<Tooltip>{children}</Tooltip>,
+			{
+				menu: opens ? instance! : undefined
+			}
+		);
+
+		if (instance) {
+			instance.onShow = () => {
+				tip.hide();
+			};
+		}
 	}
 
 	Object.defineProperty(elem, 'menu', {

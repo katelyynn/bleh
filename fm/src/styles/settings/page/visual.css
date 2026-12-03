@@ -412,7 +412,7 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	border-radius: 6px;
+	border-radius: var(--album-radius, var(--radius-s));
 	position: relative;
 
 	box-shadow: var(--grid-colour-shadow, none);

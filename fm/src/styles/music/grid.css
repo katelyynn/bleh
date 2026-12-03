@@ -54,7 +54,7 @@
 				-webkit-backdrop-filter: blur(6px);
 				text-shadow: none;
 				filter: none;
-				border-radius: var(--radius-s);
+				border-radius: var(--cover-radius);
 				border-top-left-radius: 0;
 				border-top-right-radius: 0;
 				--c3: 0.8 0 0;
@@ -136,7 +136,7 @@
 	width: auto !important;
 	height: auto !important;
 	aspect-ratio: 1 / 1;
-	border-radius: var(--radius-s);
+	border-radius: var(--cover-radius);
 	/*overflow: hidden;*/
 	box-shadow: var(--grid-colour-shadow-override, var(--grid-colour-shadow,
 				none)), var(--interact-shadow);
@@ -144,6 +144,12 @@
 
 	contain: content;
 	will-change: transform;
+
+	--cover-radius: var(--radius-s);
+
+	&.album-grid-item {
+		--cover-radius: var(--album-radius, var(--radius-s));
+	}
 
 	--extra-trans: 0%;
 	--extra-white: 6%;
@@ -327,7 +333,7 @@
 		opacity: var(--grid-cover-opacity, 1);
 		object-fit: cover;
 		/* for some reason i have to hardcode this for html2canvas */
-		border-radius: var(--radius-s);
+		border-radius: var(--cover-radius);
 
 		transition-property: height, transform;
 		transition-duration: 0.8s;
@@ -560,7 +566,7 @@
 	background: oklch(var(--b4) / 60%);
 	width: 100%;
 	height: 100%;
-	border-radius: var(--radius-s);
+	border-radius: var(--cover-radius);
 }
 
 .grid-items__placeholder .grid-items-item--loading {

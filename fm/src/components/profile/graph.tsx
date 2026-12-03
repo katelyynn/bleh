@@ -86,8 +86,6 @@ export async function collect_last_60(
 		}
 	});
 
-	const more = createRef();
-
 	title.replaceChildren(
 		<PanelHead icon={icons.insight} margin={false}>
 			{tl(trans.insight)}
@@ -102,19 +100,16 @@ export async function collect_last_60(
 					blend
 					iconPlacement='left'
 					icon={icons.more}
-					ref={more}
+					opens={
+						<MenuContents>
+							<MenuCheckbox bind='profile_summary_pie_chart' />
+						</MenuContents>
+					}
 				>
 					{tl(trans.more)}
 				</SeeMore>
 			</PanelHeadExtra>
 		</PanelHead>,
-	);
-
-	menu_tooltip(
-		more.current,
-		<MenuContents>
-			<MenuCheckbox bind='profile_summary_pie_chart' />
-		</MenuContents>,
 	);
 }
 
@@ -266,9 +261,8 @@ async function collect_day_range(
 			entry.querySelector('.js-scrobbles')?.textContent.trim(),
 		);
 
-		const link = `${root}user/${page.name}/library${
-			period?.getAttribute('href')
-		}`;
+		const link = `${root}user/${page.name}/library${period?.getAttribute('href')
+			}`;
 
 		const url = new URL(`https://www.last.fm${link}`);
 		const date = DateTime.fromISO(

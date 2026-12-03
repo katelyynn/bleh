@@ -105,8 +105,6 @@ body {
 	--message-sender-width: 190px;
 	--message-width: 800px;
 
-	--avatar-radius: 50%;
-
 	--setting-group-padding: 10px;
 
 	--track-verts: 8px;
@@ -169,6 +167,10 @@ body {
 	}
 	&[data-bleh--avatar_radius="square"] {
 		--avatar-radius: 0%;
+	}
+
+	&[data-bleh--album_radius="square"] {
+		--album-radius: 0px;
 	}
 
 	--blank: url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7);

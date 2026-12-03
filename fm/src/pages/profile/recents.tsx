@@ -35,6 +35,7 @@ import { SettingGroup } from '@/components/settings/group.tsx';
 import { get_token, Token } from '@/components/form/token.tsx';
 import { CardTip } from '@/components/text/tip.tsx';
 import { status } from '@/components/dialog/status.js';
+import { SettingRadio } from '@/components/settings/provider/radio';
 
 export function profile_recents() {
 	const panel = page.structure.main!.querySelector('#recent-tracks-section');
@@ -68,6 +69,7 @@ export function profile_recents() {
 					<SettingGroup minWidth>
 						<SettingSwitch bind='format_guest_features' />
 						<SettingSwitch bind='show_guest_features' />
+						<SettingRadio bind='album_radius' />
 					</SettingGroup>
 					<CardTip minWidth>{tl(trans.bleh_settings_notice)}</CardTip>
 				</>

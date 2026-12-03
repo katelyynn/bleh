@@ -101,8 +101,14 @@
 		-webkit-mask-size: contain !important;
 	}
 
+	--cover-radius: var(--album-radius, var(--chart-cover-radius));
+
+	&[data-track-type="artist"] {
+		--cover-radius: var(--chart-cover-radius);
+	}
+
 	&[data-track-type="user"] {
-		--chart-cover-radius: var(--avatar-radius);
+		--cover-radius: var(--avatar-radius);
 	}
 
 	&>td {
@@ -653,7 +659,7 @@
 .chartlist-image {
 	width: var(--track-image-size);
 	height: var(--track-image-size);
-	border-radius: var(--chart-cover-radius) !important;
+	border-radius: var(--cover-radius) !important;
 	box-shadow: var(--interact-shadow);
 	overflow: hidden;
 	background: var(--avatar-generic-background);
