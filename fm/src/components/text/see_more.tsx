@@ -11,6 +11,24 @@ import { useSettings } from '@/page.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { hover_tooltip, menu_tooltip, Tooltip, TooltipInstance } from '@/components/shared/tooltips.tsx';
 
+interface SeeMoreRowProps {
+	spaceBetween?: boolean;
+	spaceAbove?: boolean;
+	children: ReactNode;
+}
+
+export function SeeMoreRow({
+	spaceBetween,
+	spaceAbove,
+	children
+}: SeeMoreRowProps) {
+	return (
+		<div class={['see-more-row', spaceBetween && 'space-between', spaceAbove && 'space-above']}>
+			{children}
+		</div>
+	)
+}
+
 interface SeeMoreProps {
 	ref?: ReturnType<typeof createRef>;
 	chibi?: boolean;

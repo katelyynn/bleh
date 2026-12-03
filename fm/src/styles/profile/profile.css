@@ -17,6 +17,7 @@
 @import './summary.css';
 
 @import './streak.css';
+@import './wrapped.css';
 
 .header-title-secondary {
 	font-size: var(--font-size) !important;

@@ -103,6 +103,7 @@ import { applyCSP } from '@/csp.ts';
 import { auth_page } from '@/pages/auth/main.tsx';
 import { copy } from '@/build/tools.ts';
 import { lastfm_generic_page } from './pages/home/lastfm_about';
+import { wrappedProfileCta } from './pages/profile/wrapped';
 
 export const useSettings: Settings = new Settings();
 export let useSeasons: Seasons;
@@ -369,6 +370,10 @@ function main_flow() {
 			patch_shouts();
 
 			if (shout_parse_queue.length > 0) parse_shout_queue();
+		}
+
+		if (page.type == 'user' && page.subpage == 'overview') {
+			wrappedProfileCta();
 		}
 
 		if (

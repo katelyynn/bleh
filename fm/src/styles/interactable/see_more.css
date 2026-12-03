@@ -347,7 +347,16 @@
 
 .see-more-row {
 	display: flex;
+	flex-wrap: wrap;
 	gap: var(--card-gap);
+
+	&.space-between {
+		justify-content: space-between;
+	}
+
+	&.space-above {
+		margin-top: var(--card-gap);
+	}
 }
 
 .see-more-cont {

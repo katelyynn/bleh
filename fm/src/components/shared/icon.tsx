@@ -240,7 +240,8 @@ export const icons = {
 	pumpkin: 'pumpkin',
 	fall: 'fall',
 	christmas: 'christmas',
-	new_years: 'new-years'
+	new_years: 'new-years',
+	wrapped: 'wrapped'
 };
 
 export const seasonalIcons = {

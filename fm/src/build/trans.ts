@@ -12977,6 +12977,10 @@ export const trans = {
 	minimise_until_open: {
 		en: 'Open minimised by default',
 	},
+	view_top_of_year: {
+		// top albums, top artists, top songs
+		en: 'Top of {y}',
+	},
 } as const satisfies Record<string, any>;
 
 // ’
