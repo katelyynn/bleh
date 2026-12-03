@@ -186,7 +186,7 @@
 .date-picker-preset-item {
 	min-width: unset !important;
 	width: 100%;
-	justify-content: center;
+	justify-content: start;
 }
 
 .auth-dropdown-menu-wrap {
