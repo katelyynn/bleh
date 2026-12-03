@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         bleh
 // @namespace    https://last.fm/
-// @version      2026.1115
+// @version      2026.1203
 // @description  bleh!!! ^-^
 // @author       katelyn
 // @match        https://www.last.fm/*
@@ -41444,7 +41444,8 @@ var bleh = (() => {
         pt: "Este emblema \xE9 especialmente reservado para {u}",
         pl: "Ta odznaka jest specjalnie dla Ciebie {u}",
         it: "Questo distintivo \xE8 riservato per {u}",
-        de: "Dieses Abzeichen ist speziell f\xFCr {u} reserviert."
+        de: "Dieses Abzeichen ist speziell f\xFCr {u} reserviert.",
+        ru: "\u042D\u0442\u043E\u0442 \u0437\u043D\u0430\u0447\u043E\u043A \u0437\u0430\u0440\u0435\u0437\u0435\u0440\u0432\u0438\u0440\u043E\u0432\u0430\u043D \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u044C\u043D\u043E \u0434\u043B\u044F {u}"
       },
       cute: {
         // (female)
@@ -41453,14 +41454,16 @@ var bleh = (() => {
         pl: "Tw\xF3rca bleh",
         it: "Ha creato bleh",
         // it is a bit different, more as "created bleh" but it is neutral ~cuto
-        de: "Entwickler von bleh"
+        de: "Entwickler von bleh",
+        ru: "\u0421\u043E\u0437\u0434\u0430\u0442\u0435\u043B\u044C\u043D\u0438\u0446\u0430 bleh"
       },
       sponsor: {
         en: "{u} sponsors the development of bleh",
         pt: "{u} apoia o desenvolvimento do bleh",
         pl: "{u} wspiera rozw\xF3j bleh",
         it: "{u} sponsorizza lo sviluppo di bleh",
-        de: "{u} ist ein Sponsor von bleh"
+        de: "{u} ist ein Sponsor von bleh",
+        ru: "{u} \u0441\u043F\u043E\u043D\u0441\u0438\u0440\u0443\u0435\u0442 \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0443 bleh"
       },
       contributor: {
         en: "{u} contributed to the development of bleh",
@@ -41468,14 +41471,16 @@ var bleh = (() => {
         pl: "{u} przyczynili si\u0119 do rozwoju bleh",
         //gonna try to correct the translations to they/them, also correcting any spelling errors i encounter
         it: "{u} ha contribuito allo sviluppo di bleh",
-        de: "{u} hat bei der Entwicklung von bleh geholfen"
+        de: "{u} hat bei der Entwicklung von bleh geholfen",
+        ru: "{u} \u043F\u043E\u043C\u043E\u0433\u0430\u043B\u0438 \u0432 \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0435 bleh"
       },
       translation: {
         en: "{u} helped in translating bleh",
         pt: "{u} ajudou na tradu\xE7\xE3o do bleh",
         pl: "{u} pomogli t\u0142umaczy\u0107 bleh",
         it: "{u} ha aiutato a tradurre bleh",
-        de: "{u} hat bei der \xDCbersetzung von bleh geholfen"
+        de: "{u} hat bei der \xDCbersetzung von bleh geholfen",
+        ru: "{u} \u043F\u043E\u043C\u043E\u0433\u0430\u043B\u0438 \u0432 \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u0435 bleh"
       }
     },
     requires_higher_bleh_version: {
@@ -46923,7 +46928,8 @@ var bleh = (() => {
       pl: "Podaj nazw\u0119 u\u017Cytkownika"
     },
     enter_link: {
-      en: "Enter a URL"
+      en: "Enter a URL",
+      pt: "Insira uma URL"
     },
     block: {
       en: "Block",
@@ -50169,10 +50175,12 @@ var bleh = (() => {
       pl: "Edytuj scrobble"
     },
     copy_scrobble: {
-      en: "Copy scrobble"
+      en: "Copy scrobble",
+      pt: "Copiar scrobble"
     },
     replace_scrobble: {
-      en: "Replace scrobble"
+      en: "Replace scrobble",
+      pt: "Substituir scrobble"
     },
     edit_scrobbles_in_bulk: {
       en: "Edit scrobbles in bulk",
@@ -52146,7 +52154,8 @@ var bleh = (() => {
       pl: "\uD55C\uAD6D\uC5B4 (Korea\u0144ski)"
     },
     romanise_lyrics: {
-      en: "Romanise lyrics"
+      en: "Romanise lyrics",
+      pt: "Romanizar letras"
     },
     romanise_require: {
       en: "Romanisation requires either lotus corrections or smart song tags be enabled",
@@ -53233,7 +53242,8 @@ var bleh = (() => {
     value_listeners_recently: {
       en: "{v} listeners recently",
       it: "{v} ascoltatori recenti",
-      pt: "{v} ouvintes recentemente"
+      pt: "{v} ouvintes recentemente",
+      ru: "{v} \u0441\u043B\u0443\u0448\u0430\u0442\u0435\u043B\u0435\u0439 \u0437\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0435 \u0432\u0440\u0435\u043C\u044F"
     },
     on_tour: {
       en: "On tour",
@@ -53424,7 +53434,8 @@ var bleh = (() => {
       // either left or right
       en: "Text location",
       pt: "Posi\xE7\xE3o do texto",
-      it: "Posizione del testo"
+      it: "Posizione del testo",
+      ru: "\u041F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0442\u0435\u043A\u0441\u0442\u0430"
     },
     better_with_friends: {
       en: "Music is better with friends, {add_friend}",
@@ -53433,8 +53444,10 @@ var bleh = (() => {
       es: "La m\xFAsica es mejor con amigos, {add_friend}",
       pl: "Muzyka brzmi lepiej w gronie przyjaci\xF3\u0142, {add_friend}",
       it: "La musica \xE8 migliore con gli amici, {add_friend}",
+      ru: "\u041C\u0443\u0437\u044B\u043A\u0430 \u0437\u0432\u0443\u0447\u0438\u0442 \u043B\u0443\u0447\u0448\u0435 \u0441 \u0434\u0440\u0443\u0437\u044C\u044F\u043C\u0438, {add_friend}",
       add_friend: {
-        en: "add a close friend"
+        en: "add a close friend",
+        ru: "\u0434\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u0431\u043B\u0438\u0437\u043A\u043E\u0433\u043E \u0434\u0440\u0443\u0433\u0430"
       }
     },
     collage_cta: {
@@ -53445,7 +53458,8 @@ var bleh = (() => {
         es: "Crear un collage",
         pl: "Stw\xF3rz kola\u017C",
         it: "Crea un collage",
-        de: "Erstell eine Collage"
+        de: "Erstell eine Collage",
+        ru: "\u0421\u043E\u0437\u0434\u0430\u0439\u0442\u0435 \u043A\u043E\u043B\u043B\u0430\u0436"
       },
       body: {
         en: "Featuring your favourite albums in the last month",
@@ -53453,7 +53467,8 @@ var bleh = (() => {
         es: "Con tus \xE1lbumes favoritos en el \xFAltimo mes",
         pl: "Twoje ulubione albumy z ostatniego miesi\u0105ca",
         it: "Con i tuoi album preferiti dell\u2019ultimo mese",
-        de: "Inklusive deiner Lieblingsalben aus dem letzten Monat"
+        de: "Inklusive deiner Lieblingsalben aus dem letzten Monat",
+        ru: "\u0412\u0430\u0448\u0438 \u043B\u044E\u0431\u0438\u043C\u044B\u0435 \u0430\u043B\u044C\u0431\u043E\u043C\u044B \u0437\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u043C\u0435\u0441\u044F\u0446"
       }
     },
     compare_cta: {
@@ -53464,7 +53479,8 @@ var bleh = (() => {
         es: "Comparar con tus amigos",
         pl: "Por\xF3wnaj ze swoimi znajomymi",
         it: "Confronta con i tuoi amici",
-        de: "Mit Freunden vergleichen"
+        de: "Mit Freunden vergleichen",
+        ru: "\u0421\u0440\u0430\u0432\u043D\u0438\u0442\u0435\u0441\u044C \u0441\u043E \u0441\u0432\u043E\u0438\u043C\u0438 \u0434\u0440\u0443\u0437\u044C\u044F\u043C\u0438"
       },
       body: {
         en: "Which music do you have in common?",
@@ -53472,7 +53488,8 @@ var bleh = (() => {
         es: "\xBFQu\xE9 m\xFAsica tienen en com\xFAn?",
         pl: "Jaka muzyka was \u0142\u0105czy?",
         it: "Quale musica avete in comune?",
-        de: "Welche Musik h\xF6rt ihr Gemeinsam?"
+        de: "Welche Musik h\xF6rt ihr Gemeinsam?",
+        ru: "\u0427\u0442\u043E \u0443 \u0432\u0430\u0441 \u043E\u0431\u0449\u0435\u0433\u043E \u0432 \u043C\u0443\u0437\u044B\u043A\u0435?"
       }
     },
     sponsor_cta: {
@@ -53483,7 +53500,8 @@ var bleh = (() => {
         es: "Ayuda al futuro de bleh",
         pl: "Pom\xF3\u017C w budowaniu przysz\u0142o\u015Bci bleh",
         it: "Aiuta il futuro di bleh",
-        de: "Helf mit bei der Zukunft von bleh"
+        de: "Helf mit bei der Zukunft von bleh",
+        ru: "\u041F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0442\u0435 \u0431\u0443\u0434\u0443\u0449\u0435\u0435 bleh"
       }
     },
     add_new_data_point: {
@@ -53491,7 +53509,8 @@ var bleh = (() => {
       pt: "Adicionar novo ponto de dados",
       es: "A\xF1adir nuevo dato",
       pl: "Dodaj nowe dane",
-      it: "Aggiungi un nuovo dato"
+      it: "Aggiungi un nuovo dato",
+      ru: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u043D\u043E\u0432\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435"
     },
     presets: {
       // used in reference to timeframe presets or colour presets
@@ -53500,7 +53519,8 @@ var bleh = (() => {
       es: "Preajustes",
       pl: "Presety",
       it: "Preimpostazioni",
-      de: "Voreinstellung"
+      de: "Voreinstellung",
+      ru: "\u041F\u0440\u0435\u0441\u0435\u0442\u044B"
     },
     existing: {
       // used as a header for existing items
@@ -53509,7 +53529,8 @@ var bleh = (() => {
       es: "Actuales",
       pl: "Istniej\u0105ce",
       it: "Esistenti",
-      de: "Vorbestehend"
+      de: "Vorbestehend",
+      ru: "\u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435"
     },
     history: {
       en: "History",
@@ -53517,8 +53538,9 @@ var bleh = (() => {
       es: "Historial",
       pl: "Historia",
       it: "Storico",
-      de: "Verlauf"
+      de: "Verlauf",
       // as in "Browser History" - "Browserverlauf"
+      ru: "\u0418\u0441\u0442\u043E\u0440\u0438\u044F"
     },
     no_data_to_display: {
       en: "No data to display",
@@ -53526,21 +53548,24 @@ var bleh = (() => {
       es: "No hay datos para mostrar",
       pl: "Brak danych do wy\u015Bwietlenia",
       it: "Nessun dato da mostrare",
-      de: "Keine Daten zum Anzeigen"
+      de: "Keine Daten zum Anzeigen",
+      ru: "\u041D\u0435\u0442 \u0434\u0430\u043D\u043D\u044B\u0445 \u0434\u043B\u044F \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F"
     },
     add_to_graph: {
       en: "Add to graph",
       pt: "Adicionar ao gr\xE1fico",
       es: "A\xF1adir al gr\xE1fico",
       pl: "Dodaj do wykresu",
-      it: "Aggiungi al grafico"
+      it: "Aggiungi al grafico",
+      ru: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u043D\u0430 \u0433\u0440\u0430\u0444\u0438\u043A"
     },
     graph_options: {
       en: "Graph options",
       pt: "Op\xE7\xF5es do gr\xE1fico",
       es: "Opciones del gr\xE1fico",
       pl: "Opcje wykresu",
-      it: "Opzioni del grafico"
+      it: "Opzioni del grafico",
+      ru: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0433\u0440\u0430\u0444\u0438\u043A\u0430"
     },
     refresh_plot_notice: {
       // once you edit the graph, it will display this tooltip as a warning
@@ -53548,7 +53573,8 @@ var bleh = (() => {
       pt: "Isso coletar\xE1 novamente todos os pontos de dados",
       es: "Esto volver\xE1 a recopilar todos los datos",
       pl: "Spowoduje to ponowne pobranie wszystkich danych",
-      it: "Questo recuperer\xE0 nuovamente tutti i dati"
+      it: "Questo recuperer\xE0 nuovamente tutti i dati",
+      ru: "\u0414\u0430\u043D\u043D\u044B\u0435 \u0431\u0443\u0434\u0443\u0442 \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043D\u044B \u0437\u0430\u043D\u043E\u0432\u043E"
     },
     refresh_plot_alert: {
       // this is linked to the above
@@ -53556,21 +53582,24 @@ var bleh = (() => {
       pt: "O per\xEDodo selecionado n\xE3o corresponde ao gr\xE1fico atual; voc\xEA pode atualizar os dados para corrigir isso.",
       es: "El periodo que seleccionaste no coincide con el gr\xE1fico actual, puedes recargar los datos para solucionarlo",
       pl: "Wybrany przedzia\u0142 czasowy r\xF3\u017Cni si\u0119 od tego na bie\u017C\u0105cym wykresie. Od\u015Bwie\u017C dane, aby zaktualizowa\u0107 wykres.",
-      it: "Il periodo di tempo selezionato non corrisponde al grafico corrente, puoi ricaricare i dati per risolvere il problema."
+      it: "Il periodo di tempo selezionato non corrisponde al grafico corrente, puoi ricaricare i dati per risolvere il problema.",
+      ru: "\u0412\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0439 \u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0439 \u043F\u0435\u0440\u0438\u043E\u0434 \u043D\u0435 \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u0442\u0435\u043A\u0443\u0449\u0435\u043C\u0443 \u0433\u0440\u0430\u0444\u0438\u043A\u0443, \u0432\u044B \u043C\u043E\u0436\u0435\u0442\u0435 \u0438\u0441\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u044D\u0442\u043E, \u043E\u0431\u043D\u043E\u0432\u0438\u0432 \u0434\u0430\u043D\u043D\u044B\u0435."
     },
     under_construction: {
       en: "This page is under construction, please give feedback and suggestions if you have any!",
       pt: "Esta p\xE1gina est\xE1 em constru\xE7\xE3o; envie coment\xE1rios e sugest\xF5es se tiver algum!",
       es: "Esta p\xE1gina est\xE1 en construcci\xF3n, \xA1por favor da feedback y sugerencias si tienes alguna!",
       pl: "Ta strona jest w budowie, je\u015Bli masz jakie\u015B uwagi lub sugestie, podziel si\u0119 nimi z nami!",
-      it: "Questa pagina \xE8 in costruzione, invia feedback e suggerimenti se ne hai!"
+      it: "Questa pagina \xE8 in costruzione, invia feedback e suggerimenti se ne hai!",
+      ru: "\u042D\u0442\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u043D\u0430\u0445\u043E\u0434\u0438\u0442\u0441\u044F \u0432 \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0435. \u0415\u0441\u043B\u0438 \u0443 \u0432\u0430\u0441 \u0435\u0441\u0442\u044C \u043A\u043E\u043C\u043C\u0435\u043D\u0442\u0430\u0440\u0438\u0438 \u0438\u043B\u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F, \u0440\u0430\u0441\u0441\u043A\u0430\u0436\u0438\u0442\u0435 \u043D\u0430\u043C!"
     },
     data_source: {
       en: "Data source",
       pt: "Fonte de dados",
       es: "Fuente de datos",
       pl: "\u0179r\xF3d\u0142o danych",
-      it: "Fonte dati"
+      it: "Fonte dati",
+      ru: "\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u0434\u0430\u043D\u043D\u044B\u0445"
     },
     data_source_explain: {
       // used in the dialog for adding a data source
@@ -53578,7 +53607,8 @@ var bleh = (() => {
       pt: "Aqui voc\xEA pode adicionar m\xFAsica ao seu gr\xE1fico, por exemplo, um artista ou um \xE1lbum/faixa. Informar um \xE1lbum ou uma faixa \xE9 opcional, pois voc\xEA pode adicionar o artista inteiro.",
       es: "Aqu\xED puedes a\xF1adir multimedia a tu gr\xE1fico, por ejemplo un artista o un \xE1lbum/tema. A\xF1adir un \xE1lbum o tema es opcional, ya que puedes a\xF1adir un artista entero.",
       pl: "Tutaj mo\u017Cesz doda\u0107 dane do swojego wykresu, na przyk\u0142ad artyst\u0119, album lub utw\xF3r. Dodanie albumu lub utworu jest opcjonalne \u2014 mo\u017Cesz zamiast tego doda\u0107 ca\u0142ego artyst\u0119.",
-      it: "Qui puoi aggiungere musica al tuo grafico, per esempio un artista o un album/traccia. Selezionare un album o traccia \xE8 opzionale, puoi anche aggiungere un intero artista."
+      it: "Qui puoi aggiungere musica al tuo grafico, per esempio un artista o un album/traccia. Selezionare un album o traccia \xE8 opzionale, puoi anche aggiungere un intero artista.",
+      ru: "\u0417\u0434\u0435\u0441\u044C \u0432\u044B \u043C\u043E\u0436\u0435\u0442\u0435 \u0434\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u043D\u0430 \u0433\u0440\u0430\u0444\u0438\u043A \u0438\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044F \u0438\u043B\u0438 \u0430\u043B\u044C\u0431\u043E\u043C/\u0442\u0440\u0435\u043A. \u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0442\u044C \u0430\u043B\u044C\u0431\u043E\u043C \u0438\u043B\u0438 \u0442\u0440\u0435\u043A \u043D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E: \u043C\u043E\u0436\u043D\u043E \u0434\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432\u0441\u0435\u0433\u043E \u0438\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044F \u0441\u0440\u0430\u0437\u0443."
     },
     artist_required: {
       en: "Artist name required",
@@ -53586,21 +53616,24 @@ var bleh = (() => {
       es: "Nombre del artista requerido",
       pl: "Nazwa artysty jest wymagana",
       it: "Nome dell\u2019artista richiesto",
-      de: "K\xFCnstlername erforderlich"
+      de: "K\xFCnstlername erforderlich",
+      ru: "\u0418\u043C\u044F \u0438\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044F \u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E"
     },
     choose_either_an_album_or_track: {
       en: "Choose either an album or track only",
       pt: "Escolha apenas um \xE1lbum ou uma faixa",
       es: "Elige solo un \xE1lbum o un tema",
       pl: "Wybierz tylko album lub utw\xF3r",
-      it: "Seleziona solo un album o una traccia"
+      it: "Seleziona solo un album o una traccia",
+      ru: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0442\u043E\u043B\u044C\u043A\u043E \u0430\u043B\u044C\u0431\u043E\u043C \u0438\u043B\u0438 \u0442\u043E\u043B\u044C\u043A\u043E \u0442\u0440\u0435\u043A"
     },
     already_exists: {
       en: "This data source already exists",
       pt: "Esta fonte de dados j\xE1 existe",
       es: "Esta fuente de datos ya existe",
       pl: "To \u017Ar\xF3d\u0142o danych ju\u017C istnieje",
-      it: "Questa sorgente dati esiste gi\xE0"
+      it: "Questa sorgente dati esiste gi\xE0",
+      ru: "\u042D\u0442\u043E\u0442 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u0434\u0430\u043D\u043D\u044B\u0445 \u0443\u0436\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442"
     },
     username_required: {
       en: "Username required",
@@ -53608,7 +53641,8 @@ var bleh = (() => {
       es: "Nombre de usuario requerido",
       pl: "Nazwa u\u017Cytkownika jest wymagana",
       it: "Username richiesto",
-      de: "Benutzername erforderlich"
+      de: "Benutzername erforderlich",
+      ru: "\u0418\u043C\u044F \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E"
     },
     already_a_close_friend: {
       // user is already a friend
@@ -53617,7 +53651,9 @@ var bleh = (() => {
       es: "Ya est\xE1 en tus amigos cercanos",
       pl: "Ju\u017C jest w\u015Br\xF3d bliskich znajomych",
       it: "Gi\xE0 aggiunto agli amici stretti",
-      de: "Schon als engen Freund hinzugef\xFCgt"
+      de: "Schon als engen Freund hinzugef\xFCgt",
+      ru: "\u0423\u0436\u0435 \u044F\u0432\u043B\u044F\u044E\u0442\u0441\u044F \u0431\u043B\u0438\u0437\u043A\u0438\u043C \u0434\u0440\u0443\u0433\u043E\u043C"
+      // something like "[they are] already a close friend" sounds more natural here -eldritchT
     },
     plot_explain: {
       // these are steps in order
@@ -53626,28 +53662,32 @@ var bleh = (() => {
         pt: "Escolha um per\xEDodo para o seu gr\xE1fico",
         es: "Elige un periodo para tu gr\xE1fico",
         pl: "Wybierz przedzia\u0142 czasowy dla wykresu",
-        it: "Seleziona un periodo per il tuo grafico"
+        it: "Seleziona un periodo per il tuo grafico",
+        ru: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0439 \u043F\u0435\u0440\u0438\u043E\u0434 \u0434\u043B\u044F \u0433\u0440\u0430\u0444\u0438\u043A\u0430"
       },
       1: {
         en: "Choose a data source (an artist, album, or track)",
         pt: "Escolha uma fonte de dados (um artista, \xE1lbum ou faixa)",
         es: "Elige una fuente de datos (un artista, \xE1lbum, o tema)",
         pl: "Wybierz \u017Ar\xF3d\u0142o danych (artyst\u0119, album lub utw\xF3r)",
-        it: "Seleziona una sorgente dati (un artista, album o traccia)"
+        it: "Seleziona una sorgente dati (un artista, album o traccia)",
+        ru: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u0434\u0430\u043D\u043D\u044B\u0445 (\u0438\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044F, \u0430\u043B\u044C\u0431\u043E\u043C \u0438\u043B\u0438 \u0442\u0440\u0435\u043A)"
       },
       2: {
         en: "Choose a user to add",
         pt: "Escolha um usu\xE1rio para adicionar",
         es: "Elige un usuario a a\xF1adir",
         pl: "Wybierz u\u017Cytkownika do dodania",
-        it: "Seleziona un utente da aggiungere"
+        it: "Seleziona un utente da aggiungere",
+        ru: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F, \u043A\u043E\u0442\u043E\u0440\u043E\u0433\u043E \u0445\u043E\u0442\u0438\u0442\u0435 \u0434\u043E\u0431\u0430\u0432\u0438\u0442\u044C"
       },
       3: {
         en: "Add to your graph",
         pt: "Adicione ao seu gr\xE1fico",
         es: "A\xF1ade a tu gr\xE1fico",
         pl: "Dodaj do swojego wykresu",
-        it: "Aggiungi al tuo grafico"
+        it: "Aggiungi al tuo grafico",
+        ru: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u043D\u0430 \u0433\u0440\u0430\u0444\u0438\u043A"
       }
     },
     how_to_plot: {
@@ -53656,7 +53696,8 @@ var bleh = (() => {
       pt: "Entendendo o Gr\xE1fico",
       es: "Explicando Plot",
       pl: "Jak utworzy\u0107 wykres",
-      it: "Come funziona il grafico"
+      it: "Come funziona il grafico",
+      ru: "\u041A\u0430\u043A \u0441\u043E\u0437\u0434\u0430\u0442\u044C \u0413\u0440\u0430\u0444\u0438\u043A"
     },
     plotting_your_data: {
       // loading message
@@ -53664,7 +53705,8 @@ var bleh = (() => {
       pt: "Gerando o gr\xE1fico dos seus dados",
       es: "Graficando tus datos",
       pl: "Tworzenie wykresu",
-      it: "Disegnando i tuoi dati"
+      it: "Disegnando i tuoi dati",
+      ru: "\u0421\u0442\u0440\u043E\u0438\u043C \u0432\u0430\u0448 \u0433\u0440\u0430\u0444\u0438\u043A"
     },
     issues_updating: {
       // there are then links after this
@@ -53672,7 +53714,8 @@ var bleh = (() => {
       pt: "Est\xE1 com problemas para atualizar ou precisa de suporte em geral?",
       es: "\xBFTienes problemas al actualizar o necesitas soporte en general?",
       pl: "Masz problemy z aktualizacj\u0105 lub potrzebujesz pomocy?",
-      it: "Stai avendo dei problemi ad aggiornare o hai bisogno di supporto in generale?"
+      it: "Stai avendo dei problemi ad aggiornare o hai bisogno di supporto in generale?",
+      ru: "\u041F\u0440\u043E\u0431\u043B\u0435\u043C\u044B \u0441 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043C \u0438\u043B\u0438 \u043F\u0440\u043E\u0441\u0442\u043E \u043D\u0443\u0436\u043D\u0430 \u043F\u043E\u043C\u043E\u0449\u044C?"
     },
     hybrid_inbox: {
       name: {
@@ -53680,14 +53723,16 @@ var bleh = (() => {
         pt: "Usar uma caixa de entrada h\xEDbrida",
         es: "Usar un buz\xF3n h\xEDbrido",
         pl: "U\u017Cyj skrzynki hybrydowej",
-        it: "Usa una casella ibrida"
+        it: "Usa una casella ibrida",
+        ru: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0433\u0438\u0431\u0440\u0438\u0434\u043D\u044B\u0435 \u0432\u0445\u043E\u0434\u044F\u0449\u0438\u0435"
       },
       body: {
         en: "Group your messages and notifications into a single counter",
         pt: "Agrupar suas mensagens e notifica\xE7\xF5es em um \xFAnico contador",
         es: "Agrupa tus mensajes y notificaciones en un solo contador",
         pl: "Zgrupuj swoje wiadomo\u015Bci i powiadomienia w jednym liczniku",
-        it: "Raggruppa i tuoi messaggi e le tue notifiche in un solo contatore"
+        it: "Raggruppa i tuoi messaggi e le tue notifiche in un solo contatore",
+        ru: "\u041E\u0431\u044A\u0435\u0434\u0438\u043D\u0438\u0442\u044C \u0432\u0430\u0448\u0438 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0438 \u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F \u0432 \u043E\u0434\u0438\u043D \u0441\u0447\u0435\u0442\u0447\u0438\u043A"
       }
     },
     skip_patching_lastfm_settings: {
@@ -53696,7 +53741,8 @@ var bleh = (() => {
       es: "Desactiva los elementos visuales de bleh aqu\xED",
       pl: "Wy\u0142\u0105cz elementy wizualne bleh tutaj",
       it: "Disattiva gli elementi grafici di bleh qui",
-      de: "Visuelle Elemente von bleh ausschalten"
+      de: "Visuelle Elemente von bleh ausschalten",
+      ru: "\u041E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0432\u0438\u0437\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u044B bleh \u0437\u0434\u0435\u0441\u044C"
     },
     you_have_disabled_bleh_visuals_for_settings: {
       en: "You have disabled bleh visuals for Last.fm settings, don\u2019t expect this to look pretty",
@@ -53704,7 +53750,8 @@ var bleh = (() => {
       es: "Has desactivado los elementos visuales de bleh en la configuraci\xF3n de Last.fm, no esperes que se vea bonito",
       pl: "Wy\u0142\u0105czy\u0142e\u015B elementy wizualne \u201Ebleh\u201D w ustawieniach Last.fm; nie oczekuj, \u017Ce b\u0119dzie to wygl\u0105da\u0142o pi\u0119knie",
       it: "Hai disattivato gli elementi grafici di bleh per le impostazioni di Last.fm, non aspettarti che sia bello da vedere",
-      de: "Du hast die visuellen Elemente von bleh ausgeschaltet, erwarte lieber nicht dass das gut aussieht"
+      de: "Du hast die visuellen Elemente von bleh ausgeschaltet, erwarte lieber nicht dass das gut aussieht",
+      ru: "\u0412\u044B \u043E\u0442\u043A\u043B\u044E\u0447\u0438\u043B\u0438 \u0432\u0438\u0437\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u044B bleh \u0434\u043B\u044F \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A Last.fm, \u043D\u0430 \u043A\u0440\u0430\u0441\u043E\u0442\u0443 \u043D\u0435 \u043D\u0430\u0434\u0435\u0439\u0442\u0435\u0441\u044C"
     },
     hide_unused_settings: {
       en: "Hide settings that have no effect",
@@ -53712,7 +53759,8 @@ var bleh = (() => {
       es: "Ocultar opciones que no tienen efecto",
       pl: "Ukryj ustawienia kt\xF3re nie dzia\u0142aj\u0105",
       it: "Nascondi impostazioni che non hanno effetto",
-      de: "Unbenutzte Elemente verstecken"
+      de: "Unbenutzte Elemente verstecken",
+      ru: "\u0421\u043A\u0440\u044B\u0442\u044C \u043D\u0435\u0440\u0430\u0431\u043E\u0442\u0430\u044E\u0449\u0438\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438"
     },
     edit_links: {
       en: "Edit links",
@@ -53720,28 +53768,35 @@ var bleh = (() => {
       es: "Editar v\xEDnculos",
       pl: "Edytuj linki",
       it: "Modifica link",
-      de: "Links bearbeiten"
+      de: "Links bearbeiten",
+      ru: "\u0420\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0438"
     },
     daily: {
       en: "Daily",
       pt: "Diariamente",
       pl: "Dziennie",
       it: "Giornalmente",
-      de: "T\xE4glich"
+      de: "T\xE4glich",
+      ru: "\u0415\u0436\u0435\u0434\u043D\u0435\u0432\u043D\u043E"
+      // not sure in which context this is used, may change later -eldritchT
     },
     weekly: {
       en: "Weekly",
       pt: "Semanalmente",
       pl: "Tygodniowo",
       it: "Settimanalmente",
-      de: "Wochentlich"
+      de: "Wochentlich",
+      ru: "\u0415\u0436\u0435\u043D\u0435\u0434\u0435\u043B\u044C\u043D\u043E"
+      // same as above -eldritchT
     },
     explore: {
       en: "Explore",
       pt: "Explorar",
       pl: "Odkrywaj",
       it: "Esplora",
-      de: "Erkunden"
+      de: "Erkunden",
+      ru: "\u0418\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u044C"
+      // same as above -eldritchT
     },
     hot_100: {
       // b = bleh
@@ -53750,7 +53805,8 @@ var bleh = (() => {
       en: "The {b} Hot 100",
       pt: "As 100 mais populares do {b}",
       pl: "Hot 100 utwor\xF3w {b}",
-      it: "Le 100 pi\xF9 popolari di {b}"
+      it: "Le 100 pi\xF9 popolari di {b}",
+      ru: "\u0422\u043E\u043F-100 \u043E\u0442 {b}"
     },
     developer_mode: {
       name: {
@@ -53758,14 +53814,16 @@ var bleh = (() => {
         pt: "Modo de desenvolvedor",
         pl: "Tryb deweloperski",
         it: "Modalit\xE0 sviluppatore",
-        de: "Entwicklermodus"
+        de: "Entwicklermodus",
+        ru: "\u0420\u0435\u0436\u0438\u043C \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u0430"
       },
       body: {
         en: "Enable developer-specific features used for debugging purposes",
         pt: "Ative recursos espec\xEDficos de desenvolvedor usados para fins de depura\xE7\xE3o",
         pl: "W\u0142\u0105cz okre\u015Blone funkcje dla programist\xF3w s\u0142u\u017C\u0105ce do debugowania",
         it: "Attiva funzioni per sviluppatori usate per il debug",
-        de: "Schaltet bestimmte Entwickler bezogene features f\xFCr Debugging an"
+        de: "Schaltet bestimmte Entwickler bezogene features f\xFCr Debugging an",
+        ru: "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0444\u0443\u043D\u043A\u0446\u0438\u0438, \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u043C\u044B\u0435 \u0434\u043B\u044F \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0438 \u0438 \u043E\u0442\u043B\u0430\u0434\u043A\u0438"
       }
     },
     developer_setting_names: {
@@ -53785,19 +53843,23 @@ var bleh = (() => {
       pt: "Pertence a 1 pessoa",
       it: "Assegnato a 1 persona",
       // translating "owned" to "assigned to" as it fits somewhat better i think ~cuto
-      de: "Im Besitz von 1 Person"
+      de: "Im Besitz von 1 Person",
+      ru: "\u0415\u0441\u0442\u044C \u0443 1 \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430"
+      // "1 person has [the badge]" -eldritchT
     },
     badge_multiple_users: {
       en: "Owned by {c} people",
       pt: "Pertence a {c} pessoas",
       it: "Assegnato a {c} persone",
-      de: "Im Besitz von {c} Personen"
+      de: "Im Besitz von {c} Personen",
+      ru: "\u0415\u0441\u0442\u044C \u0443 {c} \u0447\u0435\u043B\u043E\u0432\u0435\u043A"
     },
     miscellaneous: {
       en: "Miscellaneous",
       pt: "Diversos",
       it: "Altro",
-      de: "Divers"
+      de: "Divers",
+      ru: "\u041F\u0440\u043E\u0447\u0435\u0435"
     },
     count_bar_style: {
       en: "Bar styling",
@@ -53836,13 +53898,16 @@ var bleh = (() => {
     bleh_settings_notice: {
       en: "These settings apply to your device and are bleh-only",
       pt: "Essas configura\xE7\xF5es se aplicam ao seu dispositivo e s\xE3o exclusivas do bleh",
-      it: "Queste impostazioni si applicano al tuo dispositivo e sono solamente su bleh"
+      it: "Queste impostazioni si applicano al tuo dispositivo e sono solamente su bleh",
+      ru: "\u042D\u0442\u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u043F\u0440\u0438\u043C\u0435\u043D\u044F\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043A \u0432\u0430\u0448\u0435\u043C\u0443 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0443 \u0438 \u0435\u0441\u0442\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u0432 bleh"
     },
     start_streak: {
       en: "Start a streak to see your profile update live",
       pt: "Comece uma sequ\xEAncia para ver seu perfil ser atualizado em tempo real",
-      it: "Avvia una serie per vedere il tuo profilo aggiornarsi in tempo reale"
+      it: "Avvia una serie per vedere il tuo profilo aggiornarsi in tempo reale",
       // it's either "series" or "sequence", series sounds a bit better, to me at least ~cuto
+      ru: "\u041D\u0430\u0447\u043D\u0438\u0442\u0435 \u0441\u0435\u0440\u0438\u044E, \u0447\u0442\u043E\u0431\u044B \u0432\u0438\u0434\u0435\u0442\u044C \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F \u0432 \u0440\u0435\u0430\u043B\u044C\u043D\u043E\u043C \u0432\u0440\u0435\u043C\u0435\u043D\u0438"
+      // same as italian, "steak" is translates as "series" here -eldritchT
     },
     streak: {
       // a streak of artists, albums, or tracks
@@ -53850,7 +53915,8 @@ var bleh = (() => {
       en: "{v}x streak",
       pt: "{v}x sequ\xEAncias",
       it: "{v}x serie",
-      de: "{v}x serie"
+      de: "{v}x serie",
+      ru: "{v}x \u0441\u0435\u0440\u0438\u044F"
     },
     streak_high: {
       // a streak of artists, albums, or tracks
@@ -53859,14 +53925,16 @@ var bleh = (() => {
       en: "{v}+ streak or higher",
       pt: "{v}+ sequ\xEAncia ou maior",
       it: "{v}+ serie o pi\xF9",
-      de: "{v}+ serie oder h\xF6her"
+      de: "{v}+ serie oder h\xF6her",
+      ru: "{v}+ \u0441\u0435\u0440\u0438\u044F \u0438\u043B\u0438 \u0431\u043E\u043B\u044C\u0448\u0435"
     },
     streak_started: {
       // v = 2 days ago etc.
       en: "Streak started {v}",
       pt: "Sequ\xEAncia come\xE7ou {v}",
       it: "Serie avviata {v}",
-      de: "Serie vor {v} angefangen"
+      de: "Serie vor {v} angefangen",
+      ru: "\u0421\u0435\u0440\u0438\u044F \u043D\u0430\u0447\u0430\u0442\u0430 {v}"
     },
     the_bleh_times: {
       // newspaper title
@@ -53874,8 +53942,10 @@ var bleh = (() => {
       en: "The {b} Times",
       pt: "O {b} Times",
       it: "La Gazzetta di {b}",
-      de: "Die {b} Zeitung"
+      de: "Die {b} Zeitung",
       // Could also just do "Times", but Zeitung sounds better imo -zozoloft
+      ru: "\u0412\u0435\u0441\u0442\u0438 {b}"
+      // "bleh News". initially came up with a funny reference but realized it doesn't fit here -eldritchT
     },
     from: {
       // timeframe
@@ -53883,7 +53953,8 @@ var bleh = (() => {
       en: "From",
       pt: "Desde",
       it: "Da",
-      de: "Von"
+      de: "Von",
+      ru: "\u0421"
     },
     to: {
       // timeframe
@@ -53891,76 +53962,91 @@ var bleh = (() => {
       en: "To",
       pt: "a",
       it: "a",
-      de: "An"
+      de: "An",
+      ru: "\u0414\u043E"
     },
     related_setting: {
       en: "Related setting: {v}",
       pt: "Configura\xE7\xF5es relacionadas {v}",
       it: "Impostazione correlata: {v}",
-      de: "Verwandte Einstellung: {v}"
+      de: "Verwandte Einstellung: {v}",
+      ru: "\u0421\u0432\u044F\u0437\u0430\u043D\u043D\u0430\u044F \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430: {v}"
     },
     markdown_disabled_profile: {
       en: "You have Markdown disabled, text may render incorrectly and profile decorations will not function. {v}",
       pt: "O Markdown est\xE1 desativado. O texto pode n\xE3o ser exibido corretamente e as decora\xE7\xF5es de perfil n\xE3o funcionar\xE3o. {v}",
       it: "Hai disattivato Markdown, il testo potrebbe non essere mostrato correttamente e le decorazioni del profilo non funzioneranno. {v}",
-      de: "Markdown ist deaktiviert, es werden m\xF6glicherweise Textdarstellungs fehler erscheinen, und Profildekorationen k\xF6nnen probleme darstellen. {v}"
+      de: "Markdown ist deaktiviert, es werden m\xF6glicherweise Textdarstellungs fehler erscheinen, und Profildekorationen k\xF6nnen probleme darstellen. {v}",
+      ru: "\u0423 \u0432\u0430\u0441 \u043E\u0442\u043A\u043B\u044E\u0447\u0435\u043D Markdown. \u0422\u0435\u043A\u0441\u0442 \u043C\u043E\u0436\u0435\u0442 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0430\u0442\u044C\u0441\u044F \u043D\u0435\u043F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u043E \u0438 \u0434\u0435\u043A\u043E\u0440\u0430\u0446\u0438\u0438 \u043F\u0440\u043E\u0444\u0438\u043B\u044F \u043D\u0435 \u0431\u0443\u0434\u0443\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C. {v}"
     },
     empty_list: {
       en: "This list is empty",
       pt: "Esta lista est\xE1 vazia",
       it: "Questa lista \xE8 vuota",
-      de: "Diese Liste ist Leer"
+      de: "Diese Liste ist Leer",
+      ru: "\u042D\u0442\u043E\u0442 \u0441\u043F\u0438\u0441\u043E\u043A \u043F\u0443\u0441\u0442"
     },
     on: {
       // switch state
       en: "On",
       pt: "Ligado",
-      de: "An"
+      de: "An",
+      ru: "\u0412\u043A\u043B"
     },
     off: {
       // switch state
       en: "Off",
       pt: "Desligado",
-      de: "Aus"
+      de: "Aus",
+      ru: "\u0412\u044B\u043A\u043B"
     },
     select_arbitrary: {
       en: "Type to add to this list",
-      pt: "Digite para adicionar a esta lista"
+      pt: "Digite para adicionar a esta lista",
+      ru: "\u041D\u0430\u0447\u043D\u0438\u0442\u0435 \u043F\u0435\u0447\u0430\u0442\u0430\u0442\u044C"
+      // "Start typing". since this is used in the context of an arbitrary selection box, i think it's unneccessary to repeat. -eldritchT
     },
     value_to_close: {
       // keybind
       en: "{v} to close",
       pt: "{v} para fechar",
-      de: "{v} um zu Schlie\xDFen"
+      de: "{v} um zu Schlie\xDFen",
+      ru: "{v}, \u0447\u0442\u043E\u0431\u044B \u0437\u0430\u043A\u0440\u044B\u0442\u044C"
     },
     hover_to_view: {
       // hover mouse
       // used for listen leaderboards
       en: "Hover to view",
-      pt: "Passe o mouse para visualizar"
+      pt: "Passe o mouse para visualizar",
+      ru: "\u041D\u0430\u0432\u0435\u0434\u0438\u0442\u0435 \u043A\u0443\u0440\u0441\u043E\u0440 \u0434\u043B\u044F \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430"
     },
     click_to_view: {
       en: "Click to view"
     },
     collage_style: {
       en: "Collage style",
-      pt: "Estilo colagem"
+      pt: "Estilo colagem",
+      ru: "\u0421\u0442\u0438\u043B\u044C \u043A\u043E\u043B\u043B\u0430\u0436\u0430"
     },
     stack: {
       // a collage style, stacks items behind eachother
       en: "Stack",
-      pt: "Agrupar"
+      pt: "Agrupar",
       //im not 100% sure on this cause idk the context of 'stack' but it should work on most cases -lagb2ck
+      ru: "\u041F\u043E\u043B\u043A\u0430"
+      // "a shelf", as if items were vinyl recordings in the boxes, stacked on a shelf -eldritchT
     },
     music_and_data: {
       en: "Music & Data",
       pt: "M\xFAsica e Dados",
-      de: "Musik & Daten"
+      de: "Musik & Daten",
+      ru: "\u041C\u0443\u0437\u044B\u043A\u0430 \u0438 \u0434\u0430\u043D\u043D\u044B\u0435"
     },
     streak_information: {
       en: "Streaks are calculated locally and max 100 at the moment.",
       pt: "As sequ\xEAncias s\xE3o calculadas localmente e limitadas a um m\xE1ximo de 100 no momento.",
-      de: "Serien werden Lokal kalkuliert und sind derzeit maximal bis zu 100"
+      de: "Serien werden Lokal kalkuliert und sind derzeit maximal bis zu 100",
+      ru: "\u0421\u0435\u0440\u0438\u0438 \u043E\u0431\u0440\u0430\u0431\u0430\u0442\u044B\u0432\u0430\u044E\u0442\u0441\u044F \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E \u0438 \u043D\u0430 \u0434\u0430\u043D\u043D\u044B\u0439 \u043C\u043E\u043C\u0435\u043D\u0442 \u043D\u0435 \u043C\u043E\u0433\u0443\u0442 \u043F\u0440\u0435\u0432\u044B\u0448\u0430\u0442\u044C 100."
     },
     view_your_compatibility: {
       // taste
@@ -53972,50 +54058,72 @@ var bleh = (() => {
       // used on profiles
       en: "Insight",
       pt: "An\xE1lise",
-      de: "Einblick"
+      de: "Einblick",
+      ru: "\u041E\u0431\u0437\u043E\u0440"
+      // translates back to english as "overview" in this context -eldritchT
     },
     profile_summary_pie_chart: {
       en: "Show pie chart",
       pt: "Exibir gr\xE1fico de pizza",
-      de: "Kreisdiagramm zeigen"
+      de: "Kreisdiagramm zeigen",
+      ru: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043A\u0440\u0443\u0433\u043E\u0432\u0443\u044E \u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0443"
     },
     chart_position: {
       // shown on artist/album pages
       // v = the number placement with a leading #
       en: "{v} in the world",
-      pt: "{v}\xBA no mundo"
+      pt: "{v}\xBA no mundo",
       // appended 'º' for ordinal ranking (e.g., 1st -> 1º)
+      ru: "{v} \u0432 \u043C\u0438\u0440\u0435"
     },
     artist_wordmarks: {
       name: {
         en: "Show stylised names for some artists",
-        pt: "Exibir nomes estilizados de alguns artistas"
+        pt: "Exibir nomes estilizados de alguns artistas",
+        ru: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0441\u0442\u0438\u043B\u0438\u0437\u043E\u0432\u0430\u043D\u043D\u044B\u0435 \u0438\u043C\u0435\u043D\u0430 \u0434\u043B\u044F \u043D\u0435\u043A\u043E\u0442\u043E\u0440\u044B\u0445 \u0438\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u0435\u0439"
       },
       body: {
         en: "Adds personalisation to each page, sourced from Apple Music and official websites",
-        pt: "Adiciona personaliza\xE7\xE3o a cada p\xE1gina, com dados do Apple Music e sites oficiais"
+        pt: "Adiciona personaliza\xE7\xE3o a cada p\xE1gina, com dados do Apple Music e sites oficiais",
+        ru: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u0435\u0440\u0441\u043E\u043D\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E \u043D\u0430 \u043A\u0430\u0436\u0434\u0443\u044E \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443 \u043D\u0430 \u043E\u0441\u043D\u043E\u0432\u0435 \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u0438 \u0438\u0437 Apple Music \u0438 \u043E\u0444\u0438\u0446\u0438\u0430\u043B\u044C\u043D\u044B\u0445 \u0441\u0430\u0439\u0442\u043E\u0432"
       }
     },
     loading_lyrics: {
-      en: "Figuring out the words"
+      en: "Figuring out the words",
+      pt: "Buscando a letra",
+      ru: "\u0412\u0441\u043B\u0443\u0448\u0438\u0432\u0430\u0435\u043C\u0441\u044F \u0432 \u0441\u043B\u043E\u0432\u0430"
+      // "[we are] listening closely to the lyrics". sounds more casual, informal and natural -eldritchT
     },
     no_lyrics: {
-      en: "Couldn\u2019t find this song"
+      en: "Couldn\u2019t find this song",
+      pt: "N\xE3o encontramos a letra desta m\xFAsica",
+      ru: "\u041D\u0435 \u043D\u0430\u0448\u043B\u0438 \u044D\u0442\u0443 \u043F\u0435\u0441\u043D\u044E"
+      // "[we] haven't found this song". same as above -eldritchT
     },
     lyrics_instrumental: {
-      en: "This song has no lyrics"
+      en: "This song has no lyrics",
+      pt: "Esta m\xFAsica n\xE3o tem letra",
+      ru: "\u0412 \u044D\u0442\u043E\u0439 \u043F\u0435\u0441\u043D\u0435 \u043D\u0435\u0442 \u0441\u043B\u043E\u0432"
     },
     sourced_from: {
-      en: "Sourced from {v}"
+      en: "Sourced from {v}",
+      pt: "Fonte: {v}",
+      ru: "\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A: {v}"
     },
     search_lyrics: {
-      en: "Search for a lyric"
+      en: "Search for a lyric",
+      pt: "Buscar uma letra",
+      ru: "\u041D\u0430\u0439\u0442\u0438 \u0441\u043B\u043E\u0432\u0430"
     },
     view_lyrics: {
-      en: "View lyrics"
+      en: "View lyrics",
+      pt: "Ver letra",
+      ru: "\u041F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0442\u0435\u043A\u0441\u0442"
     },
     lyrics_for_value: {
-      en: "Lyrics for {v}"
+      en: "Lyrics for {v}",
+      pt: "Letra de {v}",
+      ru: "\u0422\u0435\u043A\u0441\u0442 \u0434\u043B\u044F {v}"
     },
     minimise_until_open: {
       en: "Open minimised by default"
@@ -136004,7 +136112,7 @@ ${version.build} (${version.sku})`;
     bio: "bleh!!! ^-^",
     author: "katelyn",
     url: "https://bleh.yuzu.pet/download",
-    built_on: "2026-11-15T16:52:35.119Z"
+    built_on: "2026-12-03T21:02:45.669Z"
   };
 
   // node_modules/.pnpm/chartjs-adapter-luxon@1.3.1_chart.js@4.5.1_luxon@3.7.2/node_modules/chartjs-adapter-luxon/dist/chartjs-adapter-luxon.esm.js

@@ -12899,7 +12899,7 @@ export const trans = {
 		en: 'The {b} Times',
 		pt: 'O {b} Times',
 		it: 'La Gazzetta di {b}',
-		de: 'Die {b} Zeitung' // Could also just do "Times", but Zeitung sounds better imo -zozoloft
+		de: 'Die {b} Zeitung', // Could also just do "Times", but Zeitung sounds better imo -zozoloft
 		ru: 'Вести {b}', // "bleh News". initially came up with a funny reference but realized it doesn't fit here -eldritchT
 	},
 	from: {
