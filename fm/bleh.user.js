@@ -135999,7 +135999,7 @@ ${version.build} (${version.sku})`;
   // src/build/build.json
   var build_default = {
     brand: "bleh",
-    build: "2026.1115",
+    build: "2026.1203",
     sku: "yuzucchi",
     bio: "bleh!!! ^-^",
     author: "katelyn",
