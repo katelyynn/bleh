@@ -114951,6 +114951,10 @@ var bleh = (() => {
             /* @__PURE__ */ jsx(MenuCheckbox, { bind: "show_guest_features" })
           ] }),
           (type.startsWith("artist") || type.startsWith("album") && auth.pro) && /* @__PURE__ */ jsx(MenuCheckbox, { bind: "grid_glow" }),
+          (type.startsWith("track") || type.startsWith("album") || type == "overview") && /* @__PURE__ */ jsx(Fragment, { children: [
+            /* @__PURE__ */ jsx(MenuSeparator, {}),
+            /* @__PURE__ */ jsx(MenuRadio, { bind: "album_radius" })
+          ] }),
           !type.startsWith("overview") && /* @__PURE__ */ jsx(Fragment, { children: [
             /* @__PURE__ */ jsx(MenuSeparator, {}),
             /* @__PURE__ */ jsx(MenuRadio, { bind: "count_bar_axis" }),
@@ -115613,6 +115617,8 @@ var bleh = (() => {
       /* @__PURE__ */ jsx(MenuContents, { children: [
         /* @__PURE__ */ jsx(MenuCheckbox, { bind: "format_guest_features" }),
         /* @__PURE__ */ jsx(MenuCheckbox, { bind: "show_guest_features" }),
+        /* @__PURE__ */ jsx(MenuSeparator, {}),
+        /* @__PURE__ */ jsx(MenuRadio, { bind: "album_radius" }),
         /* @__PURE__ */ jsx(MenuSeparator, {}),
         /* @__PURE__ */ jsx(MenuRadio, { bind: "count_bar_axis" }),
         /* @__PURE__ */ jsx(MenuRadio, { bind: "count_bar_style" }),

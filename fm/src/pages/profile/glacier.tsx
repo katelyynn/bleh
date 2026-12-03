@@ -537,6 +537,12 @@ function bleh_glacier_library_top(static_page = false) {
 				{(type.startsWith('artist') || type.startsWith('album') && auth.pro) && (
 					<MenuCheckbox bind='grid_glow' />
 				)}
+				{(type.startsWith('track') || type.startsWith('album') || type == 'overview') && (
+					<>
+						<MenuSeparator />
+						<MenuRadio bind='album_radius' />
+					</>
+				)}
 				{!type.startsWith('overview') && (
 					<>
 						<MenuSeparator />
@@ -1417,6 +1423,8 @@ function bleh_glacier_library_focused() {
 		<MenuContents>
 			<MenuCheckbox bind='format_guest_features' />
 			<MenuCheckbox bind='show_guest_features' />
+			<MenuSeparator />
+			<MenuRadio bind='album_radius' />
 			<MenuSeparator />
 			<MenuRadio bind='count_bar_axis' />
 			<MenuRadio bind='count_bar_style' />
