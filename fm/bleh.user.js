@@ -117615,13 +117615,6 @@ var bleh = (() => {
 
   // src/pages/bleh_settings/visual.tsx
   function visual() {
-    if (auth.name && auth.sets.hue == 255 && auth.sets.sat == 1 && auth.sets.lit == 1) {
-      setTimeout(() => {
-        render_setting_page("visual");
-      }, 10);
-      page_loading();
-      return;
-    }
     register_skip_to([]);
     let font_choice;
     let custom_font;
@@ -120587,9 +120580,9 @@ var bleh = (() => {
   function general() {
     if (auth.pro == null) {
       setTimeout(() => {
-        render_setting_page("general");
+        render_setting_page2("general");
       }, 10);
-      page_loading();
+      page_loading2();
       return;
     }
     register_skip_to([]);
@@ -120671,7 +120664,7 @@ var bleh = (() => {
                   iconPlacement: "left",
                   onClick: () => {
                     sponsors(true, () => {
-                      render_setting_page("general");
+                      render_setting_page2("general");
                     });
                   },
                   children: tl2(trans.update_check)
@@ -120850,7 +120843,7 @@ var bleh = (() => {
             body: tl2(trans.checked_for_updates),
             icon: icons.update
           });
-          render_setting_page("general");
+          render_setting_page2("general");
         })}>${tl2(trans.check)}</button>
 					<button class="btn primary icon" data-type="news" onclick=${() => news()}>
 				        ${tl2(trans.news)}
@@ -120894,7 +120887,7 @@ var bleh = (() => {
               body: tl2(trans.checked_for_updates),
               icon: icons.update
             });
-            render_setting_page("general");
+            render_setting_page2("general");
           }
         )}>${tl2(trans.check)}</button>
 						<button class="btn primary icon" data-type="update" ref=${(el) => update_btn = el}
@@ -121405,9 +121398,9 @@ var bleh = (() => {
   function interface_page() {
     if (!page.state.music_links) {
       setTimeout(() => {
-        render_setting_page("interface");
+        render_setting_page2("interface");
       }, 10);
-      page_loading();
+      page_loading2();
       return;
     }
     const track_preview = createRef();
@@ -121959,9 +121952,9 @@ var bleh = (() => {
     }
     if (!page.state.quick_access_items) {
       setTimeout(() => {
-        render_setting_page("profile");
+        render_setting_page2("profile");
       }, 10);
-      page_loading();
+      page_loading2();
       return;
     }
     const banner_preview = createRef();
@@ -122577,7 +122570,7 @@ var bleh = (() => {
       }, 0);
     }
   }
-  function page_loading() {
+  function page_loading2() {
     page.structure.main.replaceChildren(
       /* @__PURE__ */ jsx("section", { children: /* @__PURE__ */ jsx(LoadingData, { children: tl2(trans.loading) }) })
     );
@@ -122595,8 +122588,8 @@ var bleh = (() => {
 		`
     );
   }
-  async function render_setting_page(page_id) {
-    page_loading();
+  async function render_setting_page2(page_id) {
+    page_loading2();
     try {
       if (page_id == "general") {
         general();
@@ -122778,7 +122771,7 @@ var bleh = (() => {
       btn.classList.toggle("secondary-nav-item-link--active", page_id == id);
     });
     try {
-      render_setting_page(page_id);
+      render_setting_page2(page_id);
     } catch (e4) {
       render(
         page.structure.main,
@@ -123057,7 +123050,7 @@ var bleh = (() => {
       set_storage(`lotus_${type}_expire`, api_expire.toISO());
       if (button2) button2.removeAttribute("disabled");
       if (refresh_page && page.type == "bleh_settings") {
-        render_setting_page("playback");
+        render_setting_page2("playback");
       }
     };
     xhr.send();

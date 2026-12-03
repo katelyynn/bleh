@@ -38,18 +38,21 @@ import { useSeasons, useSettings } from '@/page.tsx';
 import { SettingInput } from '@/components/settings/provider/input.tsx';
 
 export function visual() {
-	if (
+	// TODO: investigate
+	/*if (
 		auth.name &&
 		auth.sets.hue == 255 &&
 		auth.sets.sat == 1 &&
 		auth.sets.lit == 1
 	) {
 		setTimeout(() => {
+			if (page.state.settings_page != 'visual') return;
+
 			render_setting_page('visual');
-		}, 10);
+		}, 50);
 		page_loading();
 		return;
-	}
+		}*/
 
 	register_skip_to([]);
 
