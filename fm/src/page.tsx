@@ -156,6 +156,10 @@ export function bleh() {
 }
 
 function body() {
+	window.addEventListener('visibilitychange', () => {
+		document.body.classList.toggle('paused', document.hidden);
+	});
+
 	clean_storage();
 	favi();
 
