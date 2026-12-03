@@ -48,15 +48,15 @@ export async function header_colour(
 		apply(hue, sat, lit);
 
 		log(
-			`sourced rgb of (${colour[0]}, ${colour[1]}, ${
-				colour[2]
+			`sourced rgb of (${colour[0]}, ${colour[1]}, ${colour[2]
 			}), hsl of (${hsl.h}, ${hsl.s}, ${hsl.l}) - using final value of (${hue}, ${sat}, ${lit})`,
 			'accent',
 		);
 
 		return { hue, sat, lit };
 	} catch (e) {
-		log('received error', 'accent', 'error', { e });
+		log('error calculating colour', 'accent', 'error', { e, source, apply_to_page, apply_to_elem });
+		return { hue: 0, sat: 0, lit: 0 };
 	}
 
 	function apply(hue: number, sat: number, lit: number, skip = false) {

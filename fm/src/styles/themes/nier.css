@@ -71,7 +71,7 @@ body,
 		--header-disc-filter: brightness(0.9);
 
 		--card-shadow: 4px 4px 0 0 oklch(0.6609 0.0287 107.16);
-		--menu-shadow: 2px 2px 0 0 oklch(0.6609 0.0287 107.16);
+		--menu-shadow: inset 0 0 0 1px var(--menu-border), 2px 2px 0 0 oklch(0.6609 0.0287 107.16);
 		--overlay-shadow: 0 0 transparent !important;
 
 		--view-buttons: oklch(var(--b6));

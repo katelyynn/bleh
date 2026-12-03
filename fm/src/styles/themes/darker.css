@@ -1,5 +1,8 @@
 body,
-.theme-preview {
+.theme-preview,
+.colourful {
+
+	&[data-theme="darker"],
 	&[data-bleh--theme="darker"] {
 		/* any additional highlights */
 		--b2: 0.36 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue);
@@ -12,7 +15,7 @@ body,
 		--b5: 0.21 calc(var(--sat) * 0.03 * var(--sat-bg, 1)) var(--hue);
 
 		/* root */
-		--b6: 0.18 calc(var(--sat) * 0.02 * var(--sat-bg, 1)) var(--hue);
+		--b6: 0.18 calc(var(--sat) * 0.03 * var(--sat-bg, 1)) var(--hue);
 		--b8: 0.23 calc(var(--sat) * 0.02 * var(--sat-bg, 1)) var(--hue);
 		--b7: 0 0 0;
 
@@ -24,7 +27,7 @@ body,
 
 		--sidebar-border: color-mix(in oklch, oklch(var(--b5)), oklch(var(--b2)) 25%);
 
-		--card-blur-bg: oklch(0.19 calc(var(--sat) * 0.05 * var(--sat-bg, 1)) var(--hue) / var(--solarium-opacity, 50%));
+		--card-blur-bg: oklch(0.19 calc(var(--sat) * 0.03 * var(--sat-bg, 1)) var(--hue) / var(--solarium-opacity, 50%));
 		--card-blur-bg-alt: oklch(var(--b5) / var(--solarium-opacity, 35%));
 		--toolbar-bg: oklch(var(--b6) / 70%);
 

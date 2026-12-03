@@ -10,6 +10,7 @@ import { tl, trans } from '@/build/trans.ts';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { WithChildren } from '@/types/generic.tsx';
 import { Button } from '../button/button';
+import { Tooltip } from '../shared/tooltips';
 
 export type InputType =
 	| 'text'
@@ -75,7 +76,6 @@ export function Input({
 			class={[
 				'content-form',
 				'input-container',
-				'colourful',
 				type == 'textarea' && 'textarea',
 				className && className,
 				saveManually && 'save-manually',
@@ -155,7 +155,7 @@ export function Input({
 				)}
 			{search && (
 				<div class='input-actions'>
-					<Button className='input-action' onClick={() => {
+					<Button className='input-action' tooltip={tl(trans.clear)} onClick={() => {
 						input.current.value = '';
 
 						if (onSubmit) onSubmit(input.current.value);
@@ -163,7 +163,7 @@ export function Input({
 						<Icon name={icons.x} />
 						{tl(trans.clear)}
 					</Button>
-					<Button className='input-action confirm-search' onClick={() => {
+					<Button className='input-action confirm-search' tooltip={tl(trans.search)} onClick={() => {
 						if (onSubmit) onSubmit(input.current.value);
 					}}>
 						<Icon name={icons.search} />

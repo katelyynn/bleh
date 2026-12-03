@@ -103,6 +103,7 @@ import { applyCSP } from '@/csp.ts';
 import { auth_page } from '@/pages/auth/main.tsx';
 import { copy } from '@/build/tools.ts';
 import { lastfm_generic_page } from './pages/home/lastfm_about';
+import { wrappedProfileCta } from './pages/profile/wrapped';
 
 export const useSettings: Settings = new Settings();
 export let useSeasons: Seasons;
@@ -156,6 +157,10 @@ export function bleh() {
 }
 
 function body() {
+	window.addEventListener('visibilitychange', () => {
+		document.body.classList.toggle('paused', document.hidden);
+	});
+
 	clean_storage();
 	favi();
 
@@ -365,6 +370,10 @@ function main_flow() {
 			patch_shouts();
 
 			if (shout_parse_queue.length > 0) parse_shout_queue();
+		}
+
+		if (page.type == 'user' && page.subpage == 'overview') {
+			wrappedProfileCta();
 		}
 
 		if (
@@ -979,6 +988,8 @@ export async function register_background(
 	if (url) {
 		url = avatar(url, 'avatar300s');
 
+		const currentPage = `${page.type}-${page.subpage}`;
+
 		const res = await GM.xmlHttpRequest({
 			method: 'GET',
 			url,
@@ -1008,6 +1019,8 @@ export async function register_background(
 		ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
 		url = canvas.toDataURL();
+
+		if (`${page.type}-${page.subpage}` != currentPage) return;
 	}
 
 	background.classList.add('ready');

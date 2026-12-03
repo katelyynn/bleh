@@ -5,7 +5,9 @@
  */
 
 import { ScreenSize } from '@/components/responsive/responsive';
-import { createRef, ReactNode } from 'jsx-dom';
+import { createRef, ReactElement, ReactNode } from 'jsx-dom';
+
+export type BlehElement = HTMLElement | ReactElement;
 
 export type WithChildren<T extends keyof JSX.IntrinsicElements = 'div'> = {
 	className?: string;

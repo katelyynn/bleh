@@ -40,6 +40,7 @@ import { Button } from '@/components/button/button';
 import { IconLabel } from '@/components/text/text';
 import { MenuRadio } from '@/components/settings/provider/menu/radio';
 import { PageToolbar } from '@/components/page/toolbar';
+import { isWrappedEligible } from './wrapped';
 
 export function bleh_user_library() {
 	// date sidebar into its own panel
@@ -247,10 +248,16 @@ function bleh_glacier_library_date() {
 	);
 	if (old_date_btn) old_date_btn.remove();
 
-	const date_btn = html.node`
-        <button class="btn date-range-picker-button">${button.querySelector('.date-range-picker-button-inner').textContent
-		}</button>
-    `;
+	const date = button.querySelector('.date-range-picker-button-inner')?.textContent.trim();
+	const wrapped = isWrappedEligible();
+
+	const date_btn = (
+		<Button className='date-range-picker-button'>
+			{date == String(wrapped) ? (
+				<strong class='wrapped-year'>{date}</strong>
+			) : date}
+		</Button>
+	);
 	date_picker.appendChild(date_btn);
 
 	const picker_content = page.structure.glacier.date_panel.querySelector(
@@ -293,17 +300,26 @@ function bleh_glacier_library_date() {
 					page.requested.rangetype == 'year');
 			const target = index % 2;
 
-			picker_presets[target].appendChild(html.node`
-                <li class="date-range-picker-preset ${selected ? 'date-range-picker-preset--selected' : ''
-				}">
-                    <a class="btn date-picker-preset-item" href="${window.location.href.replace(window.location.search, '')
-				}?from=${year}-01-01&rangetype=year" data-analytics-action="DateSelector" onclick=${() => {
-					modal.hide();
-				}}>
-                        ${year}
-                    </a>
-                </li>
-            `);
+			const wrapped = isWrappedEligible();
+
+			picker_presets[target].appendChild(
+				<li class={[
+					'date-range-picker-preset',
+					selected && 'date-range-picker-preset--selected'
+				]}>
+					<Button
+						className='date-picker-preset-item'
+						href={`${window.location.href.replace(window.location.search, '')}?from=${year}-01-01&rangetype=year`}
+						onClick={() => {
+							modal.hide();
+						}}
+					>
+						{year == wrapped ? (
+							<strong class='wrapped-year'>{year}</strong>
+						) : year}
+					</Button>
+				</li>
+			);
 		});
 	});
 
@@ -520,6 +536,12 @@ function bleh_glacier_library_top(static_page = false) {
 				)}
 				{(type.startsWith('artist') || type.startsWith('album') && auth.pro) && (
 					<MenuCheckbox bind='grid_glow' />
+				)}
+				{(type.startsWith('track') || type.startsWith('album') || type == 'overview') && (
+					<>
+						<MenuSeparator />
+						<MenuRadio bind='album_radius' />
+					</>
 				)}
 				{!type.startsWith('overview') && (
 					<>
@@ -1131,7 +1153,7 @@ function bleh_glacier_library_request(request_url) {
 	page.structure.glacier.date_panel.classList.add('data-is-loading');
 
 	fetch(request_url)
-		.then(function(response) {
+		.then(function (response) {
 			console.log(
 				'glacier library returned',
 				response,
@@ -1143,7 +1165,7 @@ function bleh_glacier_library_request(request_url) {
 
 			return response.text();
 		})
-		.then(function(html) {
+		.then(function (html) {
 			const doc = new DOMParser().parseFromString(html, 'text/html');
 			console.log(
 				'glacier library DOC',
@@ -1401,6 +1423,8 @@ function bleh_glacier_library_focused() {
 		<MenuContents>
 			<MenuCheckbox bind='format_guest_features' />
 			<MenuCheckbox bind='show_guest_features' />
+			<MenuSeparator />
+			<MenuRadio bind='album_radius' />
 			<MenuSeparator />
 			<MenuRadio bind='count_bar_axis' />
 			<MenuRadio bind='count_bar_style' />

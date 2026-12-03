@@ -1,6 +1,6 @@
 .seasonal-timeline-wrapper {
-	padding: var(--card-gap) 0;
-	margin: calc(-1 * var(--card-gap)) 0;
+	padding: var(--card-padding) 0 0;
+	margin: calc(-1 * var(--card-padding)) 0 0;
 	overflow: hidden;
 
 	&:empty {
@@ -12,13 +12,12 @@
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
-	padding: 10px 0;
 }
 
 .seasonal-timeline-bar {
 	display: flex;
 	justify-content: center;
-	height: 4px;
+	height: 2px;
 	background: linear-gradient(90deg, transparent, oklch(var(--b2) / 60%),
 			transparent);
 	border-radius: var(--radius-s);
@@ -29,7 +28,8 @@
 	width: 130px;
 	background: oklch(var(--l3-c));
 	border-radius: var(--radius-s);
-	box-shadow: 0 0 0 4px oklch(var(--b5));
+
+	margin-top: -2px;
 
 	&:not([data-season="none"]) {
 		--hue-over: var(--hue-seasonal);
@@ -61,6 +61,13 @@
 	}
 
 	position: relative;
+
+	&[data-season-type="prev"],
+	&[data-season-type="next"] {
+		&>.seasonal-icon {
+			scale: 0.8;
+		}
+	}
 }
 
 .seasonal-timeline-bg {
@@ -100,15 +107,15 @@
 }
 
 .seasonal-icon {
-	--icon-size: 26px;
-	margin-bottom: 2px;
+	--icon-size: 32px;
+	margin-bottom: 4px;
 
 	--mask-colour: linear-gradient(180deg, oklch(var(--c1)), oklch(var(--c3)));
 
 	z-index: 3;
 
 	&:not([data-season="none"]) {
-		--mask-colour: linear-gradient(180deg, oklch(var(--l2-c)), oklch(var(--l4-c)));
+		--mask-colour: linear-gradient(180deg, oklch(var(--l2-c)) 10%, oklch(var(--l3-c)) 40%, oklch(var(--l3-c)) 65%, oklch(var(--l4-c)) 90%);
 
 		--hue-over: var(--hue-seasonal);
 		--sat-over: var(--sat-seasonal);

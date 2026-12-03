@@ -397,10 +397,7 @@ export function patch_shouts() {
 			);
 
 			if (use_md) {
-				preview.current.setAttribute(
-					'disabled',
-					`${val.length <= 0}`,
-				);
+				preview.current.toggleAttribute('disabled', val.length <= 0);
 			}
 		});
 
@@ -411,7 +408,7 @@ export function patch_shouts() {
 						class='tip preview icon-mask'
 						onClick={() => markdown_preview(legacy_textarea.value)}
 						ref={preview}
-						disabled
+						disabled={legacy_textarea.value.length <= 0}
 					>
 						{tl(trans.preview)}
 					</div>
@@ -420,7 +417,9 @@ export function patch_shouts() {
 					class='tip characters colourful'
 					ref={chars}
 				>
-					{tl(trans.value_characters_max, { v: '0/1000' })}
+					{tl(trans.value_characters_max, {
+						v: `${legacy_textarea.value.length}/1000`,
+					})}
 				</div>
 			</>,
 		);

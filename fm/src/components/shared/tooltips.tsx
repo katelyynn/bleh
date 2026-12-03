@@ -15,13 +15,14 @@ import {
 } from '@floating-ui/dom';
 import { HTMLAttributes, ReactElement } from 'jsx-dom';
 import { log } from '@/build/log.ts';
+import { arrow } from '@floating-ui/dom';
 
 type AnimationPreset =
 	| 'slide-down-bottom'
 	| 'slide-up-bottom'
 	| 'slide-down-top'
 	| 'slide-up-top';
-type TooltipConfig = Partial<
+export type TooltipConfig = Partial<
 	ComputePositionConfig & {
 		enterAnimation: AnimationPreset;
 		exitAnimation: AnimationPreset;
@@ -30,7 +31,12 @@ type TooltipConfig = Partial<
 		onShow: (element: ReactElement) => void;
 		onHide: () => void;
 		delay: [number, number];
-		menu?: TooltipInstance<ReactElement, ReactElement>
+		menu?: TooltipInstance<ReactElement, ReactElement>,
+		mouse: {
+			x?: number;
+			y?: number;
+		},
+		arrow?: boolean;
 	}
 >;
 
@@ -84,6 +90,7 @@ export class TooltipInstance<
 	private cleanup: (() => void) | null = null;
 	private current_animation: Animation | null = null;
 	public is_mounted = false;
+	private arrow: ReactElement;
 	/**
 	 * unique identifier for `element` that will be used for
 	 * `host`'s `aria-describedby` attribute
@@ -99,6 +106,18 @@ export class TooltipInstance<
 		element: E,
 		config: TooltipConfig = {},
 	) {
+		if (config.arrow == null) config.arrow = true;
+
+		const arr = (
+			<div class='tooltip-arrow'>
+				<svg class='tooltip-arrow-svg' xmlns="http://www.w3.org/2000/svg">
+					<path d='M0 6s1.796-.013 4.67-3.615C5.851.9 6.93.006 8 0c1.07-.006 2.148.887 3.343 2.385C14.233 6.005 16 6 16 6H0z' />
+				</svg>
+			</div>
+		);
+		if (config.arrow) element.appendChild(arr);
+		this.arrow = arr;
+
 		this.host = host;
 		this.host.setAttribute('aria-expanded', 'false');
 		this.element = element;
@@ -113,6 +132,10 @@ export class TooltipInstance<
 					padding: 6,
 				}),
 				offsetMiddleware(2),
+				arrow({
+					element: this.arrow,
+					padding: 3
+				})
 			],
 			ariaEnabled: false,
 			delay: [0, 0],
@@ -135,6 +158,10 @@ export class TooltipInstance<
 				exitAnimation: 'slide-up-bottom',
 			};
 		}
+
+		setTimeout(() => {
+			this.update();
+		}, 0);
 	}
 
 	public show() {
@@ -236,12 +263,23 @@ export class TooltipInstance<
 		if (this.config.strategy != 'fixed') {
 			computePosition(this.host, this.element as HTMLElement, this.config)
 				.then(
-					({ strategy, x, y }) => {
+					({ strategy, x, y, middlewareData, placement }) => {
 						Object.assign(this.element.style, {
 							position: strategy,
 							left: `${x}px`,
 							top: `${y}px`,
 						});
+
+						if (middlewareData.arrow) {
+							const { x, y } = middlewareData.arrow;
+
+							this.arrow.setAttribute('data-placement', placement);
+
+							Object.assign(this.arrow.style, {
+								left: x != null ? `${x}px` : '',
+								top: y != null ? `${y}px` : ''
+							});
+						}
 					},
 				);
 		} else {
@@ -364,6 +402,7 @@ export function menu_tooltip<
 			document.body.removeEventListener('click', listener);
 			document.body.removeEventListener('contextmenu', listener);
 		},
+		arrow: false,
 		...config,
 	});
 
@@ -440,6 +479,7 @@ export function context_menu_tooltip<
 			document.body.removeEventListener('contextmenu', listener);
 		},
 		mouse,
+		arrow: false,
 		...config,
 	});
 

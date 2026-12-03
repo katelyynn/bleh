@@ -130,6 +130,7 @@ export function SettingRadio({
 						update();
 					}}
 					defaultValue={store?.default}
+					new_release={store?.new_release}
 					ref={reset}
 				/>
 				<div class='primary-selections'>

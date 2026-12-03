@@ -186,7 +186,7 @@
 .date-picker-preset-item {
 	min-width: unset !important;
 	width: 100%;
-	justify-content: center;
+	justify-content: start;
 }
 
 .auth-dropdown-menu-wrap {
@@ -456,7 +456,7 @@ li:first-child .more-item--delete {
 	border-radius: var(--menu-radius) !important;
 	box-shadow: var(--override-full-shadow,
 			var(--menu-shadow)) !important;
-	border: 1px solid var(--menu-border) !important;
+	border: unset !important;
 	color: oklch(var(--c2));
 
 	/*[data-theme="window"] & {

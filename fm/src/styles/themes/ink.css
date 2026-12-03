@@ -1,5 +1,8 @@
 body,
-.theme-preview {
+.theme-preview,
+.colourful {
+
+	&[data-theme="ink"],
 	&[data-bleh--theme="ink"] {
 		--b2: 0.7 calc(var(--sat) * 0.12 * var(--sat-bg, 1)) var(--hue);
 		--b3: 0.94 calc(var(--sat) * 0.12 * var(--sat-bg, 1)) var(--hue);
@@ -21,8 +24,7 @@ body,
 
 		--normal-shadow: 0 0 transparent;
 		--input-shadow:
-			inset 0 0 0 1px oklch(var(--b2) / 20%),
-			inset 0 1px 2px 1px oklch(var(--b6) / 0.4);
+			inset 0 0 0 1px oklch(var(--b2) / 20%);
 		--focused-input-shadow:
 			inset 0 0 0 1px oklch(var(--l3-c) / 30%),
 			0 0 2px 4px oklch(var(--l4-c) / 6%),
@@ -213,14 +215,14 @@ body,
 		--c2: var(--c2-l) calc(clamp(min(0), var(--sat), max(1)) * var(--c2-s)) var(--hue);
 		--c3: var(--c3-l) calc(clamp(min(0), var(--sat), max(1)) * var(--c2-s)) var(--hue);
 
-		--c1-l: 0.14;
+		--c1-l: 0.15;
 		--c1-s: 0.6;
 
-		--c2-l: 0.2;
+		--c2-l: 0.3;
 		--c2-s: 0.4;
 
 		--c3-l: 0.5;
-		--c3-s: 0.1;
+		--c3-s: 0.08;
 
 		/* legacy colours */
 		--l2-l: 0.63;

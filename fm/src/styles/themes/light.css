@@ -1,5 +1,8 @@
 body,
-.theme-preview {
+.theme-preview,
+.colourful {
+
+	&[data-theme="light"],
 	&[data-bleh--theme="light"] {
 		/* any additional highlights */
 		--b2: 0.82 0 0;
@@ -27,12 +30,10 @@ body,
 		--menu-border: oklch(0.86 0 0);
 
 		--normal-shadow: 0 0 transparent;
-		--input-shadow:
-			inset 0 0 0 1px oklch(var(--b2) / 30%),
-			inset 0 1px 3px oklch(0 0 0 / 2%);
+		--input-shadow: inset 0 0 0 1px oklch(var(--b3) / 60%);
 		--focused-input-shadow:
 			inset 0 0 0 1px oklch(var(--l3-c) / 30%),
-			0 0 2px 4px oklch(var(--l4-c) / 6%),
+			0 0 4px 4px oklch(var(--l4-c) / 6%),
 			var(--input-shadow);
 		--group-shadow:
 			inset 0 0 0 1px oklch(var(--b4) / 0.8),
@@ -64,8 +65,8 @@ body,
 
 		--lastfm-logo-filter: none;
 
-		--textarea: oklch(var(--b6) / 10%);
-		--textarea-hov: oklch(var(--b6) / 30%);
+		--textarea: oklch(var(--b3) / 30%);
+		--textarea-hov: var(--textarea);
 
 		--view-buttons: oklch(var(--b6) / 25%);
 		--view-buttons-hov: oklch(var(--b4) / 60%);
@@ -216,8 +217,8 @@ u,
 body,
 .theme-preview {
 	&[data-bleh--theme="light"] {
-		--min-l: 0.75;
-		--max-l: 2;
+		--min-l: 0.25;
+		--max-l: 1.4;
 
 		--min-s: 0;
 		--max-s: 2;

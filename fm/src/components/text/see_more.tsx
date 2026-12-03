@@ -11,6 +11,24 @@ import { useSettings } from '@/page.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { hover_tooltip, menu_tooltip, Tooltip, TooltipInstance } from '@/components/shared/tooltips.tsx';
 
+interface SeeMoreRowProps {
+	spaceBetween?: boolean;
+	spaceAbove?: boolean;
+	children: ReactNode;
+}
+
+export function SeeMoreRow({
+	spaceBetween,
+	spaceAbove,
+	children
+}: SeeMoreRowProps) {
+	return (
+		<div class={['see-more-row', spaceBetween && 'space-between', spaceAbove && 'space-above']}>
+			{children}
+		</div>
+	)
+}
+
 interface SeeMoreProps {
 	ref?: ReturnType<typeof createRef>;
 	chibi?: boolean;
@@ -52,7 +70,7 @@ export function SeeMore({
 		blend && 'blend-v2-btn',
 		colourful && 'colourful',
 		chibi && 'btn chibi-see-more',
-		opens && 'select-button link-select',
+		(opens && !icon) && 'select-button link-select',
 		className && className,
 	];
 
@@ -73,6 +91,7 @@ export function SeeMore({
 	let elem: ReactElement;
 
 	let instance: TooltipInstance<ReactElement, ReactElement>;
+	let tip: TooltipInstance<ReactElement, ReactElement>;
 
 	if (!href && onClick) {
 		elem = (
@@ -113,18 +132,27 @@ export function SeeMore({
 		) as SeeMoreElement;
 	}
 
-	if (chibi) {
-		hover_tooltip(
-			elem,
-			<Tooltip>{children}</Tooltip>,
-		);
-	}
-
 	if (opens) {
 		instance = menu_tooltip(
 			elem,
 			opens,
 		);
+	}
+
+	if (chibi) {
+		tip = hover_tooltip(
+			elem,
+			<Tooltip>{children}</Tooltip>,
+			{
+				menu: opens ? instance! : undefined
+			}
+		);
+
+		if (instance) {
+			instance.onShow = () => {
+				tip.hide();
+			};
+		}
 	}
 
 	Object.defineProperty(elem, 'menu', {

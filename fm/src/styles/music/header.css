@@ -25,7 +25,7 @@
 	--bg-atv: transparent;
 	padding: 0 0 0 calc(var(--icon-size) + 4px);
 	--col: oklch(var(--l3-c));
-	color: var(--col);
+	color: var(--col) !important;
 	--mask-colour: color-mix(in oklch,
 			oklch(var(--l3-c)),
 			oklch(var(--l4-c)) 30%);
@@ -51,6 +51,19 @@
 	&.play-this-track-playlink--disabled {
 		opacity: 0.65 !important;
 	}
+
+	--line-thickness: 1px;
+	--line-inset: 0.04em;
+	/*--line-colour: color-mix(in oklch, transparent 70%, currentColor);*/
+	--line-colour: transparent;
+	--line-colour-active: currentColor;
+
+	--bg: linear-gradient(to right, var(--line-colour-active), var(--line-colour-active)),
+	linear-gradient(to right, var(--line-colour), var(--line-colour)) !important;
+	background-repeat: no-repeat !important;
+	background-size: var(--link-underline-size, 0%) var(--line-thickness),
+	100% var(--line-thickness) !important;
+	background-position: calc(-1 * (var(--icon-size) + 2px)) 100% !important;
 
 	&[data-host-unknown="true"] {
 		&:before {

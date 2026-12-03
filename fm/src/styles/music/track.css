@@ -101,8 +101,14 @@
 		-webkit-mask-size: contain !important;
 	}
 
+	--cover-radius: var(--album-radius, var(--chart-cover-radius));
+
+	&[data-track-type="artist"] {
+		--cover-radius: var(--chart-cover-radius);
+	}
+
 	&[data-track-type="user"] {
-		--chart-cover-radius: var(--avatar-radius);
+		--cover-radius: var(--avatar-radius);
 	}
 
 	&>td {
@@ -562,11 +568,6 @@
 	--bg-hov: oklch(var(--h4) / 17%) !important;
 
 	--chartlist-bar-bg: var(--b3) / 60%;
-
-	/* not theme_type on purpose */
-	[data-bleh--theme="light"] & {
-		--chartlist-bar-bg: var(--b5) / 80%;
-	}
 }
 
 /*     INFO     */
@@ -658,7 +659,7 @@
 .chartlist-image {
 	width: var(--track-image-size);
 	height: var(--track-image-size);
-	border-radius: var(--chart-cover-radius) !important;
+	border-radius: var(--cover-radius) !important;
 	box-shadow: var(--interact-shadow);
 	overflow: hidden;
 	background: var(--avatar-generic-background);
@@ -875,13 +876,13 @@
 				background: linear-gradient(90deg, oklch(var(--l2-c-theme-switch)),
 						oklch(var(--l3-c)) 20%) !important;
 
-				--mask2: var(--bar-loop-mask, none);
+				/*--mask2: var(--bar-loop-mask, none);
 				mask-image: var(--mask2) !important;
 				-webkit-mask-image: var(--mask2) !important;
 				mask-repeat: repeat-x !important;
 				-webkit-mask-repeat: repeat-x !important;
 				mask-size: contain !important;
-				-webkit-mask-size: contain !important;
+				-webkit-mask-size: contain !important;*/
 			}
 
 			&:after {

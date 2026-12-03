@@ -59,7 +59,6 @@ export function profile_about(
 		profile_note = notes[page.name];
 	}
 
-	const open_settings = createRef();
 	const add_note = createRef();
 	const translator = createRef();
 
@@ -131,65 +130,62 @@ export function profile_about(
 					chibi
 					iconPlacement='left'
 					icon={icons.more}
-					ref={open_settings}
+					opens={
+						<MenuContents>
+							<MenuCheckbox bind='bio_markdown' />
+							<Separator />
+							<Button
+								menu
+								ref={translator}
+								onClick={() => {
+									translator.current.setAttribute('disabled', '');
+
+									if (panel.translated) return;
+
+									translate(text, lang).then((res) => {
+										panel.translated = true;
+
+										if (useSettings.get('bio_markdown')) {
+											res.translated = markdown(
+												res.translated,
+												profile_bio_markdown_settings,
+											);
+											res.translated.classList.add('about-me-content');
+										}
+
+										const detected = get_language_name(res.detected);
+
+										panel.appendChild(
+											<>
+												<TranslatedHeader from={detected} />
+												<div class='translated-body'>
+													{res.translated}
+												</div>
+											</>,
+										);
+									});
+								}}
+							>
+								<Icon name={icons.translate} />
+								{tl(trans.translate)}
+							</Button>
+							<Button
+								menu
+								onClick={() => {
+									copy(text);
+								}}
+							>
+								<Icon name={icons.copy} />
+								{tl(trans.copy_text)}
+							</Button>
+						</MenuContents>
+					}
 				>
 					{tl(trans.more)}
 				</SeeMore>
 			</ViewButtons>
 		</PanelTop>,
 		panel.firstChild,
-	);
-
-	menu_tooltip(
-		open_settings.current,
-		<MenuContents>
-			<MenuCheckbox bind='bio_markdown' />
-			<Separator />
-			<Button
-				menu
-				ref={translator}
-				onClick={() => {
-					translator.current.setAttribute('disabled', '');
-
-					if (panel.translated) return;
-
-					translate(text, lang).then((res) => {
-						panel.translated = true;
-
-						if (useSettings.get('bio_markdown')) {
-							res.translated = markdown(
-								res.translated,
-								profile_bio_markdown_settings,
-							);
-							res.translated.classList.add('about-me-content');
-						}
-
-						const detected = get_language_name(res.detected);
-
-						panel.appendChild(
-							<>
-								<TranslatedHeader from={detected} />
-								<div class='translated-body'>
-									{res.translated}
-								</div>
-							</>,
-						);
-					});
-				}}
-			>
-				<Icon name={icons.translate} />
-				{tl(trans.translate)}
-			</Button>
-			<Button
-				menu
-				onClick={() => {
-					copy(text);
-				}}
-			>
-				<Icon name={icons.copy} />
-				{tl(trans.copy_text)}
-			</Button>
-		</MenuContents>,
 	);
 
 	if (!own_profile && profile_note) {

@@ -1,5 +1,8 @@
+/* TODO: rework how 'colourful' works to be something that has an innate theme attribute */
 body,
-.theme-preview {
+.theme-preview,
+.colourful,
+.colourful[data-theme="dark"] {
 	/* any additional highlights */
 	--b2: 0.47 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue);
 	--b3: 0.38 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue);
@@ -25,8 +28,8 @@ body,
 	--separator: var(--separator-base);
 	--separator-base: oklch(var(--b3) / 0.6);
 
-	--textarea: oklch(var(--b6) / 20%);
-	--textarea-hov: oklch(var(--b6) / 40%);
+	--textarea: oklch(var(--b3) / 30%);
+	--textarea-hov: var(--textarea);
 
 	--banner-overlay: transparent;
 	--banner-mix: none;
@@ -38,12 +41,10 @@ body,
 	--base-shadow: oklch(0.01 calc(var(--sat) * 0.02 * var(--sat-bg, 1)) var(--hue) / 0.3);
 
 	--input-shadow:
-		inset 0 0 0 1px oklch(var(--b3) / 70%),
-		inset 0 1px 2px 1px oklch(var(--b6) / 80%),
-		0 1px 2px 0 var(--base-shadow);
+		0 0 transparent;
 	--focused-input-shadow:
 		inset 0 0 0 1px oklch(var(--l3-c) / 40%),
-		0 0 2px 4px oklch(var(--l4-c) / 10%),
+		0 0 4px 4px oklch(var(--l4-c) / 10%),
 		var(--input-shadow);
 	--group-shadow:
 		inset 0 0 0 1px oklch(var(--b2) / 0.35),
@@ -62,7 +63,7 @@ body,
 	--toolbar-border: linear-gradient(90deg, oklch(var(--b4) / 75%) 10%, oklch(var(--l3-c) / 35%), oklch(var(--b4) / 75%) 90%);
 	--subtle-border: 1px solid oklch(var(--b4) / 55%);
 
-	--card-blur-bg: oklch(0.28 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue) / var(--solarium-opacity, 60%));
+	--card-blur-bg: oklch(0.28 calc(var(--sat) * 0.03 * var(--sat-bg, 1)) var(--hue) / var(--solarium-opacity, 60%));
 	--card-blur-bg-alt: oklch(var(--b5) / var(--solarium-opacity, 35%));
 
 	--nav-filter-shadow: drop-shadow(0 0 4px oklch(var(--b6))) drop-shadow(0 0 10px oklch(var(--b6) / 90%));
@@ -152,6 +153,9 @@ body,
 			oklch(var(--l3-c)),
 			oklch(var(--l4-c)) 30%);
 
+	--side-action-hover: oklch(var(--b3) / 20%);
+	--side-action-active: oklch(var(--b3) / 40%);
+
 	--side-action-colour: oklch(var(--c2));
 	--side-action-icon: oklch(var(--l2-c-theme-switch));
 
@@ -159,8 +163,8 @@ body,
 	--side-action-hover-icon: var(--side-action-icon);
 
 	--side-action-selected: var(--side-action);
-	--side-action-selected-hover: var(--side-action-selected);
-	--side-action-selected-active: var(--side-action-selected);
+	--side-action-selected-hover: oklch(var(--h4) / 15%);
+	--side-action-selected-active: oklch(var(--h4) / 35%);
 
 	--side-action-selected-colour: oklch(var(--l3-c));
 	--side-action-selected-icon: color-mix(in oklch, oklch(var(--l3-c)), oklch(var(--l4-c)) 40%);
@@ -191,8 +195,8 @@ body,
 
 body,
 .theme-preview {
-	--min-l: 0.75;
-	--max-l: 2;
+	--min-l: 0.45;
+	--max-l: 3;
 
 	--min-s: 0;
 	--max-s: 2;

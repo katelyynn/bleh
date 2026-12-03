@@ -7,7 +7,7 @@
 import { page, root } from '@/build/page.ts';
 import { createRef } from 'jsx-dom';
 import { convert_to_select } from '@/components/select/select.tsx';
-import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
+import { PanelTop, SeeMore, SeeMoreRow, ViewButtons } from '@/components/text/see_more.tsx';
 import { PanelHead } from '@/components/text/head.tsx';
 import { icons, SaveIcon } from '@/components/shared/icon.tsx';
 import { tl, trans } from '@/build/trans.ts';
@@ -26,6 +26,8 @@ import { Button } from '@/components/button/button.tsx';
 import { get_token, Token } from '@/components/form/token.tsx';
 import { SettingSelect } from '@/components/settings/provider/select.tsx';
 import { select_prepare } from '@/components/settings/select.ts';
+import { SettingRadio } from '@/components/settings/provider/radio';
+import { isWrappedEligible } from './wrapped';
 
 export function profile_albums() {
 	const panel = page.structure.main!.querySelector('#top-albums');
@@ -111,6 +113,7 @@ export function profile_albums() {
 						<SettingSwitch bind='grid_glow' />
 						<SettingSwitch bind='seasonal_masks' />
 						<SettingRange bind='gloss' />
+						<SettingRadio bind='album_radius' />
 					</SettingGroup>
 					<CardTip minWidth>{tl(trans.bleh_settings_notice)}</CardTip>
 				</>

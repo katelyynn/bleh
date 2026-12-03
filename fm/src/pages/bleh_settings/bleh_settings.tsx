@@ -33,7 +33,7 @@ import { queue_popup } from '@/components/dialog/popup';
 import { visual } from '@/pages/bleh_settings/visual';
 import { general } from '@/pages/bleh_settings/general.tsx';
 import { seasonal } from './seasonal';
-import { icon, icons } from '@/components/shared/icon.js';
+import { Icon, icon, icons } from '@/components/shared/icon.js';
 import { avatar } from '@/components/shared/avatar.js';
 import { convert_lang_to_country, flag } from '@/components/shared/flag.js';
 import { new_indicator } from '@/components/shared/indicator.js';
@@ -42,7 +42,7 @@ import { playback } from '@/pages/bleh_settings/playback.tsx';
 import { profile } from '@/pages/bleh_settings/profile.tsx';
 import { accessibility } from '@/pages/bleh_settings/accessibility.tsx';
 import { Cta } from '@/components/cta/cta.tsx';
-import { SeeMore } from '@/components/text/see_more.tsx';
+import { PanelTop, SeeMore } from '@/components/text/see_more.tsx';
 import { SideAction, SideActions } from '@/components/button/side.tsx';
 import { CardTip } from '@/components/text/tip.tsx';
 import { LoadingData } from '@/components/loading/loading.tsx';
@@ -54,6 +54,11 @@ import { IconLabel } from '@/components/text/text.tsx';
 import { flags } from '@/build/flags.ts';
 import { PageToolbar } from '@/components/page/toolbar.tsx';
 import { SettingsSearch } from './search.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
+import { Separator } from '@/components/divider/separator.tsx';
+import { SettingInput } from '@/components/settings/provider/input.tsx';
 
 export interface SettingTab {
 	name?: ReactNode;
@@ -284,14 +289,17 @@ export function bleh_settings() {
 					)}
 			</Cta>
 			<SideActions>
-				<SideAction type='import' onClick={import_settings}>
-					{tl(trans.import)}
+				<SideAction onClick={import_settings}>
+					<Icon name={icons.import} />
+					{tl(trans.import_settings)}
 				</SideAction>
-				<SideAction type='export' onClick={export_settings}>
-					{tl(trans.export)}
+				<SideAction onClick={export_settings}>
+					<Icon name={icons.export} />
+					{tl(trans.export_settings)}
 				</SideAction>
-				<SideAction type='reset' onClick={reset_settings}>
-					{tl(trans.reset)}
+				<SideAction onClick={reset_settings}>
+					<Icon name={icons.reset} />
+					{tl(trans.reset_settings)}
 				</SideAction>
 			</SideActions>
 			<section>
@@ -394,48 +402,43 @@ export async function render_setting_page(page_id) {
 			});
 		}
 
-		render(
-			page.structure.main,
-			html`
-				<section class="bleh--panel">
-					<div class="alert alert-danger">
-				        ${tl(trans.beware_notice)}
-				    </div>
-					<div class="setting-group">
-				        ${setting({ id: 'dev' })}
-				    </div>
-					<div class="setting-group">
-				        ${setting({ id: 'developer' })}
-				        ${setting({ id: 'developer_setting_names' })}
-				    </div>
-					<div class="sep"></div>
-					<button class="see-more" onclick=${() => {
-					if (settings.hu_tao == 'develop') {
+		page.structure.main!.replaceChildren(
+			<section class='bleh--panel'>
+				<PanelHead icon={icons.advanced}>
+					{tl(trans.troubleshooting)}
+				</PanelHead>
+				<Alert type='danger'>
+					{tl(trans.beware_notice)}
+				</Alert>
+				<SettingGroup>
+					<SettingSwitch bind='dev' />
+				</SettingGroup>
+				<SettingGroup>
+					<SettingSwitch bind='developer' />
+					<SettingSwitch bind='developer_setting_names' />
+				</SettingGroup>
+				<Separator />
+				<SeeMore onClick={() => {
+					if (useSettings.get('hu_tao') == 'develop') {
 						change_settings_page('sku');
 					} else {
-						dialog({
+						modal({
 							id: 'hu_tao',
 							title: tl(trans.development),
-							body: html.node`
-                                    ${setting({
-								id: 'hu_tao',
-								text: false,
-								focus: true,
-							})
-								}
-                                `,
+							body: (
+								<SettingInput bind='hu_tao' showLabel={false} />
+							)
 						});
 					}
 				}}>
-				        ${tl(trans.manage_feature_flags)}
-				    </button>
-					<button class="see-more" onclick=${() => {
-					save_setting('popups_seen', []);
+					{tl(trans.manage_feature_flags)}
+				</SeeMore>
+				<SeeMore onClick={() => {
+					useSettings.set('popups_seen', []);
 				}}>
-				        Forget which popups have been seen
-				    </button>
-				</section>
-			`,
+					Forget which popups have been seen
+				</SeeMore>
+			</section>
 		);
 	} else if (page_id == 'translate') {
 		let translation_view_container;

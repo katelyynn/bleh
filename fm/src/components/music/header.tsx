@@ -26,6 +26,7 @@ import { MenuContents } from '@/components/menu/menu.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { SmartArtist, SmartTitle } from './smart_title';
+import { MenuRadio } from '../settings/provider/menu/radio';
 
 type PageHeaderAvatarElement = HTMLDivElement & {
 	image: HTMLImageElement;
@@ -36,12 +37,14 @@ interface PageHeaderAvatarProps {
 	ref?: ReturnType<typeof createRef<PageHeaderAvatarElement>>;
 	url?: string;
 	paint?: boolean;
+	type?: string;
 }
 
 export function PageHeaderAvatar({
 	ref,
 	url,
 	paint = false,
+	type,
 }: PageHeaderAvatarProps) {
 	const supports_gallery = ['artist', 'album'].includes(page.type);
 
@@ -70,6 +73,7 @@ export function PageHeaderAvatar({
 					open(`${root}music/${redirect()}${link}/+images`);
 				}
 			}}
+			data-type={type}
 			ref={ref}
 		>
 			{url
@@ -134,6 +138,9 @@ export function PageHeaderAvatar({
 						<Icon indicator name={icons.external} />
 					</Button>
 				</>
+			)}
+			{['album', 'track'].includes(type) && (
+				<MenuRadio bind='album_radius' />
 			)}
 			{supports_gallery && (
 				<>
@@ -266,7 +273,7 @@ export function page_header_title(header = document.body) {
 
 	const track_title = header.querySelector('.header-new-title');
 	const track_artist = header.querySelector('.header-new-crumb span');
-	const artists = track_artist.parentElement.parentElement; // jesus
+	const artists = track_artist?.parentElement?.parentElement; // jesus
 
 	if (!track_title) return;
 

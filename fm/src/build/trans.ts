@@ -779,6 +779,9 @@ export const trans = {
 		pl: 'Ustaw jako obsesję',
 		tr: 'Tutkunu ayarla',
 	},
+	delete_obsession: {
+		en: 'Delete obsession',
+	},
 	obsession_first: {
 		en: 'First to claim this obsession!',
 		de: 'Die erste Person, die sich diese Obsession für sich beansprucht!',
@@ -2335,6 +2338,16 @@ export const trans = {
 				en: 'Lantern',
 				pt: 'Lanterna',
 				de: 'Laterne',
+			},
+			chestnut: {
+				en: 'Chestnut',
+			},
+			pine: {
+				// like the tree
+				en: 'Pine',
+			},
+			glacier: {
+				en: 'Glacier',
 			},
 		},
 		exclusive: {
@@ -3969,6 +3982,9 @@ export const trans = {
 		sv: 'Topplåtar',
 		ru: 'Лучшие треки',
 		pl: 'Najpopularniejsze utwory',
+	},
+	artists_top_tracks: {
+		en: '{a}’s Top Tracks'
 	},
 	top_track: {
 		en: 'Top Track',
@@ -6516,6 +6532,14 @@ export const trans = {
 			ru: 'Применяется ко всем профилям, видно только вам',
 			pt: 'Aplica-se a todos os perfis, visível apenas para você',
 			pl: 'Dotyczy wszystkich profili, widoczne tylko dla ciebie',
+		},
+	},
+	album_radius: {
+		name: {
+			en: 'Album art shape',
+		},
+		body: {
+			en: 'Applies to page headers and grids, only for you',
 		},
 	},
 	circle: {
@@ -12875,7 +12899,7 @@ export const trans = {
 		en: 'The {b} Times',
 		pt: 'O {b} Times',
 		it: 'La Gazzetta di {b}',
-		de: 'Die {b} Zeitung' // Could also just do "Times", but Zeitung sounds better imo -zozoloft
+		de: 'Die {b} Zeitung', // Could also just do "Times", but Zeitung sounds better imo -zozoloft
 		ru: 'Вести {b}', // "bleh News". initially came up with a funny reference but realized it doesn't fit here -eldritchT
 	},
 	from: {
@@ -12949,6 +12973,9 @@ export const trans = {
 		en: 'Hover to view',
 		pt: 'Passe o mouse para visualizar',
 		ru: 'Наведите курсор для просмотра',
+	},
+	click_to_view: {
+		en: 'Click to view',
 	},
 	collage_style: {
 		en: 'Collage style',
@@ -13045,6 +13072,13 @@ export const trans = {
 		en: 'Lyrics for {v}',
 		pt: 'Letra de {v}',
 		ru: 'Текст для {v}',
+	},
+	minimise_until_open: {
+		en: 'Open minimised by default',
+	},
+	view_top_of_year: {
+		// top albums, top artists, top songs
+		en: 'Top of {y}',
 	},
 } as const satisfies Record<string, any>;
 

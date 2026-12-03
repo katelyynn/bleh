@@ -130,9 +130,9 @@ export function bleh_tracks() {
 			useSettings.get('default_avatar_action') == 'expand'
 				? 'expand'
 				: source_album
-				? source_album.querySelector('.link-block-cover-link')!
-					.getAttribute('href')!
-				: '';
+					? source_album.querySelector('.link-block-cover-link')!
+						.getAttribute('href')!
+					: '';
 
 		//const same_page = is_same_page();
 
@@ -251,6 +251,7 @@ export function create_avatar(
 			url={src}
 			paint={useSettings.get('hue_from_track') as boolean}
 			ref={parent}
+			type='track'
 		/>
 	);
 	outer.insertBefore(new_parent, outer.firstChild);

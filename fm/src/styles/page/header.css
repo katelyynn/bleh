@@ -13,7 +13,7 @@
 	gap: 30px;
 
 	--page-header-avatar-size: var(--page-header-avatar-size-default);
-	--page-header-avatar-radius: var(--item-big-radius);
+	--page-header-avatar-radius: var(--radius-m);
 
 	&.page-header-stub.header-refresh {
 		--page-header-avatar-size: var(--page-header-banner-size-default);
@@ -21,6 +21,11 @@
 		&:before {
 			display: none;
 		}
+	}
+
+	&.for-track,
+	&.for-album {
+		--page-header-avatar-radius: var(--album-radius, var(--radius-m)) !important;
 	}
 
 	--page-header-font-size: 22px;
@@ -120,7 +125,7 @@
 		gap: 10px !important;
 
 		--page-header-avatar-size: 100px;
-		--page-header-avatar-radius: var(--item-big-radius);
+		--page-header-avatar-radius: var(--radius-m);
 
 		&>.page-header-info {
 			display: flex;
@@ -274,6 +279,7 @@
 		--disc-move: 16px;
 		--disc-opacity: 1;
 		--disc-rotate: 45deg;
+		--disc-play: paused;
 	}
 }
 
@@ -300,7 +306,7 @@
 	transition-duration: 0.4s;
 	transition-timing-function: var(--trans-function-ani);
 
-	filter: var(--header-disc-filter, brightness(0.92));
+	filter: var(--header-disc-filter, brightness(0.94));
 
 	transform: rotate(var(--disc-rotate, 0deg));
 
@@ -312,6 +318,7 @@
 
 	&.motion {
 		animation: disc 8s linear infinite;
+		animation-play-state: var(--disc-play, running);
 	}
 }
 
@@ -403,6 +410,8 @@
 
 	&[aria-expanded="true"],
 	&:hover {
+		translate: 0 -2px;
+
 		&>.page-header-avatar-glow {
 			scale: 1;
 			opacity: 0.6;
@@ -410,7 +419,8 @@
 		}
 	}
 
-	transition-property: scale;
+	transition-property: scale,
+	translate;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
@@ -443,14 +453,6 @@
 	transition-property: scale, opacity;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
-
-	--mask2: var(--grid-mask, none);
-	mask-image: var(--mask2) !important;
-	-webkit-mask-image: var(--mask2) !important;
-	mask-repeat: repeat !important;
-	-webkit-mask-repeat: repeat !important;
-	mask-size: contain !important;
-	-webkit-mask-size: contain !important;
 }
 
 @keyframes page_avatar {
@@ -777,6 +779,8 @@
 	width: var(--w);
 	border-radius: 50px;
 	color: oklch(var(--l3-c));
+
+	background-image: unset;
 
 	&:after {
 		display: none;

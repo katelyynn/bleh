@@ -1,0 +1,25 @@
+.wrapped-year {
+	--default: oklch(var(--l3-c));
+	--highlight: oklch(var(--l2-c));
+
+	font-weight: 900;
+
+	background: linear-gradient(90deg, var(--highlight), var(--default), var(--highlight), var(--default), var(--highlight));
+	background-size: 200% auto;
+	background-clip: text;
+	-webkit-background-clip: text;
+	text-fill-color: transparent;
+	-webkit-text-fill-color: transparent;
+
+	animation: gradient 3s linear infinite;
+}
+
+@keyframes gradient {
+	from {
+		background-position: 0% center;
+	}
+
+	to {
+		background-position: 200% center;
+	}
+}

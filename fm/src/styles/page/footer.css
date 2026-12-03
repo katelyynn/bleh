@@ -126,6 +126,7 @@
 /* TODO: investigate performance of this selector */
 .footer-legal-item>a,
 .footer-link {
+	--col: currentColor !important;
 	color: oklch(var(--c3)) !important;
 	--mask-colour: oklch(var(--c3) / 80%) !important;
 }

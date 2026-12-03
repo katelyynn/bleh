@@ -213,6 +213,11 @@
 	line-height: var(--line-height-subheading);
 }
 
+.about-artist-wiki {
+	font-size: var(--font-size);
+	line-height: var(--line-height);
+}
+
 .wiki-style-rules,
 .wiki-author,
 .wiki-history-link--desktop,
