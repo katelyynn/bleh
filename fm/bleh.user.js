@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         bleh
 // @namespace    https://last.fm/
-// @version      2026.1203
+// @version      2026.1204
 // @description  bleh!!! ^-^
 // @author       katelyn
 // @match        https://www.last.fm/*
@@ -116476,7 +116476,7 @@ var bleh = (() => {
     }
   }
 
-  // node_modules/.pnpm/@tealmiku+florence@2026.1110.1/node_modules/@tealmiku/florence/dist/florence.js
+  // node_modules/.pnpm/@tealmiku+florence@2026.1204.0/node_modules/@tealmiku/florence/dist/florence.js
   function r2(e4, s2, i2 = "info", c2 = {}) {
     let n2;
     switch (s2) {
@@ -116513,7 +116513,7 @@ var bleh = (() => {
     }
     Object.keys(c2).length > 0 ? console[i2](`%c${s2}%c ${e4}`, `background: ${n2}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`, "color: unset", c2) : console[i2](`%c${s2}%c ${e4}`, `background: ${n2}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`, "color: unset");
   }
-  var S = "2026.1110.1";
+  var S = "2026.1204";
   var M3 = {};
   var $ = {};
   function C({ page: e4, on_head_load: s2, on_body_load: i2, on_mutation: c2, on_page_change: n2, on_subpage_change: f3, on_error: a, on_dedicated_page: p4 }) {
@@ -116525,11 +116525,7 @@ var bleh = (() => {
     function w() {
       if (!document.head) return false;
       let t2 = window.location.pathname.split("/"), o = t2.length - 1;
-      if (t2[o] == "playback" && t2[o - 3] == "listening-report" || t2[0] == "pro" || t2[1] == "pro") {
-        m.disconnect(), g = true;
-        return;
-      }
-      return document.documentElement.classList.add("florence-supports-loading"), s2 && s2(), true;
+      return t2[o] == "playback" && t2[o - 3] == "listening-report" || t2[0] == "pro" || t2[1] == "pro" ? (m.disconnect(), g = true, true) : (document.documentElement.classList.add("florence-supports-loading"), s2 && s2(), true);
     }
     w() || m.observe(document.documentElement, { childList: true });
     let d = new MutationObserver((t2) => {
@@ -135371,11 +135367,11 @@ Either way, you've had one hell of a night, are you feeling alright?
   var useSeasons;
   function bleh() {
     page.continue = true;
-    append_style();
     C({
       page,
       on_head_load: () => {
         favi();
+        append_style();
         page.state.previous_title = document.title;
         document.title = "...";
         applyCSP();
@@ -136107,12 +136103,12 @@ ${version.build} (${version.sku})`;
   // src/build/build.json
   var build_default = {
     brand: "bleh",
-    build: "2026.1203",
+    build: "2026.1204",
     sku: "yuzucchi",
     bio: "bleh!!! ^-^",
     author: "katelyn",
     url: "https://bleh.yuzu.pet/download",
-    built_on: "2026-12-03T21:02:45.669Z"
+    built_on: "2026-12-04T16:44:01.273Z"
   };
 
   // node_modules/.pnpm/chartjs-adapter-luxon@1.3.1_chart.js@4.5.1_luxon@3.7.2/node_modules/chartjs-adapter-luxon/dist/chartjs-adapter-luxon.esm.js

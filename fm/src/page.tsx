@@ -110,12 +110,12 @@ export let useSeasons: Seasons;
 
 export function bleh() {
 	page.continue = true;
-	append_style();
 
 	florence({
 		page,
 		on_head_load: () => {
 			favi();
+			append_style();
 			page.state.previous_title = document.title;
 			document.title = '...';
 
