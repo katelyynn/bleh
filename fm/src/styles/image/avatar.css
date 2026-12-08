@@ -47,14 +47,6 @@ img {
 	&>img {
 		width: 100%;
 		height: 100%;
-
-		--mask2: var(--grid-mask, none);
-		mask-image: var(--mask2) !important;
-		-webkit-mask-image: var(--mask2) !important;
-		mask-repeat: repeat !important;
-		-webkit-mask-repeat: repeat !important;
-		mask-size: contain !important;
-		-webkit-mask-size: contain !important;
 	}
 
 	&:before {
@@ -115,7 +107,7 @@ img {
 	content: var(--blank) !important;
 	font-size: 0;
 	background-color: var(--missing-avatar-colour);
-	--mask: var(--icon-16-album);
+	--mask: var(--icon-16-album) !important;
 	mask-image: var(--mask) !important;
 	-webkit-mask-image: var(--mask) !important;
 	mask-size: var(--mask-size, var(--cover-size-50)) !important;
@@ -137,7 +129,7 @@ img {
 	content: var(--blank) !important;
 	font-size: 0;
 	background-color: var(--missing-avatar-colour);
-	--mask: var(--icon-16-artist);
+	--mask: var(--icon-16-artist) !important;
 	mask-image: var(--mask) !important;
 	-webkit-mask-image: var(--mask) !important;
 	mask-size: var(--mask-size, var(--cover-size-50)) !important;
@@ -156,7 +148,7 @@ img {
 	content: var(--blank) !important;
 	font-size: 0;
 	background-color: var(--missing-avatar-colour);
-	--mask: var(--icon-16-track);
+	--mask: var(--icon-16-track) !important;
 	mask-image: var(--mask) !important;
 	-webkit-mask-image: var(--mask) !important;
 	mask-size: var(--mask-size, var(--cover-size-50)) !important;

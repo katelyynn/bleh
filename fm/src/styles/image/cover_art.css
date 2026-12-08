@@ -27,18 +27,18 @@
 		border-radius: inherit;
 
 		--mask2: var(--grid-mask, none);
-		mask-image: var(--mask2) !important;
-		-webkit-mask-image: var(--mask2) !important;
-		mask-repeat: repeat !important;
-		-webkit-mask-repeat: repeat !important;
-		mask-size: contain !important;
-		-webkit-mask-size: contain !important;
+		mask-image: var(--mask2);
+		-webkit-mask-image: var(--mask2);
+		mask-repeat: repeat;
+		-webkit-mask-repeat: repeat;
+		mask-size: contain;
+		-webkit-mask-size: contain;
 	}
 }
 
 .catalogue-overview-similar-artists-item-image img,
 .artist-similar-artists-sidebar-item-image img,
-.cover-art > img,
+.cover-art>img,
 .similar-items-sidebar-item-image img,
 :is(.music-bookmarks-artists-item-image, .music-bookmarks-albums-item-image) img {
 	position: static;
@@ -50,7 +50,7 @@
 
 .big-artist-list-avatar-desktop,
 .artist-similar-artists-sidebar-item-image,
-.source-album-art > .cover-art,
+.source-album-art>.cover-art,
 .track-similar-tracks-item-image,
 .similar-items-sidebar-item-image {
 	border-radius: var(--item-big-radius);
@@ -59,7 +59,7 @@
 	background: var(--avatar-generic-background);
 }
 
-.artist-similar-artists-sidebar-item-image > img {
+.artist-similar-artists-sidebar-item-image>img {
 	border-radius: unset;
 }
 
@@ -76,7 +76,7 @@ button.lfmmaf-missing-artwork-button {
 	--shadow: none;
 	--mask: var(--icon-16-plus);
 
-	& > img {
+	&>img {
 		display: none !important;
 	}
 }
