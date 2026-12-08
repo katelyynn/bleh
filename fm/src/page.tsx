@@ -161,6 +161,12 @@ function body() {
 		document.body.classList.toggle('paused', document.hidden);
 	});
 
+	window.addEventListener('resize', () => {
+		if (!page.state.snowCanvas) return;
+
+		page.state.snowCanvas.resize();
+	});
+
 	clean_storage();
 	favi();
 

@@ -445,7 +445,6 @@ export interface SnowfallCanvas {
 	updateOptions: (o: Partial<SnowfallCanvasOptions>) => void;
 }
 
-// loosely based on https://app.embed.im/snow.js
 function begin_snowflakes(enabled: boolean, count: number) {
 	if (!enabled) {
 		page.state.snowCanvas?.updateOptions({
@@ -467,8 +466,11 @@ function begin_snowflakes(enabled: boolean, count: number) {
 		opacity: 0.4
 	});
 
-	page.state.snow.width = window.innerWidth;
-	page.state.snow.height = window.innerHeight;
-
-	page.state.snowCanvas.start();
+	requestAnimationFrame(() => {
+		requestAnimationFrame(() => {
+			page.state.snowCanvas.resize();
+			page.state.snowCanvas.start();
+			console.error(page.state.snowCanvas);
+		});
+	});
 }

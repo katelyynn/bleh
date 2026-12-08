@@ -124614,9 +124614,13 @@ var bleh = (() => {
       color: "#fff",
       opacity: 0.4
     });
-    page.state.snow.width = window.innerWidth;
-    page.state.snow.height = window.innerHeight;
-    page.state.snowCanvas.start();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        page.state.snowCanvas.resize();
+        page.state.snowCanvas.start();
+        console.error(page.state.snowCanvas);
+      });
+    });
   }
 
   // src/components/dialog/nag_bar.js
@@ -135774,6 +135778,10 @@ Either way, you've had one hell of a night, are you feeling alright?
   function body() {
     window.addEventListener("visibilitychange", () => {
       document.body.classList.toggle("paused", document.hidden);
+    });
+    window.addEventListener("resize", () => {
+      if (!page.state.snowCanvas) return;
+      page.state.snowCanvas.resize();
     });
     clean_storage();
     favi();
