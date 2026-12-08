@@ -436,6 +436,8 @@ interface SnowfallCanvasOptions {
 
 export interface SnowfallCanvas {
 	animationFrame: number;
+	canvas: HTMLCanvasElement;
+	ctx: CanvasRenderingContext2D;
 	start: () => void;
 	stop: () => void;
 	resize: () => void;
@@ -456,18 +458,17 @@ function begin_snowflakes(enabled: boolean, count: number) {
 	page.state.snowCanvas?.stop();
 	page.state.snowCanvas = new SnowfallCanvas(page.state.snow, {
 		count,
-		minRadius: 2,
-		maxRadius: 2,
-		minSpeed: 0.5,
-		maxSpeed: 4,
-		wind: 0.3,
-		color: 'white',
-		opacity: 0.8
+		minRadius: 1,
+		maxRadius: 6,
+		minSpeed: 0.1,
+		maxSpeed: 2,
+		wind: 0.03,
+		color: '#fff',
+		opacity: 0.4
 	});
 
-	console.error(page.state.snowCanvas, count);
+	page.state.snow.width = window.innerWidth;
+	page.state.snow.height = window.innerHeight;
 
 	page.state.snowCanvas.start();
-
-	console.error(page.state.snowCanvas);
 }
