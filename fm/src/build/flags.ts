@@ -311,5 +311,10 @@ export const flags: Record<string, flag> = {
 		enabled: false,
 		name: 'Refreshed page layout - unified version',
 		date: '2026-11-10'
+	},
+	halo: {
+		enabled: true,
+		name: 'Remove duplicate Last.fm styles to improve stylesheet performance',
+		date: '2026-12-08'
 	}
 };

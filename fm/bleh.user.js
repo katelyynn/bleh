@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         bleh
 // @namespace    https://last.fm/
-// @version      2026.1204
+// @version      2026.1208
 // @description  bleh!!! ^-^
 // @author       katelyn
 // @match        https://www.last.fm/*
@@ -56484,6 +56484,11 @@ var bleh = (() => {
       enabled: false,
       name: "Refreshed page layout - unified version",
       date: "2026-11-10"
+    },
+    halo: {
+      enabled: true,
+      name: "Remove duplicate Last.fm styles to improve stylesheet performance",
+      date: "2026-12-08"
     }
   };
 
@@ -120601,6 +120606,23 @@ var bleh = (() => {
     invoke_reload();
   }
   function remove_lastfm_styles() {
+    if (ff("halo")) {
+      if (!document.head) return;
+      const seenNames = /* @__PURE__ */ new Set();
+      const styles2 = document.head.querySelectorAll('link[rel="stylesheet"]');
+      styles2.forEach((style2) => {
+        const name = style2.getAttribute("data-stylesheet-name");
+        if (!name) return;
+        const href = style2.href;
+        if (!seenNames.has(href)) {
+          seenNames.add(href);
+          return;
+        }
+        log("removed duplicate style entry", "style", "log", { name, href, style: style2 });
+        style2.remove();
+      });
+      return;
+    }
     if (!ff("hutao")) return;
     if (!document.head) return;
     const styles = document.head.querySelectorAll('link[rel="stylesheet"]');
@@ -136103,8 +136125,8 @@ ${version.build} (${version.sku})`;
   // src/build/build.json
   var build_default = {
     brand: "bleh",
-    build: "2026.1204",
-    sku: "yuzucchi",
+    build: "2026.1208",
+    sku: "halo",
     bio: "bleh!!! ^-^",
     author: "katelyn",
     url: "https://bleh.yuzu.pet/download",

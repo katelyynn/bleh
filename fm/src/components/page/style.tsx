@@ -249,6 +249,30 @@ function finish_update() {
 }
 
 export function remove_lastfm_styles() {
+	if (ff('halo')) {
+		if (!document.head) return;
+
+		const seenNames = new Set<string>();
+
+		const styles = document.head.querySelectorAll('link[rel="stylesheet"]') as NodeListOf<HTMLLinkElement>;
+		styles.forEach((style) => {
+			const name = style.getAttribute('data-stylesheet-name');
+			if (!name) return; // assume its not last.fm-provided
+
+			const href = style.href;
+
+			if (!seenNames.has(href)) {
+				seenNames.add(href);
+				return;
+			}
+
+			log('removed duplicate style entry', 'style', 'log', { name, href, style });
+			style.remove();
+		});
+
+		return;
+	}
+
 	if (!ff('hutao')) return;
 
 	if (!document.head) return;
