@@ -63,6 +63,7 @@
 	animation-fill-mode: backwards !important;
 
 	contain: layout;
+	will-change: transform;
 
 	--track-image-size: 38px;
 	--track-image-mask: var(--cover-size-32);
@@ -99,6 +100,8 @@
 		-webkit-mask-repeat: repeat !important;
 		mask-size: contain !important;
 		-webkit-mask-size: contain !important;
+
+		will-change: background-color;
 	}
 
 	--cover-radius: var(--album-radius, var(--chart-cover-radius));
@@ -512,6 +515,8 @@
 	--chart-button-hov: oklch(var(--h4) / 20%) !important;
 	--chart-button-atv: oklch(var(--h4) / 40%) !important;
 
+	box-shadow: 0 0 30px oklch(var(--k4) / 15%);
+
 	&[data-theme="nier"] {
 		--bg: var(--nier-selected) !important;
 		--bg-hov: var(--bg) !important;
@@ -525,22 +530,6 @@
 
 		--l3-c: var(--b5) !important;
 		--c3: var(--col-alt) !important;
-	}
-
-	&:before {
-		animation: var(--flash, active_track 7s var(--trans-function-ani) infinite);
-	}
-}
-
-@keyframes active_track {
-
-	from,
-	to {
-		box-shadow: 0 0 0 1px transparent;
-	}
-
-	40% {
-		box-shadow: 0 0 30px oklch(var(--k4) / 15%);
 	}
 }
 
