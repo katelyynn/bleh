@@ -21,6 +21,7 @@ import { Icon, icons } from '@/components/shared/icon';
 interface MenuRadioProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
 	bind?: string;
+	id?: string;
 	standalone?: boolean;
 	icon?: string;
 	name?: ReactNode;
@@ -47,6 +48,7 @@ export interface RadioOption {
 export function MenuRadio({
 	ref,
 	bind,
+	id,
 	standalone = false,
 	icon,
 	name,
@@ -61,6 +63,7 @@ export function MenuRadio({
 	if (bind) value = useSettings.get(bind) as string;
 
 	let buttons: RadioItemElement[] = [];
+	const select = createRef();
 
 	const uuid = crypto.randomUUID();
 
@@ -145,6 +148,7 @@ export function MenuRadio({
 					</span>
 				</div>
 				<Icon name={icons.arrow_right} />
+				<select class='hide' name={bind || id} ref={select} />
 			</>,
 		);
 
@@ -179,6 +183,14 @@ export function MenuRadio({
 		buttons.forEach((elem) => {
 			elem.checked = elem.value == value;
 		});
+
+		select.current.replaceChildren(
+			<>
+				{Object.entries(values).map(([key, val]: [key: string, val: RadioOption], i: number) => (
+					<option value={key} selected={value == key}>{tl(val.name)}</option>
+				))}
+			</>
+		);
 	}
 
 	const elem = (
@@ -229,6 +241,14 @@ export function MenuRadio({
 		buttons.forEach((elem) => {
 			elem.checked = elem.value == val;
 		});
+
+		select.current.replaceChildren(
+			<>
+				{Object.entries(values).map(([key, val]: [key: string, val: RadioOption], i: number) => (
+					<option value={key} selected={value == key}>{tl(val.name)}</option>
+				))}
+			</>
+		);
 
 		if (onMouseEnter) onMouseEnter();
 

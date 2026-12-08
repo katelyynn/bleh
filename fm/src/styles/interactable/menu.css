@@ -412,6 +412,7 @@ li:first-child .more-item--delete {
 .menu-item-body {
 	display: flex;
 	flex-direction: column;
+	flex: 1;
 	max-width: 100%;
 }
 
@@ -530,11 +531,27 @@ li:first-child .more-item--delete {
 	}
 
 	.sep {
-		margin: 6px var(--button-sides);
+		margin: 6px var(--menu-item-sides);
 		width: unset;
 
 		&:first-child {
 			display: none;
 		}
+	}
+}
+
+.menu-separator {
+	margin: 4px var(--menu-item-sides);
+	width: unset;
+}
+
+.menu-label {
+	color: oklch(var(--c3));
+	font-weight: var(--font-weight);
+	padding: 4px var(--menu-item-sides) 2px;
+	cursor: default;
+
+	.menu-separator+& {
+		padding-top: 2px;
 	}
 }

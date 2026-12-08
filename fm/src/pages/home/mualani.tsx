@@ -92,7 +92,7 @@ import {
 	MarkdownUsage,
 	MarkdownUsageItem,
 } from '@/components/markdown/usage.tsx';
-import { MenuContents } from '@/components/menu/menu.tsx';
+import { MenuContents, MenuLabel, MenuSeparator } from '@/components/menu/menu.tsx';
 import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox.tsx';
 import { ProfileSidebar } from '@/components/settings/previews/profile_sidebar.tsx';
 import { UserSelect } from '@/components/select/user.tsx';
@@ -117,6 +117,7 @@ import { InboxButton } from '@/components/button/inbox';
 import { Track, Tracklist } from '@/components/track/track';
 import { LyricsSnippet, LyricsSnippetPlaceholder } from '@/components/lyrics/lyrics';
 import { PanelHead } from '@/components/text/head';
+import { MenuSwitch } from '@/components/settings/provider/menu/switch';
 
 export function mualani() {
 	page.structure.container = document.body.querySelector('.page-content');
@@ -1136,6 +1137,7 @@ export function mualani() {
 						<MenuContents>
 							<MenuCheckbox name='Setting name' />
 							<MenuCheckbox bind='solarium' />
+							<MenuSeparator />
 							<MenuRadio name='Setting name' value='hello'
 								values={{
 									hello: {
@@ -1146,6 +1148,38 @@ export function mualani() {
 									},
 								}} />
 							<MenuRadio bind='branding_type' />
+							<MenuSwitch name='Setting name' />
+							<MenuSeparator />
+							<MenuLabel>
+								Cool stuff
+							</MenuLabel>
+							<MenuCheckbox name='Setting name' />
+							<MenuSwitch name='Setting name' />
+						</MenuContents>
+					</DemoItem>
+					<DemoItem label='Menu settings'>
+						<MenuContents>
+							<MenuLabel>
+								Cool stuff
+							</MenuLabel>
+							<MenuCheckbox name='Setting name' />
+							<MenuCheckbox bind='solarium' />
+							<MenuRadio name='Setting name' value='hello'
+								values={{
+									hello: {
+										name: 'Hello',
+									},
+									world: {
+										name: 'World',
+									},
+								}} />
+							<MenuRadio bind='branding_type' />
+							<MenuSeparator />
+							<MenuLabel>
+								Cool stuff
+							</MenuLabel>
+							<MenuSwitch name='Setting name' />
+							<MenuCheckbox name='Setting name' />
 						</MenuContents>
 					</DemoItem>
 				</DemoGrid>

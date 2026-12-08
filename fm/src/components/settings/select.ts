@@ -9,8 +9,9 @@ import { tl, trans } from '@/build/trans';
 import tippy from 'tippy.js';
 import { setting_value } from '@/build/config';
 import { SelectOption } from '@/components/select/select.tsx';
+import { RadioOption } from './provider/menu/radio';
 
-unsafeWindow._update_inbuilt_select = function(id: string, value: string) {
+unsafeWindow._update_inbuilt_select = function (id: string, value: string) {
 	update_inbuilt_select(id, value);
 };
 export function update_inbuilt_select(id: string, value: string) {
@@ -207,6 +208,18 @@ export function select({
 	}
 }
 
+export function prepareForRadio(element: HTMLSelectElement) {
+	const values: Record<string, RadioOption> = {};
+
+	element.querySelectorAll('option').forEach((option: HTMLOptionElement) => {
+		values[option.value] = {
+			name: option.textContent
+		};
+	});
+
+	return values;
+}
+
 export function select_prepare(element: HTMLSelectElement) {
 	const values: SelectOption[] = [];
 
@@ -287,7 +300,7 @@ export function custom_select(select, element_to_append) {
 	element_to_append.appendChild(button);
 }
 
-unsafeWindow._set_custom_select_value = function(
+unsafeWindow._set_custom_select_value = function (
 	select_id: string,
 	value: string,
 ) {
@@ -338,7 +351,7 @@ function update_custom_select(
 	});
 }
 
-unsafeWindow._update_inbuilt_selection = function(id: string, index: number) {
+unsafeWindow._update_inbuilt_selection = function (id: string, index: number) {
 	const select = document.getElementById(id)! as HTMLSelectElement;
 	select.selectedIndex = index;
 	update_inbuilt_select(id, select.value);

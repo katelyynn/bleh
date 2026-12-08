@@ -4,11 +4,13 @@ import { hideScreenSizeClasses, showScreenSizeClasses, shrinkScreenSizeClasses }
 export function Separator({
 	hideBelow,
 	shrinkBelow,
-	showAbove
+	showAbove,
+	className,
 }: WithChildren) {
 	return (
 		<div class={[
 			'sep',
+			className,
 			hideBelow && hideScreenSizeClasses[hideBelow],
 			shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
 			showAbove && showScreenSizeClasses[showAbove]

@@ -602,6 +602,13 @@
 	}
 }
 
+.menu-switch-wrap {
+	min-height: unset;
+	max-height: unset;
+
+	margin-left: 14px;
+}
+
 .setting>.checkbox-wrap {
 	display: flex;
 	align-items: center;
@@ -991,6 +998,12 @@
 	}
 }
 
+.menu-switch {
+	--toggle-width: 28px;
+	--toggle-height: 18px;
+	--dot-size: 12px;
+}
+
 .switch-label {
 	display: var(--switch-label, none) !important;
 }
@@ -1071,6 +1084,7 @@
 	&.menu-checkbox {
 		width: 14px;
 		height: 14px;
+		--icon-size: 10px;
 	}
 
 	&[data-theme="yuzu"] {

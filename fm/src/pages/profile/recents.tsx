@@ -30,12 +30,15 @@ import { SettingsFooter } from '@/components/form/footer.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
 import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import { select_prepare } from '@/components/settings/select.ts';
+import { prepareForRadio, select_prepare } from '@/components/settings/select.ts';
 import { SettingGroup } from '@/components/settings/group.tsx';
 import { get_token, Token } from '@/components/form/token.tsx';
 import { CardTip } from '@/components/text/tip.tsx';
 import { status } from '@/components/dialog/status.js';
 import { SettingRadio } from '@/components/settings/provider/radio';
+import { MenuSwitch } from '@/components/settings/provider/menu/switch';
+import { MenuRadio } from '@/components/settings/provider/menu/radio';
+import { MenuContents } from '@/components/menu/menu';
 
 export function profile_recents() {
 	const panel = page.structure.main!.querySelector('#recent-tracks-section');
@@ -66,11 +69,9 @@ export function profile_recents() {
 			label: tl(trans.visual),
 			content: () => (
 				<>
-					<SettingGroup minWidth>
-						<SettingSwitch bind='format_guest_features' />
-						<SettingSwitch bind='show_guest_features' />
-						<SettingRadio bind='album_radius' />
-					</SettingGroup>
+					<MenuSwitch bind='format_guest_features' />
+					<MenuSwitch bind='show_guest_features' />
+					<MenuRadio bind='album_radius' />
 					<CardTip minWidth>{tl(trans.bleh_settings_notice)}</CardTip>
 				</>
 			),
@@ -96,31 +97,30 @@ export function profile_recents() {
 		form.replaceChildren(
 			<>
 				<Token value={page.token} />
-				<SettingGroup minWidth>
-					<SettingSelect
-						name={tl(trans.amount_to_display)}
-						values={select_prepare(count)}
-						value={count.value}
-						id={count.name}
-					/>
-					<SettingSwitch
-						name={tl(trans.recent_artwork)}
-						value={artwork.checked}
-						id={artwork.name}
-					/>
-					<SettingSwitch
-						name={tl(trans.recent_realtime.name)}
-						body={tl(trans.recent_realtime.body)}
-						value={realtime.checked}
-						id={realtime.name}
-					/>
-				</SettingGroup>
+				<MenuRadio
+					name={tl(trans.amount_to_display)}
+					values={prepareForRadio(count)}
+					value={count.value}
+					id={count.name}
+				/>
+				<MenuSwitch
+					name={tl(trans.recent_artwork)}
+					value={artwork.checked}
+					id={artwork.name}
+				/>
+				<MenuSwitch
+					name={tl(trans.recent_realtime.name)}
+					body={tl(trans.recent_realtime.body)}
+					value={realtime.checked}
+					id={realtime.name}
+				/>
 				<SettingsFooter gap>
 					<Button
+						menu
 						onClick={() => {
 							//dialog_rm({ id: modal_id });
 						}}
-						primary
+						accented
 						type='submit'
 					>
 						<SaveIcon />
@@ -201,12 +201,11 @@ export function profile_recents() {
 					blend
 					iconPlacement='left'
 					icon={icons.settings}
+					chibi
 					opens={(
-						<FloatingWindow>
-							<FloatingWindowContents>
-								<Tabbed pages={pages} />
-							</FloatingWindowContents>
-						</FloatingWindow>
+						<MenuContents>
+							<Tabbed pages={pages} />
+						</MenuContents>
 					)}
 				>
 					{tl(trans.settings)}

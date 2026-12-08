@@ -12,6 +12,7 @@ interface SwitchProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
 	name?: string;
 	className?: string;
+	menu?: boolean;
 	interact?: boolean;
 	checked?: boolean;
 }
@@ -20,6 +21,7 @@ export function Switch({
 	ref,
 	name,
 	className,
+	menu,
 	interact = true,
 	checked = false,
 }: SwitchProps) {
@@ -38,7 +40,7 @@ export function Switch({
 	}
 
 	const wrap = (
-		<div class={['toggle-wrap', className && className]} ref={ref}>
+		<div class={['toggle-wrap', className && className, menu && 'menu-switch-wrap']} ref={ref}>
 			<input type='checkbox' name={name} ref={checkbox} />
 			<button
 				type='button'
@@ -46,6 +48,7 @@ export function Switch({
 					'btn',
 					'toggle',
 					'colourful',
+					menu && 'menu-switch',
 					!interact && 'no-interact',
 				]}
 				ref={elem}

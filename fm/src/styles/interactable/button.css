@@ -143,7 +143,7 @@ select,
 	&:is(.gallery-next, .gallery-previous):active .arrow,
 	&:active {
 		--bg: var(--bg-atv) !important;
-		transform: var(--button-click, scale(0.98));
+		transform: var(--button-click, translateY(1px));
 
 		background-repeat: repeat-x;
 		background-position: unset;

@@ -18,10 +18,20 @@ export function MenuContents({
 	);
 }
 
+export function MenuLabel({
+	children
+}: WithChildren) {
+	return (
+		<label class='menu-label'>
+			{children}
+		</label>
+	)
+}
+
 export function MenuSeparator({
 	hideBelow,
 	shrinkBelow,
 	showAbove
 }: WithChildren) {
-	return <Separator hideBelow={hideBelow} shrinkBelow={shrinkBelow} showAbove={showAbove} />;
+	return <Separator className='menu-separator' hideBelow={hideBelow} shrinkBelow={shrinkBelow} showAbove={showAbove} />;
 }
