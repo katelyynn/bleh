@@ -86,8 +86,11 @@ body {
 	--icon-gap: 4px;
 
 	--menu-item-verts: 5px;
-	--menu-item-sides: 6px;
+	--menu-item-sides: 8px;
 	--menu-item-height: 28px;
+
+	--menu-item-radius: 5px;
+	--menu-radius: calc(var(--menu-item-radius) + 4px);
 
 	--side-action-padding: 4px;
 	--side-action-height: 32px;
@@ -437,9 +440,6 @@ body {
 			--cards-sidebar-width: 330px;
 		}
 	}
-
-	--menu-item-radius: 6px;
-	--menu-radius: calc(var(--menu-item-radius) + 4px);
 
 	--radius-xs: 4px;
 	--radius-s: 6px;

@@ -68,6 +68,7 @@
 	&.chibi {
 		font-size: 0 !important;
 		min-width: var(--button-width) !important;
+		--radius: 50px;
 	}
 
 	&[aria-checked="true"],
