@@ -105,6 +105,7 @@ export const link_strings: Record<string, string> = {
 	'bsky.app': 'Bluesky',
 	'reddit.com': 'Reddit',
 	'genius.com': 'Genius',
+	'maps.google.com': 'Google Maps'
 };
 
 export const icons_not_supported = [

@@ -63461,7 +63461,8 @@ var bleh = (() => {
     "mastodon.social": "Mastodon",
     "bsky.app": "Bluesky",
     "reddit.com": "Reddit",
-    "genius.com": "Genius"
+    "genius.com": "Genius",
+    "maps.google.com": "Google Maps"
   };
   var icons_not_supported = [
     "reddit.com"
@@ -129834,63 +129835,48 @@ var bleh = (() => {
         }
       });
       const added_by = main_panel.querySelector(".event-metadata a")?.textContent;
-      const new_panel = html.node`
-            <section class="events-panel">
-                <div class="metadata-and-wiki-row full-w">
-                    <div class="metadata-column">
-                        <div class="metadata-group primary">
-                            <dt class="catalogue-metadata-heading">${tl2(trans.located)}</dt>
-                            <dd class="catalogue-metadata-description address">
-                                <strong>${address.head}</strong>
-                                <p>${address.street ? `${address.street}, ` : ""}${address.locality}</p>
-                                <p>${address.postal ? `${address.postal}, ` : ""}${address.country}</p>
-                            </dd>
-                        </div>
-                        <div class="metadata-group">
-                            <dt class="catalogue-metadata-heading">${tl2(trans.date)}</dt>
-                            <dd class="catalogue-metadata-description address">
-                                ${() => {
-        const date_object = DateTime.fromISO(date.getAttribute("content"));
-        const values = date.querySelectorAll("strong");
-        let hour;
-        if (values.length > 1) {
-          hour = values[1];
-        }
-        const elem = html.node`
-                                        <strong>${date_object.toLocaleString(DateTime.DATE_FULL)}</strong>
-                                        ${hour ? html.node`<p>${hour.textContent}</p>` : ""}
-                                    `;
-        return elem;
-      }}
-                            </dd>
-                        </div>
-                        ${tel ? html.node`
-                            <div class="metadata-group">
-                                <dt class="catalogue-metadata-heading">${tl2(trans.contact)}</dt>
-                                <dd class="catalogue-metadata-description">${tel}</dd>
-                            </div>
-                        ` : ""}
-                    </div>
-                </div>
-                <div class="metadata-row">
-                    <div class="metadata-group">
-                        <div class="sub-text music-small-header">${tl2(trans.find_on)}</div>
-                        <div class="music-links">
-                            ${web ? html.node`
-                                <a class="btn resource-external-link resource-external-link--homepage music-link colourful icon" href=${web} target="_blank">
-                                    ${address.head}
-                                </a>
-                            ` : ""}
-                            ${maps ? html.node`
-                                <a class="btn music-link colourful social-link icon" data-host="maps.google.com" data-host-unknown="false" href=${maps} target="_blank">
-                                    ${tl2(trans.show_on_map)}
-                                </a>
-                            ` : ""}
-                        </div>
-                    </div>
-                </div>
-            </section>
-        `;
+      const date_object = DateTime.fromISO(date.getAttribute("content"));
+      const values = date.querySelectorAll("strong");
+      let hour;
+      if (values.length > 1) {
+        hour = values[1];
+      }
+      const new_panel = /* @__PURE__ */ jsx("section", { class: "events-panel", children: [
+        /* @__PURE__ */ jsx("div", { class: ["metadata-and-wiki-row", "full-w"], children: /* @__PURE__ */ jsx("div", { class: "metadata-column", children: [
+          /* @__PURE__ */ jsx("div", { class: ["metadata-group", "primary"], children: [
+            /* @__PURE__ */ jsx("dt", { class: "catalogue-metadata-heading", children: tl2(trans.located) }),
+            /* @__PURE__ */ jsx("dd", { class: ["catalogue-metadata-description", "address"], children: [
+              /* @__PURE__ */ jsx("strong", { children: address.head }),
+              /* @__PURE__ */ jsx("p", { children: [
+                address.street ? `${address.street}${tl2(trans.comma)}` : "",
+                address.locality
+              ] }),
+              /* @__PURE__ */ jsx("p", { children: [
+                address.postal ? `${address.postal}${tl2(trans.comma)}` : "",
+                address.country
+              ] })
+            ] })
+          ] }),
+          /* @__PURE__ */ jsx("div", { class: ["metadata-group"], children: [
+            /* @__PURE__ */ jsx("dt", { class: "catalogue-metadata-heading", children: tl2(trans.date) }),
+            /* @__PURE__ */ jsx("dd", { class: ["catalogue-metadata-description"], children: [
+              /* @__PURE__ */ jsx("strong", { children: date_object.toLocaleString(DateTime.DATE_FULL) }),
+              hour && /* @__PURE__ */ jsx("p", { children: hour.textContent })
+            ] })
+          ] }),
+          tel && /* @__PURE__ */ jsx("div", { class: ["metadata-group"], children: [
+            /* @__PURE__ */ jsx("dt", { class: "catalogue-metadata-heading", children: tl2(trans.contact) }),
+            /* @__PURE__ */ jsx("dd", { class: ["catalogue-metadata-description"], children: /* @__PURE__ */ jsx("p", { children: tel }) })
+          ] })
+        ] }) }),
+        /* @__PURE__ */ jsx("div", { class: "metadata-row", children: /* @__PURE__ */ jsx("div", { class: "metadata-group", children: [
+          /* @__PURE__ */ jsx(SubText, { className: "music-small-header", children: tl2(trans.find_on) }),
+          /* @__PURE__ */ jsx("div", { class: "music-links", children: [
+            web && /* @__PURE__ */ jsx(SocialLink, { href: web, children: address.head }),
+            maps && /* @__PURE__ */ jsx(SocialLink, { href: maps, children: tl2(trans.show_on_map) })
+          ] })
+        ] }) })
+      ] });
       main_panel.replaceWith(new_panel);
       if (added_by) {
         page.structure.side.appendChild(html.node`

@@ -25,6 +25,8 @@ import { settings } from '@/build/config';
 import { setting } from '@/components/settings/settings';
 import { PageHeader } from '@/components/page/header';
 import { page_with_users } from '@/components/shared/users';
+import { SubText } from '@/components/text/sub';
+import { SocialLink } from '@/components/text/social_link';
 
 export function bleh_events() {
 	if (page.subpage == 'overview') {
@@ -193,83 +195,72 @@ export function bleh_events() {
 		const added_by = main_panel.querySelector('.event-metadata a')
 			?.textContent;
 
-		const new_panel = html.node`
-            <section class="events-panel">
-                <div class="metadata-and-wiki-row full-w">
-                    <div class="metadata-column">
-                        <div class="metadata-group primary">
-                            <dt class="catalogue-metadata-heading">${tl(trans.located)
-			}</dt>
-                            <dd class="catalogue-metadata-description address">
-                                <strong>${address.head}</strong>
-                                <p>${address.street ? `${address.street}, ` : ''
-			}${address.locality}</p>
-                                <p>${address.postal ? `${address.postal}, ` : ''
-			}${address.country}</p>
-                            </dd>
-                        </div>
-                        <div class="metadata-group">
-                            <dt class="catalogue-metadata-heading">${tl(trans.date)
-			}</dt>
-                            <dd class="catalogue-metadata-description address">
-                                ${() => {
-				const date_object = DateTime.fromISO(date.getAttribute('content'));
+		const date_object = DateTime.fromISO(date.getAttribute('content'));
 
-				const values = date.querySelectorAll('strong');
-				let hour;
-				if (values.length > 1) {
-					hour = values[1];
-				}
+		const values = date.querySelectorAll('strong');
+		let hour;
+		if (values.length > 1) {
+			hour = values[1];
+		}
 
-				const elem = html.node`
-                                        <strong>${date_object.toLocaleString(DateTime.DATE_FULL)
-					}</strong>
-                                        ${hour ? html.node`<p>${hour.textContent}</p>` : ''
-					}
-                                    `;
-
-				return elem;
-			}}
-                            </dd>
-                        </div>
-                        ${tel
-				? html.node`
-                            <div class="metadata-group">
-                                <dt class="catalogue-metadata-heading">${tl(trans.contact)
-					}</dt>
-                                <dd class="catalogue-metadata-description">${tel}</dd>
-                            </div>
-                        `
-				: ''
-			}
-                    </div>
-                </div>
-                <div class="metadata-row">
-                    <div class="metadata-group">
-                        <div class="sub-text music-small-header">${tl(trans.find_on)
-			}</div>
-                        <div class="music-links">
-                            ${web
-				? html.node`
-                                <a class="btn resource-external-link resource-external-link--homepage music-link colourful icon" href=${web} target="_blank">
-                                    ${address.head}
-                                </a>
-                            `
-				: ''
-			}
-                            ${maps
-				? html.node`
-                                <a class="btn music-link colourful social-link icon" data-host="maps.google.com" data-host-unknown="false" href=${maps} target="_blank">
-                                    ${tl(trans.show_on_map)}
-                                </a>
-                            `
-				: ''
-			}
-                        </div>
-                    </div>
-                </div>
-            </section>
-        `;
+		const new_panel = (
+			<section class='events-panel'>
+				<div class={['metadata-and-wiki-row', 'full-w']}>
+					<div class='metadata-column'>
+						<div class={['metadata-group', 'primary']}>
+							<dt class='catalogue-metadata-heading'>
+								{tl(trans.located)}
+							</dt>
+							<dd class={['catalogue-metadata-description', 'address']}>
+								<strong>{address.head}</strong>
+								<p>{address.street ? `${address.street}${tl(trans.comma)}` : ''}{address.locality}</p>
+								<p>{address.postal ? `${address.postal}${tl(trans.comma)}` : ''}{address.country}</p>
+							</dd>
+						</div>
+						<div class={['metadata-group']}>
+							<dt class='catalogue-metadata-heading'>
+								{tl(trans.date)}
+							</dt>
+							<dd class={['catalogue-metadata-description']}>
+								<strong>{date_object.toLocaleString(DateTime.DATE_FULL)}</strong>
+								{hour && (
+									<p>{hour.textContent}</p>
+								)}
+							</dd>
+						</div>
+						{tel && (
+							<div class={['metadata-group']}>
+								<dt class='catalogue-metadata-heading'>
+									{tl(trans.contact)}
+								</dt>
+								<dd class={['catalogue-metadata-description']}>
+									<p>{tel}</p>
+								</dd>
+							</div>
+						)}
+					</div>
+				</div>
+				<div class='metadata-row'>
+					<div class='metadata-group'>
+						<SubText className='music-small-header'>
+							{tl(trans.find_on)}
+						</SubText>
+						<div class='music-links'>
+							{web && (
+								<SocialLink href={web}>
+									{address.head}
+								</SocialLink>
+							)}
+							{maps && (
+								<SocialLink href={maps}>
+									{tl(trans.show_on_map)}
+								</SocialLink>
+							)}
+						</div>
+					</div>
+				</div>
+			</section>
+		);
 		main_panel.replaceWith(new_panel);
 
 		if (added_by) {
