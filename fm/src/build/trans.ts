@@ -46,7 +46,7 @@ export const lang_info: Record<string, language> = {
 	es: {
 		name: get_language_name('es'),
 		by: ['soleilth'],
-		last_updated: '2026-07-20',
+		last_updated: '2026-12-03',
 	},
 	it: {
 		name: get_language_name('it'),
@@ -138,6 +138,7 @@ export const trans = {
 		// there if the language puts spaces in lists
 		en: ', and ',
 		de: ' und ',
+		es: ', y ',
 		pt: ' e ',
 	},
 	or: {
@@ -145,6 +146,7 @@ export const trans = {
 		// the spaces around it are intentional and should be
 		// there if the language puts spaces
 		en: ' or ',
+		es: ' o ',
 		pt: ' ou ',
 	},
 	page_templates: {
@@ -455,6 +457,7 @@ export const trans = {
 	badge_types: {
 		reserved: {
 			en: 'This badge is specially reserved for {u}',
+			es: 'Este emblema está especialmente reservado para {u}',
 			pt: 'Este emblema é especialmente reservado para {u}',
 			pl: 'Ta odznaka jest specjalnie dla Ciebie {u}',
 			it: 'Questo distintivo è riservato per {u}',
@@ -464,6 +467,7 @@ export const trans = {
 		cute: {
 			// (female)
 			en: 'The creator of bleh',
+			es: 'La creadora de bleh',
 			pt: 'A criadora do bleh',
 			pl: 'Twórca bleh',
 			it: 'Ha creato bleh', // it is a bit different, more as "created bleh" but it is neutral ~cuto
@@ -472,6 +476,7 @@ export const trans = {
 		},
 		sponsor: {
 			en: '{u} sponsors the development of bleh',
+			es: '{u} patrocina el desarrollo de bleh',
 			pt: '{u} apoia o desenvolvimento do bleh',
 			pl: '{u} wspiera rozwój bleh',
 			it: '{u} sponsorizza lo sviluppo di bleh',
@@ -480,6 +485,7 @@ export const trans = {
 		},
 		contributor: {
 			en: '{u} contributed to the development of bleh',
+			es: '{u} contribuyó al desarrollo del bleh',
 			pt: '{u} contribuiu para o desenvolvimento do bleh',
 			pl: '{u} przyczynili się do rozwoju bleh', //gonna try to correct the translations to they/them, also correcting any spelling errors i encounter
 			it: '{u} ha contribuito allo sviluppo di bleh',
@@ -488,6 +494,7 @@ export const trans = {
 		},
 		translation: {
 			en: '{u} helped in translating bleh',
+			es: '{u} ayudó en la traducción de bleh',
 			pt: '{u} ajudou na tradução do bleh',
 			pl: '{u} pomogli tłumaczyć bleh',
 			it: '{u} ha aiutato a tradurre bleh',
@@ -629,7 +636,7 @@ export const trans = {
 		// about me panel
 		en: 'About',
 		de: 'Über',
-		es: 'Sobre mí',
+		es: 'Acerca de',
 		it: 'Informazioni',
 		ja: '自分について',
 		pt: 'Sobre mim',
@@ -643,7 +650,7 @@ export const trans = {
 		// About Me
 		en: 'About (preview)',
 		de: 'Über (Vorschau)',
-		es: 'Sobre mí (vista previa)',
+		es: 'Acerca de (vista previa)',
 		it: 'Informazioni (anteprima)',
 		ja: '自分について（プレビュー）',
 		pt: 'Sobre mim (prévia)', //'Sobre mim' is just more natural in that context
@@ -781,6 +788,7 @@ export const trans = {
 	},
 	delete_obsession: {
 		en: 'Delete obsession',
+		es: 'Eliminar obsesión',
 	},
 	obsession_first: {
 		en: 'First to claim this obsession!',
@@ -1672,6 +1680,7 @@ export const trans = {
 	adapt_theme: {
 		// matches your theme to your system theme
 		en: 'Match system settings',
+		es: 'Ajustar a la configuración del sistema',
 		it: 'Segui le impostazioni di sistema',
 		pt: 'Seguir o padrão do sistema',
 		de: 'Systemeinstellungen Übernehmen',
@@ -1763,6 +1772,7 @@ export const trans = {
 		rose_pine: {
 			// https://rosepinetheme.com
 			en: 'Rosé Pine',
+			es: 'Rosé Pine',
 			it: 'Rosé Pine',
 			pt: 'Rosé Pine',
 			de: 'Rosé Pine',
@@ -1770,6 +1780,7 @@ export const trans = {
 		rose_pine_dawn: {
 			// https://rosepinetheme.com
 			en: 'Rosé Pine Dawn',
+			es: 'Rosé Pine Dawn',
 			it: 'Rosé Pine Dawn',
 			pt: 'Rosé Pine Dawn',
 			de: 'Rosé Pine Dawn',
@@ -1777,6 +1788,7 @@ export const trans = {
 		kanagawa: {
 			// https://github.com/rebelot/kanagawa.nvim
 			en: 'Kanagawa',
+			es: 'Kanagawa',
 			it: 'Kanagawa',
 			pt: 'Kanagawa',
 			de: 'Kanagawa',
@@ -1784,6 +1796,7 @@ export const trans = {
 		kanagawa_dragon: {
 			// https://github.com/rebelot/kanagawa.nvim
 			en: 'Kanagawa Dragon',
+			es: 'Kanagawa Dragon',
 			it: 'Kanagawa Dragon',
 			pt: 'Kanagawa Dragon',
 			de: 'Kanagawa Dragon',
@@ -1793,12 +1806,14 @@ export const trans = {
 		// light themes
 		name: {
 			en: 'Bright',
+			es: 'Claro',
 			pt: 'Claro',
 			it: 'Chiaro',
 			de: 'Hell',
 		},
 		body: {
 			en: 'Perfect for daylight',
+			es: 'Perfecto para la luz del día',
 			pt: 'Perfeito para a luz do dia',
 			it: 'Perfetto per la luce del giorno',
 			de: 'Perfekt für Tageslicht',
@@ -1808,11 +1823,13 @@ export const trans = {
 		// dark themes
 		name: {
 			en: 'Moody',
+			es: 'Sombrío',
 			pt: 'Melancólico',
 			it: 'Cupo',
 		},
 		body: {
 			en: 'Get cosy under the moonlight',
+			es: 'Acurrúcate bajo la luz de la luna',
 			pt: 'Aconchegue-se sob o luar',
 			it: 'Accomodati sotto la luce della luna',
 		},
@@ -1831,6 +1848,7 @@ export const trans = {
 	},
 	edit_colour: {
 		en: 'Edit colour',
+		es: 'Editar color',
 		it: 'Modifica colore',
 		pt: 'Editar cor',
 		de: 'Farbe ändern',
@@ -2319,35 +2337,43 @@ export const trans = {
 				// use the link above and check if there's already
 				// a translation of her that would work
 				en: 'Graves',
+				es: 'Graves',
 				pt: 'Mortícia', //translation from the deadlock wiki (https://deadlock.coach/pt-BR/heroes/graves)
 			},
 			gloom: {
 				en: 'Gloom',
+				es: 'Penumbra',
 				pt: 'Melancolia',
 			},
 			smoke: {
 				en: 'Smoke',
+				es: 'Humo',
 				pt: 'Fumaça',
 				de: 'Rauch',
 			},
 			burgundy: {
 				en: 'Burgundy',
+				es: 'Borgoña',
 				pt: 'Borgonha',
 			},
 			lantern: {
 				en: 'Lantern',
+				es: 'Linterna',
 				pt: 'Lanterna',
 				de: 'Laterne',
 			},
 			chestnut: {
 				en: 'Chestnut',
+				es: 'Castaña',
 			},
 			pine: {
 				// like the tree
 				en: 'Pine',
+				es: 'Pino',
 			},
 			glacier: {
 				en: 'Glacier',
+				es: 'Glaciar',
 			},
 		},
 		exclusive: {
@@ -2423,6 +2449,7 @@ export const trans = {
 	},
 	particles: {
 		en: 'Particles',
+		es: 'Partículas',
 		it: 'Particelle',
 		pt: 'Partículas',
 		de: 'Partikel',
@@ -2453,6 +2480,7 @@ export const trans = {
 	},
 	effects: {
 		en: 'Effects',
+		es: 'Efectos',
 		it: 'Effetti',
 		pt: 'Efeitos',
 		de: 'Effekte',
@@ -2471,6 +2499,7 @@ export const trans = {
 		},
 		body: {
 			en: 'Features image overlays like cobwebs and snow in certain seasons',
+			es: 'Incluye capas como telarañas y nieve en ciertas temporadas',
 			pt: 'Apresenta sobreposições de imagem, como teias de aranha e neve, em determinadas estações.',
 			de: 'Enthält Bildüberlagerungen zbsp. wie Spinnweben und Schnee, die je zur bestimmten Jahreszeit auftreten'
 		},
@@ -2478,11 +2507,13 @@ export const trans = {
 	seasonal_masks: {
 		name: {
 			en: 'Change button and grid shapes',
+			es: 'Las temporadas pueden elegir un diseño personalizado para botones, menús, y cuadrículas',
 			pt: 'Alterar formatos de botões e grades',
 			de: 'Tasten und Rasterelemente ändern'
 		},
 		body: {
 			en: 'Seasons can choose a custom look for buttons, menus, and grids',
+			es: 'Las temporadas pueden elegir un diseño personalizado para botones, menús, y cuadrículas',
 			pt: 'As temporadas permitem escolher um visual personalizado para botões, menus e grades.',
 			de: 'Jahreszeiten können spezielle Tasten, Menus und Rasterelemente in einem saisonalen Erscheinungsbild darstellen', //Too long and weird?!?
 		},
@@ -3227,6 +3258,7 @@ export const trans = {
 	},
 	theme_no_saturation_support: {
 		en: 'This theme defines its own colours independently',
+		es: 'Este aspecto define sus propios colores independientemente',
 		it: 'Questo tema definisce i suoi colori indipendentemente',
 		pt: 'Este tema define suas próprias cores independentemente.',
 	},
@@ -3984,7 +4016,8 @@ export const trans = {
 		pl: 'Najpopularniejsze utwory',
 	},
 	artists_top_tracks: {
-		en: '{a}’s Top Tracks'
+		en: '{a}’s Top Tracks',
+		es: 'Temas más escuchados de {a}',
 	},
 	top_track: {
 		en: 'Top Track',
@@ -4001,6 +4034,7 @@ export const trans = {
 		// as in your musical taste % between you and someone else
 		// you are {percentage%} compatible (in taste) {list of artists}
 		en: 'You share {artists} in common.',
+		es: 'Tienen a {artists} en común',
 		pt: 'Vocês tem {artists} em comum.',
 		de: 'Ihr hört {artists} gemeinsam',
 	},
@@ -4177,12 +4211,14 @@ export const trans = {
 	},
 	sponsor_get_badge: {
 		en: 'A sponsorship gives you awesome profile perks visible to all bleh users',
+		es: 'Un patrocinio te da ventajas geniales que son visibles para todos los usuarios de bleh',
 		pt: 'Um patrocínio oferece vantagens incríveis para o seu perfil, visíveis a todos os usuários do bleh',
 		it: 'Una sponsorizzazione ti offre fantastici vantaggi del profilo visibili a tutti gli utenti di bleh',
 		de: 'Mit einem Sponsor erhältst du besondere Profil-Extras, die Jede Person auf bleh sehen kann'
 	},
 	sponsor_monthly: {
 		en: 'If you sponsored monthly, you can request an extra profile badge (or two if over $6) by messaging. Other profile perks can be used by simply editing your profile.',
+		es: 'Si patrocinas mensualmente, puedes solicitar un emblema adicional (o dos si es mayor a $6) enviando un mensaje. Otras ventajas pueden ser usadas simplemente editando tu perfil.',
 		it: 'Se sponsorizzi mensilmente, puoi richiedere un distintivo extra (o due se più di $6) via messaggio. Altri vantaggi del profilo possono essere usati semplicemente modificando il tuo profilo.', // keeping dollars here? change later if necessary ~cuto
 		pt: 'Se você contribui mensalmente, pode solicitar um emblema de perfil extra (ou dois, caso a contribuição seja maior que $6) enviando uma mensagem. Outros benefícios de perfil podem ser utilizados simplesmente editando o seu perfil.',
 	},
@@ -4231,6 +4267,7 @@ export const trans = {
 	},
 	badge_version: {
 		en: 'Sponsor list version',
+		es: 'Versión de lista de patrocinadores',
 		pt: 'Versão da lista de apoiadores',
 		it: 'Versione della lista delle sponsorizzazioni',
 	},
@@ -5195,6 +5232,7 @@ export const trans = {
 	value_you_follow: {
 		// number of people who also listen to an artist
 		en: '{v} you follow',
+		es: '{v} que sigues',
 		pt: '{v} você segue',
 	},
 	loading_album_plays: {
@@ -5458,6 +5496,7 @@ export const trans = {
 	},
 	cancelled: {
 		en: 'Cancelled',
+		es: 'Cancelado',
 		it: 'Annullato',
 		pt: 'Cancelado',
 	},
@@ -5724,7 +5763,7 @@ export const trans = {
 	default_timeframe: {
 		en: 'Default timeframe',
 		de: 'Standardzeitraum',
-		es: 'Duración predeterminada',
+		es: 'Periodo predeterminado',
 		it: 'Periodo di tempo predefinito',
 		pt: 'Período padrão',
 		ja: '既定の期間',
@@ -5735,7 +5774,7 @@ export const trans = {
 	timeframe: {
 		en: 'Timeframe',
 		de: 'Zeitraum',
-		es: 'Duración',
+		es: 'Periodo',
 		it: 'Durata',
 		ja: '期間',
 		pt: 'Período',
@@ -5912,6 +5951,7 @@ export const trans = {
 	},
 	enter_link: {
 		en: 'Enter a URL',
+		es: 'Ingresa una URL',
 		pt: 'Insira uma URL',
 	},
 	block: {
@@ -6190,6 +6230,7 @@ export const trans = {
 	},
 	lotus_edit_notice: {
 		en: 'This is visual-only, your scrobbles will not be actually modified.',
+		es: 'Esto es solo visual, tus scrobblings no serán modificados en realidad',
 		pt: 'Isso é apenas visual, seus scrobbles não serão realmente modificados',
 		it: 'Questo è solamente estetico, i tuoi scrobbling non saranno veramente modificati.',
 	},
@@ -6537,13 +6578,16 @@ export const trans = {
 	album_radius: {
 		name: {
 			en: 'Album art shape',
+			es: 'Forma de carátula de álbum',
 		},
 		body: {
 			en: 'Applies to page headers and grids, only for you',
+			es: 'Se aplica en encabezados de página y en cuadrículas, solo para ti',
 		},
 	},
 	circle: {
 		en: 'Circular',
+		es: 'Circular',
 		pt: 'Circular',
 		pl: 'Okrągły',
 		it: 'Circolare',
@@ -6551,6 +6595,7 @@ export const trans = {
 	},
 	squircle: {
 		en: 'Rounded',
+		es: 'Redondeado',
 		pt: 'Arredondado',
 		pl: 'Zaokrąglony kwadrat',
 		it: 'Arrotondato',
@@ -6558,6 +6603,7 @@ export const trans = {
 	},
 	square: {
 		en: 'Square',
+		es: 'Cuadrado',
 		pt: 'Quadrado',
 		pl: 'Kwadratowy',
 		it: 'Quadrato',
@@ -6757,6 +6803,7 @@ export const trans = {
 		},
 		out: {
 			en: 'Outline',
+			es: 'Contorno',
 			pt: 'Contorno',
 			de: 'Umriss',
 			it: 'Contorno',
@@ -6775,6 +6822,7 @@ export const trans = {
 		},
 		grad: {
 			en: 'Gradient',
+			es: 'Degradado',
 		},
 		noph: {
 			// unused, dont translate
@@ -6782,6 +6830,7 @@ export const trans = {
 		},
 		post: {
 			en: 'Poster',
+			es: 'Póster',
 		},
 	},
 	font_weight: {
@@ -6852,6 +6901,7 @@ export const trans = {
 	},
 	font_emoji: {
 		en: 'Use a fallback font for emojis',
+		es: 'Usar una fuente de reserva para emojis',
 		pt: 'Usar uma fonte reserva para emojis',
 	},
 	font_example: {
@@ -7481,7 +7531,7 @@ export const trans = {
 		body: {
 			en: 'Allows the use of line breaks, bold text, italics, and images in all “About Me” panels',
 			de: 'Ermöglicht die Verwendung von Zeilenumbrüchen, fettem Text, Kursivschrift und Bildern in allen „Über mich“-Bereichen',
-			es: 'Permite el uso de saltos de línea, negrita, cursiva, e imágenes en todos los paneles “Sobre mí”',
+			es: 'Permite el uso de saltos de línea, negrita, cursiva, e imágenes en todos los paneles “Acerca de”',
 			it: 'Permette l’uso di interruzioni di linea, grassetto, corsivo e immagini in tutti i pannelli “Informazioni”',
 			pt: 'Permite o uso de quebras de linha, texto em negrito, itálico e imagens em todos os painéis “Sobre mim”',
 			sv: 'Tillåter radbrytning, fet stil, kursiv stil, och bilder inom alla “Om mig”-paneler',
@@ -7963,12 +8013,13 @@ export const trans = {
 	},
 	choose_a_timeframe: {
 		en: 'Choose a timeframe',
+		es: 'Elige un periodo',
 		pt: 'Escolha um período',
 	},
 	choose_a_timeframe_above: {
 		en: 'Choose a timeframe above',
 		de: 'Wähle oben einen Zeitraum',
-		es: 'Elige una duración arriba',
+		es: 'Elige un periodo arriba',
 		it: 'Seleziona un intervallo sopra',
 		pt: 'Escolha um período acima',
 		sv: 'Välj en tidsram ovan',
@@ -8382,6 +8433,7 @@ export const trans = {
 	},
 	incompatible: {
 		en: 'Incompatible',
+		es: 'Incompatible',
 		it: 'Incompatibile',
 		pt: 'Incompatível',
 		de: 'Inkompatibel',
@@ -8389,24 +8441,27 @@ export const trans = {
 	value_is_enabled: {
 		// a setting is enabled
 		en: '{v} is enabled',
+		es: '{v} está activado',
 		it: '{v} è attivato', // this, and value_is_disabled, assume {v} is masculine as there is not really a "natural" way to say this in a neutral way ~cuto
 		pt: '{v} está ativado',
 	},
 	value_is_disabled: {
 		// a setting is disabled
 		en: '{v} is disabled',
+		es: '{v} está desactivado',
 		it: '{v} è disattivato',
 		pt: '{v} está desativado',
 	},
 	value_is_value: {
 		en: '{v} is {v2}',
+		es: '{v} es {v2}',
 		pt: '{v} é {v2}',
 	},
 	bulk_edit_extension: {
 		// yes the extension
 		en: 'Last.fm Bulk Edit',
 		de: 'Last.fm-Massenbearbeitung',
-		es: 'Edición en masa de Last.fm',
+		es: 'Edición Masiva de Last.fm',
 		it: 'Modifica di massa per Last.fm',
 		pt: 'Edição em massa do Last.fm',
 		sv: 'Last.fm bulkredigering',
@@ -8601,10 +8656,12 @@ export const trans = {
 	},
 	creating_collage_phase: {
 		en: 'Creating collage ({phase}), {progress}%',
+		es: 'Creando collage ({phase}), {progress}%',
 		pt: 'Criando colagem ({phase}), {progress}%',
 	},
 	collage_tip: {
 		en: 'Click the collage above or use the sidebar to download. Adjusting visual settings now will refresh faster.',
+		es: 'Haz clic en el collage arriba o usa la barra lateral para descargarlo. Ahora se actualizará más rápido al cambiar los ajustes visuales.',
 		pt: 'Clique na colagem acima ou use a barra lateral para baixar. Ajustar as configurações visuais agora tornará a atualização mais rápida.',
 	},
 	collage_title: {
@@ -9159,10 +9216,12 @@ export const trans = {
 	},
 	copy_scrobble: {
 		en: 'Copy scrobble',
+		es: 'Copiar scrobbling',
 		pt: 'Copiar scrobble',
 	},
 	replace_scrobble: {
 		en: 'Replace scrobble',
+		es: 'Reemplazar scrobbling',
 		pt: 'Substituir scrobble',
 	},
 	edit_scrobbles_in_bulk: {
@@ -9682,10 +9741,12 @@ export const trans = {
 	reduced_flashing: {
 		name: {
 			en: 'Reduce flashing effects',
+			es: 'Reducir efectos parpadeantes',
 			pt: 'Reduzir efeitos visuais intermitentes',
 		},
 		body: {
 			en: 'Prevents distracting or discomforting animations from taking place',
+			es: 'Evita que se produzcan animaciones que distraigan o resulten incomódas',
 			pt: 'Evita a exibição de animações que causam distração ou desconforto.',
 		},
 	},
@@ -11133,6 +11194,7 @@ export const trans = {
 	},
 	romanise_lyrics: {
 		en: 'Romanise lyrics',
+		es: 'Romanizar letra',
 		pt: 'Romanizar letras',
 	},
 	romanise_require: {
@@ -11536,7 +11598,7 @@ export const trans = {
 			en: 'Embed your current status onto your profile, can be moved around freely by editing your about me',
 			de: 'Füge deinen aktuellen Status in dein Profil ein, kann durch Bearbeiten deines „Über mich“-Bereichs frei verschoben werden',
 			ru: 'Вставьте свой текущий статус в профиль, его можно перемещать по свободному пространству, редактируя свой профиль',
-			es: 'Añade tu estado actual a tu perfil, puede ser movido libremente al editar tu sobre mí',
+			es: 'Añade tu estado actual a tu perfil, puede ser movido libremente al editar tu acerca de',
 			it: 'Incorpora il tuo stato attuale nel tuo profilo, può essere spostato liberamente modificando la sezione su di me',
 			pt: 'Insira seu status atual em seu perfil, pode ser movido livremente apenas editando seu sobre mim',
 			pl: 'Umieść swój aktualny status na profilu. Możesz dowolnie zmieniać jego położenie, edytując sekcję „O mnie”.',
@@ -11790,6 +11852,7 @@ export const trans = {
 	},
 	valentine_header: {
 		en: 'You and {u} are a perfect match!',
+		es: '¡Tú y {u} hacen una pareja perfecta!',
 		pt: 'Você e {u} formam um par perfeito!',
 	},
 	valentine_info: {
@@ -11954,10 +12017,12 @@ export const trans = {
 	popup_bulk_edit: {
 		title: {
 			en: 'Bulk Edit has been detected!',
+			es: '¡Edición Masiva detectada!',
 			pt: 'Edição em massa detectada!',
 		},
 		body: {
 			en: 'You can find it neatly packed into this button now',
+			es: 'Puedes ahora encontrarla en este excelente botón',
 			pt: 'Agora você pode encontrá-lo organizado dentro deste botão.',
 		},
 	},
@@ -12140,6 +12205,7 @@ export const trans = {
 		// body 1, body 2
 		// page background colour
 		en: 'Body {v}',
+		es: 'Cuerpo {v}',
 		it: 'Corpo {v}',
 		pt: 'Corpo {v}',
 	},
@@ -12210,6 +12276,7 @@ export const trans = {
 	},
 	value_listeners_recently: {
 		en: '{v} listeners recently',
+		es: '{v} oyentes recientes',
 		it: '{v} ascoltatori recenti',
 		pt: '{v} ouvintes recentemente',
 		ru: '{v} слушателей за последнее время'
@@ -12306,7 +12373,7 @@ export const trans = {
 		en: 'nothing here...',
 		pt: 'nada aqui...',
 		de: 'hier gibt’s nichts zu sehen...',
-		es: 'Nada aquí...',
+		es: 'nada aquí...',
 		ru: 'ничего нет...',
 		it: 'Niente qui...',
 		pl: 'Nic tu nie ma...',
@@ -12399,6 +12466,7 @@ export const trans = {
 		// location of a play number
 		// either left or right
 		en: 'Text location',
+		es: 'Posición del texto',
 		pt: 'Posição do texto',
 		it: 'Posizione del testo',
 		ru: 'Положение текста',
@@ -12414,6 +12482,7 @@ export const trans = {
 
 		add_friend: {
 			en: 'add a close friend',
+			es: 'añade un amigo cercano',
 			ru: 'добавьте близкого друга',
 		},
 	},
@@ -12571,7 +12640,7 @@ export const trans = {
 		// used in the dialog for adding a data source
 		en: 'Here you can add media to your graph, for example an artist or an album/track. Listing an album or track is optional, as you can instead add an entire artist.',
 		pt: 'Aqui você pode adicionar música ao seu gráfico, por exemplo, um artista ou um álbum/faixa. Informar um álbum ou uma faixa é opcional, pois você pode adicionar o artista inteiro.',
-		es: 'Aquí puedes añadir multimedia a tu gráfico, por ejemplo un artista o un álbum/tema. Añadir un álbum o tema es opcional, ya que puedes añadir un artista entero.',
+		es: 'Aquí puedes añadir multimedia a tu gráfico, como por ejemplo un artista o un álbum/tema. Añadir un álbum o tema es opcional, ya que puedes añadir un artista entero en su lugar.',
 		pl: 'Tutaj możesz dodać dane do swojego wykresu, na przykład artystę, album lub utwór. Dodanie albumu lub utworu jest opcjonalne — możesz zamiast tego dodać całego artystę.',
 		it: 'Qui puoi aggiungere musica al tuo grafico, per esempio un artista o un album/traccia. Selezionare un album o traccia è opzionale, puoi anche aggiungere un intero artista.',
 		ru: 'Здесь вы можете добавить на график исполнителя или альбом/трек. Добавлять альбом или трек необязательно: можно добавить всего исполнителя сразу.',
@@ -12738,6 +12807,7 @@ export const trans = {
 	},
 	daily: {
 		en: 'Daily',
+		es: 'Diario',
 		pt: 'Diariamente',
 		pl: 'Dziennie',
 		it: 'Giornalmente',
@@ -12746,6 +12816,7 @@ export const trans = {
 	},
 	weekly: {
 		en: 'Weekly',
+		es: 'Semanal',
 		pt: 'Semanalmente',
 		pl: 'Tygodniowo',
 		it: 'Settimanalmente',
@@ -12754,6 +12825,7 @@ export const trans = {
 	},
 	explore: {
 		en: 'Explore',
+		es: 'Explorar',
 		pt: 'Explorar',
 		pl: 'Odkrywaj',
 		it: 'Esplora',
@@ -12765,6 +12837,7 @@ export const trans = {
 		// idk how well this translates but like 'hot 100' is a thing
 		// this is referencing, like the top 100 tracks at the moment
 		en: 'The {b} Hot 100',
+		es: 'Los Hot 100 de {b}',
 		pt: 'As 100 mais populares do {b}',
 		pl: 'Hot 100 utworów {b}',
 		it: 'Le 100 più popolari di {b}',
@@ -12773,6 +12846,7 @@ export const trans = {
 	developer_mode: {
 		name: {
 			en: 'Developer mode',
+			es: 'Modo de desarrollador',
 			pt: 'Modo de desenvolvedor',
 			pl: 'Tryb deweloperski',
 			it: 'Modalità sviluppatore',
@@ -12781,6 +12855,7 @@ export const trans = {
 		},
 		body: {
 			en: 'Enable developer-specific features used for debugging purposes',
+			es: 'Activa funciones para desarrolladores utilizadas para debugging',
 			pt: 'Ative recursos específicos de desenvolvedor usados para fins de depuração',
 			pl: 'Włącz określone funkcje dla programistów służące do debugowania',
 			it: 'Attiva funzioni per sviluppatori usate per il debug',
@@ -12790,18 +12865,21 @@ export const trans = {
 	},
 	developer_setting_names: {
 		en: 'Show internal setting ids',
+		es: 'Mostrar ID de opciones internas',
 		pt: 'Mostrar IDs internos das configurações',
 		pl: 'Pokaż wewnętrzne identyfikatory ustawień',
 		it: 'Mostra ID interni delle impostazioni',
 	},
 	show_scroller: {
 		en: 'Show page scrollbar',
+		es: 'Mostrar barra de scroll de página',
 		pt: 'Mostrar barra de rolagem da página',
 		pl: 'Pokaż pasek przewijania strony',
 		it: 'Mostra barra di scorrimento della pagina',
 	},
 	badge_only_user: {
 		en: 'Owned by 1 person',
+		es: 'Pertenece a 1 persona',
 		pt: 'Pertence a 1 pessoa',
 		it: 'Assegnato a 1 persona', // translating "owned" to "assigned to" as it fits somewhat better i think ~cuto
 		de: 'Im Besitz von 1 Person',
@@ -12809,6 +12887,7 @@ export const trans = {
 	},
 	badge_multiple_users: {
 		en: 'Owned by {c} people',
+		es: 'Pertenece a {c} personas',
 		pt: 'Pertence a {c} pessoas',
 		it: 'Assegnato a {c} persone',
 		de: 'Im Besitz von {c} Personen',
@@ -12816,6 +12895,7 @@ export const trans = {
 	},
 	miscellaneous: {
 		en: 'Miscellaneous',
+		es: 'Misceláneo',
 		pt: 'Diversos',
 		it: 'Altro',
 		de: 'Divers',
@@ -12823,45 +12903,53 @@ export const trans = {
 	},
 	count_bar_style: {
 		en: 'Bar styling',
+		es: 'Estilo de barra',
 		pt: 'Estilo da barra',
 		it: 'Stile della barra',
 	},
 	classic: {
 		en: 'Classic',
+		es: 'Clásico',
 		pt: 'Clássico(a)',
 		it: 'Classico',
 		de: 'Klassik',
 	},
 	minimal: {
 		en: 'Minimal',
+		es: 'Mínimo',
 		pt: 'Mínimo',
 		it: 'Minimale',
 		de: 'Minimal',
 	},
 	motion: {
 		en: 'Motion',
+		es: 'Movimiento',
 		pt: 'Movimento',
 		it: 'Movimento',
 	},
 	track_in_top_listeners: {
 		en: 'Top listened',
+		es: 'Más escuchado',
 		pt: 'Mais ouvidos',
 		it: 'Più ascoltata', // assuming singular "track" ("traccia"), which is feminine ~cuto
 		de: 'Meistgehört',
 	},
 	behaviour: {
 		en: 'Behaviour',
+		es: 'Comportamiento',
 		pt: 'Comportamento',
 		it: 'Comportamento',
 	},
 	bleh_settings_notice: {
 		en: 'These settings apply to your device and are bleh-only',
+		es: 'Estas opciones se aplican a tu dispositivo y son exclusivas de bleh',
 		pt: 'Essas configurações se aplicam ao seu dispositivo e são exclusivas do bleh',
 		it: 'Queste impostazioni si applicano al tuo dispositivo e sono solamente su bleh',
 		ru: 'Эти настройки применяются только к вашему устройству и есть только в bleh',
 	},
 	start_streak: {
 		en: 'Start a streak to see your profile update live',
+		es: 'Empieza una racha para ver a tu perfil actualizarse en tiempo real',
 		pt: 'Comece uma sequência para ver seu perfil ser atualizado em tempo real',
 		it: 'Avvia una serie per vedere il tuo profilo aggiornarsi in tempo reale', // it's either "series" or "sequence", series sounds a bit better, to me at least ~cuto
 		ru: 'Начните серию, чтобы видеть обновления в реальном времени', // same as italian, "steak" is translates as "series" here -eldritchT
@@ -12870,6 +12958,7 @@ export const trans = {
 		// a streak of artists, albums, or tracks
 		// on a profile
 		en: '{v}x streak',
+		es: 'Racha de {v}x',
 		pt: '{v}x sequências',
 		it: '{v}x serie',
 		de: '{v}x serie',
@@ -12880,6 +12969,7 @@ export const trans = {
 		// on a profile
 		// 100 or over
 		en: '{v}+ streak or higher',
+		es: 'Racha de {v}+ o más',
 		pt: '{v}+ sequência ou maior',
 		it: '{v}+ serie o più',
 		de: '{v}+ serie oder höher',
@@ -12888,6 +12978,7 @@ export const trans = {
 	streak_started: {
 		// v = 2 days ago etc.
 		en: 'Streak started {v}',
+		es: 'Racha empezada {v}',
 		pt: 'Sequência começou {v}',
 		it: 'Serie avviata {v}',
 		de: 'Serie vor {v} angefangen',
@@ -12897,6 +12988,7 @@ export const trans = {
 		// newspaper title
 		// i guess like the NY times?
 		en: 'The {b} Times',
+		es: 'The {b} Times', 
 		pt: 'O {b} Times',
 		it: 'La Gazzetta di {b}',
 		de: 'Die {b} Zeitung', // Could also just do "Times", but Zeitung sounds better imo -zozoloft
@@ -12906,6 +12998,7 @@ export const trans = {
 		// timeframe
 		// from date to date
 		en: 'From',
+		es: 'Desde',
 		pt: 'Desde',
 		it: 'Da',
 		de: 'Von',
@@ -12915,6 +13008,7 @@ export const trans = {
 		// timeframe
 		// from date to date
 		en: 'To',
+		es: 'Hasta',
 		pt: 'a',
 		it: 'a',
 		de: 'An',
@@ -12922,6 +13016,7 @@ export const trans = {
 	},
 	related_setting: {
 		en: 'Related setting: {v}',
+		es: 'Opción relacionada: {v}',
 		pt: 'Configurações relacionadas {v}',
 		it: 'Impostazione correlata: {v}',
 		de: 'Verwandte Einstellung: {v}',
@@ -12929,6 +13024,7 @@ export const trans = {
 	},
 	markdown_disabled_profile: {
 		en: 'You have Markdown disabled, text may render incorrectly and profile decorations will not function. {v}',
+		es: 'Has desactivado Markdown, el texto puede renderizarse incorrectamente y las decoraciones de perfil no funcionarán',
 		pt: 'O Markdown está desativado. O texto pode não ser exibido corretamente e as decorações de perfil não funcionarão. {v}',
 		it: 'Hai disattivato Markdown, il testo potrebbe non essere mostrato correttamente e le decorazioni del profilo non funzioneranno. {v}',
 		de: 'Markdown ist deaktiviert, es werden möglicherweise Textdarstellungs fehler erscheinen, und Profildekorationen können probleme darstellen. {v}',
@@ -12936,6 +13032,7 @@ export const trans = {
 	},
 	empty_list: {
 		en: 'This list is empty',
+		es: 'Esta lista está vacía',
 		pt: 'Esta lista está vazia',
 		it: 'Questa lista è vuota',
 		de: 'Diese Liste ist Leer',
@@ -12944,6 +13041,7 @@ export const trans = {
 	on: {
 		// switch state
 		en: 'On',
+		es: 'Encendido',
 		pt: 'Ligado',
 		de: 'An',
 		ru: 'Вкл',
@@ -12951,18 +13049,21 @@ export const trans = {
 	off: {
 		// switch state
 		en: 'Off',
+		es: 'Apagado',
 		pt: 'Desligado',
 		de: 'Aus',
 		ru: 'Выкл',
 	},
 	select_arbitrary: {
 		en: 'Type to add to this list',
+		es: 'Escribe para añadir a esta lista',
 		pt: 'Digite para adicionar a esta lista',
 		ru: 'Начните печатать', // "Start typing". since this is used in the context of an arbitrary selection box, i think it's unneccessary to repeat. -eldritchT
 	},
 	value_to_close: {
 		// keybind
 		en: '{v} to close',
+		es: '{v} para cerrar',
 		pt: '{v} para fechar',
 		de: '{v} um zu Schließen',
 		ru: '{v}, чтобы закрыть',
@@ -12971,31 +13072,37 @@ export const trans = {
 		// hover mouse
 		// used for listen leaderboards
 		en: 'Hover to view',
+		es: 'Pasa el cursor para ver',
 		pt: 'Passe o mouse para visualizar',
 		ru: 'Наведите курсор для просмотра',
 	},
 	click_to_view: {
 		en: 'Click to view',
+		es: 'Haz clic para ver',
 	},
 	collage_style: {
 		en: 'Collage style',
+		es: 'Estilo de collage',
 		pt: 'Estilo colagem',
 		ru: 'Стиль коллажа',
 	},
 	stack: {
 		// a collage style, stacks items behind eachother
 		en: 'Stack',
+		es: 'Estantería',
 		pt: 'Agrupar', //im not 100% sure on this cause idk the context of 'stack' but it should work on most cases -lagb2ck
 		ru: 'Полка', // "a shelf", as if items were vinyl recordings in the boxes, stacked on a shelf -eldritchT
 	},
 	music_and_data: {
 		en: 'Music & Data',
+		es: 'Música & Datos',
 		pt: 'Música e Dados',
 		de: 'Musik & Daten',
 		ru: 'Музыка и данные',
 	},
 	streak_information: {
 		en: 'Streaks are calculated locally and max 100 at the moment.',
+		es: 'Las rachas se calculan localmente y alcanzan un máximo de 100 por el momento',
 		pt: 'As sequências são calculadas localmente e limitadas a um máximo de 100 no momento.',
 		de: 'Serien werden Lokal kalkuliert und sind derzeit maximal bis zu 100',
 		ru: 'Серии обрабатываются локально и на данный момент не могут превышать 100.',
@@ -13003,18 +13110,21 @@ export const trans = {
 	view_your_compatibility: {
 		// taste
 		en: 'View your compatibility',
+		es: 'Ver tu compatibilidad',
 		pt: 'Veja sua compatibilidade',
 		de: 'Kompatibalität einsehen',
 	},
 	insight: {
 		// used on profiles
 		en: 'Insight',
+		es: 'Insight',
 		pt: 'Análise',
 		de: 'Einblick',
 		ru: 'Обзор', // translates back to english as "overview" in this context -eldritchT
 	},
 	profile_summary_pie_chart: {
 		en: 'Show pie chart',
+		es: 'Mostrar gráfico de pastel',
 		pt: 'Exibir gráfico de pizza',
 		de: 'Kreisdiagramm zeigen',
 		ru: 'Показать круговую диаграмму',
@@ -13023,62 +13133,74 @@ export const trans = {
 		// shown on artist/album pages
 		// v = the number placement with a leading #
 		en: '{v} in the world',
+		es: '{v} en el mundo',
 		pt: '{v}º no mundo', // appended 'º' for ordinal ranking (e.g., 1st -> 1º)
 		ru: '{v} в мире',
 	},
 	artist_wordmarks: {
 		name: {
 			en: 'Show stylised names for some artists',
+			es: 'Mostrar nombres estilizados para algunos artistas',
 			pt: 'Exibir nomes estilizados de alguns artistas',
 			ru: 'Показывать стилизованные имена для некоторых исполнителей',
 		},
 		body: {
 			en: 'Adds personalisation to each page, sourced from Apple Music and official websites',
+			es: 'Añade personalización a cada página, con datos de Apple Music y sitios oficiales',
 			pt: 'Adiciona personalização a cada página, com dados do Apple Music e sites oficiais',
 			ru: 'Добавляет персонализацию на каждую страницу на основе информации из Apple Music и официальных сайтов',
 		},
 	},
 	loading_lyrics: {
 		en: 'Figuring out the words',
+		es: 'Descifrando las palabras',
 		pt: 'Buscando a letra',
 		ru: 'Вслушиваемся в слова', // "[we are] listening closely to the lyrics". sounds more casual, informal and natural -eldritchT
 	},
 	no_lyrics: {
 		en: 'Couldn’t find this song',
+		es: 'No se pudo encontrar este tema',
 		pt: 'Não encontramos a letra desta música',
 		ru: 'Не нашли эту песню', // "[we] haven't found this song". same as above -eldritchT
 	},
 	lyrics_instrumental: {
 		en: 'This song has no lyrics',
+		es: 'Este tema no tiene letra',
 		pt: 'Esta música não tem letra',
 		ru: 'В этой песне нет слов',
 	},
 	sourced_from: {
 		en: 'Sourced from {v}',
+		es: 'Obtenido de {v}',
 		pt: 'Fonte: {v}',
 		ru: 'Источник: {v}',
 	},
 	search_lyrics: {
 		en: 'Search for a lyric',
+		es: 'Busca una letra',
 		pt: 'Buscar uma letra',
 		ru: 'Найти слова',
 	},
 	view_lyrics: {
 		en: 'View lyrics',
+		es: 'Ver letra',
 		pt: 'Ver letra',
 		ru: 'Просмотреть текст'
 	},
 	lyrics_for_value: {
 		en: 'Lyrics for {v}',
+		es: 'Letra para {v}',
 		pt: 'Letra de {v}',
 		ru: 'Текст для {v}',
 	},
 	minimise_until_open: {
 		en: 'Open minimised by default',
+		es: 'Abrir minimizado por defecto',
 	},
 	view_top_of_year: {
 		// top albums, top artists, top songs
 		en: 'Top of {y}',
+		es: 'Top de {y}',
 	},
 } as const satisfies Record<string, any>;
 
