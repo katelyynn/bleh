@@ -34058,11 +34058,8 @@ var bleh = (() => {
           indicator && "is-indicator"
         ],
         style: icon_mask({ name }),
-        ...props,
-        children: [
-          name,
-          " (icon)"
-        ]
+        "aria-label": name,
+        ...props
       }
     );
   }

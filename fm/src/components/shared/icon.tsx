@@ -301,10 +301,9 @@ export function Icon({
 				indicator && 'is-indicator',
 			]}
 			style={icon_mask({ name })}
+			aria-label={name}
 			{...props}
-		>
-			{name} (icon)
-		</span>
+		/>
 	);
 }
 
