@@ -94,34 +94,29 @@ export function patch_avatar(
             <div class="track-preview user-preview">
                 <div class="track-preview-image">
                     <div class="inner-image">
-                        <img src=${
-			avatar_img.getAttribute('src').replace(
-				'/avatar42s/',
-				'/avatar170s/',
-			)
-		} alt=${name}>
+                        <img src=${avatar_img.getAttribute('src').replace(
+			'/avatar42s/',
+			'/avatar170s/',
+		)
+			} alt=${name}>
                     </div>
                 </div>
                 <div class="track-preview-info">
                     <h5 class="track-preview-text track-preview-title"><span class="at">@</span>${name}</h5>
-                    ${
-			badges.length > 0
+                    ${badges.length > 0
 				? html.node`
                         <div class="badges track-preview-badges">
-                            ${
-					create_badge(badges[badges.length - 1], false, true, true)
-				}
-                            ${
-					badges.length > 1
-						? html.node`<div class="extra-badges-text">${
-							tl(trans.and_count_more, { c: badges.length - 1 })
-						}</div>`
+                            ${create_badge(badges[badges.length - 1], false, true, true)
+					}
+                            ${badges.length > 1
+						? html.node`<div class="extra-badges-text">${tl(trans.and_count_more, { c: badges.length - 1 })
+							}</div>`
 						: ''
-				}
+					}
                         </div>
                     `
 				: ''
-		}
+			}
                 </div>
             </div>
             <a class="dropdown-menu-clickable-item" data-type="profile" href="${root}user/${name}">
@@ -174,8 +169,7 @@ export function expand_avatar(src, alt = '') {
             <div class="full-avatar-wrapper">
                 <div class="full-avatar">
                     <img src=${src} alt=${alt}>
-                    ${
-			alt != ''
+                    ${alt != ''
 				? () => {
 					const elem = html.node`
                             <div class="alt-text">
@@ -190,7 +184,7 @@ export function expand_avatar(src, alt = '') {
 					return elem;
 				}
 				: ''
-		}
+			}
                 </div>
                 <div class="modal-footer">
                     <div class="fill"></div>
@@ -239,6 +233,7 @@ export type avatar_dimensions =
 	| '370x208'
 	| '500x500'
 	| '1170x658'
+	| 'arXL'
 	| 'arG'
 	| 'ar0';
 

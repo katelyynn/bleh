@@ -5,6 +5,7 @@
  */
 
 import {
+	avatar,
 	patch_avatar,
 	style_name_from_badge,
 } from '@/components/shared/avatar';
@@ -27,6 +28,7 @@ import { PageHeader } from '@/components/page/header';
 import { page_with_users } from '@/components/shared/users';
 import { SubText } from '@/components/text/sub';
 import { SocialLink } from '@/components/text/social_link';
+import { PanelHead } from '@/components/text/head';
 
 export function bleh_events() {
 	if (page.subpage == 'overview') {
@@ -286,22 +288,26 @@ export function bleh_events() {
 		}
 
 		// move poster
-		const poster = main_panel.querySelector('.event-poster-preview');
-		let poster_panel;
+		const poster = main_panel.querySelector('.event-poster-preview') as HTMLImageElement;
 		if (poster) {
-			poster_panel = document.createElement('section');
-			poster_panel.classList.add('poster-panel');
+			const src = poster.getAttribute('src');
 
 			poster.setAttribute(
 				'src',
-				poster.getAttribute('src').replace('/arXL/', '/ar0/'),
+				avatar(src, 'ar0')
 			);
 
-			poster_panel.innerHTML =
-				`${poster.outerHTML}<a onclick="_expand_avatar('${poster.getAttribute('src')
-				}')" class="bleh--avatar-clickable-link"></a>`;
-
-			side_actions.after(poster_panel);
+			side_actions.after(
+				<section class='poster-panel'>
+					<PanelHead icon={icons.image}>
+						{tl(trans.artwork)}
+					</PanelHead>
+					<div class='event-poster-inner'>
+						{poster}
+						<a class='link-block-cover-link' href={avatar(src, 'ar0')} target='_blank' />
+					</div>
+				</section>
+			);
 		}
 
 		// attendees
