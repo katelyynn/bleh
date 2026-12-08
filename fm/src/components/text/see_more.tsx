@@ -9,7 +9,7 @@ import type { ClassNames, createRef, ReactElement } from 'jsx-dom';
 import { WithChildren } from '@/types/generic.tsx';
 import { useSettings } from '@/page.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
-import { hover_tooltip, menu_tooltip, Tooltip, TooltipInstance } from '@/components/shared/tooltips.tsx';
+import { hover_tooltip, menu_tooltip, Tooltip, TOOLTIP_DELAY, TooltipInstance } from '@/components/shared/tooltips.tsx';
 
 interface SeeMoreRowProps {
 	spaceBetween?: boolean;
@@ -144,13 +144,26 @@ export function SeeMore({
 			elem,
 			<Tooltip>{children}</Tooltip>,
 			{
-				menu: opens ? instance! : undefined
+				menu: opens ? instance! : undefined,
+				delay: TOOLTIP_DELAY
 			}
 		);
+
+		tip.onHide = () => {
+			if (instance?.is_mounted) return;
+
+			elem.removeAttribute('aria-describedby');
+			elem.removeAttribute('aria-expanded');
+		};
 
 		if (instance) {
 			instance.onShow = () => {
 				tip.hide();
+			};
+
+			instance.onHide = () => {
+				elem.removeAttribute('aria-describedby');
+				elem.removeAttribute('aria-expanded');
 			};
 		}
 	}

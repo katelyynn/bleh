@@ -38,7 +38,7 @@ import { status } from '@/components/dialog/status.js';
 import { SettingRadio } from '@/components/settings/provider/radio';
 import { MenuSwitch } from '@/components/settings/provider/menu/switch';
 import { MenuRadio } from '@/components/settings/provider/menu/radio';
-import { MenuContents } from '@/components/menu/menu';
+import { MenuContents, MenuLabel, MenuSeparator } from '@/components/menu/menu';
 
 export function profile_recents() {
 	const panel = page.structure.main!.querySelector('#recent-tracks-section');
@@ -47,7 +47,7 @@ export function profile_recents() {
 	const more_link = panel.nextElementSibling;
 	if (more_link) panel.appendChild(more_link);
 
-	const form = panel.querySelector('#recent-tracks-settings');
+	const form = panel.querySelector('#recent-tracks-settings') as HTMLFormElement;
 
 	const can_scrobble = ff('submit_scrobble') && page.name == auth.name;
 
@@ -62,21 +62,6 @@ export function profile_recents() {
 	const streak = createRef();
 
 	//const modal_id = 'profile_settings';
-
-	let pages: Record<string, TabbedPage> = {
-		visual: {
-			icon: icons.visual,
-			label: tl(trans.visual),
-			content: () => (
-				<>
-					<MenuSwitch bind='format_guest_features' />
-					<MenuSwitch bind='show_guest_features' />
-					<MenuRadio bind='album_radius' />
-					<CardTip minWidth>{tl(trans.bleh_settings_notice)}</CardTip>
-				</>
-			),
-		},
-	};
 
 	if (form) {
 		if (page.token == '') {
@@ -96,6 +81,10 @@ export function profile_recents() {
 		form.classList = '';
 		form.replaceChildren(
 			<>
+				<MenuSeparator />
+				<MenuLabel>
+					{tl(trans.behaviour)}
+				</MenuLabel>
 				<Token value={page.token} />
 				<MenuRadio
 					name={tl(trans.amount_to_display)}
@@ -114,30 +103,19 @@ export function profile_recents() {
 					value={realtime.checked}
 					id={realtime.name}
 				/>
-				<SettingsFooter gap>
-					<Button
-						menu
-						onClick={() => {
-							//dialog_rm({ id: modal_id });
-						}}
-						accented
-						type='submit'
-					>
-						<SaveIcon />
-						{tl(trans.save)}
-					</Button>
-				</SettingsFooter>
+				<Button
+					menu
+					onClick={() => {
+						//dialog_rm({ id: modal_id });
+					}}
+					accented
+					type='submit'
+				>
+					<SaveIcon />
+					{tl(trans.save)}
+				</Button>
 			</>,
 		);
-
-		pages = {
-			behaviour: {
-				icon: icons.global,
-				label: tl(trans.behaviour),
-				content: form,
-			},
-			...pages,
-		};
 
 		form.remove();
 	}
@@ -204,7 +182,13 @@ export function profile_recents() {
 					chibi
 					opens={(
 						<MenuContents>
-							<Tabbed pages={pages} />
+							<MenuLabel>
+								{tl(trans.visual)}
+							</MenuLabel>
+							<MenuSwitch bind='format_guest_features' />
+							<MenuSwitch bind='show_guest_features' />
+							<MenuRadio bind='album_radius' />
+							{form}
 						</MenuContents>
 					)}
 				>

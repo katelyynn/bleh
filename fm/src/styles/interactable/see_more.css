@@ -156,6 +156,7 @@
 	--bg-atv: oklch(var(--k4) / 40%);
 	--radius: var(--radius-m);
 	--see-more-pad: 5px;
+	--see-more-pad-v: 1px;
 
 	&:after {
 		content: unset !important;

@@ -25,6 +25,7 @@ import {
 import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox.tsx';
 import { PanelHead } from '@/components/text/head.tsx';
 import { Separator } from '@/components/divider/separator.tsx';
+import { MenuSwitch } from '@/components/settings/provider/menu/switch';
 
 export type AboutElement = HTMLDivElement & {
 	translated: boolean;
@@ -132,7 +133,7 @@ export function profile_about(
 					icon={icons.more}
 					opens={
 						<MenuContents>
-							<MenuCheckbox bind='bio_markdown' />
+							<MenuSwitch bind='bio_markdown' />
 							<Separator />
 							<Button
 								menu

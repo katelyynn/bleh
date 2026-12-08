@@ -150,9 +150,21 @@ export function Button({
 			}
 		);
 
+		tip.onHide = () => {
+			if (instance?.is_mounted) return;
+
+			elem.removeAttribute('aria-describedby');
+			elem.removeAttribute('aria-expanded');
+		};
+
 		if (instance) {
 			instance.onShow = () => {
 				tip.hide();
+			};
+
+			instance.onHide = () => {
+				elem.removeAttribute('aria-describedby');
+				elem.removeAttribute('aria-expanded');
 			};
 		}
 	}

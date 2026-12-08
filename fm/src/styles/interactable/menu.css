@@ -541,6 +541,7 @@ li:first-child .more-item--delete {
 }
 
 .menu-separator {
+	display: block !important;
 	margin: 4px var(--menu-item-sides);
 	width: unset;
 }

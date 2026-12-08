@@ -40,6 +40,8 @@ export type TooltipConfig = Partial<
 	}
 >;
 
+export const TOOLTIP_DELAY = [500, 0];
+
 function animation_for_preset(
 	preset: AnimationPreset,
 ): { keyframes: Keyframe[]; options: KeyframeAnimationOptions } {
