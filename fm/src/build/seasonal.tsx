@@ -16,6 +16,7 @@ import { tl, trans } from '@/build/trans.ts';
 import { page } from '@/build/page.ts';
 import { CSSProperties } from 'jsx-dom';
 import { icons } from '@/components/shared/icon.tsx';
+import SnowfallCanvas from 'canvas-snowfall';
 
 export const seasonal_timer = {
 	state: undefined,
@@ -240,7 +241,12 @@ export class Seasons {
 
 function apply_season(current?: processedSeason) {
 	if (!current || useSettings.get('seasonal_particles') == 'none') {
-		if (page.state.snow) page.state.snow.innerHTML = '';
+		if (page.state.snow && page.state.snowCanvas) {
+			page.state.snowCanvas.updateOptions({
+				count: 0
+			});
+			page.state.snowCanvas.stop();
+		}
 	}
 
 	if (!current) {
@@ -413,48 +419,55 @@ function process_date(date: date, type: 'start' | 'end', year: number) {
 function prep_snow() {
 	if (page.state.snow) return;
 
-	page.state.snow = <div class='snow-container' />;
+	page.state.snow = <canvas class='snow-container' />;
 	document.body.appendChild(page.state.snow);
+}
+
+interface SnowfallCanvasOptions {
+	count: number;
+	minRadius: number;
+	maxRadius: number;
+	minSpeed: number;
+	maxSpeed: number;
+	wind: number;
+	color: string;
+	opacity: number;
+}
+
+export interface SnowfallCanvas {
+	animationFrame: number;
+	start: () => void;
+	stop: () => void;
+	resize: () => void;
+	options: SnowfallCanvasOptions;
+	updateOptions: (o: Partial<SnowfallCanvasOptions>) => void;
 }
 
 // loosely based on https://app.embed.im/snow.js
 function begin_snowflakes(enabled: boolean, count: number) {
 	if (!enabled) {
-		page.state.snow!.innerHTML = '';
+		page.state.snowCanvas?.updateOptions({
+			count: 0
+		});
+		page.state.snowCanvas?.stop();
 		return;
 	}
 
-	const flakes = Array.from({ length: count * 0.7 }, () => {
-		const x = (Math.random() * 100).toFixed(1);
-		const drift = (Math.random() * 40 - 10).toFixed(1);
-		const scale = (Math.pow(Math.random(), 0.5) * 1.1 + 0.4).toFixed(1);
-		const size = 15 * scale;
-		const rotation = (Math.random() * 40 - 14).toFixed(1);
-		const duration = (Math.random() * 20 + 20).toFixed(1);
-		const delay = (Math.random() * -30).toFixed(1);
-		const opacity = (Math.random() * 0.7 + 0.2).toFixed(1);
-
-		return { x, drift, scale, size, duration, delay, opacity, rotation };
+	page.state.snowCanvas?.stop();
+	page.state.snowCanvas = new SnowfallCanvas(page.state.snow, {
+		count,
+		minRadius: 2,
+		maxRadius: 2,
+		minSpeed: 0.5,
+		maxSpeed: 4,
+		wind: 0.3,
+		color: 'white',
+		opacity: 0.8
 	});
 
-	page.state.snow!.replaceChildren(
-		<>
-			{flakes.map((flake) => (
-				<div
-					class='snow'
-					style={{
-						width: `${flake.size}px`,
-						height: `${flake.size}px`,
-						'--x': `${flake.x}vw`,
-						'--x-end': `calc(${flake.x}vw + ${flake.drift}vw)`,
-						'--s': flake.scale,
-						animationDuration: `${flake.duration}s`,
-						animationDelay: `${flake.delay}s`,
-						opacity: flake.opacity,
-						rotate: `${flake.rotation}deg`
-					} as CSSProperties}
-				/>
-			))}
-		</>,
-	);
+	console.error(page.state.snowCanvas, count);
+
+	page.state.snowCanvas.start();
+
+	console.error(page.state.snowCanvas);
 }

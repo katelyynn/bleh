@@ -9,6 +9,7 @@ import { season } from '@/components/seasonal';
 import { DateTime } from 'luxon';
 import { ReactElement, ReactNode, RefObject } from 'jsx-dom';
 import { LrcLibResponse } from '@/components/lyrics/retrieve';
+import { SnowfallCanvas } from './seasonal';
 // require page reload
 export const reload_pending = {
 	state: false,
@@ -233,6 +234,7 @@ interface page {
 		artists?: number;
 		loved?: number;
 		snow?: ReactElement;
+		snowCanvas?: SnowfallCanvas;
 		avatar_side?: RefObject<ReactElement>;
 		avatar_side_override?: string;
 		colour_preview?: ReactElement;
