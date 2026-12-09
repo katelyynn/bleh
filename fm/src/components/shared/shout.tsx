@@ -52,6 +52,7 @@ import { MenuContents } from '@/components/menu/menu.tsx';
 import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox.tsx';
 import { convert_to_select } from '@/components/select/select.tsx';
 import { ShoutAction } from '@/components/shout/action.tsx';
+import { exclude } from '@/types/generic';
 
 type ShoutElement = HTMLDivElement & {
 	translated: boolean;
@@ -127,6 +128,7 @@ export function patch_shouts() {
 				<div
 					class='shout-vote-indicator colourful'
 					aria-checked='false'
+					{...exclude}
 				/>
 			);
 			shout.appendChild(indicator);

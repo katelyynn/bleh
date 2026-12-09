@@ -6,7 +6,7 @@
 
 import { ReactNode } from 'jsx-dom';
 import type { ClassNames, createRef, ReactElement } from 'jsx-dom';
-import { WithChildren } from '@/types/generic.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
 import { useSettings } from '@/page.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { hover_tooltip, menu_tooltip, Tooltip, TOOLTIP_DELAY, TooltipInstance } from '@/components/shared/tooltips.tsx';
@@ -101,6 +101,7 @@ export function SeeMore({
 				onClick={onClick}
 				data-see-more='true'
 				ref={ref as ReturnType<typeof createRef<HTMLButtonElement>>}
+				{...exclude}
 			>
 				{(iconPlacement == 'left' && icon) && (
 					<Icon name={icon} />
@@ -120,6 +121,7 @@ export function SeeMore({
 				onClick={onClick}
 				data-see-more='true'
 				ref={ref as ReturnType<typeof createRef<HTMLAnchorElement>>}
+				{...exclude}
 			>
 				{(iconPlacement == 'left' && icon) && (
 					<Icon name={icon} />

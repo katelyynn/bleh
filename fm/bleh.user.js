@@ -33355,6 +33355,9 @@ var bleh = (() => {
     }
   }
 
+  // src/types/generic.tsx
+  var exclude = { "data-florence-exclude": "" };
+
   // node_modules/.pnpm/jsx-dom@8.1.6/node_modules/jsx-dom/index.js
   var keys2 = Object.keys;
   function isBoolean(val) {
@@ -34059,6 +34062,7 @@ var bleh = (() => {
         ],
         style: icon_mask({ name }),
         "aria-label": name,
+        ...exclude,
         ...props
       }
     );
@@ -36066,6 +36070,7 @@ var bleh = (() => {
           class: classes,
           onClick: handleOnClick,
           ref: ref2,
+          ...exclude,
           ...props
         }
       );
@@ -36078,6 +36083,7 @@ var bleh = (() => {
           target: external ? "_blank" : void 0,
           onClick: handleOnClick,
           ref: ref2,
+          ...exclude,
           ...props
         }
       );
@@ -58481,6 +58487,7 @@ var bleh = (() => {
           onClick,
           "data-see-more": "true",
           ref: ref2,
+          ...exclude,
           children: [
             iconPlacement == "left" && icon4 && /* @__PURE__ */ jsx(Icon, { name: icon4 }),
             children,
@@ -58498,6 +58505,7 @@ var bleh = (() => {
           onClick,
           "data-see-more": "true",
           ref: ref2,
+          ...exclude,
           children: [
             iconPlacement == "left" && icon4 && /* @__PURE__ */ jsx(Icon, { name: icon4 }),
             children,
@@ -70695,7 +70703,8 @@ var bleh = (() => {
           "div",
           {
             class: "shout-vote-indicator colourful",
-            "aria-checked": "false"
+            "aria-checked": "false",
+            ...exclude
           }
         );
         shout.appendChild(indicator);

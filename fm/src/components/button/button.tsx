@@ -14,7 +14,7 @@ import {
 	TooltipConfig,
 	TooltipInstance,
 } from '@/components/shared/tooltips.tsx';
-import { WithChildren } from '@/types/generic';
+import { exclude, WithChildren } from '@/types/generic';
 import { ScreenSize, hideScreenSizeClasses, showScreenSizeClasses, shrinkScreenSizeClasses } from '../responsive/responsive';
 
 type ButtonProps =
@@ -117,6 +117,7 @@ export function Button({
 				class={classes}
 				onClick={handleOnClick}
 				ref={ref as ReturnType<typeof createRef<HTMLButtonElement>>}
+				{...exclude}
 				{...props}
 			/>
 		) as ButtonElement;
@@ -128,6 +129,7 @@ export function Button({
 				target={external ? '_blank' : undefined}
 				onClick={handleOnClick}
 				ref={ref as ReturnType<typeof createRef<HTMLAnchorElement>>}
+				{...exclude}
 				{...props}
 			/>
 		) as ButtonLinkElement;

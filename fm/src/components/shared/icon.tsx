@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { exclude } from '@/types/generic';
 import { ReactNode } from 'jsx-dom';
 
 export const icons = {
@@ -302,6 +303,7 @@ export function Icon({
 			]}
 			style={icon_mask({ name })}
 			aria-label={name}
+			{...exclude}
 			{...props}
 		/>
 	);

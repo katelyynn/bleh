@@ -17,3 +17,5 @@ export type WithChildren<T extends keyof JSX.IntrinsicElements = 'div'> = {
 	shrinkBelow?: ScreenSize;
 	showAbove?: ScreenSize;
 } & Omit<JSX.IntrinsicElements[T], 'ref'>;
+
+export const exclude = { 'data-florence-exclude': '' }
