@@ -88017,10 +88017,15 @@ var bleh = (() => {
       "div",
       {
         class: ["parsed-markdown", "markdown-body"],
-        dangerouslySetInnerHTML: { __html: parsed2 }
+        dangerouslySetInnerHTML: { __html: parsed2 },
+        ...exclude
       }
     );
     log("rendered", "markdown", "info", { body: body2 });
+    Array.from(body2.childNodes).forEach((node) => {
+      if (node.nodeType != Node.ELEMENT_NODE) return;
+      node.toggleAttribute("data-florence-exclude", true);
+    });
     patch_wiki_contents(body2);
     if (line_breaks) {
       body2.querySelectorAll("p").forEach((text5) => {

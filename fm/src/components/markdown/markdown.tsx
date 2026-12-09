@@ -38,6 +38,7 @@ import {
 } from '@/components/markdown/links.tsx';
 import { useSettings } from '@/page.tsx';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import { exclude } from '@/types/generic';
 
 export function markdown(
 	text: string,
@@ -403,10 +404,17 @@ export function markdown(
 		<div
 			class={['parsed-markdown', 'markdown-body']}
 			dangerouslySetInnerHTML={{ __html: parsed }}
+			{...exclude}
 		/>
 	) as HTMLDivElement;
 
 	log('rendered', 'markdown', 'info', { body });
+
+	Array.from(body.childNodes).forEach(node => {
+		if (node.nodeType != Node.ELEMENT_NODE) return;
+
+		(node as HTMLElement).toggleAttribute('data-florence-exclude', true);
+	});
 
 	patch_wiki_contents(body);
 
