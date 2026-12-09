@@ -110,8 +110,9 @@ export function patch_titles(search = page.structure.main) {
 		},
 	};
 
-	const track_layout = useSettings.get('track_layout');
-	const album_name_location = useSettings.get('track_album_name_location');
+	let expand_tracks = useSettings.get('expand_tracks') as string;
+	let track_layout = useSettings.get('track_layout') as string;
+	let album_name_location = useSettings.get('track_album_name_location') as string;
 	const season = page.state.seasons.current?.id || 'none';
 
 	tracklists.forEach((tracklist) => {
@@ -167,7 +168,6 @@ export function patch_titles(search = page.structure.main) {
 			}
 
 			track.style.setProperty('--delay', index * 0.04 + 's');
-			track.setAttribute('data-album-name-location', album_name_location);
 
 			if (track[symbol]) {
 				log('returning as track has patched data', 'tracks');
@@ -175,18 +175,42 @@ export function patch_titles(search = page.structure.main) {
 			}
 			track[symbol] = true;
 
+			const is_active = track.classList.contains(
+				'chartlist-row--now-scrobbling',
+			);
+			let track_info = track.querySelector(':scope > .track-info');
+
 			function update() {
 				const theme = useSettings.get('theme') as string;
+				track_layout = useSettings.get('track_layout') as string;
+				album_name_location = useSettings.get('track_album_name_location') as string;
+				expand_tracks = useSettings.get('expand_tracks') as string;
 
 				track.setAttribute(
 					'data-theme',
 					theme,
 				);
+
+				track.setAttribute('data-album-name-location', album_name_location);
+				const show_album_text =
+					(is_active || expand_tracks == 'always') &&
+					expand_tracks != 'never' &&
+					track_layout == 'column';
+				track.setAttribute('data-show-album-text', String(show_album_text));
+
+				if (track_info) {
+					track_info.setAttribute('data-track-layout', track_layout);
+					track_info.setAttribute(
+						'data-album-name-location',
+						album_name_location,
+					);
+				}
 			}
 
 			useSettings.on('theme', update);
-
-			update();
+			useSettings.on('track_layout', update);
+			useSettings.on('track_album_name_location', update);
+			useSettings.on('expand_tracks', update);
 
 			const track_title = track.querySelector(
 				'.chartlist-name a:not(.offset-section-anchor)',
@@ -205,14 +229,13 @@ export function patch_titles(search = page.structure.main) {
 				track_title.removeAttribute('title');
 			}
 
-			let track_info = track.querySelector(':scope > .track-info');
+			const hasBar = tracklist.classList.contains('chartlist--with-bar');
+
 			if (!track_info) {
 				track_info = (
 					<div
 						class='track-info'
-						data-has-bar={String(
-							tracklist.classList.contains('chartlist--with-bar'),
-						)}
+						data-has-bar={String(hasBar)}
 					>
 						{track_title.parentElement}
 					</div>
@@ -230,15 +253,12 @@ export function patch_titles(search = page.structure.main) {
 					track.firstElementChild,
 				);
 			}
-			track_info.setAttribute('data-track-layout', track_layout);
-			track_info.setAttribute(
-				'data-album-name-location',
-				album_name_location,
-			);
 			track.setAttribute(
 				'data-has-bar',
-				tracklist.classList.contains('chartlist--with-bar'),
+				String(hasBar),
 			);
+
+			update();
 
 			// for albums and tracks 'avatar' is replaced with 'cover-art'
 			// we can use this to detect if the item is either a user or an artist
@@ -371,10 +391,6 @@ export function patch_titles(search = page.structure.main) {
 				}
 			}
 
-			const is_active = track.classList.contains(
-				'chartlist-row--now-scrobbling',
-			);
-
 			// menu
 			const track_legacy_menu = track.querySelector(
 				'.chartlist-more-menu',
@@ -418,12 +434,6 @@ export function patch_titles(search = page.structure.main) {
 			}
 
 			const album_link = track.querySelector('.chartlist-image a');
-
-			const show_album_text =
-				(is_active || settings.expand_tracks == 'always') &&
-				settings.expand_tracks != 'never' &&
-				useSettings.get('track_layout') == 'column';
-			track.setAttribute('data-show-album-text', String(show_album_text));
 
 			const image_wrap = track.querySelector('.chartlist-image');
 			let link;
@@ -921,7 +931,7 @@ export function patch_titles(search = page.structure.main) {
 			);
 
 			if (image_wrap) {
-				if (!is_album && show_album_text && !has_bar && !album_text) {
+				if (!is_album && !has_bar && !album_text) {
 					track_info.appendChild(
 						<td class={['chartlist-album', 'custom-album-text']}>
 							<a href={link.getAttribute('href')}>{alt}</a>

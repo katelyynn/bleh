@@ -173,6 +173,10 @@
 		}
 	}
 
+	&[data-show-album-text="false"] {
+		--album-text-display: none;
+	}
+
 	@media (max-width: 980px) {
 		&>td {
 			display: inline-block;
@@ -248,6 +252,8 @@
 	/* bulk edit fix */
 	width: 40% !important;
 	margin-bottom: unset !important;
+
+	display: var(--album-text-display, block) !important;
 
 	/* fix weird hover effect */
 	&:before {
