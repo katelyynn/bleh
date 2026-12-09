@@ -410,10 +410,13 @@ export function markdown(
 
 	log('rendered', 'markdown', 'info', { body });
 
-	Array.from(body.childNodes).forEach(node => {
-		if (node.nodeType != Node.ELEMENT_NODE) return;
+	Array.from(body.childNodes).forEach(n => {
+		if (n.nodeType != Node.ELEMENT_NODE) return;
 
-		(node as HTMLElement).toggleAttribute('data-florence-exclude', true);
+		const node = n as HTMLElement;
+
+		node.toggleAttribute('data-florence-exclude', true);
+		node.classList.add('in-markdown');
 	});
 
 	patch_wiki_contents(body);

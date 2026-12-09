@@ -88022,9 +88022,11 @@ var bleh = (() => {
       }
     );
     log("rendered", "markdown", "info", { body: body2 });
-    Array.from(body2.childNodes).forEach((node) => {
-      if (node.nodeType != Node.ELEMENT_NODE) return;
+    Array.from(body2.childNodes).forEach((n3) => {
+      if (n3.nodeType != Node.ELEMENT_NODE) return;
+      const node = n3;
       node.toggleAttribute("data-florence-exclude", true);
+      node.classList.add("in-markdown");
     });
     patch_wiki_contents(body2);
     if (line_breaks) {
