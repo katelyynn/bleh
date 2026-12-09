@@ -82,7 +82,7 @@ export class SnowfallCanvas {
 		x = x ?? Math.random() * this.canvas.width;
 		y = y ?? Math.random() * -this.canvas.height;
 
-		return new Snowflake(x, y, radius, speed, wind, color);
+		return new Snowflake(x, y, radius, speed, wind, color, minRadius, maxRadius);
 	}
 
 	resize() {

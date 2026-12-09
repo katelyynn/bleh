@@ -260,7 +260,7 @@ function apply_season(current?: processedSeason) {
 
 	const decrease = useSettings.get('seasonal_particles') == 'less';
 
-	if (page.state.snowflakes == current.snowflakes.count && page.state.snowflakes_decrease == decrease && page.state.snow?.hasChildNodes()) {
+	if (page.state.snowflakes == current.snowflakes.count && page.state.snowflakes_decrease == decrease) {
 		return;
 	}
 
@@ -286,7 +286,7 @@ function apply_season(current?: processedSeason) {
 
 		if (page.mobile && snowflakes_count > 10) snowflakes_count *= 0.5;
 
-		begin_snowflakes(snowflakes_enabled, snowflakes_count);
+		beginSnowflakes(snowflakes_enabled, snowflakes_count);
 	}
 }
 
@@ -434,7 +434,15 @@ export interface SnowfallCanvasOptions {
 	opacity: number;
 }
 
-function begin_snowflakes(enabled: boolean, count: number) {
+function pageLoad(): Promise<void> {
+	if (document.readyState == 'complete') return Promise.resolve();
+
+	return new Promise(resolve => {
+		window.addEventListener('load', () => resolve(), { once: true });
+	});
+}
+
+async function beginSnowflakes(enabled: boolean, count: number) {
 	if (!enabled) {
 		page.state.snowCanvas?.updateOptions({
 			count: 0
@@ -444,22 +452,21 @@ function begin_snowflakes(enabled: boolean, count: number) {
 	}
 
 	page.state.snowCanvas?.stop();
-	page.state.snowCanvas = new SnowfallCanvas(page.state.snow, {
-		count,
-		minRadius: 1,
-		maxRadius: 6,
-		minSpeed: 0.1,
-		maxSpeed: 2,
-		wind: 0.03,
-		color: '#fff',
-		opacity: 0.4
-	});
+
+	await pageLoad();
 
 	requestAnimationFrame(() => {
-		requestAnimationFrame(() => {
-			page.state.snowCanvas.resize();
-			page.state.snowCanvas.start();
-			console.error(page.state.snowCanvas);
+		page.state.snowCanvas = new SnowfallCanvas(page.state.snow as HTMLCanvasElement, {
+			count,
+			minRadius: 1,
+			maxRadius: 6,
+			minSpeed: 0.1,
+			maxSpeed: 2,
+			wind: 0.03,
+			color: '#fff',
+			opacity: 0.4
 		});
+
+		page.state.snowCanvas.start();
 	});
 }

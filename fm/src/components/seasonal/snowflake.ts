@@ -14,7 +14,9 @@ export class Snowflake {
 	wind: number;
 	isReset: boolean;
 
-	constructor(x: number, y: number, radius: number, speed: number, wind: number, color = 'white') {
+	opacity: number;
+
+	constructor(x: number, y: number, radius: number, speed: number, wind: number, color = 'white', minRadius: number, maxRadius: number) {
 		this.initialX = x;
 		this.initialRadius = radius;
 		this.initialSpeed = speed;
@@ -27,6 +29,11 @@ export class Snowflake {
 		this.speed = speed;
 		this.wind = wind;
 		this.isReset = false;
+
+		const minOpacity = 0.15;
+		const maxOpacity = 1;
+
+		this.opacity = Math.max(minOpacity, Math.min(maxOpacity, minOpacity + ((radius - minRadius) / (maxRadius - minRadius)) * (maxOpacity - minOpacity)));
 	}
 
 	update(canvasHeight: number, wind: number) {
@@ -44,7 +51,7 @@ export class Snowflake {
 		// optimized circle drawing
 		ctx.beginPath();
 		ctx.arc(this.x | 0, this.y | 0, this.radius, 0, 6.283); // 6.283 ≈ 2 * Math.PI, avoid calculation
-		ctx.fillStyle = this.color;
+		ctx.fillStyle = `rgba(250, 250, 255, ${this.opacity})`;
 		ctx.fill();
 	}
 
