@@ -124134,7 +124134,7 @@ var bleh = (() => {
       this.speed = speed;
       this.wind = wind;
       this.isReset = false;
-      const minOpacity = 0.15;
+      const minOpacity = 0.1;
       const maxOpacity = 1;
       this.opacity = Math.max(minOpacity, Math.min(maxOpacity, minOpacity + (radius - minRadius) / (maxRadius - minRadius) * (maxOpacity - minOpacity)));
     }
@@ -124145,6 +124145,12 @@ var bleh = (() => {
     }
     draw(ctx) {
       if (this.y < -this.radius * 2) return;
+      if (this.radius >= 1.5) {
+        ctx.beginPath();
+        ctx.arc(this.x | 0, this.y | 0, this.radius * 2, 0, 6.283);
+        ctx.fillStyle = `rgba(250, 250, 255, ${this.opacity * 0.12})`;
+        ctx.fill();
+      }
       ctx.beginPath();
       ctx.arc(this.x | 0, this.y | 0, this.radius, 0, 6.283);
       ctx.fillStyle = `rgba(250, 250, 255, ${this.opacity})`;
