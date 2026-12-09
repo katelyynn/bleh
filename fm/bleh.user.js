@@ -66343,7 +66343,7 @@ var bleh = (() => {
       else if (page.subpage == "wiki_history") bleh_wiki_history();
       else if (page.subpage == "wiki_edit") bleh_wiki_editor();
     }
-    if (ff("oracle") && settings.oracle_beta) oracle_process();
+    decideOracleLoad();
     log("status is", "page", "info", page);
     update_page();
   }
@@ -66728,7 +66728,14 @@ var bleh = (() => {
   }
 
   // src/components/music/oracle.tsx
-  function oracle_process() {
+  function decideOracleLoad() {
+    requestIdleCallback(() => {
+      if (ff("oracle") && useSettings.get("oracle_beta")) {
+        oracle_process2();
+      }
+    });
+  }
+  function oracle_process2() {
     log("beginning", "oracle");
     page.state.oracle_debug = {};
     if (!page.state.oracle_temp || !page.state.oracle_temp.id || !page.state.oracle_temp.page) {
@@ -134454,7 +134461,7 @@ Either way, you've had one hell of a night, are you feeling alright?
       else if (page.subpage == "albums") bleh_artist_albums();
       else if (page.subpage == "similar") bleh_artist_similar();
     }
-    if (ff("oracle") && settings.oracle_beta) oracle_process();
+    decideOracleLoad();
     log("status is", "page", "info", page);
     update_page();
   }
@@ -134735,20 +134742,17 @@ Either way, you've had one hell of a night, are you feeling alright?
       else if (page.subpage == "wiki_history") bleh_wiki_history();
       else if (page.subpage == "wiki_edit") bleh_wiki_editor();
     }
-    if (ff("oracle") && settings.oracle_beta) {
-      oracle_process();
-    } else {
-      const old_tracklist = page.structure.main.querySelector("#tracklist");
-      if (old_tracklist) {
-        const buffer = old_tracklist.querySelector(".buffer-standard");
-        if (buffer) {
-          const more = buffer.querySelectorAll(".more-items");
-          more.forEach((item) => {
-            item.classList.add("more-tracklist-items");
-          });
-        }
+    const old_tracklist = page.structure.main.querySelector("#tracklist");
+    if (old_tracklist) {
+      const buffer = old_tracklist.querySelector(".buffer-standard");
+      if (buffer) {
+        const more = buffer.querySelectorAll(".more-items");
+        more.forEach((item) => {
+          item.classList.add("more-tracklist-items");
+        });
       }
     }
+    decideOracleLoad();
     log("status is", "page", "info", page);
     update_page();
   }
@@ -136025,6 +136029,25 @@ Either way, you've had one hell of a night, are you feeling alright?
     }
   }
 
+  // src/pages/load/platform.ts
+  function detectPlatform() {
+    const platform2 = navigator.userAgentData?.platform || navigator.platform || "";
+    const ua = navigator.userAgent || "";
+    if (/^Win/i.test(platform2)) {
+      return "win32";
+    } else if (/^Mac/i.test(platform2)) {
+      return "darwin";
+    } else if (/iP(hone|ad|od)/i.test(ua)) {
+      return "ios";
+    } else if (/Android/i.test(ua)) {
+      return "android";
+    } else if (/^Linux/i.test(platform2) || /Linux/i.test(ua)) {
+      return "linux";
+    } else {
+      return "other";
+    }
+  }
+
   // src/page.tsx
   var useSettings = new Settings2();
   var useSeasons;
@@ -136318,7 +136341,7 @@ ${version.build} (${version.sku})`;
     register_auth();
     lookup_lang();
     detect_mobile();
-    page.platform = detect_platform();
+    page.platform = detectPlatform();
     remove_lastfm_styles();
     prepare_music();
     decidePageLoad();
@@ -136353,23 +136376,6 @@ ${version.build} (${version.sku})`;
       );
     } else {
       page.mobile = false;
-    }
-  }
-  function detect_platform() {
-    const platform2 = navigator.userAgentData?.platform || navigator.platform || "";
-    const ua = navigator.userAgent || "";
-    if (/^Win/i.test(platform2)) {
-      return "win32";
-    } else if (/^Mac/i.test(platform2)) {
-      return "darwin";
-    } else if (/iP(hone|ad|od)/i.test(ua)) {
-      return "ios";
-    } else if (/Android/i.test(ua)) {
-      return "android";
-    } else if (/^Linux/i.test(platform2) || /Linux/i.test(ua)) {
-      return "linux";
-    } else {
-      return "other";
     }
   }
   function update_page() {

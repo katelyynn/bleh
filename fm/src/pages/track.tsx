@@ -23,7 +23,7 @@ import {
 	bleh_wiki_history,
 } from '@/pages/music/wiki';
 import { avatar } from '@/components/shared/avatar';
-import { oracle_process } from '@/components/music/oracle';
+import { decideOracleLoad, oracle_process } from '@/components/music/oracle';
 import { hoshino_return } from '@/components/music/hoshino.js';
 import { page_header_title, PageHeaderAvatar } from '@/components/music/header';
 import {
@@ -218,7 +218,7 @@ export function bleh_tracks() {
 		else if (page.subpage == 'wiki_edit') bleh_wiki_editor();
 	}
 
-	if (ff('oracle') && settings.oracle_beta) oracle_process();
+	decideOracleLoad();
 
 	log('status is', 'page', 'info', page);
 	update_page();

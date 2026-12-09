@@ -36,7 +36,7 @@ import { other_listener } from '@/components/profile/profile_shortcut';
 import { setting } from '@/components/settings/settings';
 import { open_starred_friend_window } from '@/pages/profile/profile';
 import { artist_title, PageHeaderAvatar } from '@/components/music/header';
-import { oracle_process } from '@/components/music/oracle';
+import { decideOracleLoad, oracle_process } from '@/components/music/oracle';
 import {
 	hover_tooltip,
 	menu_tooltip,
@@ -47,7 +47,6 @@ import { artist_event_sidebar, bleh_event_artist } from '@/pages/artist/event.ts
 import {
 	append_header,
 	PageHeader,
-	PageHeaderPosition,
 	PageHeaderTitle,
 } from '@/components/page/header.tsx';
 import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
@@ -493,7 +492,7 @@ export function bleh_artists() {
 		else if (page.subpage == 'similar') bleh_artist_similar();
 	}
 
-	if (ff('oracle') && settings.oracle_beta) oracle_process();
+	decideOracleLoad();
 
 	log('status is', 'page', 'info', page);
 	update_page();

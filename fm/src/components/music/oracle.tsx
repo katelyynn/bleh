@@ -60,6 +60,14 @@ import { PanelHead } from '../text/head';
 import { BetaIndicator } from '../shared/indicator';
 import { LoadingData } from '../loading/loading';
 
+export function decideOracleLoad() {
+	requestIdleCallback(() => {
+		if (ff('oracle') && useSettings.get('oracle_beta')) {
+			oracle_process();
+		}
+	});
+}
+
 export function oracle_process() {
 	log('beginning', 'oracle');
 

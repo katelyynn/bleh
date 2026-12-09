@@ -33,7 +33,7 @@ import {
 import { html, render } from 'lighterhtml';
 import { setting } from '@/components/settings/settings';
 import tippy from 'tippy.js';
-import { oracle_process } from '@/components/music/oracle';
+import { decideOracleLoad, oracle_process } from '@/components/music/oracle';
 import { save_hoshino_artwork } from '@/components/music/hoshino.js';
 import { page_header_title, PageHeaderAvatar } from '@/components/music/header';
 import { convert_to_select } from '@/components/select/select.tsx';
@@ -193,21 +193,19 @@ export function bleh_albums() {
 		else if (page.subpage == 'wiki_edit') bleh_wiki_editor();
 	}
 
-	if (ff('oracle') && settings.oracle_beta) {
-		oracle_process();
-	} else {
-		const old_tracklist = page.structure.main.querySelector('#tracklist');
-		if (old_tracklist) {
-			const buffer = old_tracklist.querySelector('.buffer-standard');
+	const old_tracklist = page.structure.main.querySelector('#tracklist');
+	if (old_tracklist) {
+		const buffer = old_tracklist.querySelector('.buffer-standard');
 
-			if (buffer) {
-				const more = buffer.querySelectorAll('.more-items');
-				more.forEach((item) => {
-					item.classList.add('more-tracklist-items');
-				});
-			}
+		if (buffer) {
+			const more = buffer.querySelectorAll('.more-items');
+			more.forEach((item) => {
+				item.classList.add('more-tracklist-items');
+			});
 		}
 	}
+
+	decideOracleLoad();
 
 	log('status is', 'page', 'info', page);
 	update_page();

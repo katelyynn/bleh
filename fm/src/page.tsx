@@ -107,6 +107,7 @@ import { wrappedProfileCta } from './pages/profile/wrapped';
 import { getBlacklistLevel } from './pages/load/blacklist';
 import { decidePageLoad } from './pages/load/decide';
 import { pageTitle } from './pages/load/title';
+import { detectPlatform } from './pages/load/platform';
 
 export const useSettings: Settings = new Settings();
 export let useSeasons: Seasons;
@@ -533,7 +534,7 @@ function loadPage(main_content?: HTMLElement) {
 	lookup_lang();
 
 	detect_mobile();
-	page.platform = detect_platform();
+	page.platform = detectPlatform();
 
 	remove_lastfm_styles();
 
@@ -588,25 +589,6 @@ function detect_mobile() {
 		);
 	} else {
 		page.mobile = false;
-	}
-}
-
-function detect_platform() {
-	const platform = navigator.userAgentData?.platform || navigator.platform ||
-		'';
-	const ua = navigator.userAgent || '';
-	if (/^Win/i.test(platform)) {
-		return 'win32';
-	} else if (/^Mac/i.test(platform)) {
-		return 'darwin';
-	} else if (/iP(hone|ad|od)/i.test(ua)) {
-		return 'ios';
-	} else if (/Android/i.test(ua)) {
-		return 'android';
-	} else if (/^Linux/i.test(platform) || /Linux/i.test(ua)) {
-		return 'linux';
-	} else {
-		return 'other';
 	}
 }
 
