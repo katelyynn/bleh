@@ -246,6 +246,8 @@ function apply_season(current?: processedSeason) {
 				count: 0
 			});
 			page.state.snowCanvas.stop();
+			page.state.snowflakes = 0;
+			page.state.snow.classList.remove('active');
 		}
 	}
 
@@ -273,6 +275,7 @@ function apply_season(current?: processedSeason) {
 
 		log('let the snow start!', 'season');
 		prep_snow();
+		page.state.snow.classList.add('active');
 
 		const snowflakes_enabled = true;
 		let snowflakes_count = current.snowflakes.count || 0;

@@ -12,8 +12,8 @@ importers:
         specifier: ^1.8.0
         version: 1.8.0
       '@tealmiku/florence':
-        specifier: ^2026.1204.0
-        version: 2026.1204.0
+        specifier: ^2026.1209.8
+        version: 2026.1209.8
       '@types/luxon':
         specifier: ^3.7.6
         version: 3.7.6
@@ -408,8 +408,8 @@ packages:
     peerDependencies:
       eslint: ^9.0.0 || ^10.0.0
 
-  '@tealmiku/florence@2026.1204.0':
-    resolution: {integrity: sha512-UOBa8z7HHHN3vs3O+rl0cY7o/FuQ/Li+688+4B+OWW+z0pU7nSIehoyB9MqVX3HyJbiWRXVHSEXDTaGR8WglSA==}
+  '@tealmiku/florence@2026.1209.8':
+    resolution: {integrity: sha512-fQmB9Hefef/RT5iiAVs2rDCJgCO6jHa0/Af6AT3zpr+V68qCErX/BqrW3j9mRsWuHZxtbjlkqxkjG7X6Bp3H7w==}
 
   '@types/color-namer@1.3.3':
     resolution: {integrity: sha512-DJ0MHHqazwb94dUBRhahK49nXhRGk2DIRNrVNVR3U3uQjYWY4uNhEjHXO+TbFQGpZcwli1pCj6xm3S3KsB/+3A==}
@@ -1504,7 +1504,7 @@ snapshots:
       estraverse: 5.3.0
       picomatch: 4.0.7
 
-  '@tealmiku/florence@2026.1204.0': {}
+  '@tealmiku/florence@2026.1209.8': {}
 
   '@types/color-namer@1.3.3': {}
 

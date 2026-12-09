@@ -21,11 +21,14 @@ import {
 } from '@/components/menu/floating_window.tsx';
 import { get_token, Token } from '@/components/form/token.tsx';
 import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import { select_prepare } from '@/components/settings/select.ts';
+import { prepareForRadio, select_prepare } from '@/components/settings/select.ts';
 import { SettingsFooter } from '@/components/form/footer.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { SettingRadio } from '@/components/settings/provider/radio.tsx';
 import { convert_to_select } from '@/components/select/select.tsx';
+import { MenuContents, MenuLabel, MenuSeparator } from '@/components/menu/menu';
+import { MenuSwitch } from '@/components/settings/provider/menu/switch';
+import { MenuRadio } from '@/components/settings/provider/menu/radio';
 
 export function profile_tracks() {
 	const panel = page.structure.main!.querySelector('#top-tracks');
@@ -33,11 +36,10 @@ export function profile_tracks() {
 
 	panel.classList.remove('section-with-settings');
 
-	const form = panel.querySelector('#track-chart-settings');
+	const form = panel.querySelector('#track-chart-settings') as HTMLFormElement;
 	const list = panel.querySelector('#tracks_range')!;
 
 	const collage_btn = createRef();
-	const settings_btn = createRef();
 
 	const select_btn = panel.querySelector(
 		'.dropdown-menu-clickable-button',
@@ -53,6 +55,52 @@ export function profile_tracks() {
 
 	const head = panel.querySelector(':scope > h2');
 	if (head) head.remove();
+
+	if (form) {
+		if (page.token == '') {
+			page.token = get_token(form);
+		}
+
+		const timeframe = form.querySelector(
+			'[name="chart_range_top_tracks"]',
+		) as HTMLSelectElement;
+		const chartlist_length = form.querySelector(
+			'[name="chart_length_top_tracks"]',
+		) as HTMLSelectElement;
+
+		form.classList = '';
+		form.replaceChildren(
+			<>
+				<MenuSeparator />
+				<MenuLabel>
+					{tl(trans.behaviour)}
+				</MenuLabel>
+				<Token value={page.token} />
+				<MenuRadio
+					name={tl(trans.default_timeframe)}
+					values={prepareForRadio(timeframe)}
+					value={timeframe.value}
+					id={timeframe.name}
+				/>
+				<MenuRadio
+					name={tl(trans.chart_size)}
+					values={prepareForRadio(chartlist_length)}
+					value={chartlist_length.value}
+					id={chartlist_length.name}
+				/>
+				<Button
+					menu
+					accented
+					type='submit'
+				>
+					<SaveIcon />
+					{tl(trans.save)}
+				</Button>
+			</>,
+		);
+
+		form.remove();
+	}
 
 	panel.insertBefore(
 		<PanelTop>
@@ -91,95 +139,31 @@ export function profile_tracks() {
 					blend
 					iconPlacement='left'
 					icon={icons.settings}
-					ref={settings_btn}
+					chibi
+					opens={(
+						<MenuContents>
+							<MenuLabel>
+								{tl(trans.visual)}
+							</MenuLabel>
+							<MenuSwitch bind='format_guest_features' />
+							<MenuSwitch bind='show_guest_features' />
+							<MenuRadio bind='album_radius' />
+							<MenuSeparator />
+							<MenuRadio bind='track_layout' />
+							<MenuRadio bind='expand_tracks' />
+							<MenuRadio bind='track_album_name_location' />
+							<MenuSeparator />
+							<MenuRadio bind='count_bar_style' />
+							<MenuRadio bind='count_bar_axis' />
+							{form}
+						</MenuContents>
+					)}
 				>
 					{tl(trans.settings)}
 				</SeeMore>
 			</ViewButtons>
 		</PanelTop>,
 		panel.firstElementChild,
-	);
-
-	let pages: Record<string, TabbedPage> = {
-		visual: {
-			icon: icons.visual,
-			label: tl(trans.visual),
-			content: () => (
-				<>
-					<SettingGroup minWidth>
-						<SettingSwitch bind='format_guest_features' />
-						<SettingSwitch bind='show_guest_features' />
-						<SettingRadio bind='count_bar_style' />
-						<SettingRadio bind='count_bar_axis' />
-						<SettingRadio bind='album_radius' />
-					</SettingGroup>
-					<CardTip minWidth>{tl(trans.bleh_settings_notice)}</CardTip>
-				</>
-			),
-		},
-	};
-
-	if (form) {
-		if (page.token == '') {
-			page.token = get_token(form);
-		}
-
-		const timeframe = form.querySelector(
-			'[name="chart_range_top_tracks"]',
-		) as HTMLSelectElement;
-		const chartlist_length = form.querySelector(
-			'[name="chart_length_top_tracks"]',
-		) as HTMLSelectElement;
-
-		form.classList = '';
-		form.replaceChildren(
-			<>
-				<Token value={page.token} />
-				<SettingGroup minWidth>
-					<SettingSelect
-						name={tl(trans.default_timeframe)}
-						values={select_prepare(timeframe)}
-						value={timeframe.value}
-						id={timeframe.name}
-					/>
-					<SettingSelect
-						name={tl(trans.chart_size)}
-						values={select_prepare(chartlist_length)}
-						value={chartlist_length.value}
-						id={chartlist_length.name}
-					/>
-				</SettingGroup>
-				<SettingsFooter gap>
-					<Button
-						primary
-						type='submit'
-					>
-						<SaveIcon />
-						{tl(trans.save)}
-					</Button>
-				</SettingsFooter>
-			</>,
-		);
-
-		pages = {
-			behaviour: {
-				icon: icons.global,
-				label: tl(trans.behaviour),
-				content: form,
-			},
-			...pages,
-		};
-
-		form.remove();
-	}
-
-	menu_tooltip(
-		settings_btn.current,
-		<FloatingWindow>
-			<FloatingWindowContents>
-				<Tabbed pages={pages} />
-			</FloatingWindowContents>
-		</FloatingWindow>,
 	);
 
 	return panel;

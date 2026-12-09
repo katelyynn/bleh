@@ -23,7 +23,6 @@
 		border-radius: var(--item-big-radius) !important;
 		box-shadow: var(--override-full-shadow,
 				var(--menu-shadow)) !important;
-		border: 1px solid var(--menu-border) !important;
 		color: oklch(var(--c2));
 
 		backdrop-filter: var(--solarium);
@@ -50,7 +49,6 @@
 		border-radius: var(--item-big-radius) !important;
 		box-shadow: var(--override-full-shadow,
 				var(--menu-shadow)) !important;
-		border: 1px solid var(--menu-border) !important;
 		color: oklch(var(--c2));
 
 		backdrop-filter: var(--solarium);

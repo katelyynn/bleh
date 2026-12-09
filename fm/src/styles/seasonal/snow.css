@@ -1,6 +1,6 @@
 .snow-container {
 	position: fixed;
-	display: block !important;
+	display: none !important;
 	inset: 0;
 	z-index: 1000;
 	user-select: none;
@@ -10,6 +10,10 @@
 	width: 100vw;
 	height: 100vh;
 	overflow: hidden;
+
+	&.active {
+		display: block !important;
+	}
 }
 
 :root {

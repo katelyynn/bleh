@@ -105,9 +105,6 @@ export function profile_recents() {
 				/>
 				<Button
 					menu
-					onClick={() => {
-						//dialog_rm({ id: modal_id });
-					}}
 					accented
 					type='submit'
 				>
@@ -188,6 +185,7 @@ export function profile_recents() {
 							<MenuSwitch bind='format_guest_features' />
 							<MenuSwitch bind='show_guest_features' />
 							<MenuRadio bind='album_radius' />
+							<MenuSeparator />
 							<MenuRadio bind='track_layout' />
 							<MenuRadio bind='expand_tracks' />
 							<MenuRadio bind='track_album_name_location' />
