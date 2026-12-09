@@ -124110,8 +124110,18 @@ var bleh = (() => {
     set_storage("bwaa_recent_activity", JSON.stringify(recent_activity_list));
   }
 
-  // node_modules/.pnpm/canvas-snowfall@1.2.3/node_modules/canvas-snowfall/src/snowflake.js
+  // src/components/seasonal/snowflake.ts
   var Snowflake = class {
+    initialX;
+    initialRadius;
+    initialSpeed;
+    color;
+    x;
+    y;
+    radius;
+    speed;
+    wind;
+    isReset;
     constructor(x, y, radius, speed, wind, color3 = "white") {
       this.initialX = x;
       this.initialRadius = radius;
@@ -124143,8 +124153,16 @@ var bleh = (() => {
     }
   };
 
-  // node_modules/.pnpm/canvas-snowfall@1.2.3/node_modules/canvas-snowfall/src/index.js
+  // src/components/seasonal/index.ts
   var SnowfallCanvas = class {
+    animationFrame;
+    isRunning;
+    snowflakes;
+    canvas;
+    ctx;
+    options;
+    lastTime;
+    frameInterval;
     constructor(canvas, options = {}) {
       this.canvas = canvas;
       this.ctx = canvas.getContext("2d", { alpha: true });
@@ -124183,7 +124201,7 @@ var bleh = (() => {
       const { width, height } = this.canvas;
       for (let i2 = 0; i2 < this.options.count; i2++) {
         const x = Math.random() * width;
-        const y = Math.random() * height - height;
+        const y = Math.random() * height;
         this.snowflakes[i2] = this.createSnowflake(x, y);
       }
     }
@@ -124278,7 +124296,6 @@ var bleh = (() => {
       }
     }
   };
-  var src_default = SnowfallCanvas;
 
   // src/build/seasonal.tsx
   var stored_season = {
@@ -124604,7 +124621,7 @@ var bleh = (() => {
       return;
     }
     page.state.snowCanvas?.stop();
-    page.state.snowCanvas = new src_default(page.state.snow, {
+    page.state.snowCanvas = new SnowfallCanvas(page.state.snow, {
       count,
       minRadius: 1,
       maxRadius: 6,

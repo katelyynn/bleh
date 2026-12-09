@@ -16,7 +16,7 @@ import { tl, trans } from '@/build/trans.ts';
 import { page } from '@/build/page.ts';
 import { CSSProperties } from 'jsx-dom';
 import { icons } from '@/components/shared/icon.tsx';
-import SnowfallCanvas from 'canvas-snowfall';
+import { SnowfallCanvas } from '../components/seasonal/index';
 
 export const seasonal_timer = {
 	state: undefined,
@@ -423,7 +423,7 @@ function prep_snow() {
 	document.body.appendChild(page.state.snow);
 }
 
-interface SnowfallCanvasOptions {
+export interface SnowfallCanvasOptions {
 	count: number;
 	minRadius: number;
 	maxRadius: number;
@@ -432,17 +432,6 @@ interface SnowfallCanvasOptions {
 	wind: number;
 	color: string;
 	opacity: number;
-}
-
-export interface SnowfallCanvas {
-	animationFrame: number;
-	canvas: HTMLCanvasElement;
-	ctx: CanvasRenderingContext2D;
-	start: () => void;
-	stop: () => void;
-	resize: () => void;
-	options: SnowfallCanvasOptions;
-	updateOptions: (o: Partial<SnowfallCanvasOptions>) => void;
 }
 
 function begin_snowflakes(enabled: boolean, count: number) {

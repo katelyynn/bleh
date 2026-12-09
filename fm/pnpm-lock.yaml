@@ -20,9 +20,6 @@ importers:
       '@zachleat/hypercard':
         specifier: ^2.0.3
         version: 2.0.3
-      canvas-snowfall:
-        specifier: ^1.2.3
-        version: 1.2.3
       chart.js:
         specifier: ^4.5.1
         version: 4.5.1
@@ -563,9 +560,6 @@ packages:
 
   caniuse-lite@1.0.30001816:
     resolution: {integrity: sha512-+8Yx7BXCoqk6IF8yTicjfUR6D/ldJzdlsodlEOiOSPmhK844WIgk67/zIQaGAOxNkZyyvBlrRFnLvqKIoqbAFw==}
-
-  canvas-snowfall@1.2.3:
-    resolution: {integrity: sha512-UPzEinOVP51LiKJ/wTNfjyQF+MSkpb8MAgpiqDrdgxhbZxRLaf7//b8hkyWdG9QcMcmMoPdAJcxo8/yAkQASbQ==}
 
   chart.js@4.5.1:
     resolution: {integrity: sha512-GIjfiT9dbmHRiYi6Nl2yFCq7kkwdkp1W/lp2J99rX0yo9tgJGn3lKQATztIjb5tVtevcBtIdICNWqlq5+E8/Pw==}
@@ -1690,8 +1684,6 @@ snapshots:
       lodash.uniq: 4.5.0
 
   caniuse-lite@1.0.30001816: {}
-
-  canvas-snowfall@1.2.3: {}
 
   chart.js@4.5.1:
     dependencies:
