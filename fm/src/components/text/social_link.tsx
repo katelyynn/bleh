@@ -19,6 +19,7 @@ import { SettingList } from '@/components/settings/provider/list.tsx';
 import { tl, trans } from '@/build/trans.ts';
 import { useSettings } from '@/page';
 import { colourful } from '../shared/theme';
+import { exclude } from '@/types/generic';
 
 interface SocialLinkProps {
 	className?: string;
@@ -72,6 +73,7 @@ export function SocialLink({
 			}}
 			data-path={path}
 			style={`--favi: url(https://icons.duckduckgo.com/ip3/${link.host}.ico)`}
+			{...exclude}
 		>
 			{label}
 			<Icon name={icons.external} />

@@ -76,7 +76,9 @@ export function load_settings() {
 		page.state.settings_reload = true;
 	}
 
-	load_chart_colours();
+	requestAnimationFrame(() => {
+		load_chart_colours();
+	});
 }
 
 export function migrations(version: number) {

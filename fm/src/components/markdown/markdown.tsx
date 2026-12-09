@@ -453,7 +453,9 @@ export function markdown(
 
 				page.state.replaced_accent = true;
 
-				load_chart_colours();
+				requestAnimationFrame(() => {
+					load_chart_colours();
+				});
 			}
 
 			cache.hue = hue;
@@ -482,6 +484,8 @@ export function markdown(
 	}
 
 	body.querySelectorAll('*').forEach(node => {
+		if (node.hasAttribute('data-florence-exclude')) return;
+
 		node.toggleAttribute('data-florence-exclude', true);
 		node.classList.add('in-markdown');
 	});

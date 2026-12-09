@@ -29,7 +29,7 @@ type popup_queue = {
 export let popup_queue: popup_queue = [];
 
 export function queue_popup(key: string, host: HTMLElement, prefer = 'top') {
-	if (!host || !host.offsetParent) {
+	if (!host || !host.isConnected) {
 		log(
 			`skipped adding ${key} as the host is not accessible (probably intentional)`,
 			'popup',
@@ -64,7 +64,9 @@ function check_queue() {
 
 	if (first.visible) return;
 
-	popup(first);
+	requestIdleCallback(() => {
+		popup(first);
+	});
 }
 
 function popup(instance) {

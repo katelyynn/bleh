@@ -47,7 +47,9 @@ body {
 
 	&:before {
 		content: "";
-		display: block;
+		display: flex;
+		justify-content: center;
+		align-items: center;
 		position: fixed;
 		inset: 0;
 		z-index: 9997;
@@ -57,6 +59,8 @@ body {
 	.florence-supports-loading>&:not(.florence-loaded, .labs-section, [style="zoom: 1;"]) {
 		&:before {
 			background-color: oklch(var(--b6));
+			color: oklch(var(--c3));
+			content: 'Loading...';
 		}
 	}
 

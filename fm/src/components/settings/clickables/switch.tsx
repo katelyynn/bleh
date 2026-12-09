@@ -7,6 +7,7 @@
 import { createRef } from 'jsx-dom';
 import { useSettings } from '@/page.tsx';
 import { tl, trans } from '@/build/trans.ts';
+import { exclude } from '@/types/generic';
 
 interface SwitchProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -40,7 +41,7 @@ export function Switch({
 	}
 
 	const wrap = (
-		<div class={['toggle-wrap', className && className, menu && 'menu-switch-wrap']} ref={ref}>
+		<div class={['toggle-wrap', className && className, menu && 'menu-switch-wrap']} ref={ref} {...exclude}>
 			<input type='checkbox' name={name} ref={checkbox} />
 			<button
 				type='button'
@@ -58,9 +59,10 @@ export function Switch({
 					checked = !checked;
 					update();
 				}}
+				{...exclude}
 			>
-				<div class='dot' />
-				<label class='switch-label' ref={label} />
+				<div class='dot' {...exclude} />
+				<label class='switch-label' ref={label} {...exclude} />
 			</button>
 		</div>
 	);

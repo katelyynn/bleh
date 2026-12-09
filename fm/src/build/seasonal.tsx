@@ -458,7 +458,7 @@ async function beginSnowflakes(enabled: boolean, count: number) {
 
 	await pageLoad();
 
-	requestAnimationFrame(() => {
+	requestIdleCallback(() => {
 		page.state.snowCanvas = new SnowfallCanvas(page.state.snow as HTMLCanvasElement, {
 			count,
 			minRadius: 1,

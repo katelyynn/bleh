@@ -246,7 +246,8 @@ interface page {
 			name: string;
 			sister: string;
 			res: LrcLibResponse;
-		}
+		},
+		settings_page: string;
 	};
 	previous?: {
 		type: string;

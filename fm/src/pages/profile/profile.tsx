@@ -175,59 +175,61 @@ export function bleh_profiles() {
 				about_me_text.after(result);
 				about_me_text.remove();
 
-				const height = result.offsetHeight;
-				result.style.setProperty('--height', `${height}px`);
+				requestIdleCallback(() => {
+					const height = result.offsetHeight;
+					result.style.setProperty('--height', `${height}px`);
 
-				if (page.mobile && height > 100) {
-					result.setAttribute('data-showing', 'false');
-					let showing = false;
+					if (page.mobile && height > 100) {
+						result.setAttribute('data-showing', 'false');
+						let showing = false;
 
-					const show_all_btn = createRef();
+						const show_all_btn = createRef();
 
-					const show_all = (
-						<SeeMoreContainer>
-							<SeeMore
-								icon='down'
-								onClick={toggle_show_all}
-								ref={show_all_btn}
-							>
-								{tl(trans.read_more)}
-							</SeeMore>
-						</SeeMoreContainer>
-					);
-
-					result.after(show_all);
-
-					function toggle_show_all() {
-						showing = !showing;
-
-						show_all_btn.current.setAttribute(
-							'data-showing',
-							showing.toString(),
+						const show_all = (
+							<SeeMoreContainer>
+								<SeeMore
+									icon='down'
+									onClick={toggle_show_all}
+									ref={show_all_btn}
+								>
+									{tl(trans.read_more)}
+								</SeeMore>
+							</SeeMoreContainer>
 						);
-						result.setAttribute('data-showing', showing.toString());
 
-						if (showing) {
-							show_all_btn.current.classList.add('left-icon');
-							show_all_btn.current.textContent = tl(
-								trans.read_less,
-							);
+						result.after(show_all);
+
+						function toggle_show_all() {
+							showing = !showing;
+
 							show_all_btn.current.setAttribute(
-								'data-type',
-								'up',
+								'data-showing',
+								showing.toString(),
 							);
-						} else {
-							show_all_btn.current.classList.remove('left-icon');
-							show_all_btn.current.textContent = tl(
-								trans.read_more,
-							);
-							show_all_btn.current.setAttribute(
-								'data-type',
-								'down',
-							);
+							result.setAttribute('data-showing', showing.toString());
+
+							if (showing) {
+								show_all_btn.current.classList.add('left-icon');
+								show_all_btn.current.textContent = tl(
+									trans.read_less,
+								);
+								show_all_btn.current.setAttribute(
+									'data-type',
+									'up',
+								);
+							} else {
+								show_all_btn.current.classList.remove('left-icon');
+								show_all_btn.current.textContent = tl(
+									trans.read_more,
+								);
+								show_all_btn.current.setAttribute(
+									'data-type',
+									'down',
+								);
+							}
 						}
 					}
-				}
+				});
 			} else {
 				about_me_sidebar.appendChild(
 					<CardTip className='about-me-tip'>
@@ -1144,12 +1146,12 @@ function request_profile_cache(
 
 	return new Promise((resolve, reject) => {
 		fetch(`${root}user/${name}`)
-			.then(function(response) {
+			.then(function (response) {
 				console.log('returned', response, response.text);
 
 				return response.text();
 			})
-			.then(function(dom) {
+			.then(function (dom) {
 				const doc = new DOMParser().parseFromString(dom, 'text/html');
 				console.log('DOC', doc);
 

@@ -104,6 +104,9 @@ import { auth_page } from '@/pages/auth/main.tsx';
 import { copy } from '@/build/tools.ts';
 import { lastfm_generic_page } from './pages/home/lastfm_about';
 import { wrappedProfileCta } from './pages/profile/wrapped';
+import { getBlacklistLevel } from './pages/load/blacklist';
+import { decidePageLoad } from './pages/load/decide';
+import { pageTitle } from './pages/load/title';
 
 export const useSettings: Settings = new Settings();
 export let useSeasons: Seasons;
@@ -123,7 +126,7 @@ export function bleh() {
 		},
 		on_body_load: body,
 		on_mutation: main_flow,
-		on_page_change: load_page,
+		on_page_change: loadPage,
 		on_subpage_change: () => {
 			//useSettings.rebuild();
 			//load_settings();
@@ -167,7 +170,6 @@ function body() {
 		page.state.snowCanvas.resize();
 	});*/
 
-	clean_storage();
 	favi();
 
 	const logo = document.querySelector('.masthead-logo a');
@@ -188,11 +190,24 @@ function body() {
 	dynamic_theming();
 	solarium();
 
-	translation_stats();
+	requestIdleCallback(() => {
+		clean_storage();
 
-	page_menu();
+		translation_stats();
+		verified();
+		page_menu();
 
-	verified();
+		start_rain();
+
+		notify_if_new_update();
+
+		checkup_friend_cache();
+
+		document.documentElement.classList.toggle('show-scrollbar', useSettings.get('show_scroller') as boolean);
+		useSettings.on('show_scroller', (v) => {
+			document.documentElement.classList.toggle('show-scrollbar', v as boolean);
+		});
+	});
 
 	// messaging
 	load_dialogs();
@@ -208,16 +223,7 @@ function body() {
 	load_status();
 	useSeasons = new Seasons();
 
-	checkup_friend_cache();
-
-	detect_mobile();
-	page.platform = detect_platform();
-
-	// load seasonal data
-	start_rain();
-
 	load_activities();
-	notify_if_new_update();
 
 	lotus();
 	oracle_data();
@@ -225,11 +231,6 @@ function body() {
 
 	useSettings.on('branding_type', update_branding_type);
 	useSeasons.on(() => update_branding_type());
-
-	document.documentElement.classList.toggle('show-scrollbar', useSettings.get('show_scroller') as boolean);
-	useSettings.on('show_scroller', (v) => {
-		document.documentElement.classList.toggle('show-scrollbar', v as boolean);
-	});
 }
 
 function solarium() {
@@ -506,12 +507,8 @@ export function is_url(url: string) {
 	return window.location.pathname.startsWith(`${root}${url}`);
 }
 
-function load_page(main_content?: HTMLElement) {
+function loadPage(main_content?: HTMLElement) {
 	load_settings();
-
-	if (page.state.activity_preview_timer) {
-		clearInterval(page.state.activity_preview_timer);
-	}
 
 	page.state.settings_page = '';
 	page.state.on_tour = false;
@@ -520,21 +517,15 @@ function load_page(main_content?: HTMLElement) {
 	page.continue = true;
 
 	if (main_content) {
-		const blacklist_level = Number(
-			main_content.getAttribute('data-page-resource-blacklist-level') ||
-			'0',
-		);
-		page.restricted = blacklist_level == 1;
-	}
+		page.restricted = getBlacklistLevel(main_content);
 
-	hideAll({ duration: 0 });
-	clear_popup_queue();
-
-	if (main_content) {
 		auth.pro = !!main_content.querySelector(
 			':scope > .masthead > .masthead-pro-wrap',
 		);
 	}
+
+	hideAll({ duration: 0 });
+	clear_popup_queue();
 
 	page.structure.notifications.setAttribute('data-auth-open', 'false');
 
@@ -544,172 +535,20 @@ function load_page(main_content?: HTMLElement) {
 	detect_mobile();
 	page.platform = detect_platform();
 
-	bleh_footer();
-
 	remove_lastfm_styles();
 
 	prepare_music();
 
-	if (is_url(urls.setup)) {
-		bleh_setup();
-	} else if (is_url(urls.sponsor)) {
-		bleh_sponsor_page();
-	} else if (is_url(urls.api)) {
-		bleh_auth();
-	} else if (is_url(urls.mualani)) {
-		mualani();
-	} else if (is_url(urls.now)) {
-		bleh_now();
-	} else if (is_url(urls.minis)) {
-		page.type = 'minis';
-		bleh_home();
-		bleh_minis();
-	} else if (is_url(urls.settings)) {
-		page.type = 'bleh_settings';
-		bleh_home();
-		bleh_settings();
-	} else if (is_url(urls.explore_charts) || is_url(urls.geo_charts)) {
-		page.type = 'charts';
-		bleh_home();
-	} else {
-		bleh_error();
+	// main
+	decidePageLoad();
 
-		if (page.state.error) {
-			append_nav();
-			page_title();
-			return;
-		}
-
-		if (
-			page.type == 'user' ||
-			page.type == 'artist' ||
-			page.type == 'album' ||
-			page.type == 'track'
-		) {
-			nag_bar();
-		}
-
-		if (
-			useSettings.get('corrections') ||
-			useSettings.get('format_guest_features')
-		) {
-			if (page.type == 'track' && page.subpage == 'overview') {
-				correct_generic_combo('source-album-details');
-			}
-		}
-
-		if (page.type == 'user') bleh_profiles();
-		else if (page.type == 'artist') bleh_artists();
-		else if (page.type == 'album') bleh_albums();
-		else if (page.type == 'track') bleh_tracks();
-		else if (page.type == 'events' || page.type == 'festival') {
-			bleh_events();
-		} else if (page.type == 'tag') bleh_tags();
-		else if (page.type == 'search') bleh_search();
-		else if (page.type == 'inbox') bleh_inbox();
-		else if (['home', 'anonymoushome'].includes(page.type)) {
-			bleh_home_legacy();
-		} else if (
-			page.type == 'overview' ||
-			page.type == 'recommended' ||
-			page.type == 'releases' ||
-			page.type == 'bookmarks' ||
-			page.type == 'charts' ||
-			page.type == 'settings'
-		) {
-			bleh_home();
-		} else if (page.type == 'api') bleh_api();
-		else if (page.type == 'labs') bleh_labs();
-		else if (page.type == 'auth') auth_page();
-		else if (['about', 'features'].includes(page.type)) lastfm_generic_page();
-
-		if (
-			['user', 'events'].includes(page.type) &&
-			[
-				'following',
-				'followers',
-				'neighbours',
-				'event_attendance_going',
-				'event_attendance_interested',
-			].includes(page.subpage)
-		) {
-			bleh_users();
-		}
-
-		if (
-			(page.type == 'artist' ||
-				page.type == 'album' ||
-				page.type == 'track' ||
-				page.type == 'tag') &&
-			page.subpage == 'overview'
-		) {
-			patch_wiki();
-		}
-
-		if (
-			(page.type == 'user' ||
-				page.type == 'tag' ||
-				page.type == 'events') &&
-			(page.subpage == 'overview' || page.subpage == 'event_overview')
-		) {
-			bleh_radio();
-		}
-
-		if (
-			(page.type == 'artist' ||
-				page.type == 'album' ||
-				page.type == 'track') &&
-			page.subpage == 'tags_overview'
-		) {
-			bleh_tags_large();
-		}
-
-		if (page.subpage == 'images_overview') {
-			const sort_button = page.structure.main!.querySelector(
-				'.dropdown-menu-clickable-button',
-			) as HTMLButtonElement;
-			const sort_menu = page.structure.main!.querySelector(
-				'.dropdown-menu-clickable',
-			) as HTMLDivElement;
-
-			if (sort_button && sort_menu) {
-				page.structure.main!.insertBefore(
-					<div class='dropdown-top-wrap'>
-						{sort_button}
-						{sort_menu}
-					</div>,
-					page.structure.main!.firstChild,
-				);
-			}
-		}
-
-		if (page.subpage == 'image') {
-			const images = page.structure.row!.querySelectorAll(
-				'.gallery-image',
-			);
-			images.forEach((image) => {
-				const star = image.querySelector(
-					'.gallery-image-preferred-container',
-				);
-				if (!star) return;
-
-				star.replaceChildren(
-					<>
-						<Icon />
-						{tl(trans.starred)}
-					</>,
-				);
-			});
-		}
-	}
+	// defer to let pages decide info
+	pageTitle();
+	append_nav();
 
 	seasonal_colour_switch();
 
-	append_nav();
-
-	page_title();
-
-	setTimeout(() => {
+	/*setTimeout(() => {
 		if (page.structure.row) {
 			const rect = page.structure.row.getBoundingClientRect();
 			const y = rect.top + window.scrollY;
@@ -718,138 +557,13 @@ function load_page(main_content?: HTMLElement) {
 				page.structure.rain.style.setProperty('--y', `${y}px`);
 			}
 		}
-	}, 10);
+	}, 10);*/
+
+	bleh_footer();
 
 	setTimeout(() => {
 		load_dismissed();
 	}, 1000);
-}
-
-function page_title() {
-	let template = tl(trans.page_templates.type);
-	if (!page.state.error) {
-		if (
-			(page.type == 'user' ||
-				page.type == 'artist' ||
-				page.type == 'events' ||
-				page.type == 'tag') &&
-			page.subpage != 'home' &&
-			!(page.subpage.startsWith('playlists_') &&
-				page.subpage.endsWith('_overview'))
-		) {
-			template = tl(trans.page_templates.name_type);
-		} else if (page.type == 'album' || page.type == 'track') {
-			template = tl(trans.page_templates.name_sister_type);
-		}
-	}
-
-	let name = page.name;
-	let sister = page.sister;
-
-	if (page.type == 'album' || page.type == 'track') {
-		name = correct_item_by_artist(name, sister);
-		sister = correct_artist(sister);
-	} else if (page.type == 'artist') {
-		name = correct_artist(name);
-	}
-
-	let title;
-	if (
-		page.subpage != 'overview' &&
-		page.subpage != 'event_overview' &&
-		page.subpage != 'home' &&
-		(page.type == 'user' ||
-			page.type == 'artist' ||
-			page.type == 'album' ||
-			page.type == 'track' ||
-			page.type == 'events' ||
-			page.type == 'tag')
-	) {
-		title = tl(trans[page.subpage]);
-	}
-
-	if (page.type == 'settings' || page.type == 'bleh_settings') {
-		title = tl(trans.settings);
-	} else if (page.type == 'bleh_setup') title = tl(trans.bleh_setup);
-	else if (page.type == 'bleh_sponsor') title = tl(trans.sponsor);
-	else if (page.type == 'search') title = tl(trans.search);
-	else if (page.type == 'overview' || page.type == 'home') {
-		title = tl(trans.home);
-	} else if (page.type == 'recommended') title = tl(trans.recommendations);
-	else if (page.type == 'releases') title = tl(trans.releases);
-	else if (page.type == 'events' && page.subpage == 'home') {
-		title = tl(trans.events);
-	} else if (page.type == 'bookmarks') title = tl(trans.bookmarks);
-	else if (page.type == 'charts') title = tl(trans.charts);
-	else if (page.type == 'labs') title = tl(trans.labs);
-	else if (page.type == 'minis') title = tl(trans.minis);
-
-	if (page.type == 'inbox') {
-		if (page.subpage == 'notifications') {
-			title = tl(trans.notifications);
-		} else title = tl(trans.messages);
-	}
-
-	if (page.subpage.replace('event_', '').startsWith('shoutbox')) {
-		title = tl(trans.shouts);
-	} else if (page.subpage.startsWith('library')) title = tl(trans.library);
-	else if (['obsessions_overview', 'obsessions_set'].includes(page.subpage)) {
-		title = tl(trans.obsessions);
-	} else if (page.subpage == 'obsessions_obsession') {
-		title = tl(trans.obsession);
-	} else if (page.subpage.startsWith('tags')) title = tl(trans.tags);
-	else if (page.subpage.startsWith('listening-report')) {
-		title = tl(trans.reports);
-	} else if (page.subpage.startsWith('event_attendance')) {
-		title = tl(trans.attendance);
-	} else if (page.subpage == 'event_lineup') title = tl(trans.lineup);
-	else if (
-		page.subpage == 'playlists_playlists' ||
-		(page.subpage.startsWith('playlists_') &&
-			page.subpage.endsWith('_overview'))
-	) {
-		title = tl(trans.playlists);
-	} else if (page.subpage == 'auth') title = tl(trans.connect_app);
-	else if (page.subpage.startsWith('image') && page.type == 'artist') {
-		title = tl(trans.photos);
-	} else if (page.subpage.startsWith('image') && page.type == 'album') {
-		title = tl(trans.artwork);
-	} else if (page.subpage.startsWith('listeners')) {
-		title = tl(trans.listeners);
-	} else if (page.subpage == 'similar') title = tl(trans.similar_artists);
-	else if (page.subpage.startsWith('wiki')) title = tl(trans.wiki);
-	else if (page.subpage == 'lyrics') title = tl(trans.lyrics);
-
-	if (page.subpage == 'overview' || page.subpage == 'event_overview') {
-		if (page.type == 'user') title = tl(trans.profile);
-		else if (page.type == 'artist') title = tl(trans.artist);
-		else if (page.type == 'album') title = tl(trans.album);
-		else if (page.type == 'track') title = tl(trans.track);
-		else if (page.type == 'events') title = tl(trans.event);
-		else if (page.type == 'tag') title = tl(trans.tag);
-	}
-
-	if (page.state.error) title = tl(trans.error);
-
-	template = (template as string)
-		.replace('{page}', title as string)
-		.replace('{name}', name)
-		.replace('{sister}', sister)
-		.replace('{build}', version.build)
-		.replace('{sku}', version.sku);
-
-	if (settings.branding_type == 'bleh') {
-		template = template.replace('{brand}', version.brand);
-	} else if (settings.branding_type == 'lastfm') {
-		template = template.replace(
-			'{brand}',
-			`Last.fm (${version.brand})`,
-		);
-	}
-
-	document.title = template as string;
-
-	if (page.structure.indicator) page_indicator();
 }
 
 function detect_mobile() {
@@ -894,46 +608,6 @@ function detect_platform() {
 	} else {
 		return 'other';
 	}
-}
-
-function page_indicator() {
-	render(
-		page.structure.indicator,
-		html`
-			<div class="page-indicator-elem bleh">
-				<strong class="page-indicator-sub page-indicator-head">ver</strong>
-				<span class="page-indicator-sub">${version.brand}</span>
-				<span class="page-indicator-sub">${version.build}</span>
-				<span class="page-indicator-sub">${version.sku}</span>
-			</div>
-			<div class="page-indicator-elem page">
-				<strong class="page-indicator-sub page-indicator-head">auth</strong>
-				<span class="page-indicator-sub">${auth.name}</span>
-				<span class="page-indicator-sub">${lang}</span>
-			</div>
-			<div class="page-indicator-elem page">
-				<strong class="page-indicator-sub page-indicator-head"
-					onclick=${() => console.info(page)}>page</strong>
-				<span class="page-indicator-sub">${page.type}</span>
-				<span class="page-indicator-sub">${page.subpage}</span>
-			</div>
-			<div class="page-indicator-elem page">
-				<strong class="page-indicator-sub page-indicator-head"></strong>
-				<span class="page-indicator-sub">${page.name || '?'}</span>
-				<span class="page-indicator-sub">${page.sister || '?'}</span>
-			</div>
-			<div class="page-indicator-elem page">
-				<strong class="page-indicator-sub page-indicator-head">season</strong>
-				<span class="page-indicator-sub">${stored_season.id}</span>
-				<span class="page-indicator-sub">${stored_season.year}</span>
-				<span class="page-indicator-sub">${stored_season.offset}</span>
-			</div>
-			<div class="page-indicator-elem page">
-				<strong class="page-indicator-sub page-indicator-head">solarium</strong>
-				<span class="page-indicator-sub">${settings.solarium}</span>
-			</div>
-		`,
-	);
 }
 
 export function update_page() {

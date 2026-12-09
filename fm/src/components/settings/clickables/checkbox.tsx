@@ -6,6 +6,8 @@
 
 import { createRef } from 'jsx-dom';
 import { useSettings } from '@/page.tsx';
+import { exclude } from '@/types/generic';
+import { Icon } from '@/components/shared/icon';
 
 interface CheckboxProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -50,8 +52,9 @@ export function Checkbox({
 				menu && 'menu-checkbox-wrap',
 			]}
 			ref={ref}
+			{...exclude}
 		>
-			<input type='checkbox' name={name} ref={checkbox} />
+			<input type='checkbox' name={name} ref={checkbox} {...exclude} />
 			<button
 				type='button'
 				class={[
@@ -69,8 +72,9 @@ export function Checkbox({
 					checked = !checked;
 					update();
 				}}
+				{...exclude}
 			>
-				<div class='bleh-icon' />
+				<Icon />
 			</button>
 		</div>
 	);
