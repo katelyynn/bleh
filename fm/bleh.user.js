@@ -64804,7 +64804,7 @@ var bleh = (() => {
       hideBelow && hideScreenSizeClasses[hideBelow],
       shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
       showAbove && showScreenSizeClasses[showAbove]
-    ] });
+    ], ...exclude });
   }
 
   // src/components/menu/menu.tsx
@@ -93342,6 +93342,7 @@ var bleh = (() => {
             {
               class: "track-info",
               "data-has-bar": String(hasBar),
+              ...exclude,
               children: track_title.parentElement
             }
           );
@@ -93352,6 +93353,7 @@ var bleh = (() => {
               {
                 class: "chartlist-name chartlist-stub",
                 style: { display: "none" },
+                ...exclude,
                 children: track_title.textContent
               }
             ),
@@ -93647,7 +93649,7 @@ var bleh = (() => {
             }
           );
           track.appendChild(
-            /* @__PURE__ */ jsx("td", { class: "more-button-wrapper", children: more_button2 })
+            /* @__PURE__ */ jsx("td", { class: "more-button-wrapper", ...exclude, children: more_button2 })
           );
           setTimeout(() => {
             const edit_button = track_legacy_menu.querySelector(
@@ -93884,7 +93886,7 @@ var bleh = (() => {
         if (image_wrap) {
           if (!is_album && !has_bar && !album_text) {
             track_info.appendChild(
-              /* @__PURE__ */ jsx("td", { class: ["chartlist-album", "custom-album-text"], children: /* @__PURE__ */ jsx("a", { href: link.getAttribute("href"), children: alt }) })
+              /* @__PURE__ */ jsx("td", { class: ["chartlist-album", "custom-album-text"], ...exclude, children: /* @__PURE__ */ jsx("a", { href: link.getAttribute("href"), ...exclude, children: alt }) })
             );
           }
           if (!useSettings.get("colourful_tracks") && !useSettings.get("colourful_tracks_all")) {
@@ -93922,7 +93924,7 @@ var bleh = (() => {
   function TrackStar({
     active
   }) {
-    const elem = /* @__PURE__ */ jsx("div", { class: ["track-star", active && "track-star-active"], children: [
+    const elem = /* @__PURE__ */ jsx("div", { class: ["track-star", active && "track-star-active"], ...exclude, children: [
       /* @__PURE__ */ jsx(Icon, { name: active ? icons.star_fill : icons.star }),
       active && tl2(trans.track_in_top_listeners)
     ] });
@@ -94002,6 +94004,7 @@ var bleh = (() => {
         method: "post",
         action: `${root}user/${auth.name}/obsessions`,
         "data-submit-to-modal": true,
+        ...exclude,
         children: [
           /* @__PURE__ */ jsx(Token, { value: page.token }),
           /* @__PURE__ */ jsx("input", { type: "hidden", name: "name", value: name }),
@@ -94036,7 +94039,7 @@ var bleh = (() => {
     );
     const form = createRef();
     return /* @__PURE__ */ jsx(Fragment, { children: [
-      /* @__PURE__ */ jsx("div", { class: "sep" }),
+      /* @__PURE__ */ jsx(MenuSeparator, {}),
       /* @__PURE__ */ jsx(
         "form",
         {
@@ -94089,6 +94092,7 @@ var bleh = (() => {
               );
             }
           },
+          ...exclude,
           children: [
             /* @__PURE__ */ jsx(Token, { value: page.token }),
             /* @__PURE__ */ jsx(
@@ -94096,7 +94100,8 @@ var bleh = (() => {
               {
                 type: "hidden",
                 name: "track_name",
-                value: track.getAttribute("data-track-name")
+                value: track.getAttribute("data-track-name"),
+                ...exclude
               }
             ),
             /* @__PURE__ */ jsx(
@@ -94104,7 +94109,8 @@ var bleh = (() => {
               {
                 type: "hidden",
                 name: "artist_name",
-                value: track.getAttribute("data-artist-name")
+                value: track.getAttribute("data-artist-name"),
+                ...exclude
               }
             ),
             /* @__PURE__ */ jsx(
@@ -94112,7 +94118,8 @@ var bleh = (() => {
               {
                 type: "hidden",
                 name: "timestamp",
-                value: track.getAttribute("data-timestamp")
+                value: track.getAttribute("data-timestamp"),
+                ...exclude
               }
             ),
             button2
@@ -94152,6 +94159,7 @@ var bleh = (() => {
                 "data-action"
               ),
               "data-edit-scrobble": true,
+              ...exclude,
               children: [
                 /* @__PURE__ */ jsx(
                   Token,

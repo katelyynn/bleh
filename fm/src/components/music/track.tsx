@@ -53,6 +53,7 @@ import { ff } from '@/components/settings/sku.ts';
 import { non_pro_edit } from '@/components/music/non_pro_edit.tsx';
 import { queue_popup } from '@/components/dialog/popup.tsx';
 import { lyricsFromMenu } from '../lyrics/lyrics';
+import { exclude } from '@/types/generic';
 
 export type TrackElement = HTMLElement & {
 	symbol: symbol;
@@ -236,6 +237,7 @@ export function patch_titles(search = page.structure.main) {
 					<div
 						class='track-info'
 						data-has-bar={String(hasBar)}
+						{...exclude}
 					>
 						{track_title.parentElement}
 					</div>
@@ -247,6 +249,7 @@ export function patch_titles(search = page.structure.main) {
 					<div
 						class='chartlist-name chartlist-stub'
 						style={{ display: 'none' }}
+						{...exclude}
 					>
 						{track_title.textContent}
 					</div>,
@@ -658,7 +661,7 @@ export function patch_titles(search = page.structure.main) {
 					);*/
 
 				track.appendChild(
-					<td class='more-button-wrapper'>
+					<td class='more-button-wrapper' {...exclude}>
 						{more_button}
 					</td>,
 				);
@@ -933,8 +936,8 @@ export function patch_titles(search = page.structure.main) {
 			if (image_wrap) {
 				if (!is_album && !has_bar && !album_text) {
 					track_info.appendChild(
-						<td class={['chartlist-album', 'custom-album-text']}>
-							<a href={link.getAttribute('href')}>{alt}</a>
+						<td class={['chartlist-album', 'custom-album-text']} {...exclude}>
+							<a href={link.getAttribute('href')} {...exclude}>{alt}</a>
 						</td>,
 					);
 				}
@@ -988,7 +991,7 @@ export function TrackStar({
 	active,
 }: TrackStarProps) {
 	const elem = (
-		<div class={['track-star', active && 'track-star-active']}>
+		<div class={['track-star', active && 'track-star-active']} {...exclude}>
 			<Icon name={active ? icons.star_fill : icons.star} />
 			{active && tl(trans.track_in_top_listeners)}
 		</div>
@@ -1092,6 +1095,7 @@ function ObsessButton({
 			method='post'
 			action={`${root}user/${auth.name}/obsessions`}
 			data-submit-to-modal
+			{...exclude}
 		>
 			<Token value={page.token} />
 			<input type='hidden' name='name' value={name!} />
@@ -1133,7 +1137,7 @@ function DeleteButton({
 
 	return (
 		<>
-			<div class='sep' />
+			<MenuSeparator />
 			<form
 				style={{ margin: 0 }}
 				method='post'
@@ -1189,22 +1193,26 @@ function DeleteButton({
 						);
 					}
 				}}
+				{...exclude}
 			>
 				<Token value={page.token} />
 				<input
 					type='hidden'
 					name='track_name'
 					value={track.getAttribute('data-track-name')!}
+					{...exclude}
 				/>
 				<input
 					type='hidden'
 					name='artist_name'
 					value={track.getAttribute('data-artist-name')!}
+					{...exclude}
 				/>
 				<input
 					type='hidden'
 					name='timestamp'
 					value={track.getAttribute('data-timestamp')!}
+					{...exclude}
 				/>
 				{button}
 			</form>
@@ -1267,6 +1275,7 @@ export function TrackMenu({
 												'data-action',
 											)}
 										data-edit-scrobble
+										{...exclude}
 									>
 										<Token
 											value={page.token}

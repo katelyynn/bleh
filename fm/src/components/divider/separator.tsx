@@ -1,4 +1,4 @@
-import { WithChildren } from "@/types/generic";
+import { exclude, WithChildren } from "@/types/generic";
 import { hideScreenSizeClasses, showScreenSizeClasses, shrinkScreenSizeClasses } from "../responsive/responsive";
 
 export function Separator({
@@ -14,6 +14,6 @@ export function Separator({
 			hideBelow && hideScreenSizeClasses[hideBelow],
 			shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
 			showAbove && showScreenSizeClasses[showAbove]
-		]} />
+		]} {...exclude} />
 	);
 }
