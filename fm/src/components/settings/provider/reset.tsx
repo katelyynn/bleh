@@ -11,6 +11,7 @@ import { createRef } from 'jsx-dom';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { exclude } from '@/types/generic';
 
 interface SettingResetProps {
 	ref?: ReturnType<typeof createRef<HTMLButtonElement>>;
@@ -37,6 +38,7 @@ export function SettingReset({
 				setValue(defaultValue);
 			}}
 			ref={ref}
+			{...exclude}
 		>
 			<Icon name={icons.reset} identifier='reset-setting' />
 			{tl(trans.reset)}

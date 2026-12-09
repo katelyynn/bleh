@@ -7,7 +7,7 @@
 import { createRef } from 'jsx-dom';
 import { useSettings } from '@/page.tsx';
 import { exclude } from '@/types/generic';
-import { Icon } from '@/components/shared/icon';
+import { Icon, icons } from '@/components/shared/icon';
 
 interface CheckboxProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -74,7 +74,7 @@ export function Checkbox({
 				}}
 				{...exclude}
 			>
-				<Icon />
+				<Icon name={icons.check_thick} />
 			</button>
 		</div>
 	);

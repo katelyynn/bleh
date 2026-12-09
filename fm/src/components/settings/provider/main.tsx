@@ -16,6 +16,7 @@ import { createRef, ReactNode } from 'jsx-dom';
 import { useSettings } from '@/page.tsx';
 import { NewIndicator } from '@/components/shared/indicator.tsx';
 import { SettingIcon } from './icon';
+import { exclude } from '@/types/generic';
 
 interface SettingLabelProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -57,7 +58,7 @@ export function SettingLabel({
 
 	if (!name) {
 		return (
-			<div class={['heading', 'setting-inner']}>
+			<div class={['heading', 'setting-inner']} {...exclude}>
 				<div class='alert alert-error no-margin'>
 					No name provided
 				</div>
@@ -66,12 +67,12 @@ export function SettingLabel({
 	}
 
 	let label = (
-		<div class={['heading', 'setting-inner']} ref={ref}>
-			<h5 class='setting-name'>
+		<div class={['heading', 'setting-inner']} ref={ref} {...exclude}>
+			<h5 class='setting-name' {...exclude}>
 				{name}
 				{new_release && <NewIndicator />}
 				{sponsorOnly && (
-					<label class={['new-badge', 'colourful', 'sponsor-related']}>
+					<label class={['new-badge', 'colourful', 'sponsor-related']} {...exclude}>
 						{tl(trans.sponsors_only)}
 					</label>
 				)}
@@ -86,8 +87,8 @@ export function SettingLabel({
 						/>
 					)}
 			</h5>
-			{body && <p class='setting-body'>{body}</p>}
-			{sub && <p class='setting-sub'>{sub}</p>}
+			{body && <p class='setting-body' {...exclude}>{body}</p>}
+			{sub && <p class='setting-sub' {...exclude}>{sub}</p>}
 			{children}
 		</div>
 	);
@@ -100,8 +101,8 @@ export function SettingLabel({
 
 	if (menu) {
 		label = (
-			<span class='menu-item-body' ref={ref}>
-				<strong class='menu-item-head'>
+			<span class='menu-item-body' ref={ref} {...exclude}>
+				<strong class='menu-item-head' {...exclude}>
 					{icon && <SettingIcon name={icon} />}
 					{name}
 				</strong>
@@ -181,12 +182,12 @@ export function SettingIncompatibleWith({
 	strings,
 }: { list: Record<string, boolean>; strings: string[] }) {
 	return (
-		<div class='setting-incompatible-with colourful'>
+		<div class='setting-incompatible-with colourful' {...exclude}>
 			<Icon name={icons.error} identifier='setting-incompatible-with' />
-			<strong class='setting-incompatible-with-text'>
+			<strong class='setting-incompatible-with-text' {...exclude}>
 				{tl(trans.incompatible)}
 			</strong>
-			<p class='setting-incompatible-with-list'>
+			<p class='setting-incompatible-with-list' {...exclude}>
 				{Object.entries(list).map(([key, val], index) => {
 					let title = key;
 

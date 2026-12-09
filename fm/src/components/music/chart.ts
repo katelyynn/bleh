@@ -44,45 +44,35 @@ export function chart_reflow() {
 }
 
 export function prep_chart_colours() {
-	if (page.state.chart_colours.link_col == 'oklch()') {
+	if (page.state.chart_colours?.link_col == 'oklch()' || !page.state.chart_colours) {
 		load_chart_colours();
 	}
 }
 
 export function load_chart_colours() {
-	const link_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--l3-c')
-	})`;
+	const link_col = `oklch(${getComputedStyle(document.body).getPropertyValue('--l3-c')
+		})`;
 	const link_h_col = getComputedStyle(document.body).getPropertyValue(
 		'--h3-s',
 	);
-	const link_bg_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--h4')
-	} / 30%)`;
-	const link_bg_col_2 = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--h4')
-	} / 2%)`;
-	const text_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--c3')
-	})`;
-	const axis_col = `${
-		getComputedStyle(document.body).getPropertyValue('--separator-base')
-	}`;
-	const text_primary_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--c2')
-	})`;
-	const text_secondary_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--c3')
-	})`;
-	const bg_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--b5')
-	})`;
-	const b2 = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--b2')
-	})`;
-	const root_bg_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--b6')
-	} / 92%)`;
+	const link_bg_col = `oklch(${getComputedStyle(document.body).getPropertyValue('--h4')
+		} / 30%)`;
+	const link_bg_col_2 = `oklch(${getComputedStyle(document.body).getPropertyValue('--h4')
+		} / 2%)`;
+	const text_col = `oklch(${getComputedStyle(document.body).getPropertyValue('--c3')
+		})`;
+	const axis_col = `${getComputedStyle(document.body).getPropertyValue('--separator-base')
+		}`;
+	const text_primary_col = `oklch(${getComputedStyle(document.body).getPropertyValue('--c2')
+		})`;
+	const text_secondary_col = `oklch(${getComputedStyle(document.body).getPropertyValue('--c3')
+		})`;
+	const bg_col = `oklch(${getComputedStyle(document.body).getPropertyValue('--b5')
+		})`;
+	const b2 = `oklch(${getComputedStyle(document.body).getPropertyValue('--b2')
+		})`;
+	const root_bg_col = `oklch(${getComputedStyle(document.body).getPropertyValue('--b6')
+		} / 92%)`;
 	const hue = getComputedStyle(document.body).getPropertyValue('--hue');
 	page.state.chart_colours = {
 		link_col: link_col,

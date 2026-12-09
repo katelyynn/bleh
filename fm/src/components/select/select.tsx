@@ -14,6 +14,7 @@ import {
 import { menu_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { tl, trans } from '@/build/trans.ts';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { exclude } from '@/types/generic';
 
 export interface SelectOption {
 	value?: string;
@@ -63,8 +64,9 @@ export function Select({
 		<div
 			class={['select-wrap', 'custom-selector', className && className]}
 			ref={ref}
+			{...exclude}
 		>
-			<select name={name} ref={select} />
+			<select name={name} ref={select} {...exclude} />
 			<button
 				type='button'
 				class={[
@@ -74,8 +76,9 @@ export function Select({
 					allowArbitrary && 'arbitrary',
 				]}
 				ref={button}
+				{...exclude}
 			>
-				<span class='select-value-indicator' ref={indicator} />
+				<span class='select-value-indicator' ref={indicator} {...exclude} />
 			</button>
 			<input
 				class={['select-input']}
@@ -115,6 +118,7 @@ export function Select({
 					}
 				}}
 				ref={input}
+				{...exclude}
 			/>
 		</div>
 	) as SelectElement;
@@ -376,6 +380,7 @@ export function Select({
 							value={val.value}
 							selected={val.value == value}
 							key={i}
+							{...exclude}
 						>
 							{select_text(val.text)}
 						</option>

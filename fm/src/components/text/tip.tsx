@@ -5,7 +5,7 @@
  */
 
 import { createRef, ReactNode } from 'jsx-dom';
-import { WithChildren } from '@/types/generic.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 
@@ -46,7 +46,7 @@ export function InfoTip({
 	children,
 }: WithChildren) {
 	const elem = (
-		<div class='info-tip'>
+		<div class='info-tip' {...exclude}>
 			<Icon name={icons.info} />
 		</div>
 	);

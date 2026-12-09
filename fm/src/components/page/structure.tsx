@@ -11,6 +11,8 @@ import { ff } from '@/components/settings/sku';
 import { html, render } from 'lighterhtml';
 import { tl, trans } from '@/build/trans';
 import { PageToolbar } from './toolbar';
+import { exclude } from '@/types/generic';
+import { SideActions } from '../button/side';
 
 export function basic_page_structure() {
 	page.structure.container = document.body.querySelector('.page-content')!;
@@ -113,9 +115,9 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 
 	if (!page.structure.main || !document.body.contains(page.structure.main)) {
 		log('page missing main, creating', 'page structure');
-		page.structure.main = html.node`
-            <div class="col-main" />
-        `;
+		page.structure.main = (
+			<div class='col-main' {...exclude} />
+		) as HTMLElement;
 
 		page.structure.row.appendChild(page.structure.main);
 	}
@@ -138,9 +140,9 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 			log('page missing side, creating', 'page structure');
 
 			// otherwise, make anew
-			page.structure.side = html.node`
-                <div class="col-sidebar" />
-            `;
+			page.structure.side = (
+				<div class='col-sidebar' {...exclude} />
+			) as HTMLElement;
 
 			page.structure.row.appendChild(page.structure.side);
 		}
@@ -148,17 +150,17 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 
 	if (ff('short')) {
 		page.structure.content = (
-			<main class='content' data-lacrimosa={String(ff('lacrimosa'))} data-roxy={ff('roxy')} data-ifrita={ff('ifrita')}>
-				<div class='content-main' data-roxy={ff('roxy')} data-ifrita={ff('ifrita')}>
+			<main class='content' data-lacrimosa={String(ff('lacrimosa'))} data-roxy={ff('roxy')} data-ifrita={ff('ifrita')} {...exclude}>
+				<div class='content-main' data-roxy={ff('roxy')} data-ifrita={ff('ifrita')} {...exclude}>
 					{page.structure.main}
 					{ff('roxy') && (
-						<div class={['seasonal-overlay', 'seasonal-overlay-main']} />
+						<div class={['seasonal-overlay', 'seasonal-overlay-main']} {...exclude} />
 					)}
 				</div>
 				<div class='content-side' data-roxy={ff('roxy')} data-ifrita={ff('ifrita')}>
 					{page.structure.side}
 					{ff('roxy') && (
-						<div class={['seasonal-overlay', 'seasonal-overlay-side']} />
+						<div class={['seasonal-overlay', 'seasonal-overlay-side']} {...exclude} />
 					)}
 				</div>
 			</main>
@@ -304,23 +306,23 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 				// is there a btn-add?
 				let btn_add = page.structure.main.querySelector(
 					':scope > .btn-add',
-				);
+				) as HTMLAnchorElement;
 				if (!btn_add) {
 					btn_add = page.structure.main.querySelector(
 						':scope > section:first-child .btn-add',
-					);
+					) as HTMLAnchorElement;
 				}
 
 				if (btn_add) {
-					const side_actions = html.node`
-                        <section class="side-actions">
-                            ${btn_add}
-                        </section>
-                    `;
+					const side_actions = (
+						<SideActions>
+							{btn_add}
+						</SideActions>
+					);
 
 					btn_add.classList = 'btn side-action icon-mask';
 					btn_add.setAttribute('data-type', 'add');
-					btn_add.textContent = tl(trans.add);
+					btn_add.textContent = tl(trans.add) as string;
 
 					if (!page.mobile) {
 						page.structure.side.insertBefore(
@@ -338,14 +340,14 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 				// is there a playlink?
 				const radio = page.structure.main.querySelector(
 					':scope > .section-controls > .section-playlink',
-				);
+				) as HTMLAnchorElement;
 
 				if (radio) {
-					const side_actions = html.node`
-                        <section class="side-actions">
-                            ${radio}
-                        </section>
-                    `;
+					const side_actions = (
+						<SideActions>
+							{radio}
+						</SideActions>
+					);
 
 					radio.classList =
 						'btn stationlink js-playlink-station radio-button side-action icon-mask';

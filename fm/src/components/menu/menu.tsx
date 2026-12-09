@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { WithChildren } from '@/types/generic.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
 import { Tooltip } from '@/components/shared/tooltips.tsx';
 import { Separator } from '../divider/separator';
 
@@ -22,7 +22,7 @@ export function MenuLabel({
 	children
 }: WithChildren) {
 	return (
-		<label class='menu-label'>
+		<label class='menu-label' {...exclude}>
 			{children}
 		</label>
 	)

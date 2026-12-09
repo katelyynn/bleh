@@ -14,6 +14,7 @@ import {
 import { SettingIcon } from '@/components/settings/provider/icon.tsx';
 import { Select, SelectOption } from '@/components/select/select.tsx';
 import { useSettings } from '@/page.tsx';
+import { exclude } from '@/types/generic';
 
 interface SettingSelectProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -159,6 +160,7 @@ export function SettingSelect({
 			onMouseEnter={onMouseEnter}
 			onMouseLeave={onMouseLeave}
 			ref={ref}
+			{...exclude}
 		/>
 	) as SettingSelectElement;
 

@@ -13,6 +13,7 @@ import {
 	FloatingWindow,
 	FloatingWindowContents,
 } from '@/components/menu/floating_window.tsx';
+import { exclude } from '@/types/generic';
 
 export interface CarouselItem {
 	value: string;
@@ -48,7 +49,7 @@ export function Carousel({
 	const modal = createRef();
 
 	const elem = (
-		<div class='select-carousel'>
+		<div class='select-carousel' {...exclude}>
 			<CarouselArrow
 				onClick={() => {
 					let new_val = i - 1;
@@ -67,7 +68,7 @@ export function Carousel({
 				<Icon name={icons.arrow_left} />
 				{tl(trans.prev)}
 			</CarouselArrow>
-			<div class={['carousel-inner', className]} ref={inner} />
+			<div class={['carousel-inner', className]} ref={inner} {...exclude} />
 			<CarouselArrow
 				onClick={() => {
 					let new_val = i + 1;
@@ -98,13 +99,13 @@ export function Carousel({
 
 	function update() {
 		inner.current.replaceChildren(
-			<div class='carousel-inner-value' data-direction={direction}>
+			<div class='carousel-inner-value' data-direction={direction} {...exclude}>
 				{values[i].display()}
 			</div>,
 		);
 
 		modal.current.replaceChildren(
-			<div class='carousel-dialog'>
+			<div class='carousel-dialog' {...exclude}>
 				{values.map((val, index) => (
 					<Button
 						className='carousel-dialog-item'
@@ -147,7 +148,7 @@ function CarouselArrow({
 	children,
 }: CarouselArrowProps) {
 	const elem = (
-		<Button className='carousel-arrow' onClick={onClick}>
+		<Button className='carousel-arrow' onClick={onClick} {...exclude}>
 			{children}
 		</Button>
 	);

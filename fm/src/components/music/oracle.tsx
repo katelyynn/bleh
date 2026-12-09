@@ -61,7 +61,7 @@ import { BetaIndicator } from '../shared/indicator';
 import { LoadingData } from '../loading/loading';
 
 export function decideOracleLoad() {
-	requestIdleCallback(() => {
+	requestAnimationFrame(() => {
 		if (ff('oracle') && useSettings.get('oracle_beta')) {
 			oracle_process();
 		}

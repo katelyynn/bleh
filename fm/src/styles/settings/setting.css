@@ -1041,7 +1041,6 @@
 	margin: unset !important;
 	min-height: unset !important;
 
-	--icon: var(--icon-16-check-thick);
 	--icon-size: 12px;
 
 	--col: oklch(var(--b7)) !important;

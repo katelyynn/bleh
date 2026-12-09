@@ -21,6 +21,7 @@ import {
 import { useSettings } from '@/page.tsx';
 import { SettingIcon } from '@/components/settings/provider/icon.tsx';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import { exclude } from '@/types/generic';
 
 interface SettingThemeProps {
 	theme: theme_response;
@@ -230,9 +231,9 @@ export function ThemeRow({
 	children,
 }: ThemeRowProps) {
 	return (
-		<div class={['setting', 'theme-row']} ref={ref}>
+		<div class={['setting', 'theme-row']} ref={ref} {...exclude}>
 			<SettingLabel name={label} body={body} icon={icon} />
-			<div class='theme-bubbles'>
+			<div class='theme-bubbles' {...exclude}>
 				{children}
 			</div>
 		</div>
@@ -267,20 +268,21 @@ export function ThemeBubble({
 
 				update();
 			}}
+			{...exclude}
 		>
 			<ThemePreview id={id} type={source.type} />
 			{source.icon && (
-				<div class='theme-icon'>
+				<div class='theme-icon' {...exclude}>
 					<Icon name={source.icon} />
 				</div>
 			)}
 			<strong>
-				<span class='theme-name'>
+				<span class='theme-name' {...exclude}>
 					{tl(source.name)}
 				</span>
 			</strong>
 			{source.new_release && (
-				<label class='theme-bubble-new colourful'>
+				<label class='theme-bubble-new colourful' {...exclude}>
 					{tl(trans.new)}
 				</label>
 			)}
@@ -330,28 +332,30 @@ function ThemePreview({
 	type,
 }: ThemePreviewProps) {
 	return (
-		<div class='bubble'>
+		<div class='bubble' {...exclude}>
 			<div
 				class={['inner', 'theme-preview']}
 				data-bleh--theme={id}
 				data-bleh--theme_type={type}
+				{...exclude}
 			>
-				<div class='preview-inner'>
+				<div class='preview-inner' {...exclude}>
 					<div
 						class='preview-image'
 						style={{
 							backgroundImage: `url(${avatar(auth.avatar, 'avatar300s')
 								})`,
 						}}
+						{...exclude}
 					/>
-					<div class='preview-card'>
-						<div class='preview-card-main'>
-							<div class='preview-header'>Aa</div>
-							<div class='preview-text' />
-							<div class={['preview-text', 'row-2']} />
-							<div class={['preview-text', 'row-3']} />
+					<div class='preview-card' {...exclude}>
+						<div class='preview-card-main' {...exclude}>
+							<div class='preview-header' {...exclude}>Aa</div>
+							<div class='preview-text' {...exclude} />
+							<div class={['preview-text', 'row-2']} {...exclude} />
+							<div class={['preview-text', 'row-3']} {...exclude} />
 						</div>
-						<div class='preview-card-side' />
+						<div class='preview-card-side' {...exclude} />
 					</div>
 				</div>
 			</div>

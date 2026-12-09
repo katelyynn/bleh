@@ -22,11 +22,12 @@ import { useSettings } from '@/page.tsx';
 import { createRef } from 'jsx-dom';
 import { header_colour } from '@/components/page/colour.ts';
 import { context_menu_tooltip } from '@/components/shared/tooltips.tsx';
-import { MenuContents } from '@/components/menu/menu.tsx';
+import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { SmartArtist, SmartTitle } from './smart_title';
 import { MenuRadio } from '../settings/provider/menu/radio';
+import { exclude } from '@/types/generic';
 
 type PageHeaderAvatarElement = HTMLDivElement & {
 	image: HTMLImageElement;
@@ -75,6 +76,7 @@ export function PageHeaderAvatar({
 			}}
 			data-type={type}
 			ref={ref}
+			{...exclude}
 		>
 			{url
 				? (
@@ -82,6 +84,7 @@ export function PageHeaderAvatar({
 						src={avatar(url, 'avatar300s')}
 						crossOrigin='anonymous'
 						ref={image}
+						{...exclude}
 					/>
 				)
 				: (
@@ -89,9 +92,10 @@ export function PageHeaderAvatar({
 						class={`missing-${page.type}`}
 						crossOrigin='anonymous'
 						ref={image}
+						{...exclude}
 					/>
 				)}
-			<div class={['page-header-avatar-glow', 'colourful']} ref={glow} />
+			<div class={['page-header-avatar-glow', 'colourful']} ref={glow} {...exclude} />
 		</div>
 	) as PageHeaderAvatarElement;
 
@@ -144,7 +148,7 @@ export function PageHeaderAvatar({
 			)}
 			{supports_gallery && (
 				<>
-					<div class='sep' />
+					<MenuSeparator />
 					<Button
 						menu
 						href={`${root}music/${redirect()}${link}/+images`}
@@ -178,18 +182,12 @@ export function PageHeaderAvatar({
 	return elem;
 }
 
-export function page_header_disc() {
-	if (!useSettings.get('show_disc_image')) return;
-
-	return <div class='page-header-disc' />;
-}
-
 export function PageHeaderDisc() {
 	if (!useSettings.get('show_disc_image')) return;
 
 	const motion = useSettings.get('reduced_motion');
 
-	return <div class={['page-header-disc', !motion && 'motion']} />;
+	return <div class={['page-header-disc', !motion && 'motion']} {...exclude} />;
 }
 
 export function artist_title(header = document.body) {

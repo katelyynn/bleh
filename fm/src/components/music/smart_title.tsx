@@ -9,6 +9,7 @@ import { useSettings } from '@/page.tsx';
 import { romanise, sanitise } from '@/build/tools.ts';
 import { page, root } from '@/build/page.ts';
 import { redirect } from './music';
+import { exclude } from '@/types/generic';
 
 interface SmartTitleProps {
 	title: string;
@@ -27,7 +28,7 @@ export function SmartTitle({
 }: SmartTitleProps) {
 	return (
 		<>
-			<span class='title'>
+			<span class='title' {...exclude}>
 				<FancyTitle title={romanise(title.trim())} header={header} />
 			</span>
 			{tags.map((tag) => <SongTag tag={tag} features={features} grid={grid} />)}
@@ -49,7 +50,7 @@ export function FancyTitle({
 	const brat = page.name.toLowerCase().startsWith('brat') &&
 		page.sister.toLowerCase() == 'charli xcx';
 
-	const elem = <span class='fancy-title'>{title}</span>;
+	const elem = <span class='fancy-title' {...exclude}>{title}</span>;
 
 	if (dollar) {
 		elem.innerHTML = elem.innerHTML.replace(
@@ -60,7 +61,7 @@ export function FancyTitle({
 
 	if (brat && header) {
 		elem.replaceChildren(
-			<span class='brat'>{title}</span>,
+			<span class='brat' {...exclude}>{title}</span>,
 		);
 	}
 
@@ -100,7 +101,7 @@ function Artist({
 	className
 }: ArtistProps) {
 	return (
-		<a className={className} href={`${root}music/${redirect()}${sanitise(name)}`}>
+		<a className={className} href={`${root}music/${redirect()}${sanitise(name)}`} {...exclude}>
 			{romanise(name)}
 		</a>
 	)

@@ -15,6 +15,7 @@ import { Switch } from '@/components/settings/clickables/switch.tsx';
 import { SettingIcon } from '@/components/settings/provider/icon.tsx';
 import { useSettings } from '@/page.tsx';
 import { Checkbox } from '@/components/settings/clickables/checkbox.tsx';
+import { exclude } from '@/types/generic';
 
 interface SettingSwitchProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -157,6 +158,7 @@ export function SettingSwitch({
 				set(!value);
 			}}
 			ref={ref}
+			{...exclude}
 		/>
 	) as SettingSwitchElement;
 

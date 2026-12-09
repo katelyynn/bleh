@@ -6,6 +6,7 @@
 
 import { romanise } from '@/build/tools.ts';
 import { useSettings } from '@/page.tsx';
+import { exclude } from '@/types/generic';
 
 export type song_tag = {
 	type: string;
@@ -21,7 +22,7 @@ export function SongTags({
 	tags,
 }: SongTagsProps) {
 	return (
-		<div class='track-preview-tags'>
+		<div class='track-preview-tags' {...exclude}>
 			{tags.map((tag) => <SongTag tag={tag} />)}
 		</div>
 	);
@@ -39,7 +40,7 @@ export function SongTag({
 	grid,
 }: SongTagProps) {
 	const elem = (
-		<div class={['feat', grid && 'in-grid']} data-tag-type={tag.type} data-tag-group={tag.group}>
+		<div class={['feat', grid && 'in-grid']} data-tag-type={tag.type} data-tag-group={tag.group} {...exclude}>
 			{romanise(tag.text)}
 		</div>
 	);

@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { exclude } from '@/types/generic';
 import { createRef, ReactNode } from 'jsx-dom';
 
 interface SettingGroupProps {
@@ -36,6 +37,7 @@ export function SettingGroup({
 				gap && 'with-gap',
 			]}
 			ref={ref}
+			{...exclude}
 		>
 			{children}
 		</div>

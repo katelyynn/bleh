@@ -16,7 +16,7 @@ export function SubText({
 	children,
 }: SubTextProps) {
 	return (
-		<label class={['sub-text', className]}>
+		<label class={['sub-text', className]} {...exclude}>
 			{children}
 		</label>
 	);

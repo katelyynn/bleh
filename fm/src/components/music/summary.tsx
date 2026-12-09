@@ -38,20 +38,17 @@ export function music_summary(
 
 	const panel = html.node`
         <section class="profile-summary music-summary">
-            <div class="top-container no-margin" data-theme=${
-		useSettings.get('theme')
-	}>
+            <div class="top-container no-margin" data-theme=${useSettings.get('theme')
+		}>
                 <h2 class="summary-title">
                     ${tl(trans.about)}
-                    ${
-		on_tour
+                    ${on_tour
 			? html.node`
-                    <a class="on-tour colourful" href="${root}music/${
-				sanitise(page.name)
-			}/+events">${tl(trans.on_tour)}</a>
+                    <a class="on-tour colourful" href="${root}music/${sanitise(page.name)
+				}/+events">${tl(trans.on_tour)}</a>
                     `
 			: ''
-	}
+		}
                 </h2>
                 <div class="summary-blocks">
                     ${summary_block('listeners', listeners)}
@@ -64,19 +61,17 @@ export function music_summary(
                 <div class="summary-aside">
                     <div class="graph-container">
                         <div class="graph-blocks">
-                            ${
-		Array.from({ length: 3 * 10 }).map((_, i) => {
+                            ${Array.from({ length: 3 * 10 }).map((_, i) => {
 			const elem = create_graph_block(i + 1);
 
 			graph_blocks.push(elem);
 
 			return elem;
 		})
-	}
+		}
                         </div>
-                        <p class="subtle-like" ref=${(el) => title = el}>${
-		tl(trans.value_listeners_recently, { v: 0 })
-	}</p>
+                        <p class="subtle-like" ref=${(el) => title = el}>${tl(trans.value_listeners_recently, { v: 0 })
+		}</p>
                     </div>
                 </div>
             </div>
@@ -124,9 +119,8 @@ function summary_block(type: string, stat: music_stat) {
             </div>
             <div class="summary-info">
                 <h3 class="summary-label">${text}</h3>
-                <p class="summary-value" ref=${(el) => value = el}>${
-		stat.abbr || stat.value?.toLocaleString(lang)
-	}</p>
+                <p class="summary-value" ref=${(el) => value = el}>${stat.abbr || stat.value?.toLocaleString(lang)
+		}</p>
             </div>
         </div>
     `;
@@ -138,16 +132,16 @@ function summary_block(type: string, stat: music_stat) {
 	}
 
 	/*(if (typeof stat.value == 'number') {
-        const count = new CountUp(value!, stat.value);
+		const count = new CountUp(value!, stat.value);
 
-        setTimeout(() => {
-            count.start();
+		setTimeout(() => {
+			count.start();
 
-            setTimeout(() => {
-                elem.classList.remove('summary-block-hidden');
-            }, 10);
-        }, 0);
-    }*/
+			setTimeout(() => {
+				elem.classList.remove('summary-block-hidden');
+			}, 10);
+		}, 0);
+	}*/
 
 	return elem;
 }
@@ -198,15 +192,22 @@ function bleh_music_chart() {
 }
 
 export function bleh_music_chart_render() {
+	if (!page.state.chart_colours) {
+		setTimeout(() => {
+			bleh_music_chart_render();
+		}, 50);
+		return;
+	}
+
 	const labels = page.state.labels;
 	const values = page.state.values;
 
 	let aside = page.structure.side!.querySelector('.listen-panel');
 
 	if (!aside) {
-		aside = html.node`
-            <section class="listen-panel" />
-        `;
+		aside = (
+			<section class='listen-panel' />
+		);
 		page.structure.side!.appendChild(aside);
 	}
 

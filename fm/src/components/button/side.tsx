@@ -6,7 +6,7 @@
 
 import { ReactNode } from 'jsx-dom';
 import { useSettings } from '@/page.tsx';
-import { WithChildren } from '@/types/generic.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
 
 interface SideActionsProps {
 	inset?: boolean;
@@ -18,7 +18,7 @@ export function SideActions({
 	children,
 }: SideActionsProps) {
 	const elem = (
-		<section class={['side-actions', !inset && 'no-inset']}>
+		<section class={['side-actions', !inset && 'no-inset']} {...exclude}>
 			{children}
 		</section>
 	);
@@ -63,6 +63,7 @@ export function SideAction({
 				href={href}
 				onClick={onClick}
 				disabled={disabled}
+				{...exclude}
 			>
 				{children}
 			</a>
@@ -76,6 +77,7 @@ export function SideAction({
 			data-type={type}
 			onClick={onClick}
 			disabled={disabled}
+			{...exclude}
 		>
 			{children}
 		</button>
@@ -85,11 +87,11 @@ export function SideAction({
 export function SideActionLabel({
 	children,
 }: WithChildren) {
-	return <label class='side-action-label'>{children}</label>;
+	return <label class='side-action-label' {...exclude}>{children}</label>;
 }
 
 export function SideActionContent({
 	children,
 }: WithChildren) {
-	return <p class='side-action-content'>{children}</p>;
+	return <p class='side-action-content' {...exclude}>{children}</p>;
 }

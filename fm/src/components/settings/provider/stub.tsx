@@ -6,6 +6,7 @@
 
 import { ReactNode } from 'jsx-dom';
 import { SettingLabel } from '@/components/settings/provider/main.tsx';
+import { exclude } from '@/types/generic';
 
 interface SettingStubProps {
 	name: ReactNode;
@@ -21,7 +22,7 @@ export function SettingStub({
 	children,
 }: SettingStubProps) {
 	return (
-		<div class='setting' data-type={type}>
+		<div class='setting' data-type={type} {...exclude}>
 			<SettingLabel name={name} body={body} />
 			{children}
 		</div>

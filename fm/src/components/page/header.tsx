@@ -8,7 +8,7 @@ import { ReactElement, ReactNode } from 'jsx-dom';
 import { tl, trans } from '@/build/trans.ts';
 import { SubText } from '@/components/text/sub.tsx';
 import { InfoTip } from '@/components/text/tip.tsx';
-import { WithChildren } from '@/types/generic.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
 import { PageHeaderDisc } from '@/components/music/header.tsx';
 import { Icon } from '@/components/shared/icon.tsx';
 import { useSettings } from '@/page.tsx';
@@ -50,6 +50,7 @@ export function PageHeader({
 	const elem = (
 		<section
 			class={['page-header', `for-${type}`, refresh && 'header-refresh', lacrimosa && 'lacrimosa']}
+			{...exclude}
 		>
 			{avatar && (
 				<div
@@ -57,6 +58,7 @@ export function PageHeader({
 						'page-header-avatar-list',
 						refresh && 'header-refresh',
 					]}
+					{...exclude}
 				>
 					{avatar}
 					{['album', 'track'].includes(type) && <PageHeaderDisc />}
@@ -72,8 +74,9 @@ export function PageHeader({
 					'has-main-info',
 					refresh && 'header-refresh',
 				]}
+				{...exclude}
 			>
-				<div class={['main-info', refresh && 'header-refresh']}>
+				<div class={['main-info', refresh && 'header-refresh']} {...exclude}>
 					{type != 'home'
 						? !combined
 							? (
@@ -109,6 +112,7 @@ export function PageHeader({
 									'generic-page-title',
 									refresh && 'header-refresh',
 								]}
+								{...exclude}
 							>
 								{name}
 							</h1>
@@ -136,6 +140,7 @@ export function PageHeader({
 						'page-header',
 						refresh && 'header-refresh',
 					]}
+					{...exclude}
 				/>
 			);
 		},
@@ -179,6 +184,7 @@ export function PageHeaderTitle({
 		<div
 			class={['title-container', refresh && 'header-refresh']}
 			data-multi={String(combined)}
+			{...exclude}
 		>
 			{children}
 		</div>
@@ -204,11 +210,11 @@ export function PageHeaderPosition({
 	const val = text.trim().replace('#', '');
 
 	const elem = (
-		<a class='chart-position' href={`${root}charts`}>
-			<span class='chart-position-hash'>
+		<a class='chart-position' href={`${root}charts`} {...exclude}>
+			<span class='chart-position-hash' {...exclude}>
 				#
 			</span>
-			<span class='chart-position-number'>
+			<span class='chart-position-number' {...exclude}>
 				{val.split('').map(num => (
 					<PositionNumber number={Number(num)} />
 				))}
@@ -232,7 +238,7 @@ export function PositionNumber({
 	number
 }: PositionNumberProps) {
 	return (
-		<span class={['position-number', 'colourful']} data-number={String(number)}>
+		<span class={['position-number', 'colourful']} data-number={String(number)} {...exclude}>
 			{number}
 		</span>
 	)
@@ -256,6 +262,7 @@ export function PageHeaderArtist({
 				`artist-for-${type}`,
 				refresh && 'header-refresh',
 			]}
+			{...exclude}
 		>
 			{children}
 		</h2>
@@ -279,7 +286,7 @@ function PageHeaderIcon({
 	name,
 }: PageHeaderIconProps) {
 	return (
-		<div class='page-header-icon'>
+		<div class='page-header-icon' {...exclude}>
 			<Icon name={name} />
 		</div>
 	);

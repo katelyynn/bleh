@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { WithChildren } from '@/types/generic.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
 import { Tooltip } from '@/components/shared/tooltips.tsx';
 import { createRef, ReactNode } from 'jsx-dom';
 import { Icon } from '@/components/shared/icon.tsx';
@@ -29,9 +29,9 @@ export function NavWindowHeader({
 	name,
 }: NavWindowHeaderProps) {
 	return (
-		<div class='window-header'>
+		<div class='window-header' {...exclude}>
 			<Icon name={icon} identifier='window_header' />
-			<div class='window-title'>{name}</div>
+			<div class='window-title' {...exclude}>{name}</div>
 		</div>
 	);
 }
@@ -48,7 +48,7 @@ export function NavWindowContents({
 	children,
 }: NavWindowContentsProps) {
 	return (
-		<div class={['window-content', className && className]} ref={ref}>
+		<div class={['window-content', className && className]} ref={ref} {...exclude}>
 			{children}
 		</div>
 	);
