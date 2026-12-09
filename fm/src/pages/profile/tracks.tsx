@@ -149,10 +149,6 @@ export function profile_tracks() {
 							<MenuSwitch bind='show_guest_features' />
 							<MenuRadio bind='album_radius' />
 							<MenuSeparator />
-							<MenuRadio bind='track_layout' />
-							<MenuRadio bind='expand_tracks' />
-							<MenuRadio bind='track_album_name_location' />
-							<MenuSeparator />
 							<MenuRadio bind='count_bar_style' />
 							<MenuRadio bind='count_bar_axis' />
 							{form}

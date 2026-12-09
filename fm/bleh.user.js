@@ -91811,10 +91811,6 @@ var bleh = (() => {
                 /* @__PURE__ */ jsx(MenuSwitch, { bind: "show_guest_features" }),
                 /* @__PURE__ */ jsx(MenuRadio, { bind: "album_radius" }),
                 /* @__PURE__ */ jsx(MenuSeparator, {}),
-                /* @__PURE__ */ jsx(MenuRadio, { bind: "track_layout" }),
-                /* @__PURE__ */ jsx(MenuRadio, { bind: "expand_tracks" }),
-                /* @__PURE__ */ jsx(MenuRadio, { bind: "track_album_name_location" }),
-                /* @__PURE__ */ jsx(MenuSeparator, {}),
                 /* @__PURE__ */ jsx(MenuRadio, { bind: "count_bar_style" }),
                 /* @__PURE__ */ jsx(MenuRadio, { bind: "count_bar_axis" }),
                 form
