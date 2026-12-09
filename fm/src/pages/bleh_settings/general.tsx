@@ -46,6 +46,8 @@ import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { Brand } from '@/pages/brand/brand.tsx';
+import { exclude } from '@/types/generic';
+import { wait, Wait } from '@/components/page/wait';
 
 export function general() {
 	if (auth.pro == null) {
@@ -249,13 +251,7 @@ export function general() {
 					{tl(trans.language)}
 				</PanelHead>
 				<SettingGroup>
-					<div class='languages'>
-						{Object.entries(lang_info).sort(([, a], [, b]) =>
-							b.percent - a.percent
-						).map(([key, language]) => (
-							<Language code={key} language={language} />
-						))}
-					</div>
+					<Languages />
 				</SettingGroup>
 				<SettingGroup>
 					<SettingAction
@@ -274,6 +270,22 @@ export function general() {
 			</section>
 		</>,
 	);
+}
+
+function Languages() {
+	return (
+		<Wait for={() => lang_info.en.percent}>
+			{() => (
+				<div class='languages' {...exclude}>
+					{Object.entries(lang_info).sort(([, a], [, b]) =>
+						b.percent - a.percent
+					).map(([key, language]) => (
+						<Language code={key} language={language} />
+					))}
+				</div>
+			)}
+		</Wait>
+	)
 }
 
 function update_setting() {

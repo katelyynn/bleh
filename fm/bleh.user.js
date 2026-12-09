@@ -120935,6 +120935,24 @@ var bleh = (() => {
     return elem;
   }
 
+  // src/components/page/wait.tsx
+  function Wait({
+    for: value,
+    children
+  }) {
+    const elem = /* @__PURE__ */ jsx(Icon, { name: icons.spinner });
+    const check = () => {
+      if (value() != void 0 && value() != null) {
+        console.error("attempting to replace", elem, "with", children(), "value is", value());
+        clearInterval(interval);
+        elem.replaceWith(children());
+      }
+    };
+    const interval = setInterval(check, 50);
+    check();
+    return elem;
+  }
+
   // src/pages/bleh_settings/general.tsx
   function general() {
     if (auth.pro == null) {
@@ -121127,9 +121145,7 @@ var bleh = (() => {
         ] }),
         /* @__PURE__ */ jsx("section", { class: "bleh--panel", children: [
           /* @__PURE__ */ jsx(PanelHead, { icon: icons.language, children: tl2(trans.language) }),
-          /* @__PURE__ */ jsx(SettingGroup, { children: /* @__PURE__ */ jsx("div", { class: "languages", children: Object.entries(lang_info).sort(
-            ([, a], [, b]) => b.percent - a.percent
-          ).map(([key, language2]) => /* @__PURE__ */ jsx(Language, { code: key, language: language2 })) }) }),
+          /* @__PURE__ */ jsx(SettingGroup, { children: /* @__PURE__ */ jsx(Languages, {}) }),
           /* @__PURE__ */ jsx(SettingGroup, { children: [
             /* @__PURE__ */ jsx(
               SettingAction,
@@ -121151,6 +121167,11 @@ var bleh = (() => {
         ] })
       ] })
     );
+  }
+  function Languages() {
+    return /* @__PURE__ */ jsx(Wait, { for: () => lang_info.en.percent, children: () => /* @__PURE__ */ jsx("div", { class: "languages", ...exclude, children: Object.entries(lang_info).sort(
+      ([, a], [, b]) => b.percent - a.percent
+    ).map(([key, language2]) => /* @__PURE__ */ jsx(Language, { code: key, language: language2 })) }) });
   }
   function update_setting() {
     let update_btn;
