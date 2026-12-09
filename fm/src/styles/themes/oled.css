@@ -54,7 +54,7 @@ body,
 		--menu-item-hov: oklch(var(--b2) / 20%);
 		--menu-item-atv: oklch(var(--b2) / 40%);
 
-		--menu-bg: 0.16 calc(var(--sat) * 0.01 * var(--sat-bg, 1)) var(--hue);
+		--menu-bg: 0.1 calc(var(--sat) * 0.01 * var(--sat-bg, 1)) var(--hue);
 		--menu-opacity: 90%;
 
 		--tracklist-odd: oklch(var(--b2) / 10%);

@@ -100,7 +100,7 @@ body,
 
 	--modal-bg: oklch(var(--b6) / 0.6);
 
-	--menu-bg: var(--b6);
+	--menu-bg: 0.23 calc(var(--sat) * 0.02 * var(--sat-bg, 1)) var(--hue);
 	--menu-opacity: 92%;
 
 	--tracklist-odd: oklch(var(--b4) / 15%);
