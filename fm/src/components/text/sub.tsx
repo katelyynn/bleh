@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { exclude } from '@/types/generic';
 import { ReactNode } from 'jsx-dom';
 
 interface SubTextProps {

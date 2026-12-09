@@ -33356,7 +33356,7 @@ var bleh = (() => {
   }
 
   // src/types/generic.tsx
-  var exclude2 = { "data-florence-exclude": "" };
+  var exclude = { "data-florence-exclude": "" };
 
   // node_modules/.pnpm/jsx-dom@8.1.6/node_modules/jsx-dom/index.js
   var keys2 = Object.keys;
@@ -34062,7 +34062,7 @@ var bleh = (() => {
         ],
         style: icon_mask({ name }),
         "aria-label": name,
-        ...exclude2,
+        ...exclude,
         ...props
       }
     );
@@ -36070,7 +36070,7 @@ var bleh = (() => {
           class: classes,
           onClick: handleOnClick,
           ref: ref2,
-          ...exclude2,
+          ...exclude,
           ...props
         }
       );
@@ -36083,7 +36083,7 @@ var bleh = (() => {
           target: external ? "_blank" : void 0,
           onClick: handleOnClick,
           ref: ref2,
-          ...exclude2,
+          ...exclude,
           ...props
         }
       );
@@ -56536,7 +56536,7 @@ var bleh = (() => {
           setValue(defaultValue);
         },
         ref: ref2,
-        ...exclude2,
+        ...exclude,
         children: [
           /* @__PURE__ */ jsx(Icon, { name: icons.reset, identifier: "reset-setting" }),
           tl2(trans.reset)
@@ -56622,13 +56622,13 @@ var bleh = (() => {
       if (store.body) body2 = tl2(store.body);
     }
     if (!name) {
-      return /* @__PURE__ */ jsx("div", { class: ["heading", "setting-inner"], ...exclude2, children: /* @__PURE__ */ jsx("div", { class: "alert alert-error no-margin", children: "No name provided" }) });
+      return /* @__PURE__ */ jsx("div", { class: ["heading", "setting-inner"], ...exclude, children: /* @__PURE__ */ jsx("div", { class: "alert alert-error no-margin", children: "No name provided" }) });
     }
-    let label = /* @__PURE__ */ jsx("div", { class: ["heading", "setting-inner"], ref: ref2, ...exclude2, children: [
-      /* @__PURE__ */ jsx("h5", { class: "setting-name", ...exclude2, children: [
+    let label = /* @__PURE__ */ jsx("div", { class: ["heading", "setting-inner"], ref: ref2, ...exclude, children: [
+      /* @__PURE__ */ jsx("h5", { class: "setting-name", ...exclude, children: [
         name,
         new_release && /* @__PURE__ */ jsx(NewIndicator, {}),
-        sponsorOnly && /* @__PURE__ */ jsx("label", { class: ["new-badge", "colourful", "sponsor-related"], ...exclude2, children: tl2(trans.sponsors_only) }),
+        sponsorOnly && /* @__PURE__ */ jsx("label", { class: ["new-badge", "colourful", "sponsor-related"], ...exclude, children: tl2(trans.sponsors_only) }),
         value != void 0 && setValue != void 0 && defaultValue != void 0 && /* @__PURE__ */ jsx(
           SettingReset,
           {
@@ -56639,8 +56639,8 @@ var bleh = (() => {
           }
         )
       ] }),
-      body2 && /* @__PURE__ */ jsx("p", { class: "setting-body", ...exclude2, children: body2 }),
-      sub && /* @__PURE__ */ jsx("p", { class: "setting-sub", ...exclude2, children: sub }),
+      body2 && /* @__PURE__ */ jsx("p", { class: "setting-body", ...exclude, children: body2 }),
+      sub && /* @__PURE__ */ jsx("p", { class: "setting-sub", ...exclude, children: sub }),
       children
     ] });
     Object.defineProperty(label, "value", {
@@ -56649,7 +56649,7 @@ var bleh = (() => {
       }
     });
     if (menu) {
-      label = /* @__PURE__ */ jsx("span", { class: "menu-item-body", ref: ref2, ...exclude2, children: /* @__PURE__ */ jsx("strong", { class: "menu-item-head", ...exclude2, children: [
+      label = /* @__PURE__ */ jsx("span", { class: "menu-item-body", ref: ref2, ...exclude, children: /* @__PURE__ */ jsx("strong", { class: "menu-item-head", ...exclude, children: [
         icon4 && /* @__PURE__ */ jsx(SettingIcon, { name: icon4 }),
         name
       ] }) });
@@ -56711,10 +56711,10 @@ var bleh = (() => {
     list,
     strings
   }) {
-    return /* @__PURE__ */ jsx("div", { class: "setting-incompatible-with colourful", ...exclude2, children: [
+    return /* @__PURE__ */ jsx("div", { class: "setting-incompatible-with colourful", ...exclude, children: [
       /* @__PURE__ */ jsx(Icon, { name: icons.error, identifier: "setting-incompatible-with" }),
-      /* @__PURE__ */ jsx("strong", { class: "setting-incompatible-with-text", ...exclude2, children: tl2(trans.incompatible) }),
-      /* @__PURE__ */ jsx("p", { class: "setting-incompatible-with-list", ...exclude2, children: Object.entries(list).map(([key, val], index3) => {
+      /* @__PURE__ */ jsx("strong", { class: "setting-incompatible-with-text", ...exclude, children: tl2(trans.incompatible) }),
+      /* @__PURE__ */ jsx("p", { class: "setting-incompatible-with-list", ...exclude, children: Object.entries(list).map(([key, val], index3) => {
         let title = key;
         if (strings[index3] && strings[index3] != "") {
           return tl2(strings[index3]);
@@ -56765,9 +56765,9 @@ var bleh = (() => {
           menu && "menu-checkbox-wrap"
         ],
         ref: ref2,
-        ...exclude2,
+        ...exclude,
         children: [
-          /* @__PURE__ */ jsx("input", { type: "checkbox", name, ref: checkbox, ...exclude2 }),
+          /* @__PURE__ */ jsx("input", { type: "checkbox", name, ref: checkbox, ...exclude }),
           /* @__PURE__ */ jsx(
             "button",
             {
@@ -56786,7 +56786,7 @@ var bleh = (() => {
                 checked = !checked;
                 update();
               },
-              ...exclude2,
+              ...exclude,
               children: /* @__PURE__ */ jsx(Icon, { name: icons.check_thick })
             }
           )
@@ -58490,7 +58490,7 @@ var bleh = (() => {
           onClick,
           "data-see-more": "true",
           ref: ref2,
-          ...exclude2,
+          ...exclude,
           children: [
             iconPlacement == "left" && icon4 && /* @__PURE__ */ jsx(Icon, { name: icon4 }),
             children,
@@ -58508,7 +58508,7 @@ var bleh = (() => {
           onClick,
           "data-see-more": "true",
           ref: ref2,
-          ...exclude2,
+          ...exclude,
           children: [
             iconPlacement == "left" && icon4 && /* @__PURE__ */ jsx(Icon, { name: icon4 }),
             children,
@@ -60685,7 +60685,7 @@ var bleh = (() => {
           gap && "with-gap"
         ],
         ref: ref2,
-        ...exclude2,
+        ...exclude,
         children
       }
     );
@@ -63388,7 +63388,7 @@ var bleh = (() => {
         },
         "data-path": path,
         style: `--favi: url(https://icons.duckduckgo.com/ip3/${link.host}.ico)`,
-        ...exclude2,
+        ...exclude,
         children: [
           label,
           /* @__PURE__ */ jsx(Icon, { name: icons.external })
@@ -64381,7 +64381,7 @@ var bleh = (() => {
   function PageToolbar({
     children
   }) {
-    const elem = /* @__PURE__ */ jsx("div", { class: "toolbar", "data-lacrimosa": ff("lacrimosa"), "data-roxy": ff("roxy"), ...exclude2, children });
+    const elem = /* @__PURE__ */ jsx("div", { class: "toolbar", "data-lacrimosa": ff("lacrimosa"), "data-roxy": ff("roxy"), ...exclude, children });
     function update() {
       elem.setAttribute(
         "data-theme",
@@ -64398,7 +64398,7 @@ var bleh = (() => {
     inset = true,
     children
   }) {
-    const elem = /* @__PURE__ */ jsx("section", { class: ["side-actions", !inset && "no-inset"], ...exclude2, children });
+    const elem = /* @__PURE__ */ jsx("section", { class: ["side-actions", !inset && "no-inset"], ...exclude, children });
     function update() {
       elem.setAttribute("data-theme", useSettings.get("theme"));
     }
@@ -64428,7 +64428,7 @@ var bleh = (() => {
           href,
           onClick,
           disabled,
-          ...exclude2,
+          ...exclude,
           children
         }
       );
@@ -64441,7 +64441,7 @@ var bleh = (() => {
         "data-type": type,
         onClick,
         disabled,
-        ...exclude2,
+        ...exclude,
         children
       }
     );
@@ -64449,12 +64449,12 @@ var bleh = (() => {
   function SideActionLabel({
     children
   }) {
-    return /* @__PURE__ */ jsx("label", { class: "side-action-label", ...exclude2, children });
+    return /* @__PURE__ */ jsx("label", { class: "side-action-label", ...exclude, children });
   }
   function SideActionContent({
     children
   }) {
-    return /* @__PURE__ */ jsx("p", { class: "side-action-content", ...exclude2, children });
+    return /* @__PURE__ */ jsx("p", { class: "side-action-content", ...exclude, children });
   }
 
   // src/components/page/structure.tsx
@@ -64527,7 +64527,7 @@ var bleh = (() => {
     );
     if (!page.structure.main || !document.body.contains(page.structure.main)) {
       log("page missing main, creating", "page structure");
-      page.structure.main = /* @__PURE__ */ jsx("div", { class: "col-main", ...exclude2 });
+      page.structure.main = /* @__PURE__ */ jsx("div", { class: "col-main", ...exclude });
       page.structure.row.appendChild(page.structure.main);
     }
     page.structure.main.setAttribute("data-assigned", "true");
@@ -64542,19 +64542,19 @@ var bleh = (() => {
       page.structure.side = page.structure.row.querySelector(".col-sidebar");
       if (!page.structure.side) {
         log("page missing side, creating", "page structure");
-        page.structure.side = /* @__PURE__ */ jsx("div", { class: "col-sidebar", ...exclude2 });
+        page.structure.side = /* @__PURE__ */ jsx("div", { class: "col-sidebar", ...exclude });
         page.structure.row.appendChild(page.structure.side);
       }
     }
     if (ff("short")) {
-      page.structure.content = /* @__PURE__ */ jsx("main", { class: "content", "data-lacrimosa": String(ff("lacrimosa")), "data-roxy": ff("roxy"), "data-ifrita": ff("ifrita"), ...exclude2, children: [
-        /* @__PURE__ */ jsx("div", { class: "content-main", "data-roxy": ff("roxy"), "data-ifrita": ff("ifrita"), ...exclude2, children: [
+      page.structure.content = /* @__PURE__ */ jsx("main", { class: "content", "data-lacrimosa": String(ff("lacrimosa")), "data-roxy": ff("roxy"), "data-ifrita": ff("ifrita"), ...exclude, children: [
+        /* @__PURE__ */ jsx("div", { class: "content-main", "data-roxy": ff("roxy"), "data-ifrita": ff("ifrita"), ...exclude, children: [
           page.structure.main,
-          ff("roxy") && /* @__PURE__ */ jsx("div", { class: ["seasonal-overlay", "seasonal-overlay-main"], ...exclude2 })
+          ff("roxy") && /* @__PURE__ */ jsx("div", { class: ["seasonal-overlay", "seasonal-overlay-main"], ...exclude })
         ] }),
         /* @__PURE__ */ jsx("div", { class: "content-side", "data-roxy": ff("roxy"), "data-ifrita": ff("ifrita"), children: [
           page.structure.side,
-          ff("roxy") && /* @__PURE__ */ jsx("div", { class: ["seasonal-overlay", "seasonal-overlay-side"], ...exclude2 })
+          ff("roxy") && /* @__PURE__ */ jsx("div", { class: ["seasonal-overlay", "seasonal-overlay-side"], ...exclude })
         ] })
       ] });
       page.structure.row.appendChild(page.structure.content);
@@ -64861,7 +64861,7 @@ var bleh = (() => {
       hideBelow && hideScreenSizeClasses[hideBelow],
       shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
       showAbove && showScreenSizeClasses[showAbove]
-    ], ...exclude2 });
+    ], ...exclude });
   }
 
   // src/components/menu/menu.tsx
@@ -64873,7 +64873,7 @@ var bleh = (() => {
   function MenuLabel({
     children
   }) {
-    return /* @__PURE__ */ jsx("label", { class: "menu-label", ...exclude2, children });
+    return /* @__PURE__ */ jsx("label", { class: "menu-label", ...exclude, children });
   }
   function MenuSeparator({
     hideBelow,
@@ -64887,14 +64887,14 @@ var bleh = (() => {
   function SongTags({
     tags
   }) {
-    return /* @__PURE__ */ jsx("div", { class: "track-preview-tags", ...exclude2, children: tags.map((tag) => /* @__PURE__ */ jsx(SongTag, { tag })) });
+    return /* @__PURE__ */ jsx("div", { class: "track-preview-tags", ...exclude, children: tags.map((tag) => /* @__PURE__ */ jsx(SongTag, { tag })) });
   }
   function SongTag({
     tag,
     features,
     grid
   }) {
-    const elem = /* @__PURE__ */ jsx("div", { class: ["feat", grid && "in-grid"], "data-tag-type": tag.type, "data-tag-group": tag.group, ...exclude2, children: romanise(tag.text) });
+    const elem = /* @__PURE__ */ jsx("div", { class: ["feat", grid && "in-grid"], "data-tag-type": tag.type, "data-tag-group": tag.group, ...exclude, children: romanise(tag.text) });
     function update() {
       const show_features = features != null ? features : useSettings.get("show_guest_features");
       const show_remaster = useSettings.get("show_remaster_tags");
@@ -64924,7 +64924,7 @@ var bleh = (() => {
     grid
   }) {
     return /* @__PURE__ */ jsx(Fragment, { children: [
-      /* @__PURE__ */ jsx("span", { class: "title", ...exclude2, children: /* @__PURE__ */ jsx(FancyTitle, { title: romanise(title.trim()), header }) }),
+      /* @__PURE__ */ jsx("span", { class: "title", ...exclude, children: /* @__PURE__ */ jsx(FancyTitle, { title: romanise(title.trim()), header }) }),
       tags.map((tag) => /* @__PURE__ */ jsx(SongTag, { tag, features, grid }))
     ] });
   }
@@ -64934,7 +64934,7 @@ var bleh = (() => {
   }) {
     const dollar = page.name == "WOR$T GIRL IN AMERICA" && page.sister == "Slayyyter";
     const brat = page.name.toLowerCase().startsWith("brat") && page.sister.toLowerCase() == "charli xcx";
-    const elem = /* @__PURE__ */ jsx("span", { class: "fancy-title", ...exclude2, children: title });
+    const elem = /* @__PURE__ */ jsx("span", { class: "fancy-title", ...exclude, children: title });
     if (dollar) {
       elem.innerHTML = elem.innerHTML.replace(
         /\$/g,
@@ -64943,7 +64943,7 @@ var bleh = (() => {
     }
     if (brat && header) {
       elem.replaceChildren(
-        /* @__PURE__ */ jsx("span", { class: "brat", ...exclude2, children: title })
+        /* @__PURE__ */ jsx("span", { class: "brat", ...exclude, children: title })
       );
     }
     return elem;
@@ -64965,7 +64965,7 @@ var bleh = (() => {
     name,
     className: className2
   }) {
-    return /* @__PURE__ */ jsx("a", { className: className2, href: `${root}music/${redirect()}${sanitise(name)}`, ...exclude2, children: romanise(name) });
+    return /* @__PURE__ */ jsx("a", { className: className2, href: `${root}music/${redirect()}${sanitise(name)}`, ...exclude, children: romanise(name) });
   }
 
   // src/components/settings/clickables/radio.tsx
@@ -65276,7 +65276,7 @@ var bleh = (() => {
         },
         "data-type": type,
         ref: ref2,
-        ...exclude2,
+        ...exclude,
         children: [
           url ? /* @__PURE__ */ jsx(
             "img",
@@ -65284,7 +65284,7 @@ var bleh = (() => {
               src: avatar(url, "avatar300s"),
               crossOrigin: "anonymous",
               ref: image2,
-              ...exclude2
+              ...exclude
             }
           ) : /* @__PURE__ */ jsx(
             "img",
@@ -65292,10 +65292,10 @@ var bleh = (() => {
               class: `missing-${page.type}`,
               crossOrigin: "anonymous",
               ref: image2,
-              ...exclude2
+              ...exclude
             }
           ),
-          /* @__PURE__ */ jsx("div", { class: ["page-header-avatar-glow", "colourful"], ref: glow, ...exclude2 })
+          /* @__PURE__ */ jsx("div", { class: ["page-header-avatar-glow", "colourful"], ref: glow, ...exclude })
         ]
       }
     );
@@ -65386,7 +65386,7 @@ var bleh = (() => {
   function PageHeaderDisc() {
     if (!useSettings.get("show_disc_image")) return;
     const motion = useSettings.get("reduced_motion");
-    return /* @__PURE__ */ jsx("div", { class: ["page-header-disc", !motion && "motion"], ...exclude2 });
+    return /* @__PURE__ */ jsx("div", { class: ["page-header-disc", !motion && "motion"], ...exclude });
   }
   function artist_title(header = document.body) {
     const title = header.querySelector(".header-new-title");
@@ -65495,7 +65495,7 @@ var bleh = (() => {
   function InfoTip({
     children
   }) {
-    const elem = /* @__PURE__ */ jsx("div", { class: "info-tip", ...exclude2, children: /* @__PURE__ */ jsx(Icon, { name: icons.info }) });
+    const elem = /* @__PURE__ */ jsx("div", { class: "info-tip", ...exclude, children: /* @__PURE__ */ jsx(Icon, { name: icons.info }) });
     hover_tooltip(
       elem,
       /* @__PURE__ */ jsx(Tooltip, { children })
@@ -65522,7 +65522,7 @@ var bleh = (() => {
       "section",
       {
         class: ["page-header", `for-${type}`, refresh && "header-refresh", lacrimosa && "lacrimosa"],
-        ...exclude2,
+        ...exclude,
         children: [
           avatar4 && /* @__PURE__ */ jsx(
             "div",
@@ -65531,7 +65531,7 @@ var bleh = (() => {
                 "page-header-avatar-list",
                 refresh && "header-refresh"
               ],
-              ...exclude2,
+              ...exclude,
               children: [
                 avatar4,
                 ["album", "track"].includes(type) && /* @__PURE__ */ jsx(PageHeaderDisc, {}),
@@ -65548,9 +65548,9 @@ var bleh = (() => {
                 "has-main-info",
                 refresh && "header-refresh"
               ],
-              ...exclude2,
+              ...exclude,
               children: [
-                /* @__PURE__ */ jsx("div", { class: ["main-info", refresh && "header-refresh"], ...exclude2, children: [
+                /* @__PURE__ */ jsx("div", { class: ["main-info", refresh && "header-refresh"], ...exclude, children: [
                   type != "home" ? !combined ? /* @__PURE__ */ jsx(
                     SubText,
                     {
@@ -65575,7 +65575,7 @@ var bleh = (() => {
                         "generic-page-title",
                         refresh && "header-refresh"
                       ],
-                      ...exclude2,
+                      ...exclude,
                       children: name
                     }
                   )
@@ -65603,7 +65603,7 @@ var bleh = (() => {
               "page-header",
               refresh && "header-refresh"
             ],
-            ...exclude2
+            ...exclude
           }
         );
       }
@@ -65638,7 +65638,7 @@ var bleh = (() => {
       {
         class: ["title-container", refresh && "header-refresh"],
         "data-multi": String(combined),
-        ...exclude2,
+        ...exclude,
         children
       }
     );
@@ -65653,16 +65653,16 @@ var bleh = (() => {
     text: text4
   }) {
     const val = text4.trim().replace("#", "");
-    const elem = /* @__PURE__ */ jsx("a", { class: "chart-position", href: `${root}charts`, ...exclude2, children: [
-      /* @__PURE__ */ jsx("span", { class: "chart-position-hash", ...exclude2, children: "#" }),
-      /* @__PURE__ */ jsx("span", { class: "chart-position-number", ...exclude2, children: val.split("").map((num3) => /* @__PURE__ */ jsx(PositionNumber, { number: Number(num3) })) })
+    const elem = /* @__PURE__ */ jsx("a", { class: "chart-position", href: `${root}charts`, ...exclude, children: [
+      /* @__PURE__ */ jsx("span", { class: "chart-position-hash", ...exclude, children: "#" }),
+      /* @__PURE__ */ jsx("span", { class: "chart-position-number", ...exclude, children: val.split("").map((num3) => /* @__PURE__ */ jsx(PositionNumber, { number: Number(num3) })) })
     ] });
     return elem;
   }
   function PositionNumber({
     number
   }) {
-    return /* @__PURE__ */ jsx("span", { class: ["position-number", "colourful"], "data-number": String(number), ...exclude2, children: number });
+    return /* @__PURE__ */ jsx("span", { class: ["position-number", "colourful"], "data-number": String(number), ...exclude, children: number });
   }
   function PageHeaderArtist({
     type = "track",
@@ -65677,7 +65677,7 @@ var bleh = (() => {
           `artist-for-${type}`,
           refresh && "header-refresh"
         ],
-        ...exclude2,
+        ...exclude,
         children
       }
     );
@@ -65691,7 +65691,7 @@ var bleh = (() => {
   function PageHeaderIcon({
     name
   }) {
-    return /* @__PURE__ */ jsx("div", { class: "page-header-icon", ...exclude2, children: /* @__PURE__ */ jsx(Icon, { name }) });
+    return /* @__PURE__ */ jsx("div", { class: "page-header-icon", ...exclude, children: /* @__PURE__ */ jsx(Icon, { name }) });
   }
 
   // src/components/summary/summary.tsx
@@ -70284,9 +70284,9 @@ var bleh = (() => {
       {
         class: ["select-wrap", "custom-selector", className2 && className2],
         ref: ref2,
-        ...exclude2,
+        ...exclude,
         children: [
-          /* @__PURE__ */ jsx("select", { name, ref: select2, ...exclude2 }),
+          /* @__PURE__ */ jsx("select", { name, ref: select2, ...exclude }),
           /* @__PURE__ */ jsx(
             "button",
             {
@@ -70298,8 +70298,8 @@ var bleh = (() => {
                 allowArbitrary && "arbitrary"
               ],
               ref: button2,
-              ...exclude2,
-              children: /* @__PURE__ */ jsx("span", { class: "select-value-indicator", ref: indicator, ...exclude2 })
+              ...exclude,
+              children: /* @__PURE__ */ jsx("span", { class: "select-value-indicator", ref: indicator, ...exclude })
             }
           ),
           /* @__PURE__ */ jsx(
@@ -70332,7 +70332,7 @@ var bleh = (() => {
                 }
               },
               ref: input2,
-              ...exclude2
+              ...exclude
             }
           )
         ]
@@ -70548,7 +70548,7 @@ var bleh = (() => {
             {
               value: val2.value,
               selected: val2.value == value,
-              ...exclude2,
+              ...exclude,
               children: select_text(val2.text)
             },
             i2
@@ -70722,7 +70722,7 @@ var bleh = (() => {
           {
             class: "shout-vote-indicator colourful",
             "aria-checked": "false",
-            ...exclude2
+            ...exclude
           }
         );
         shout.appendChild(indicator);
@@ -88040,7 +88040,7 @@ var bleh = (() => {
       {
         class: ["parsed-markdown", "markdown-body"],
         dangerouslySetInnerHTML: { __html: parsed2 },
-        ...exclude2
+        ...exclude
       }
     );
     log("rendered", "markdown", "info", { body: body2 });
@@ -90910,7 +90910,7 @@ var bleh = (() => {
       );
       label.current.replaceChildren(checked ? tl2(trans.on) : tl2(trans.off));
     }
-    const wrap = /* @__PURE__ */ jsx("div", { class: ["toggle-wrap", className2 && className2, menu && "menu-switch-wrap"], ref: ref2, ...exclude2, children: [
+    const wrap = /* @__PURE__ */ jsx("div", { class: ["toggle-wrap", className2 && className2, menu && "menu-switch-wrap"], ref: ref2, ...exclude, children: [
       /* @__PURE__ */ jsx("input", { type: "checkbox", name, ref: checkbox }),
       /* @__PURE__ */ jsx(
         "button",
@@ -90929,10 +90929,10 @@ var bleh = (() => {
             checked = !checked;
             update();
           },
-          ...exclude2,
+          ...exclude,
           children: [
-            /* @__PURE__ */ jsx("div", { class: "dot", ...exclude2 }),
-            /* @__PURE__ */ jsx("label", { class: "switch-label", ref: label, ...exclude2 })
+            /* @__PURE__ */ jsx("div", { class: "dot", ...exclude }),
+            /* @__PURE__ */ jsx("label", { class: "switch-label", ref: label, ...exclude })
           ]
         }
       )
@@ -91964,7 +91964,7 @@ var bleh = (() => {
         onMouseEnter,
         onMouseLeave,
         ref: ref2,
-        ...exclude2
+        ...exclude
       }
     );
     update();
@@ -92244,7 +92244,7 @@ var bleh = (() => {
           set2(!value);
         },
         ref: ref2,
-        ...exclude2
+        ...exclude
       }
     );
     update();
@@ -92520,7 +92520,7 @@ var bleh = (() => {
     className: className2,
     children
   }) {
-    return /* @__PURE__ */ jsx("div", { class: ["window-content", className2 && className2], ref: ref2, ...exclude2, children });
+    return /* @__PURE__ */ jsx("div", { class: ["window-content", className2 && className2], ref: ref2, ...exclude, children });
   }
 
   // src/components/form/footer.tsx
@@ -93371,7 +93371,7 @@ var bleh = (() => {
             {
               class: "track-info",
               "data-has-bar": String(hasBar),
-              ...exclude2,
+              ...exclude,
               children: track_title.parentElement
             }
           );
@@ -93382,7 +93382,7 @@ var bleh = (() => {
               {
                 class: "chartlist-name chartlist-stub",
                 style: { display: "none" },
-                ...exclude2,
+                ...exclude,
                 children: track_title.textContent
               }
             ),
@@ -93678,7 +93678,7 @@ var bleh = (() => {
             }
           );
           track.appendChild(
-            /* @__PURE__ */ jsx("td", { class: "more-button-wrapper", ...exclude2, children: more_button2 })
+            /* @__PURE__ */ jsx("td", { class: "more-button-wrapper", ...exclude, children: more_button2 })
           );
           setTimeout(() => {
             const edit_button = track_legacy_menu.querySelector(
@@ -93915,7 +93915,7 @@ var bleh = (() => {
         if (image_wrap) {
           if (!is_album && !has_bar && !album_text) {
             track_info.appendChild(
-              /* @__PURE__ */ jsx("td", { class: ["chartlist-album", "custom-album-text"], ...exclude2, children: /* @__PURE__ */ jsx("a", { href: link.getAttribute("href"), ...exclude2, children: alt }) })
+              /* @__PURE__ */ jsx("td", { class: ["chartlist-album", "custom-album-text"], ...exclude, children: /* @__PURE__ */ jsx("a", { href: link.getAttribute("href"), ...exclude, children: alt }) })
             );
           }
           if (!useSettings.get("colourful_tracks") && !useSettings.get("colourful_tracks_all")) {
@@ -93953,7 +93953,7 @@ var bleh = (() => {
   function TrackStar({
     active
   }) {
-    const elem = /* @__PURE__ */ jsx("div", { class: ["track-star", active && "track-star-active"], ...exclude2, children: [
+    const elem = /* @__PURE__ */ jsx("div", { class: ["track-star", active && "track-star-active"], ...exclude, children: [
       /* @__PURE__ */ jsx(Icon, { name: active ? icons.star_fill : icons.star }),
       active && tl2(trans.track_in_top_listeners)
     ] });
@@ -94033,7 +94033,7 @@ var bleh = (() => {
         method: "post",
         action: `${root}user/${auth.name}/obsessions`,
         "data-submit-to-modal": true,
-        ...exclude2,
+        ...exclude,
         children: [
           /* @__PURE__ */ jsx(Token, { value: page.token }),
           /* @__PURE__ */ jsx("input", { type: "hidden", name: "name", value: name }),
@@ -94121,7 +94121,7 @@ var bleh = (() => {
               );
             }
           },
-          ...exclude2,
+          ...exclude,
           children: [
             /* @__PURE__ */ jsx(Token, { value: page.token }),
             /* @__PURE__ */ jsx(
@@ -94130,7 +94130,7 @@ var bleh = (() => {
                 type: "hidden",
                 name: "track_name",
                 value: track.getAttribute("data-track-name"),
-                ...exclude2
+                ...exclude
               }
             ),
             /* @__PURE__ */ jsx(
@@ -94139,7 +94139,7 @@ var bleh = (() => {
                 type: "hidden",
                 name: "artist_name",
                 value: track.getAttribute("data-artist-name"),
-                ...exclude2
+                ...exclude
               }
             ),
             /* @__PURE__ */ jsx(
@@ -94148,7 +94148,7 @@ var bleh = (() => {
                 type: "hidden",
                 name: "timestamp",
                 value: track.getAttribute("data-timestamp"),
-                ...exclude2
+                ...exclude
               }
             ),
             button2
@@ -94188,7 +94188,7 @@ var bleh = (() => {
                 "data-action"
               ),
               "data-edit-scrobble": true,
-              ...exclude2,
+              ...exclude,
               children: [
                 /* @__PURE__ */ jsx(
                   Token,
@@ -97147,7 +97147,7 @@ var bleh = (() => {
     type,
     children
   }) {
-    return /* @__PURE__ */ jsx("div", { class: "setting", "data-type": type, ...exclude2, children: [
+    return /* @__PURE__ */ jsx("div", { class: "setting", "data-type": type, ...exclude, children: [
       /* @__PURE__ */ jsx(SettingLabel, { name, body: body2 }),
       children
     ] });
@@ -117025,9 +117025,9 @@ var bleh = (() => {
     body: body2,
     children
   }) {
-    return /* @__PURE__ */ jsx("div", { class: ["setting", "theme-row"], ref: ref2, ...exclude2, children: [
+    return /* @__PURE__ */ jsx("div", { class: ["setting", "theme-row"], ref: ref2, ...exclude, children: [
       /* @__PURE__ */ jsx(SettingLabel, { name: label, body: body2, icon: icon4 }),
-      /* @__PURE__ */ jsx("div", { class: "theme-bubbles", ...exclude2, children })
+      /* @__PURE__ */ jsx("div", { class: "theme-bubbles", ...exclude, children })
     ] });
   }
   function ThemeBubble({
@@ -117046,12 +117046,12 @@ var bleh = (() => {
           if (onChange) onChange(id);
           update();
         },
-        ...exclude2,
+        ...exclude,
         children: [
           /* @__PURE__ */ jsx(ThemePreview, { id, type: source.type }),
-          source.icon && /* @__PURE__ */ jsx("div", { class: "theme-icon", ...exclude2, children: /* @__PURE__ */ jsx(Icon, { name: source.icon }) }),
-          /* @__PURE__ */ jsx("strong", { children: /* @__PURE__ */ jsx("span", { class: "theme-name", ...exclude2, children: tl2(source.name) }) }),
-          source.new_release && /* @__PURE__ */ jsx("label", { class: "theme-bubble-new colourful", ...exclude2, children: tl2(trans.new) })
+          source.icon && /* @__PURE__ */ jsx("div", { class: "theme-icon", ...exclude, children: /* @__PURE__ */ jsx(Icon, { name: source.icon }) }),
+          /* @__PURE__ */ jsx("strong", { children: /* @__PURE__ */ jsx("span", { class: "theme-name", ...exclude, children: tl2(source.name) }) }),
+          source.new_release && /* @__PURE__ */ jsx("label", { class: "theme-bubble-new colourful", ...exclude, children: tl2(trans.new) })
         ]
       }
     );
@@ -117086,14 +117086,14 @@ var bleh = (() => {
     id,
     type
   }) {
-    return /* @__PURE__ */ jsx("div", { class: "bubble", ...exclude2, children: /* @__PURE__ */ jsx(
+    return /* @__PURE__ */ jsx("div", { class: "bubble", ...exclude, children: /* @__PURE__ */ jsx(
       "div",
       {
         class: ["inner", "theme-preview"],
         "data-bleh--theme": id,
         "data-bleh--theme_type": type,
-        ...exclude2,
-        children: /* @__PURE__ */ jsx("div", { class: "preview-inner", ...exclude2, children: [
+        ...exclude,
+        children: /* @__PURE__ */ jsx("div", { class: "preview-inner", ...exclude, children: [
           /* @__PURE__ */ jsx(
             "div",
             {
@@ -117101,17 +117101,17 @@ var bleh = (() => {
               style: {
                 backgroundImage: `url(${avatar(auth.avatar, "avatar300s")})`
               },
-              ...exclude2
+              ...exclude
             }
           ),
-          /* @__PURE__ */ jsx("div", { class: "preview-card", ...exclude2, children: [
-            /* @__PURE__ */ jsx("div", { class: "preview-card-main", ...exclude2, children: [
-              /* @__PURE__ */ jsx("div", { class: "preview-header", ...exclude2, children: "Aa" }),
-              /* @__PURE__ */ jsx("div", { class: "preview-text", ...exclude2 }),
-              /* @__PURE__ */ jsx("div", { class: ["preview-text", "row-2"], ...exclude2 }),
-              /* @__PURE__ */ jsx("div", { class: ["preview-text", "row-3"], ...exclude2 })
+          /* @__PURE__ */ jsx("div", { class: "preview-card", ...exclude, children: [
+            /* @__PURE__ */ jsx("div", { class: "preview-card-main", ...exclude, children: [
+              /* @__PURE__ */ jsx("div", { class: "preview-header", ...exclude, children: "Aa" }),
+              /* @__PURE__ */ jsx("div", { class: "preview-text", ...exclude }),
+              /* @__PURE__ */ jsx("div", { class: ["preview-text", "row-2"], ...exclude }),
+              /* @__PURE__ */ jsx("div", { class: ["preview-text", "row-3"], ...exclude })
             ] }),
-            /* @__PURE__ */ jsx("div", { class: "preview-card-side", ...exclude2 })
+            /* @__PURE__ */ jsx("div", { class: "preview-card-side", ...exclude })
           ] })
         ] })
       }
@@ -118533,9 +118533,9 @@ var bleh = (() => {
     icon: icon4,
     name
   }) {
-    return /* @__PURE__ */ jsx("div", { class: "window-header", ...exclude2, children: [
+    return /* @__PURE__ */ jsx("div", { class: "window-header", ...exclude, children: [
       /* @__PURE__ */ jsx(Icon, { name: icon4, identifier: "window_header" }),
-      /* @__PURE__ */ jsx("div", { class: "window-title", ...exclude2, children: name })
+      /* @__PURE__ */ jsx("div", { class: "window-title", ...exclude, children: name })
     ] });
   }
   function NavWindowContents({
@@ -118543,7 +118543,7 @@ var bleh = (() => {
     className: className2,
     children
   }) {
-    return /* @__PURE__ */ jsx("div", { class: ["window-content", className2 && className2], ref: ref2, ...exclude2, children });
+    return /* @__PURE__ */ jsx("div", { class: ["window-content", className2 && className2], ref: ref2, ...exclude, children });
   }
 
   // src/components/page/search.tsx
@@ -127036,7 +127036,7 @@ var bleh = (() => {
     }
     const inner = createRef();
     const modal2 = createRef();
-    const elem = /* @__PURE__ */ jsx("div", { class: "select-carousel", ...exclude2, children: [
+    const elem = /* @__PURE__ */ jsx("div", { class: "select-carousel", ...exclude, children: [
       /* @__PURE__ */ jsx(
         CarouselArrow,
         {
@@ -127057,7 +127057,7 @@ var bleh = (() => {
           ]
         }
       ),
-      /* @__PURE__ */ jsx("div", { class: ["carousel-inner", className2], ref: inner, ...exclude2 }),
+      /* @__PURE__ */ jsx("div", { class: ["carousel-inner", className2], ref: inner, ...exclude }),
       /* @__PURE__ */ jsx(
         CarouselArrow,
         {
@@ -127085,10 +127085,10 @@ var bleh = (() => {
     );
     function update() {
       inner.current.replaceChildren(
-        /* @__PURE__ */ jsx("div", { class: "carousel-inner-value", "data-direction": direction2, ...exclude2, children: values[i2].display() })
+        /* @__PURE__ */ jsx("div", { class: "carousel-inner-value", "data-direction": direction2, ...exclude, children: values[i2].display() })
       );
       modal2.current.replaceChildren(
-        /* @__PURE__ */ jsx("div", { class: "carousel-dialog", ...exclude2, children: values.map((val, index3) => /* @__PURE__ */ jsx(
+        /* @__PURE__ */ jsx("div", { class: "carousel-dialog", ...exclude, children: values.map((val, index3) => /* @__PURE__ */ jsx(
           Button,
           {
             className: "carousel-dialog-item",
@@ -127118,7 +127118,7 @@ var bleh = (() => {
     onClick,
     children
   }) {
-    const elem = /* @__PURE__ */ jsx(Button, { className: "carousel-arrow", onClick, ...exclude2, children });
+    const elem = /* @__PURE__ */ jsx(Button, { className: "carousel-arrow", onClick, ...exclude, children });
     return elem;
   }
 
