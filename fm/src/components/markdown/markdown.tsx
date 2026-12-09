@@ -409,16 +409,6 @@ export function markdown(
 	) as HTMLDivElement;
 
 	log('rendered', 'markdown', 'info', { body });
-
-	Array.from(body.childNodes).forEach(n => {
-		if (n.nodeType != Node.ELEMENT_NODE) return;
-
-		const node = n as HTMLElement;
-
-		node.toggleAttribute('data-florence-exclude', true);
-		node.classList.add('in-markdown');
-	});
-
 	patch_wiki_contents(body);
 
 	// funny local restriction message
@@ -490,6 +480,12 @@ export function markdown(
 		});
 		save_profile_cache(cache, profile_cache, name);
 	}
+
+	body.querySelectorAll('*').forEach(node => {
+		node.toggleAttribute('data-florence-exclude', true);
+		node.classList.add('in-markdown');
+	});
+
 
 	return body;
 }
