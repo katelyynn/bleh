@@ -118,6 +118,7 @@ import { Track, Tracklist } from '@/components/track/track';
 import { LyricsSnippet, LyricsSnippetPlaceholder } from '@/components/lyrics/lyrics';
 import { PanelHead } from '@/components/text/head';
 import { MenuSwitch } from '@/components/settings/provider/menu/switch';
+import { MenuRange } from '@/components/settings/provider/menu/range';
 
 export function mualani() {
 	page.structure.container = document.body.querySelector('.page-content');
@@ -1155,6 +1156,9 @@ export function mualani() {
 							</MenuLabel>
 							<MenuCheckbox name='Setting name' />
 							<MenuSwitch name='Setting name' />
+							<MenuSeparator />
+							<MenuRange name='Setting name' max={100} step={1} />
+							<MenuRange bind='gloss' />
 						</MenuContents>
 					</DemoItem>
 					<DemoItem label='Menu settings'>
@@ -1260,6 +1264,7 @@ export function mualani() {
 								name='evangelicgirl'
 								artist
 								url={sanitise('Sabrina Carpenter')}
+								waitForHover
 							/>
 							<Listen name='satisfeita' plays={10} artist />
 							<Listen name='LAST.HQ' plays={50} artist />

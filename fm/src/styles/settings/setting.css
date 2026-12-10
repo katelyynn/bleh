@@ -497,6 +497,13 @@
 	}
 }
 
+.has-range {
+	flex-direction: column;
+	align-items: unset !important;
+
+	transform: unset !important;
+}
+
 .radio {
 	position: relative;
 	width: 16px;
@@ -635,16 +642,16 @@
 .range {
 	display: flex;
 	align-items: center;
-	gap: var(--card-gap);
-	height: 28px;
-	border-radius: none;
+	gap: unset;
+	height: 16px;
+	border-radius: unset;
 	position: relative;
 	min-width: 400px;
 	max-width: 1000px;
 
-	padding-left: 12px;
-	margin-left: -12px;
-	margin-right: 7px;
+	.setting>& {
+		height: var(--setting-label-height);
+	}
 
 	@media (max-width: 980px) {
 		min-width: 100%;
@@ -687,6 +694,11 @@
 			margin: unset;
 		}
 	}
+}
+
+.menu-range {
+	width: 100%;
+	min-width: unset;
 }
 
 .setting-lists,

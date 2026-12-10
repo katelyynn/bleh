@@ -261,7 +261,7 @@ body,
 	--s4-l: 0.55;
 	--s4-s: 0.42;
 
-	--grid-colour-shadow-opacity: 25%;
+	--grid-colour-shadow-opacity: 22%;
 
 	&[data-bleh--theme="oled"],
 	&[data-bleh--theme="darker"],

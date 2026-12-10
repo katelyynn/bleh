@@ -329,7 +329,7 @@ u,
 	--h3-theme-switch: var(--h3);
 
 	--grid-colour-shadow: var(--grid-colour-shadow-override,
-			0 10px 20px oklch(var(--h4) / var(--grid-colour-shadow-opacity)));
+			0 12px 12px oklch(var(--h4) / var(--grid-colour-shadow-opacity)));
 
 	--opposite-text: var(--b6);
 
