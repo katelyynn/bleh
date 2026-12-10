@@ -519,7 +519,7 @@
 	--bg: oklch(var(--b5));
 	--bg-hov: oklch(var(--b3) / 40%);
 	--bg-atv: oklch(var(--b3) / 60%);
-	--shadow: inset 0 0 0 1px var(--separator-base), var(--interactable-outer);
+	--shadow: inset 0 0 0 1px var(--card-border-base), var(--interactable-outer);
 
 	&[aria-checked="true"] {
 		--bg: var(--bg-atv) !important;
@@ -936,7 +936,7 @@
 	--bg: oklch(var(--b5));
 	--bg-hov: oklch(var(--b3) / 40%);
 	--bg-atv: oklch(var(--b3) / 60%);
-	--shadow: inset 0 0 0 1px var(--separator-base);
+	--shadow: inset 0 0 0 1px var(--card-border-base);
 
 	&>.dot {
 		position: absolute;
@@ -1059,7 +1059,7 @@
 	--bg: oklch(var(--b5));
 	--bg-hov: oklch(var(--b3) / 40%);
 	--bg-atv: oklch(var(--b3) / 60%);
-	--shadow: inset 0 0 0 1px var(--separator-base);
+	--shadow: inset 0 0 0 1px var(--card-border-base);
 
 	&[aria-checked="true"] {
 		--bg:
