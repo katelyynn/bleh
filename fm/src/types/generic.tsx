@@ -19,3 +19,11 @@ export type WithChildren<T extends keyof JSX.IntrinsicElements = 'div'> = {
 } & Omit<JSX.IntrinsicElements[T], 'ref'>;
 
 export const exclude = { 'data-florence-exclude': '' }
+
+export const avoidPasswords = {
+	'data-protonpass-ignore': '',
+	'autocomplete': 'off',
+	'data-1p-ignore': '',
+	'data-bwignore': '',
+	'data-form-type': 'other'
+}

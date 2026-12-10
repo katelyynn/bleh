@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { avoidPasswords } from '@/types/generic';
 import { createRef } from 'jsx-dom';
 
 interface RangeProps {
@@ -64,6 +65,7 @@ export function Range({
 				onChange={() => {
 					set(range.current.value, false);
 				}}
+				{...avoidPasswords}
 			/>
 		</div>
 	) as RangeElement;
@@ -103,12 +105,13 @@ export function Range({
 
 		if (input) {
 			const now = performance.now();
-			const remaining = 20 - (now - last);
+			const remaining = 100 - (now - last);
 
 			if (remaining <= 0) {
 				clearTimeout(timeout);
 				last = now;
-				if (onInput) onInput(val);
+
+				onInput?.(val);
 			} else {
 				clearTimeout(timeout);
 				timeout = setTimeout(() => {
@@ -119,10 +122,10 @@ export function Range({
 
 			if (now - last >= 500) {
 				last = now;
-				if (onInput) onInput(val);
+				onInput?.(val);
 			}
 		} else {
-			if (onChange) onChange(val);
+			onChange?.(val);
 		}
 	}
 
