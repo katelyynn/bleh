@@ -92,6 +92,7 @@
 	line-height: inherit;
 }
 
+.api-session-app-last-used,
 .api-session-status,
 .api-session-app-description {
 	cursor: default;
