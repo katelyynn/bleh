@@ -37,6 +37,9 @@ import { SettingSelect } from '@/components/settings/provider/select.tsx';
 import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
 import { SettingAction } from '@/components/settings/provider/action.tsx';
 import { SeeMore } from '@/components/text/see_more.tsx';
+import { Section } from '@/components/jsx/page.tsx';
+import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import { Div } from '@/components/jsx/elements.tsx';
 
 // patch last.fm settings
 export function bleh_native_settings() {
@@ -106,11 +109,11 @@ export function bleh_native_settings() {
 		} else if (page.subpage == 'account_overview') {
 			bleh_accounts();
 		} else if (page.subpage == 'website') {
-			bleh_website();
+			//bleh_website();
 		} else if (page.subpage == 'change-username_overview') {
 			bleh_name_change();
 		} else if (page.subpage == 'applications_overview') {
-			bleh_applications();
+			lastfmSessions();
 		}
 	} catch (e) {
 		page.structure.main!.insertBefore(
@@ -698,41 +701,46 @@ function bleh_website() {
 	playback.remove();
 }
 
-function bleh_applications() {
-	const session_types = page.structure.main.querySelectorAll('.api-sessions');
+function lastfmSessions() {
+	const sessionTypes = page.structure.main.querySelectorAll('.api-sessions') as NodeListOf<HTMLElement>;
 
-	let suggested;
-	let connected;
+	let suggested: HTMLElement;
+	let connected: HTMLElement;
 
-	if (session_types.length > 1) {
-		suggested = session_types[0];
-		connected = session_types[1];
+	if (sessionTypes.length > 1) {
+		suggested = sessionTypes[0];
+		connected = sessionTypes[1];
 	} else {
-		connected = session_types[0];
+		connected = sessionTypes[0];
 	}
 
-	render(
-		page.structure.main,
-		html`
-			<section class="applications">
-			    <div class="section-intro">
-			        <h3>${tl(trans.applications)}</h3>
-			        <p>${tl(trans.applications_intro)}</p>
-			    </div>
-			    ${suggested
-				? html`
-					<h2>${tl(trans.suggested)}</h2>
-					${suggested}
-				`
-				: ''}
-			    <h2>${tl(trans.connected)}</h2>
-			    ${connected}
-			</section>
-		`,
+	page.structure.main.replaceChildren(
+		<>
+			<Section class='applications'>
+				<PanelHead icon={icons.extension}>
+					{tl(trans.applications)}
+				</PanelHead>
+				<p>{tl(trans.applications_intro)}</p>
+			</Section>
+			{suggested && (
+				<Section>
+					<PanelHead icon={icons.sparkle}>
+						{tl(trans.suggested)}
+					</PanelHead>
+					{suggested}
+				</Section>
+			)}
+			<Section>
+				<PanelHead icon={icons.check}>
+					{tl(trans.connected)}
+				</PanelHead>
+				{connected}
+			</Section>
+		</>
 	);
 
-	session_types.forEach((session_type) => {
-		const sessions = session_type.querySelectorAll('.api-session');
+	sessionTypes.forEach((sessionType) => {
+		const sessions = sessionType.querySelectorAll('.api-session');
 
 		sessions.forEach((session) => {
 			const details = session.querySelector('.api-session-details');
@@ -746,42 +754,39 @@ function bleh_applications() {
 				'chibi',
 			);
 
-			tippy(button, {
-				content: button.textContent,
-			});
+			hover_tooltip(button, <Tooltip>{button.textContent.trim()}</Tooltip>);
 
-			const name = details.querySelector('.api-session-app-name');
-			const desc = details.querySelector('.api-session-app-description');
-			const status = details.querySelector('.api-session-status');
-			const image = details.querySelector('.api-session-app-image');
+			const name = details.querySelector('.api-session-app-name') as HTMLElement;
+			const desc = details.querySelector('.api-session-app-description') as HTMLElement;
+			const status = details.querySelector('.api-session-status') as HTMLElement;
+			const used = details.querySelector('.api-session-app-last-used') as HTMLElement;
+			const image = details.querySelector('.api-session-app-image') as HTMLImageElement;
 
 			image.classList = '';
 
-			const default_image = image.src.endsWith(
+			const defaultImage = image.src.endsWith(
 				'14d19fbdca555c1782176cd789e81af7.png',
 			);
 
-			render(
-				session,
-				html`
-					<div class="session-header">
-					    <div
-					        class="session-image"
-					        data-default-image=${default_image}
-					    >
-					        ${image}
-					    </div>
-					    <div class="session-details">${name} ${desc}</div>
-					    ${form}
-					</div>
-					${status
-						? html.node`
-                <div class="session-footer">
-                    ${status}
-                </div>
-                `
-						: ''}
-				`,
+			session.replaceChildren(
+				<>
+					<Div class='session-header'>
+						<Div class='session-image' data-default-image={String(defaultImage)}>
+							{image}
+						</Div>
+						<Div class='session-details'>
+							{name}
+							{desc}
+						</Div>
+						{form}
+					</Div>
+					{(status || used) && (
+						<Div class='session-footer'>
+							{status}
+							{used}
+						</Div>
+					)}
+				</>
 			);
 		});
 	});

@@ -21,7 +21,6 @@ input {
 .content-form input[type="password"],
 .content-form input[type="text"],
 .content-form input[type="url"],
-.content-form select,
 .content-form textarea {
 	--bg: var(--textarea);
 	--bg-hov: var(--textarea-hov);
