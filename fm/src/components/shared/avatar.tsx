@@ -181,10 +181,6 @@ export function return_name_from_avatar(avatar) {
 	return avatar.getAttribute('alt').replace(tl(trans.avatar_for_user), '');
 }
 
-unsafeWindow._expand_avatar = function (src) {
-	expand_avatar(src);
-};
-
 export function expand_avatar(src: string, alt?: string) {
 	dialog({
 		id: 'avatar',

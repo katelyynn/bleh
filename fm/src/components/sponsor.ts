@@ -53,7 +53,7 @@ export function sponsors(force = false, func?: () => void) {
 
 				if (
 					JSON5.stringify(old_badges) !=
-						JSON5.stringify(sponsor_list.users[auth.name].badges)
+					JSON5.stringify(sponsor_list.users[auth.name].badges)
 				) {
 					console.info(
 						'sponsor initial',
@@ -125,9 +125,9 @@ function sponsor_request(should_notify = false, func = null) {
 
 						if (
 							JSON5.stringify(old_badges) !=
-								JSON5.stringify(
-									sponsor_list.users[auth.name].badges,
-								)
+							JSON5.stringify(
+								sponsor_list.users[auth.name].badges,
+							)
 						) {
 							console.info(
 								'sponsor request',
@@ -184,14 +184,6 @@ function sponsor_request(should_notify = false, func = null) {
 
 	xhr.send();
 }
-
-unsafeWindow._sponsor_check = function () {
-	sponsors(true);
-};
-
-unsafeWindow._sponsor = function (replace = false) {
-	sponsor(replace);
-};
 export function sponsor(replace = false) {
 	if (sponsor_list.version) {
 		open(sponsor_list.related.link);
@@ -200,10 +192,6 @@ export function sponsor(replace = false) {
 
 	open('https://katelyn.moe/sponsor');
 }
-
-unsafeWindow._sponsor_manage = function () {
-	sponsor_manage();
-};
 export function sponsor_manage() {
 	if (!auth.name) return;
 
@@ -240,19 +228,17 @@ export function new_badges(badges) {
 		body: html.node`
             <div class="modal-vertical-inner support-inner">
                 <div class="avatar">
-                    <img src="${avatar(auth.avatar, 'avatar170s')}" alt="${
-			tl(trans.your_avatar)
-		}">
+                    <img src="${avatar(auth.avatar, 'avatar170s')}" alt="${tl(trans.your_avatar)
+			}">
                 </div>
                 <h1>${tl(trans.you_have_new_badges)}</h1>
                 <div class="badges">
-                    ${
-			Array.isArray(badges)
+                    ${Array.isArray(badges)
 				? badges.map((badge) =>
 					create_badge(process_badge(badge, auth.name))
 				)
 				: create_badge(process_badge(badges, auth.name))
-		}
+			}
                 </div>
             </div>
         `,

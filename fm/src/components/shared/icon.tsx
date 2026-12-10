@@ -6,6 +6,7 @@
 
 import { exclude } from '@/types/generic';
 import { ReactNode } from 'jsx-dom';
+import { Span } from '../jsx/elements';
 
 export const icons = {
 	banner: 'banner',
@@ -292,7 +293,7 @@ export function Icon({
 	...props
 }: IconProps) {
 	return (
-		<span
+		<Span
 			class={[
 				'bleh-icon',
 				name && `bleh-icon-${name}`,
@@ -303,7 +304,6 @@ export function Icon({
 			]}
 			style={icon_mask({ name })}
 			aria-label={name}
-			{...exclude}
 			{...props}
 		/>
 	);

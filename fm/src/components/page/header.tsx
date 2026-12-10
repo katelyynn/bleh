@@ -15,6 +15,7 @@ import { useSettings } from '@/page.tsx';
 import { ff } from '@/components/settings/sku.ts';
 import { page, root } from '@/build/page.ts';
 import { hover_tooltip, Tooltip } from '../shared/tooltips';
+import { Div, Span } from '../jsx/elements';
 
 interface PageHeaderProps {
 	icon?: string;
@@ -53,30 +54,28 @@ export function PageHeader({
 			{...exclude}
 		>
 			{avatar && (
-				<div
+				<Div
 					class={[
 						'page-header-avatar-list',
 						refresh && 'header-refresh',
 					]}
-					{...exclude}
 				>
 					{avatar}
 					{['album', 'track'].includes(type) && <PageHeaderDisc />}
 					{position && (
 						<PageHeaderPosition text={position} />
 					)}
-				</div>
+				</Div>
 			)}
 			{icon && <PageHeaderIcon name={icon} />}
-			<div
+			<Div
 				class={[
 					'page-header-info',
 					'has-main-info',
 					refresh && 'header-refresh',
 				]}
-				{...exclude}
 			>
-				<div class={['main-info', refresh && 'header-refresh']} {...exclude}>
+				<Div class={['main-info', refresh && 'header-refresh']}>
 					{type != 'home'
 						? !combined
 							? (
@@ -117,9 +116,9 @@ export function PageHeader({
 								{name}
 							</h1>
 						)}
-				</div>
+				</Div>
 				{extra}
-			</div>
+			</Div>
 		</section>
 	) as PageHeaderElement;
 
@@ -133,14 +132,13 @@ export function PageHeader({
 	Object.defineProperty(elem, 'stub', {
 		get() {
 			return (
-				<div
+				<Div
 					class={[
 						'page-header-stub',
 						`for-${type}`,
 						'page-header',
 						refresh && 'header-refresh',
 					]}
-					{...exclude}
 				/>
 			);
 		},
@@ -181,13 +179,12 @@ export function PageHeaderTitle({
 	const refresh = ff('header_refresh');
 
 	const elem = (
-		<div
+		<Div
 			class={['title-container', refresh && 'header-refresh']}
 			data-multi={String(combined)}
-			{...exclude}
 		>
 			{children}
-		</div>
+		</Div>
 	);
 
 	function update() {
@@ -211,14 +208,14 @@ export function PageHeaderPosition({
 
 	const elem = (
 		<a class='chart-position' href={`${root}charts`} {...exclude}>
-			<span class='chart-position-hash' {...exclude}>
+			<Span class='chart-position-hash'>
 				#
-			</span>
-			<span class='chart-position-number' {...exclude}>
+			</Span>
+			<Span class='chart-position-number'>
 				{val.split('').map(num => (
 					<PositionNumber number={Number(num)} />
 				))}
-			</span>
+			</Span>
 		</a>
 	);
 
@@ -238,9 +235,9 @@ export function PositionNumber({
 	number
 }: PositionNumberProps) {
 	return (
-		<span class={['position-number', 'colourful']} data-number={String(number)} {...exclude}>
+		<Span class={['position-number', 'colourful']} data-number={String(number)}>
 			{number}
-		</span>
+		</Span>
 	)
 }
 
@@ -286,8 +283,8 @@ function PageHeaderIcon({
 	name,
 }: PageHeaderIconProps) {
 	return (
-		<div class='page-header-icon' {...exclude}>
+		<Div class='page-header-icon'>
 			<Icon name={name} />
-		</div>
+		</Div>
 	);
 }

@@ -149,14 +149,14 @@ function lotus_request(
 	send_notify = false,
 	refresh_page = false,
 ) {
-	const button = document.body.querySelector('[onclick="_lotus_check()"]');
-	if (button) button.setAttribute('disabled', '');
+	/*const button = document.body.querySelector('[onclick="_lotus_check()"]');
+		if (button) button.setAttribute('disabled', '');*/
 
 	const xhr = new XMLHttpRequest();
 	const url = `https://katelyynn.github.io/lotus/${type}.json?${Math.random()}`;
 	xhr.open('GET', url, true);
 
-	xhr.onload = function() {
+	xhr.onload = function () {
 		log(`${type} list responded with ${xhr.status}`, 'lotus');
 
 		// set expire date
@@ -205,10 +205,6 @@ function lotus_request(
 
 	xhr.send();
 }
-
-unsafeWindow._lotus_check = function() {
-	lotus(true);
-};
 
 export function lotus_modal() {
 	dialog({

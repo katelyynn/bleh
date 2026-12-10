@@ -33866,6 +33866,14 @@ var bleh = (() => {
     return node;
   }
 
+  // src/components/jsx/elements.tsx
+  function Div({ ...props }) {
+    return /* @__PURE__ */ jsx("div", { ...props, ...exclude });
+  }
+  function Span({ ...props }) {
+    return /* @__PURE__ */ jsx("span", { ...props, ...exclude });
+  }
+
   // src/components/shared/icon.tsx
   var icons = {
     banner: "banner",
@@ -34137,7 +34145,7 @@ var bleh = (() => {
     ...props
   }) {
     return /* @__PURE__ */ jsx(
-      "span",
+      Span,
       {
         class: [
           "bleh-icon",
@@ -34149,7 +34157,6 @@ var bleh = (() => {
         ],
         style: icon_mask({ name }),
         "aria-label": name,
-        ...exclude,
         ...props
       }
     );
@@ -36101,14 +36108,6 @@ var bleh = (() => {
     vertical: "show-size-vertical",
     phone: "show-size-phone"
   };
-
-  // src/components/jsx/elements.tsx
-  function Div({ ...props }) {
-    return /* @__PURE__ */ jsx("div", { ...props, ...exclude });
-  }
-  function Span({ ...props }) {
-    return /* @__PURE__ */ jsx("span", { ...props, ...exclude });
-  }
 
   // src/components/button/button.tsx
   function Button({
@@ -40992,12 +40991,12 @@ var bleh = (() => {
     const processed = image2.getAttribute("data-gif-pause");
     if (processed) return;
     image2.setAttribute("data-gif-pause", "true");
-    let setting3 = settings.static_gifs;
-    if (override) setting3 = "never";
-    if (setting3 == "always") return;
+    let setting2 = settings.static_gifs;
+    if (override) setting2 = "never";
+    if (setting2 == "always") return;
     const original = image2.src;
     convert_gif_to_png(original).then((paused) => {
-      if (setting3 == "never") {
+      if (setting2 == "never") {
         image2.src = paused;
         return;
       }
@@ -56054,8 +56053,8 @@ var bleh = (() => {
     if (replace && replace_if_possible) replace_if_possible = false;
     if (replace_if_possible && Object.keys(dialogs).length > 0) {
       replace = true;
-      for (const dialog8 in dialogs) {
-        replace_id = dialog8;
+      for (const dialog7 in dialogs) {
+        replace_id = dialog7;
         break;
       }
     }
@@ -56130,9 +56129,9 @@ var bleh = (() => {
     }
     if (all) {
       log("requested kill all", "window", "info", { dialogs });
-      for (const dialog8 in dialogs) {
+      for (const dialog7 in dialogs) {
         dialog_rm({
-          id: dialog8
+          id: dialog7
         });
       }
       return;
@@ -56140,12 +56139,12 @@ var bleh = (() => {
     if (!id) return;
     if (!page.structure.dialogs) return;
     if (dialogs.hasOwnProperty(id)) {
-      const dialog8 = dialogs[id];
-      if (!page.structure.dialogs.contains(dialog8.instance)) return;
+      const dialog7 = dialogs[id];
+      if (!page.structure.dialogs.contains(dialog7.instance)) return;
       log(`queuing ${id} to kill`, "window");
-      dialog8.instance.classList.add("to-remove");
+      dialog7.instance.classList.add("to-remove");
       setTimeout(function() {
-        page.structure.dialogs.removeChild(dialog8.instance);
+        page.structure.dialogs.removeChild(dialog7.instance);
       }, 400);
       delete dialogs[id];
       if (JSON.stringify(dialogs) == "{}") {
@@ -56189,8 +56188,8 @@ var bleh = (() => {
     let replace_id = "";
     if (replace && Object.keys(dialogs).length > 0) {
       replace = true;
-      for (const dialog8 in dialogs) {
-        replace_id = dialog8;
+      for (const dialog7 in dialogs) {
+        replace_id = dialog7;
         break;
       }
     }
@@ -56683,8 +56682,8 @@ var bleh = (() => {
     return /* @__PURE__ */ jsx("label", { class: "new-badge new colourful", children: tl2(trans.new) });
   }
   function click_indicator(action = tl2(trans.click_for_more_options)) {
-    return /* @__PURE__ */ jsx("div", { class: "click-action", children: [
-      icon({ name: icons.mouse, identifier: "click-action-icon" }),
+    return /* @__PURE__ */ jsx(Div, { class: "click-action", children: [
+      /* @__PURE__ */ jsx(Icon, { name: icons.mouse, identifier: "click-action-icon" }),
       action
     ] });
   }
@@ -58292,12 +58291,6 @@ var bleh = (() => {
     };
     xhr.send();
   }
-  unsafeWindow._sponsor_check = function() {
-    sponsors(true);
-  };
-  unsafeWindow._sponsor = function(replace = false) {
-    sponsor(replace);
-  };
   function sponsor(replace = false) {
     if (sponsor_list.version) {
       open(sponsor_list.related.link);
@@ -58305,9 +58298,6 @@ var bleh = (() => {
     }
     open("https://katelyn.moe/sponsor");
   }
-  unsafeWindow._sponsor_manage = function() {
-    sponsor_manage();
-  };
   function sponsor_manage() {
     if (!auth.name) return;
     window.location.href = `${root}inbox/compose?to=${sponsor_list.related.account_name}`;
@@ -64760,13 +64750,13 @@ var bleh = (() => {
     }
     if (ff("short")) {
       page.structure.content = /* @__PURE__ */ jsx("main", { class: "content", "data-lacrimosa": String(ff("lacrimosa")), "data-roxy": ff("roxy"), "data-ifrita": ff("ifrita"), ...exclude, children: [
-        /* @__PURE__ */ jsx("div", { class: "content-main", "data-roxy": ff("roxy"), "data-ifrita": ff("ifrita"), ...exclude, children: [
+        /* @__PURE__ */ jsx(Div, { class: "content-main", "data-roxy": ff("roxy"), "data-ifrita": ff("ifrita"), children: [
           page.structure.main,
-          ff("roxy") && /* @__PURE__ */ jsx("div", { class: ["seasonal-overlay", "seasonal-overlay-main"], ...exclude })
+          ff("roxy") && /* @__PURE__ */ jsx(Div, { class: ["seasonal-overlay", "seasonal-overlay-main"] })
         ] }),
-        /* @__PURE__ */ jsx("div", { class: "content-side", "data-roxy": ff("roxy"), "data-ifrita": ff("ifrita"), children: [
+        /* @__PURE__ */ jsx(Div, { class: "content-side", "data-roxy": ff("roxy"), "data-ifrita": ff("ifrita"), children: [
           page.structure.side,
-          ff("roxy") && /* @__PURE__ */ jsx("div", { class: ["seasonal-overlay", "seasonal-overlay-side"], ...exclude })
+          ff("roxy") && /* @__PURE__ */ jsx(Div, { class: ["seasonal-overlay", "seasonal-overlay-side"] })
         ] })
       ] });
       page.structure.row.appendChild(page.structure.content);
@@ -65738,13 +65728,12 @@ var bleh = (() => {
         ...exclude,
         children: [
           avatar4 && /* @__PURE__ */ jsx(
-            "div",
+            Div,
             {
               class: [
                 "page-header-avatar-list",
                 refresh && "header-refresh"
               ],
-              ...exclude,
               children: [
                 avatar4,
                 ["album", "track"].includes(type) && /* @__PURE__ */ jsx(PageHeaderDisc, {}),
@@ -65754,16 +65743,15 @@ var bleh = (() => {
           ),
           icon4 && /* @__PURE__ */ jsx(PageHeaderIcon, { name: icon4 }),
           /* @__PURE__ */ jsx(
-            "div",
+            Div,
             {
               class: [
                 "page-header-info",
                 "has-main-info",
                 refresh && "header-refresh"
               ],
-              ...exclude,
               children: [
-                /* @__PURE__ */ jsx("div", { class: ["main-info", refresh && "header-refresh"], ...exclude, children: [
+                /* @__PURE__ */ jsx(Div, { class: ["main-info", refresh && "header-refresh"], children: [
                   type != "home" ? !combined ? /* @__PURE__ */ jsx(
                     SubText,
                     {
@@ -65808,15 +65796,14 @@ var bleh = (() => {
     Object.defineProperty(elem, "stub", {
       get() {
         return /* @__PURE__ */ jsx(
-          "div",
+          Div,
           {
             class: [
               "page-header-stub",
               `for-${type}`,
               "page-header",
               refresh && "header-refresh"
-            ],
-            ...exclude
+            ]
           }
         );
       }
@@ -65847,11 +65834,10 @@ var bleh = (() => {
   }) {
     const refresh = ff("header_refresh");
     const elem = /* @__PURE__ */ jsx(
-      "div",
+      Div,
       {
         class: ["title-container", refresh && "header-refresh"],
         "data-multi": String(combined),
-        ...exclude,
         children
       }
     );
@@ -65867,15 +65853,15 @@ var bleh = (() => {
   }) {
     const val = text4.trim().replace("#", "");
     const elem = /* @__PURE__ */ jsx("a", { class: "chart-position", href: `${root}charts`, ...exclude, children: [
-      /* @__PURE__ */ jsx("span", { class: "chart-position-hash", ...exclude, children: "#" }),
-      /* @__PURE__ */ jsx("span", { class: "chart-position-number", ...exclude, children: val.split("").map((num3) => /* @__PURE__ */ jsx(PositionNumber, { number: Number(num3) })) })
+      /* @__PURE__ */ jsx(Span, { class: "chart-position-hash", children: "#" }),
+      /* @__PURE__ */ jsx(Span, { class: "chart-position-number", children: val.split("").map((num3) => /* @__PURE__ */ jsx(PositionNumber, { number: Number(num3) })) })
     ] });
     return elem;
   }
   function PositionNumber({
     number
   }) {
-    return /* @__PURE__ */ jsx("span", { class: ["position-number", "colourful"], "data-number": String(number), ...exclude, children: number });
+    return /* @__PURE__ */ jsx(Span, { class: ["position-number", "colourful"], "data-number": String(number), children: number });
   }
   function PageHeaderArtist({
     type = "track",
@@ -65904,7 +65890,7 @@ var bleh = (() => {
   function PageHeaderIcon({
     name
   }) {
-    return /* @__PURE__ */ jsx("div", { class: "page-header-icon", ...exclude, children: /* @__PURE__ */ jsx(Icon, { name }) });
+    return /* @__PURE__ */ jsx(Div, { class: "page-header-icon", children: /* @__PURE__ */ jsx(Icon, { name }) });
   }
 
   // src/components/summary/summary.tsx
@@ -65959,41 +65945,6 @@ var bleh = (() => {
   }
 
   // src/components/shared/avatar.ts
-  unsafeWindow._expand_avatar = function(src) {
-    expand_avatar2(src);
-  };
-  function expand_avatar2(src, alt = "") {
-    dialog({
-      id: "avatar",
-      body: html.node`
-            <div class="full-avatar-wrapper">
-                <div class="full-avatar">
-                    <img src=${src} alt=${alt}>
-                    ${alt != "" ? () => {
-        const elem = html.node`
-                            <div class="alt-text">
-                                ALT
-                            </div>
-                        `;
-        tippy_esm_default(elem, {
-          content: alt
-        });
-        return elem;
-      } : ""}
-                </div>
-                <div class="modal-footer">
-                    <div class="fill"></div>
-                    <a class="btn primary open" href=${src} target="_blank">
-                        ${tl2(trans.open_new_tab)}
-                    </a>
-                    <div class="fill"></div>
-                </div>
-            </div>
-        `,
-      type: "avatar",
-      has_overlays: false
-    });
-  }
   function avatar2(url, requested) {
     if (url == null) return "";
     let image2;
@@ -97115,9 +97066,6 @@ var bleh = (() => {
       return {};
     }
   }
-  unsafeWindow._expand_avatar = function(src) {
-    expand_avatar(src);
-  };
   function expand_avatar(src, alt) {
     dialog({
       id: "avatar",
@@ -113421,8 +113369,8 @@ var bleh = (() => {
       );
     }
   }
-  unsafeWindow._update_local_changelog_cache = function(json) {
-    set_storage("bleh_changelog", JSON.stringify(json));
+  unsafeWindow._update_local_changelog_cache = (json) => {
+    set_storage(keys3.news, JSON.stringify(json));
   };
 
   // src/components/settings/dynamic_theming.js
@@ -115819,9 +115767,9 @@ var bleh = (() => {
   }
   function compile_settings() {
     const clone6 = structuredClone(settings);
-    for (const setting3 in clone6) {
-      if (settings_store[setting3] && JSON.stringify(clone6[setting3]) === JSON.stringify(settings_store[setting3].default) && setting3 != "version") {
-        delete clone6[setting3];
+    for (const setting2 in clone6) {
+      if (settings_store[setting2] && JSON.stringify(clone6[setting2]) === JSON.stringify(settings_store[setting2].default) && setting2 != "version") {
+        delete clone6[setting2];
       }
     }
     clone6.version = version.build;
@@ -117387,11 +117335,11 @@ var bleh = (() => {
     log("loading...", "settings");
     if (!settings.version) settings.version = "10000000";
     migrations(parse_bleh_version(settings.version));
-    for (const setting3 in settings_store) {
-      const value = useSettings.get(setting3);
-      const store = settings_store[setting3];
+    for (const setting2 in settings_store) {
+      const value = useSettings.get(setting2);
+      const store = settings_store[setting2];
       const type = store.type || "toggle";
-      if (["hue", "sat", "lit"].includes(setting3)) {
+      if (["hue", "sat", "lit"].includes(setting2)) {
         document.body.classList.toggle(
           "increase-btn-contrast",
           useSettings.get("lit") <= 0.3
@@ -117408,7 +117356,7 @@ var bleh = (() => {
         );
       }
       if (!other_setting_types.includes(type) && store.bubble) {
-        document.body.setAttribute(`data-bleh--${setting3}`, String(value));
+        document.body.setAttribute(`data-bleh--${setting2}`, String(value));
       }
     }
     load_skus();
@@ -123622,8 +123570,8 @@ var bleh = (() => {
     const results = [];
     Object.entries(tabs).forEach(([key, tab]) => {
       if (!tab.settings) return;
-      tab.settings.forEach((setting3) => {
-        const formal = settings_store[setting3];
+      tab.settings.forEach((setting2) => {
+        const formal = settings_store[setting2];
         if (!formal) return;
         let match3 = false;
         const name = tl2(formal.title).toLowerCase() || "";
@@ -123643,7 +123591,7 @@ var bleh = (() => {
         }
         if (match3) {
           results.push({
-            id: setting3,
+            id: setting2,
             tab: key
           });
         }
@@ -124099,20 +124047,17 @@ var bleh = (() => {
     });
   }
   function scroll_to_setting(id) {
-    const setting3 = page.structure.main.querySelector(`#setting_${id}`);
-    if (!setting3) return;
-    setting3.scrollIntoView({
+    const setting2 = page.structure.main.querySelector(`#setting_${id}`);
+    if (!setting2) return;
+    setting2.scrollIntoView({
       behavior: "smooth",
       block: "center"
     });
     setTimeout(() => {
-      setting3.classList.add("setting-highlight");
+      setting2.classList.add("setting-highlight");
     }, 200);
   }
-  unsafeWindow._change_settings_page = function(page2, setting3 = null) {
-    change_settings_page(page2, setting3);
-  };
-  function change_settings_page(page_id, setting3 = null) {
+  function change_settings_page(page_id, setting2 = null) {
     if (page_id == page.state.settings_page) return;
     window.history.pushState(page_id, "", `${root}bleh/${page_id}`);
     page.state.settings_page = page_id;
@@ -124144,9 +124089,9 @@ var bleh = (() => {
 			`
       );
     }
-    if (setting3 != null) {
+    if (setting2 != null) {
       const setting_container = page.structure.main.querySelector(
-        `.setting[data-id="${setting3}"]`
+        `.setting[data-id="${setting2}"]`
       );
       if (setting_container != null) {
         const y = setting_container.getBoundingClientRect().top + window.scrollY - 300;
@@ -124169,21 +124114,6 @@ var bleh = (() => {
         current_state
       );
     }
-  }
-  unsafeWindow._update_flag_toggle = function(flag2, container) {
-    update_flag_toggle(flag2, container);
-  };
-  function update_flag_toggle(flag2, container) {
-    const button2 = container.querySelector(".toggle");
-    if (!button2) return;
-    const current_state = ff(flag2);
-    button2.setAttribute("aria-checked", !current_state);
-    settings.feature_flags[flag2] = !current_state;
-    document.body.setAttribute(
-      `data-ff--${flag2}`,
-      `${!current_state}`
-    );
-    compile_settings();
   }
   function import_settings11() {
     const text4 = createRef();
@@ -124366,8 +124296,6 @@ var bleh = (() => {
     }
   }
   function lotus_request(type = "artist", send_notify = false, refresh_page = false) {
-    const button2 = document.body.querySelector('[onclick="_lotus_check()"]');
-    if (button2) button2.setAttribute("disabled", "");
     const xhr = new XMLHttpRequest();
     const url = `https://katelyynn.github.io/lotus/${type}.json?${Math.random()}`;
     xhr.open("GET", url, true);
@@ -124401,16 +124329,13 @@ var bleh = (() => {
         log(`${type} list cached until ${api_expire}`, "lotus");
       }
       set_storage(`lotus_${type}_expire`, api_expire.toISO());
-      if (button2) button2.removeAttribute("disabled");
+      if (button) button.removeAttribute("disabled");
       if (refresh_page && page.type == "bleh_settings") {
         render_setting_page2("playback");
       }
     };
     xhr.send();
   }
-  unsafeWindow._lotus_check = function() {
-    lotus(true);
-  };
   function lotus_modal() {
     dialog({
       id: "lotus",

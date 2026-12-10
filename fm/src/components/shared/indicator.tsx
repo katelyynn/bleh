@@ -5,7 +5,8 @@
  */
 
 import { tl, trans } from '@/build/trans';
-import { icon, icons } from './icon';
+import { Icon, icons } from './icon';
+import { Div } from '../jsx/elements';
 
 export function BetaIndicator() {
 	return (
@@ -33,9 +34,9 @@ export function new_indicator() {
 
 export function click_indicator(action = tl(trans.click_for_more_options)) {
 	return (
-		<div class='click-action'>
-			{icon({ name: icons.mouse, identifier: 'click-action-icon' })}
+		<Div class='click-action'>
+			<Icon name={icons.mouse} identifier='click-action-icon' />
 			{action}
-		</div>
+		</Div>
 	);
 }

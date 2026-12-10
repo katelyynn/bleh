@@ -8,7 +8,6 @@ import { log } from '@/build/log';
 import { auth, discord, page, root } from '@/build/page';
 import { tl, trans } from '@/build/trans';
 import { checkup_page_structure } from '@/components/page/structure';
-import { update_colour_swatches } from '../config';
 import { version } from '@/main';
 import {
 	register_background,
@@ -16,14 +15,8 @@ import {
 	useSeasons,
 	useSettings,
 } from '@/page';
-import { theme_bubbles } from '@/pages/bleh_settings/bleh_settings';
-import { html, render } from 'lighterhtml';
-import { save_setting, setting } from '@/components/settings/settings';
-import { ff } from '@/components/settings/sku';
 import { sponsor } from '@/components/sponsor';
-import { settings } from '@/build/config';
-import { dialog, FooterFill } from '@/components/dialog/dialog';
-import { match } from '@/components/settings/dynamic_theming';
+import { FooterFill } from '@/components/dialog/dialog';
 import { avatar } from '@/components/shared/avatar';
 import { sponsor_list } from '@/build/sponsor';
 import { createRef, ReactNode } from 'jsx-dom';

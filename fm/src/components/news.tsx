@@ -24,6 +24,7 @@ import {
 	NewsTitle,
 } from '@/components/news/news.tsx';
 import { createRef } from 'jsx-dom';
+import { keys } from './settings/storage';
 
 export function news() {
 	const changelog = localStorage.getItem('bleh_changelog');
@@ -200,6 +201,6 @@ function open_changelog(changelog) {
 	}
 }
 
-unsafeWindow._update_local_changelog_cache = function (json) {
-	set_storage('bleh_changelog', JSON.stringify(json));
+unsafeWindow._update_local_changelog_cache = (json: object) => {
+	set_storage(keys.news, JSON.stringify(json));
 };

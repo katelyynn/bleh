@@ -13,6 +13,7 @@ import { tl, trans } from '@/build/trans';
 import { PageToolbar } from './toolbar';
 import { exclude } from '@/types/generic';
 import { SideActions } from '../button/side';
+import { Div } from '../jsx/elements';
 
 export function basic_page_structure() {
 	page.structure.container = document.body.querySelector('.page-content')!;
@@ -151,18 +152,18 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 	if (ff('short')) {
 		page.structure.content = (
 			<main class='content' data-lacrimosa={String(ff('lacrimosa'))} data-roxy={ff('roxy')} data-ifrita={ff('ifrita')} {...exclude}>
-				<div class='content-main' data-roxy={ff('roxy')} data-ifrita={ff('ifrita')} {...exclude}>
+				<Div class='content-main' data-roxy={ff('roxy')} data-ifrita={ff('ifrita')}>
 					{page.structure.main}
 					{ff('roxy') && (
-						<div class={['seasonal-overlay', 'seasonal-overlay-main']} {...exclude} />
+						<Div class={['seasonal-overlay', 'seasonal-overlay-main']} />
 					)}
-				</div>
-				<div class='content-side' data-roxy={ff('roxy')} data-ifrita={ff('ifrita')}>
+				</Div>
+				<Div class='content-side' data-roxy={ff('roxy')} data-ifrita={ff('ifrita')}>
 					{page.structure.side}
 					{ff('roxy') && (
-						<div class={['seasonal-overlay', 'seasonal-overlay-side']} {...exclude} />
+						<Div class={['seasonal-overlay', 'seasonal-overlay-side']} />
 					)}
-				</div>
+				</Div>
 			</main>
 		) as HTMLElement;
 		page.structure.row.appendChild(page.structure.content);
