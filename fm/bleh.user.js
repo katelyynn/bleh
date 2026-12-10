@@ -121894,6 +121894,9 @@ var bleh = (() => {
     for: value,
     children
   }) {
+    if (value() != void 0 && value() != null) {
+      return children();
+    }
     const elem = /* @__PURE__ */ jsx(Icon, { name: icons.spinner });
     const check = () => {
       if (value() != void 0 && value() != null) {
@@ -121903,7 +121906,6 @@ var bleh = (() => {
       }
     };
     const interval = setInterval(check, 50);
-    check();
     return elem;
   }
 
@@ -122127,7 +122129,7 @@ var bleh = (() => {
     );
   }
   function Languages() {
-    return /* @__PURE__ */ jsx(Wait, { for: () => lang_info.en.percent, children: () => /* @__PURE__ */ jsx("div", { class: "languages", ...exclude, children: Object.entries(lang_info).sort(
+    return /* @__PURE__ */ jsx(Wait, { for: () => lang_info.en.percent, children: () => /* @__PURE__ */ jsx(Div, { class: "languages", children: Object.entries(lang_info).sort(
       ([, a], [, b]) => b.percent - a.percent
     ).map(([key, language2]) => /* @__PURE__ */ jsx(Language, { code: key, language: language2 })) }) });
   }

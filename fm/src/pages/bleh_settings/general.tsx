@@ -48,6 +48,7 @@ import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { Brand } from '@/pages/brand/brand.tsx';
 import { exclude } from '@/types/generic';
 import { Wait } from '@/components/page/wait';
+import { Div } from '@/components/jsx/elements';
 
 export function general() {
 	if (auth.pro == null) {
@@ -278,13 +279,13 @@ function Languages() {
 	return (
 		<Wait for={() => lang_info.en.percent}>
 			{() => (
-				<div class='languages' {...exclude}>
+				<Div class='languages'>
 					{Object.entries(lang_info).sort(([, a], [, b]) =>
 						b.percent - a.percent
 					).map(([key, language]) => (
 						<Language code={key} language={language} />
 					))}
-				</div>
+				</Div>
 			)}
 		</Wait>
 	)

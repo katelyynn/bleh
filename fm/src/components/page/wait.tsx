@@ -31,6 +31,10 @@ export function Wait({
 	for: value,
 	children
 }: WaitProps) {
+	if (value() != undefined && value() != null) {
+		return children();
+	}
+
 	const elem = (
 		<Icon name={icons.spinner} />
 	);
@@ -44,8 +48,6 @@ export function Wait({
 	}
 
 	const interval = setInterval(check, 50);
-
-	check();
 
 	return elem;
 }
