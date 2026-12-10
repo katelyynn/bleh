@@ -21,6 +21,7 @@ import {
 	correct_item_by_artist,
 } from '@/components/music/lotus';
 import {
+	avatar,
 	patch_avatar,
 	style_name_from_badge,
 } from '@/components/shared/avatar';
@@ -53,6 +54,8 @@ import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox.tsx';
 import { convert_to_select } from '@/components/select/select.tsx';
 import { ShoutAction } from '@/components/shout/action.tsx';
 import { exclude } from '@/types/generic';
+import { Div } from '../jsx/elements';
+import { useSettings } from '@/page';
 
 type ShoutElement = HTMLDivElement & {
 	translated: boolean;
@@ -98,6 +101,7 @@ export function patch_shouts() {
 			const shout_avatar = shout.querySelector(
 				'.shout-user-avatar',
 			) as HTMLDivElement;
+			const img = shout_avatar.querySelector('img') as HTMLImageElement;
 
 			const badge = patch_avatar(shout_avatar, shout_name_text, 'shout');
 			shout.appendChild(
@@ -181,14 +185,18 @@ export function patch_shouts() {
 				});
 			});
 
-			shout.insertBefore(
-				<div class='shout-top'>
-					<div class='shout-basics'>
+			const top = (
+				<Div class='shout-top'>
+					<Div class='shout-basics'>
 						{shout_name.parentElement}
 						{timestamp}
-					</div>
+					</Div>
 					{action_list}
-				</div>,
+				</Div>
+			);
+
+			shout.insertBefore(
+				top,
 				shout.firstChild,
 			);
 
@@ -308,6 +316,23 @@ export function patch_shouts() {
 
 			const send_button = shout.querySelector('.form-group--submit');
 			shout_send(send_button);
+
+			function update() {
+				const theme = useSettings.get('theme') as string;
+
+				top.setAttribute('data-theme', theme);
+				shout_avatar.setAttribute('data-theme', theme);
+
+				const src = img.src;
+
+				if (theme == 'yuzu') {
+					img.src = avatar(src, 'arXL');
+				} else if (src == avatar(src, 'arXL')) {
+					img.src = avatar(src, 'avatar70s');
+				}
+			}
+
+			update();
 		} catch (e) {
 			notify({
 				id: 'shout',
