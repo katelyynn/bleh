@@ -461,10 +461,10 @@ async function beginSnowflakes(enabled: boolean, count: number) {
 	requestIdleCallback(() => {
 		page.state.snowCanvas = new SnowfallCanvas(page.state.snow as HTMLCanvasElement, {
 			count,
-			minRadius: 1,
+			minRadius: 1.3,
 			maxRadius: 6,
-			minSpeed: 0.1,
-			maxSpeed: 2,
+			minSpeed: 0.05,
+			maxSpeed: 1.7,
 			wind: 0.03,
 			color: '#fff',
 			opacity: 0.4

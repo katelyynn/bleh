@@ -125682,10 +125682,10 @@ var bleh = (() => {
     requestIdleCallback(() => {
       page.state.snowCanvas = new SnowfallCanvas(page.state.snow, {
         count,
-        minRadius: 1,
+        minRadius: 1.3,
         maxRadius: 6,
-        minSpeed: 0.1,
-        maxSpeed: 2,
+        minSpeed: 0.05,
+        maxSpeed: 1.7,
         wind: 0.03,
         color: "#fff",
         opacity: 0.4
@@ -137052,6 +137052,38 @@ Either way, you've had one hell of a night, are you feeling alright?
     }
   }
 
+  // src/pages/load/banner.tsx
+  async function processBackground(url) {
+    return new Promise((resolve2, reject) => {
+      requestIdleCallback(async () => {
+        try {
+          const res = await GM.xmlHttpRequest({
+            method: "GET",
+            url,
+            responseType: "blob"
+          });
+          console.error(res, res.response);
+          const blob = URL.createObjectURL(res.response);
+          const img = /* @__PURE__ */ jsx("img", { src: blob, crossOrigin: "anonymous" });
+          await img.decode();
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          const scale2 = 1300;
+          canvas.width = scale2;
+          canvas.height = scale2;
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.filter = "url(#solarium) blur(6px) contrast(130%)";
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          url = canvas.toDataURL();
+          resolve2(url);
+        } catch {
+          reject("");
+        }
+      });
+    });
+  }
+
   // src/page.tsx
   var useSettings = new Settings2();
   var useSeasons;
@@ -137422,30 +137454,11 @@ ${version.build} (${version.sku})`;
     if (url) {
       url = avatar(url, "avatar300s");
       const currentPage = `${page.type}-${page.subpage}`;
-      const res = await GM.xmlHttpRequest({
-        method: "GET",
-        url,
-        responseType: "blob"
-      });
-      console.error(res, res.response);
-      const blob = URL.createObjectURL(res.response);
-      const img = /* @__PURE__ */ jsx("img", { src: blob, crossOrigin: "anonymous" });
-      await img.decode();
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d");
-      const scale2 = 1300;
-      canvas.width = scale2;
-      canvas.height = scale2;
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-      ctx.filter = "url(#solarium) blur(6px) contrast(130%)";
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      url = canvas.toDataURL();
+      url = await processBackground(url);
       if (`${page.type}-${page.subpage}` != currentPage) return;
     }
     background.classList.add("ready");
     background.innerHTML = "";
-    render(background, html``);
     if (url) {
       background.replaceChildren(
         /* @__PURE__ */ jsx("div", { class: "page-background-image", children: /* @__PURE__ */ jsx(

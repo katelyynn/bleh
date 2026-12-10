@@ -108,6 +108,7 @@ import { getBlacklistLevel } from './pages/load/blacklist';
 import { decidePageLoad } from './pages/load/decide';
 import { pageTitle } from './pages/load/title';
 import { detectPlatform } from './pages/load/platform';
+import { processBackground } from './pages/load/banner';
 
 export const useSettings: Settings = new Settings();
 export let useSeasons: Seasons;
@@ -652,35 +653,7 @@ export async function register_background(
 
 		const currentPage = `${page.type}-${page.subpage}`;
 
-		const res = await GM.xmlHttpRequest({
-			method: 'GET',
-			url,
-			responseType: 'blob',
-		});
-
-		console.error(res, res.response);
-		const blob = URL.createObjectURL(res.response);
-
-		const img = (
-			<img src={blob} crossOrigin='anonymous' />
-		) as HTMLImageElement;
-
-		await img.decode();
-
-		const canvas = document.createElement('canvas');
-		const ctx = canvas.getContext('2d');
-
-		const scale = 1300;
-
-		canvas.width = scale;
-		canvas.height = scale;
-
-		ctx.imageSmoothingEnabled = true;
-		ctx.imageSmoothingQuality = 'high';
-		ctx.filter = 'url(#solarium) blur(6px) contrast(130%)';
-		ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-		url = canvas.toDataURL();
+		url = await processBackground(url);
 
 		if (`${page.type}-${page.subpage}` != currentPage) return;
 	}
@@ -698,7 +671,6 @@ export async function register_background(
 	*/
 
 	background.innerHTML = '';
-	render(background, html``);
 	if (url) {
 		background.replaceChildren(
 			<div class='page-background-image'>
