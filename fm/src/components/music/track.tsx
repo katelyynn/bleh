@@ -462,14 +462,14 @@ export function patch_titles(search = page.structure.main) {
 					<Tooltip>{alt}</Tooltip>,
 				);
 
-				if (!is_album && has_bar) {
+				/*if (!is_album && has_bar) {
 					hoshino(
 						image,
 						track_title.getAttribute('data-name'),
 						track_artist,
 						link,
 					);
-				}
+				}*/
 			}
 
 			let song_artist_element = track.querySelector('.chartlist-artist');

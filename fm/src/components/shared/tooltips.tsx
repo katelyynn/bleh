@@ -333,41 +333,45 @@ export function hover_tooltip<
 	let enter: ReturnType<typeof setTimeout>;
 	let leave: ReturnType<typeof setTimeout>;
 
-	host.addEventListener('mouseenter', () => {
-		if (enter) clearTimeout(enter);
-		if (leave) clearTimeout(leave);
+	// TODO: test
+	requestIdleCallback(() => {
+		host.addEventListener('mouseenter', () => {
+			if (enter) clearTimeout(enter);
+			if (leave) clearTimeout(leave);
 
-		if (config.menu && config.menu.is_mounted) {
-			return;
-		}
+			if (config.menu && config.menu.is_mounted) {
+				return;
+			}
 
-		if (!config.delay?.[0]) {
-			tooltip.show();
-			return;
-		}
+			if (!config.delay?.[0]) {
+				tooltip.show();
+				return;
+			}
 
-		enter = setTimeout(() => {
-			tooltip.show();
-		}, config.delay?.[0]);
+			enter = setTimeout(() => {
+				tooltip.show();
+			}, config.delay?.[0]);
+		});
+		host.addEventListener('mouseleave', () => {
+			if (enter) clearTimeout(enter);
+			if (leave) clearTimeout(leave);
+
+			if (config.menu && config.menu.is_mounted) {
+				tooltip.hide();
+				return;
+			}
+
+			if (!config.delay?.[1]) {
+				tooltip.hide();
+				return;
+			}
+
+			leave = setTimeout(() => {
+				tooltip.hide();
+			}, config.delay?.[1]);
+		});
 	});
-	host.addEventListener('mouseleave', () => {
-		if (enter) clearTimeout(enter);
-		if (leave) clearTimeout(leave);
 
-		if (config.menu && config.menu.is_mounted) {
-			tooltip.hide();
-			return;
-		}
-
-		if (!config.delay?.[1]) {
-			tooltip.hide();
-			return;
-		}
-
-		leave = setTimeout(() => {
-			tooltip.hide();
-		}, config.delay?.[1]);
-	});
 	return tooltip;
 }
 

@@ -345,7 +345,6 @@ function main_flow() {
 			page.type == 'album' ||
 			page.type == 'track' ||
 			page.type == 'events' ||
-			page.type == 'festival' ||
 			page.type == 'tag'
 		) {
 			patch_shouts();
@@ -408,10 +407,13 @@ function main_flow() {
 		}
 
 		if (useSettings.get('corrections')) {
-			correct_generic_combo('resource-list--release-list-item');
-			correct_generic_combo('similar-albums-item');
-			correct_generic_combo('track-similar-tracks-item');
-			correct_generic_combo('similar-items-sidebar-item');
+			if (['artist', 'album', 'track'].includes(page.type)) {
+				// TODO: review
+				correct_generic_combo('resource-list--release-list-item');
+				correct_generic_combo('similar-albums-item');
+				correct_generic_combo('track-similar-tracks-item');
+				correct_generic_combo('similar-items-sidebar-item');
+			}
 
 			if (page.type == 'bookmarks' || page.type == 'releases') {
 				correct_generic_artist('music-bookmarks-artists-item');
@@ -448,7 +450,9 @@ function main_flow() {
 
 		shout_messages();
 
-		subscribe_to_events();
+		requestIdleCallback(() => {
+			subscribe_to_events();
+		});
 
 		dialog_extender();
 

@@ -13,7 +13,7 @@ import {
 import { tl, translation } from '@/build/trans.ts';
 import { useSettings } from '@/page.tsx';
 import { Radio } from '@/components/settings/clickables/radio.tsx';
-import { MenuContents } from '@/components/menu/menu';
+import { MenuContents, MenuLabel } from '@/components/menu/menu';
 import { Button } from '@/components/button/button';
 import { menu_tooltip } from '@/components/shared/tooltips';
 import { Icon, icons } from '@/components/shared/icon';
@@ -145,7 +145,7 @@ export function MenuRadio({
 						/>
 					</span>
 					<span class='auth-dropdown-item-right'>
-						<p ref={value_name}>{tl(values![value].name)}</p>
+						<p class='radio-menu-value' ref={value_name}>{tl(values![value].name)}</p>
 					</span>
 				</div>
 				<Icon name={icons.arrow_right} />
@@ -155,6 +155,9 @@ export function MenuRadio({
 
 		menu.replaceChildren(
 			<>
+				<MenuLabel>
+					{(store && store.title) ? tl(store.title) : name}
+				</MenuLabel>
 				{Object.entries(values).map(
 					(
 						[key, val]: [key: string, val: RadioOption],

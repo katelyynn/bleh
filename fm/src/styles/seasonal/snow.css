@@ -13,6 +13,17 @@
 
 	&.active {
 		display: block !important;
+		animation: beginSnow 2s linear;
+	}
+}
+
+@keyframes beginSnow {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: var(--snowflake-opacity);
 	}
 }
 
