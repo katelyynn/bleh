@@ -37,13 +37,15 @@ export function register_auth() {
 
 		if (auth.avatar != previous_avatar) {
 			image.onload = async () => {
-				const { hue, sat, lit } = await header_colour(
-					<img src={avatar(image.src, 'avatar300s')} crossOrigin='anonymous' /> as HTMLImageElement
-				);
+				requestIdleCallback(async () => {
+					const { hue, sat, lit } = await header_colour(
+						<img src={avatar(image.src, 'avatar300s')} crossOrigin='anonymous' /> as HTMLImageElement
+					);
 
-				auth.sets.hue = hue;
-				auth.sets.sat = sat;
-				auth.sets.lit = lit;
+					auth.sets.hue = hue;
+					auth.sets.sat = sat;
+					auth.sets.lit = lit;
+				});
 			};
 		}
 

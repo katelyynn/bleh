@@ -665,7 +665,7 @@ export function patch_titles(search = page.structure.main) {
 					</td>,
 				);
 
-				setTimeout(() => {
+				requestIdleCallback(() => {
 					const edit_button = track_legacy_menu.querySelector(
 						'[data-analytics-action="EditScrobbleOpen"]:not([href$="login?next=/pro"])',
 					);
@@ -885,7 +885,7 @@ export function patch_titles(search = page.structure.main) {
 						if (menu.is_mounted) menu.hide();
 						if (ctx_menu.is_mounted) ctx_menu.hide();
 					}
-				}, 100);
+				});
 			}
 
 			if (is_album) {

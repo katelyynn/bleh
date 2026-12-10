@@ -217,6 +217,7 @@ interface page {
 	requested: Record<string, string | null>;
 	header: Record<string, ReactNode>;
 	state: {
+		previous_title: string;
 		replaced_accent?: boolean;
 		settings_reload: boolean;
 		glacier: {
@@ -248,6 +249,7 @@ interface page {
 			res: LrcLibResponse;
 		},
 		settings_page: string;
+		notified_now?: boolean;
 	};
 	previous?: {
 		type: string;

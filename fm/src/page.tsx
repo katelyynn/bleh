@@ -8,7 +8,6 @@ import {
 	load_activities,
 	subscribe_to_events,
 } from '@/components/shared/activity';
-import { settings } from '@/build/config';
 import { log } from '@/build/log';
 import {
 	auth,
@@ -16,44 +15,28 @@ import {
 	page,
 	root,
 	shout_parse_queue,
-	urls,
 } from '@/build/page';
-import { Seasons, stored_season } from '@/build/seasonal';
-import { lang, lookup_lang, tl, trans, translation_stats } from '@/build/trans';
+import { Seasons } from '@/build/seasonal';
+import { lookup_lang, tl, trans, translation_stats } from '@/build/trans';
 import { load_dialogs, modal } from '@/components/dialog/dialog';
 import {
-	correct_artist,
 	correct_generic_artist,
 	correct_generic_combo,
 	correct_generic_combo_no_artist,
-	correct_item_by_artist,
 	lotus,
 } from '@/components/music/lotus';
 import { music_grids } from '@/components/music/music_grid';
-import { nag_bar } from '@/components/dialog/nag_bar';
 import { load_notifications, notify } from '@/components/dialog/notify';
 import { patch_titles } from '@/components/music/track.tsx';
 import { load_settings, Settings } from '@/config';
 import { version } from '@/main';
 import { append_nav, update_branding_type } from '@/components/page/navigation';
-import { bleh_albums } from '@/pages/album';
-import { bleh_artists } from '@/pages/artist';
-import { bleh_settings } from '@/pages/bleh_settings/bleh_settings.tsx';
-import { bleh_setup } from '@/pages/bleh_setup';
-import { bleh_error } from '@/pages/error';
-import { bleh_events } from '@/pages/event';
 import { bleh_gallery, bleh_gallery_upload_check } from '@/pages/music/gallery';
 import {
 	bleh_glacier_library,
 	bleh_glacier_library_bulk_edit,
 } from '@/pages/profile/glacier.tsx';
-import { bleh_home, bleh_home_legacy } from '@/pages/home';
-import { bleh_inbox } from '@/pages/inbox';
-import { bleh_profiles, checkup_friend_cache } from '@/pages/profile/profile';
-import { bleh_search } from '@/pages/home/search';
-import { bleh_tags, bleh_tags_large } from '@/pages/tag';
-import { bleh_tracks } from '@/pages/track';
-import { patch_wiki } from '@/pages/music/wiki';
+import { checkup_friend_cache } from '@/pages/profile/profile';
 import { start_rain } from '@/components/page/rain';
 import {
 	parse_shout_queue,
@@ -62,23 +45,15 @@ import {
 	shout_messages,
 } from '@/components/shared/shout';
 import { ff } from '@/components/settings/sku';
-import { bleh_sponsor_page, sponsors } from '@/components/sponsor';
+import { sponsors } from '@/components/sponsor';
 import {
 	append_style,
 	remove_lastfm_styles,
 	update_check,
 } from '@/components/page/style';
-import { bleh_radio } from '@/components/radio/radio';
-import { bleh_api } from '@/pages/home/api';
-import { bleh_users } from '@/components/shared/users';
-import { html, render } from 'lighterhtml';
 import { bleh_footer } from '@/components/page/footer';
 import { register_rabbit } from '@/components/dialog/rabbit';
 import { dialog_extender } from '@/components/dialog/dialog_extender.tsx';
-import { bleh_auth } from '@/pages/home/auth';
-import { bleh_labs } from '@/pages/profile/labs';
-import { bleh_minis } from '@/pages/home/minis.js';
-import { mualani } from '@/pages/home/mualani';
 import { load_status } from '@/components/dialog/status.js';
 import { load_dismissed } from '@/components/dialog/dismissed';
 import { oracle_data } from '@/components/music/oracle';
@@ -98,11 +73,8 @@ import { avatar } from './components/shared/avatar';
 import { clean_storage } from './components/settings/storage';
 import { register_auth } from './components/profile/auth';
 import { notify_if_new_update } from './components/page/update';
-import { bleh_now } from './pages/now/now';
 import { applyCSP } from '@/csp.ts';
-import { auth_page } from '@/pages/auth/main.tsx';
 import { copy } from '@/build/tools.ts';
-import { lastfm_generic_page } from './pages/home/lastfm_about';
 import { wrappedProfileCta } from './pages/profile/wrapped';
 import { getBlacklistLevel } from './pages/load/blacklist';
 import { decidePageLoad } from './pages/load/decide';
@@ -137,12 +109,12 @@ export function bleh() {
 				page.state.settings_reload = false;
 			}
 
-			if (page.structure.indicator) page_indicator();
+			//if (page.structure.indicator) page_indicator();
 
 			hideAll();
 		},
 		on_error: handle_error,
-		on_dedicated_page: (type) => {
+		on_dedicated_page: (type: string) => {
 			if (type == 'now') {
 				if (page.state.notified_now) return;
 
@@ -180,11 +152,6 @@ function body() {
 		return;
 	}
 
-	page.state.colour_preview = (
-		<div class={['colour-preview', 'colourful']} />
-	);
-	document.body.appendChild(page.state.colour_preview);
-
 	register_auth();
 
 	load_settings();
@@ -209,6 +176,8 @@ function body() {
 		useSettings.on('show_scroller', (v) => {
 			document.documentElement.classList.toggle('show-scrollbar', v as boolean);
 		});
+
+		remove_lastfm_styles();
 	});
 
 	// messaging
@@ -216,8 +185,6 @@ function body() {
 	register_rabbit();
 
 	notices();
-
-	remove_lastfm_styles();
 
 	update_check(false, null);
 
@@ -231,13 +198,18 @@ function body() {
 	oracle_data();
 	sponsors();
 
+	page.state.colour_preview = (
+		<div class={['colour-preview', 'colourful']} />
+	);
+	document.body.appendChild(page.state.colour_preview);
+
 	useSettings.on('branding_type', update_branding_type);
 	useSeasons.on(() => update_branding_type());
 }
 
 function solarium() {
 	document.body.appendChild(
-		<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
+		<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style={{ position: 'absolute' }}>
 			<filter id="solarium" x="-30%" y="-30%" width="160%" height="160%">
 				<feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="10" result="noise" />
 				<feDisplacementMap in="SourceGraphic" in2="noise" scale="61" />
@@ -381,31 +353,31 @@ function main_flow() {
 			if (shout_parse_queue.length > 0) parse_shout_queue();
 		}
 
-		if (page.type == 'user' && page.subpage == 'overview') {
-			wrappedProfileCta();
-		}
+		if (page.type == 'user') {
+			if (page.subpage == 'overview') {
+				wrappedProfileCta();
+			} else {
+				if (
+					page.subpage.startsWith('library') &&
+					page.subpage != 'library_overview' &&
+					!page.subpage.startsWith('library_artist_') &&
+					!page.subpage.startsWith('library_album_') &&
+					!page.subpage.startsWith('library_track_')
+				) {
+					bleh_glacier_library();
+				}
 
-		if (
-			page.type == 'user' &&
-			page.subpage.startsWith('library') &&
-			page.subpage != 'library_overview' &&
-			!page.subpage.startsWith('library_artist_') &&
-			!page.subpage.startsWith('library_album_') &&
-			!page.subpage.startsWith('library_track_')
-		) {
-			bleh_glacier_library();
-		}
-
-		// bulk edit check
-		if (
-			(auth.pro &&
-				page.type == 'user' &&
-				page.name == auth.name &&
-				page.subpage == 'library_artist_overview') ||
-			page.subpage == 'library_album_overview' ||
-			page.subpage == 'library_track_overview'
-		) {
-			bleh_glacier_library_bulk_edit();
+				// bulk edit check
+				if (
+					(auth.pro &&
+						page.name == auth.name &&
+						page.subpage == 'library_artist_overview') ||
+					page.subpage == 'library_album_overview' ||
+					page.subpage == 'library_track_overview'
+				) {
+					bleh_glacier_library_bulk_edit();
+				}
+			}
 		}
 
 		if (

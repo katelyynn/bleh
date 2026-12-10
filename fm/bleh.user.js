@@ -3918,7 +3918,7 @@ var bleh = (() => {
             return text4;
           }
           text4 = globals.converter._dispatch("completeHTMLDocument.before", text4, options, globals);
-          var doctype = "html", doctypeParsed = "<!DOCTYPE HTML>\n", title = "", charset = '<meta charset="utf-8">\n', lang4 = "", metadata = "";
+          var doctype = "html", doctypeParsed = "<!DOCTYPE HTML>\n", title = "", charset = '<meta charset="utf-8">\n', lang3 = "", metadata = "";
           if (typeof globals.metadata.parsed.doctype !== "undefined") {
             doctypeParsed = "<!DOCTYPE " + globals.metadata.parsed.doctype + ">\n";
             doctype = globals.metadata.parsed.doctype.toString().toLowerCase();
@@ -3943,7 +3943,7 @@ var bleh = (() => {
                   break;
                 case "language":
                 case "lang":
-                  lang4 = ' lang="' + globals.metadata.parsed[meta] + '"';
+                  lang3 = ' lang="' + globals.metadata.parsed[meta] + '"';
                   metadata += '<meta name="' + meta + '" content="' + globals.metadata.parsed[meta] + '">\n';
                   break;
                 default:
@@ -3951,7 +3951,7 @@ var bleh = (() => {
               }
             }
           }
-          text4 = doctypeParsed + "<html" + lang4 + ">\n<head>\n" + title + charset + metadata + "</head>\n<body>\n" + text4.trim() + "\n</body>\n</html>";
+          text4 = doctypeParsed + "<html" + lang3 + ">\n<head>\n" + title + charset + metadata + "</head>\n<body>\n" + text4.trim() + "\n</body>\n</html>";
           text4 = globals.converter._dispatch("completeHTMLDocument.after", text4, options, globals);
           return text4;
         });
@@ -4825,8 +4825,8 @@ var bleh = (() => {
         });
         showdown2.subParser("makeMarkdown.codeBlock", function(node, globals) {
           "use strict";
-          var lang4 = node.getAttribute("language"), num3 = node.getAttribute("precodenum");
-          return "```" + lang4 + "\n" + globals.preList[num3] + "\n```";
+          var lang3 = node.getAttribute("language"), num3 = node.getAttribute("precodenum");
+          return "```" + lang3 + "\n" + globals.preList[num3] + "\n```";
         });
         showdown2.subParser("makeMarkdown.codeSpan", function(node) {
           "use strict";
@@ -41073,17 +41073,17 @@ var bleh = (() => {
     const match3 = text4.match(/\b(\d{4})\b/);
     return match3 ? match3[1] : 0;
   }
-  async function translate(text4, lang4 = "en") {
-    if (lang4 == "fae") {
+  async function translate(text4, lang3 = "en") {
+    if (lang3 == "fae") {
       return {
         translated: "hazelfae",
         detected: "hazelfae"
       };
     }
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${lang4}&dt=t&q=${encodeURIComponent(text4)}`;
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${lang3}&dt=t&q=${encodeURIComponent(text4)}`;
     const res = await fetch(url);
     if (!res.ok) {
-      log(`failed to translate to '${lang4}'`, "translate", "error", {
+      log(`failed to translate to '${lang3}'`, "translate", "error", {
         res
       });
       return;
@@ -54287,7 +54287,7 @@ var bleh = (() => {
     for (const k4 in object) {
       const val = object[k4];
       const key = prefix ? `${prefix}.${k4}` : k4;
-      if (typeof val == "object" && !Object.keys(lang_info).some((lang4) => lang4 in val)) {
+      if (typeof val == "object" && !Object.keys(lang_info).some((lang3) => lang3 in val)) {
         collect_keys(val, key, out);
       } else {
         out.push(key);
@@ -54300,31 +54300,31 @@ var bleh = (() => {
   }
   function translation_stats() {
     const keys4 = collect_keys(trans);
-    for (const lang4 of Object.keys(lang_info)) {
+    for (const lang3 of Object.keys(lang_info)) {
       let translated = 0;
       const missing = [];
       for (const key of keys4) {
         const value = get_value_by_path(trans, key);
-        if (value && value[lang4]) {
+        if (value && value[lang3]) {
           translated++;
         } else {
           missing.push(key);
         }
       }
-      lang_info[lang4].total = keys4.length;
-      lang_info[lang4].translated = translated;
-      lang_info[lang4].missing = missing.length;
-      lang_info[lang4].missing_keys = missing;
-      lang_info[lang4].percent = Math.round(translated / keys4.length * 100);
+      lang_info[lang3].total = keys4.length;
+      lang_info[lang3].translated = translated;
+      lang_info[lang3].missing = missing.length;
+      lang_info[lang3].missing_keys = missing;
+      lang_info[lang3].percent = Math.round(translated / keys4.length * 100);
     }
     log("translation stats", "trans", "info", { lang_info });
   }
   function get_lang() {
     const path = window.location.pathname;
     const segments = path.split("/");
-    const lang4 = segments[1];
-    if (/^[a-z]{2}$/.test(lang4)) {
-      return `/${lang4}/`;
+    const lang3 = segments[1];
+    if (/^[a-z]{2}$/.test(lang3)) {
+      return `/${lang3}/`;
     }
     return "/";
   }
@@ -94601,7 +94601,7 @@ var bleh = (() => {
           track.appendChild(
             /* @__PURE__ */ jsx("td", { class: "more-button-wrapper", ...exclude, children: more_button2 })
           );
-          setTimeout(() => {
+          requestIdleCallback(() => {
             const edit_button = track_legacy_menu.querySelector(
               '[data-analytics-action="EditScrobbleOpen"]:not([href$="login?next=/pro"])'
             );
@@ -94796,7 +94796,7 @@ var bleh = (() => {
               if (menu2.is_mounted) menu2.hide();
               if (ctx_menu.is_mounted) ctx_menu.hide();
             }
-          }, 100);
+          });
         }
         if (is_album) {
           log(
@@ -112021,12 +112021,12 @@ var bleh = (() => {
     */
     async preloadAll(concurrency = 10, onProgress, signal) {
       this._deferMode = false;
-      const urls3 = Array.from(this._collectedUrls);
+      const urls2 = Array.from(this._collectedUrls);
       this._collectedUrls.clear();
       try {
-        if (urls3.length === 0) return;
+        if (urls2.length === 0) return;
         const limit = Math.max(1, Math.min(concurrency, 100));
-        this.context.logger.debug(`Preloading ${urls3.length} image(s) with concurrency ${limit}`);
+        this.context.logger.debug(`Preloading ${urls2.length} image(s) with concurrency ${limit}`);
         let settled = 0;
         const abortPromise = signal ? new Promise((_, reject) => {
           const onAbort = () => reject(new DOMException("The operation was aborted.", "AbortError"));
@@ -112034,15 +112034,15 @@ var bleh = (() => {
           else signal.addEventListener("abort", onAbort, { once: true });
         }) : null;
         abortPromise?.catch(() => void 0);
-        onProgress?.(0, urls3.length);
-        for (let i2 = 0; i2 < urls3.length; i2 += limit) {
+        onProgress?.(0, urls2.length);
+        for (let i2 = 0; i2 < urls2.length; i2 += limit) {
           throwIfAborted(signal);
-          const batch = urls3.slice(i2, i2 + limit);
+          const batch = urls2.slice(i2, i2 + limit);
           batch.map((url) => this._addImageWithPending(url));
           const batchSettled = Promise.allSettled(batch.map((url) => this._cache.get(url)?.value ?? Promise.resolve()));
           await (abortPromise ? Promise.race([batchSettled, abortPromise]) : batchSettled);
           settled += batch.length;
-          onProgress?.(settled, urls3.length);
+          onProgress?.(settled, urls2.length);
         }
       } finally {
         this._evictionSuspendCount = Math.max(0, this._evictionSuspendCount - 1);
@@ -119669,9 +119669,9 @@ var bleh = (() => {
   }
   function append_nav() {
     if (settings.developer && !page.structure.indicator) {
-      const page_indicator3 = /* @__PURE__ */ jsx("div", { class: "page-indicator" });
-      document.documentElement.appendChild(page_indicator3);
-      page.structure.indicator = page_indicator3;
+      const page_indicator2 = /* @__PURE__ */ jsx("div", { class: "page-indicator" });
+      document.documentElement.appendChild(page_indicator2);
+      page.structure.indicator = page_indicator2;
     }
     if (!page.structure.loader) {
       const loader = /* @__PURE__ */ jsx(Div, { class: "page-loader", children: /* @__PURE__ */ jsx(Div, { class: "page-loader-bar", children: /* @__PURE__ */ jsx(Div, { class: "page-loader-bar-fill" }) }) });
@@ -123954,8 +123954,8 @@ var bleh = (() => {
         ] })
       );
     } else if (page_id == "translate") {
-      let translation_view = function(lang4) {
-        const language2 = lang_info[lang4];
+      let translation_view = function(lang3) {
+        const language2 = lang_info[lang3];
         render(
           translation_view_container,
           html`
@@ -126747,12 +126747,14 @@ var bleh = (() => {
       );
       if (auth.avatar != previous_avatar) {
         image2.onload = async () => {
-          const { hue: hue4, sat, lit } = await header_colour(
-            /* @__PURE__ */ jsx("img", { src: avatar(image2.src, "avatar300s"), crossOrigin: "anonymous" })
-          );
-          auth.sets.hue = hue4;
-          auth.sets.sat = sat;
-          auth.sets.lit = lit;
+          requestIdleCallback(async () => {
+            const { hue: hue4, sat, lit } = await header_colour(
+              /* @__PURE__ */ jsx("img", { src: avatar(image2.src, "avatar300s"), crossOrigin: "anonymous" })
+            );
+            auth.sets.hue = hue4;
+            auth.sets.sat = sat;
+            auth.sets.lit = lit;
+          });
         };
       }
       return;
@@ -134855,9 +134857,9 @@ Either way, you've had one hell of a night, are you feeling alright?
     if (page.state.error) title = tl2(trans.error);
     template = template.replace("{page}", title).replace("{name}", name).replace("{sister}", sister).replace("{build}", version.build).replace("{sku}", version.sku).replace("{brand}", version.brand);
     document.title = template;
-    if (page.structure.indicator) page_indicator2();
+    if (page.structure.indicator) page_indicator();
   }
-  function page_indicator2() {
+  function page_indicator() {
     render(
       page.structure.indicator,
       html`
@@ -137030,7 +137032,6 @@ Either way, you've had one hell of a night, are you feeling alright?
         if (page.state.settings_reload) {
           page.state.settings_reload = false;
         }
-        if (page.structure.indicator) page_indicator();
         hideAll();
       },
       on_error: handle_error,
@@ -137059,8 +137060,6 @@ Either way, you've had one hell of a night, are you feeling alright?
       handle_error_500();
       return;
     }
-    page.state.colour_preview = /* @__PURE__ */ jsx("div", { class: ["colour-preview", "colourful"] });
-    document.body.appendChild(page.state.colour_preview);
     register_auth();
     load_settings();
     dynamic_theming();
@@ -137077,11 +137076,11 @@ Either way, you've had one hell of a night, are you feeling alright?
       useSettings.on("show_scroller", (v) => {
         document.documentElement.classList.toggle("show-scrollbar", v);
       });
+      remove_lastfm_styles();
     });
     load_dialogs();
     register_rabbit();
     notices();
-    remove_lastfm_styles();
     update_check(false, null);
     load_notifications();
     load_status();
@@ -137090,12 +137089,14 @@ Either way, you've had one hell of a night, are you feeling alright?
     lotus();
     oracle_data();
     sponsors();
+    page.state.colour_preview = /* @__PURE__ */ jsx("div", { class: ["colour-preview", "colourful"] });
+    document.body.appendChild(page.state.colour_preview);
     useSettings.on("branding_type", update_branding_type);
     useSeasons.on(() => update_branding_type());
   }
   function solarium() {
     document.body.appendChild(
-      /* @__PURE__ */ jsx("svg", { xmlns: "http://www.w3.org/2000/svg", width: "0", height: "0", style: "position:absolute", children: /* @__PURE__ */ jsx("filter", { id: "solarium", x: "-30%", y: "-30%", width: "160%", height: "160%", children: [
+      /* @__PURE__ */ jsx("svg", { xmlns: "http://www.w3.org/2000/svg", width: "0", height: "0", style: { position: "absolute" }, children: /* @__PURE__ */ jsx("filter", { id: "solarium", x: "-30%", y: "-30%", width: "160%", height: "160%", children: [
         /* @__PURE__ */ jsx("feTurbulence", { type: "fractalNoise", baseFrequency: "0.5", numOctaves: "10", result: "noise" }),
         /* @__PURE__ */ jsx("feDisplacementMap", { in: "SourceGraphic", in2: "noise", scale: "61" })
       ] }) })
@@ -137206,14 +137207,17 @@ ${version.build} (${version.sku})`;
         patch_shouts();
         if (shout_parse_queue.length > 0) parse_shout_queue();
       }
-      if (page.type == "user" && page.subpage == "overview") {
-        wrappedProfileCta();
-      }
-      if (page.type == "user" && page.subpage.startsWith("library") && page.subpage != "library_overview" && !page.subpage.startsWith("library_artist_") && !page.subpage.startsWith("library_album_") && !page.subpage.startsWith("library_track_")) {
-        bleh_glacier_library();
-      }
-      if (auth.pro && page.type == "user" && page.name == auth.name && page.subpage == "library_artist_overview" || page.subpage == "library_album_overview" || page.subpage == "library_track_overview") {
-        bleh_glacier_library_bulk_edit();
+      if (page.type == "user") {
+        if (page.subpage == "overview") {
+          wrappedProfileCta();
+        } else {
+          if (page.subpage.startsWith("library") && page.subpage != "library_overview" && !page.subpage.startsWith("library_artist_") && !page.subpage.startsWith("library_album_") && !page.subpage.startsWith("library_track_")) {
+            bleh_glacier_library();
+          }
+          if (auth.pro && page.name == auth.name && page.subpage == "library_artist_overview" || page.subpage == "library_album_overview" || page.subpage == "library_track_overview") {
+            bleh_glacier_library_bulk_edit();
+          }
+        }
       }
       if (page.type == "user" || page.type == "artist" || page.type == "album" || page.type == "events" || page.type == "festival" || page.type == "tag" || page.type == "overview" || page.type == "bookmarks") {
         patch_titles();
