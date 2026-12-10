@@ -64,7 +64,7 @@ export function PanelHeadExtra({
 	children,
 }: WithChildren) {
 	return (
-		<div class='panel-head-extra'>
+		<div class='panel-head-extra' {...exclude}>
 			<Icon name={icons.dot} />
 			{children}
 		</div>

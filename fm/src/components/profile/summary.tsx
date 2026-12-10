@@ -36,6 +36,7 @@ import {
 import { LoadingData } from '@/components/loading/loading.tsx';
 import { PanelHead } from '@/components/text/head.tsx';
 import { collect_last_60 } from '@/components/profile/graph.tsx';
+import { Div } from '../jsx/elements';
 
 export function profile_summary(
 	recent_tracks: Element | undefined,
@@ -91,12 +92,12 @@ export function profile_summary(
 					})}
 				</GraphBlocks>
 				<ProfileSummarySeparator />
-				<div class='summary-line-graph'>
-					<div class='summary-line-axes' ref={axes} />
-					<div class='month-graph' ref={graph_container}>
+				<Div class='summary-line-graph'>
+					<Div class='summary-line-axes' ref={axes} />
+					<Div class='month-graph' ref={graph_container}>
 						{page.state.scrobbles > 0
 							? (
-								<div
+								<Div
 									class={[
 										'scrobble-canvas-container',
 										'mini',
@@ -108,10 +109,10 @@ export function profile_summary(
 											c: 60,
 										})}
 									</LoadingData>
-								</div>
+								</Div>
 							)
 							: auth.name && (
-								<div
+								<Div
 									class={[
 										'scrobble-canvas-container',
 										'mini',
@@ -124,10 +125,10 @@ export function profile_summary(
 												.profile_does_not_have_enough_scrobbles,
 										)}
 									</LoadingData>
-								</div>
+								</Div>
 							)}
-					</div>
-				</div>
+					</Div>
+				</Div>
 			</ProfileSummaryMain>
 		</ProfileSummary>
 	);
@@ -264,7 +265,7 @@ function bleh_profile_chart(panel: HTMLElement) {
 	fetch(
 		`${root}user/${page.name}/library/artists/chart?date_preset=LAST_90_DAYS&page=1&ajax=1`,
 	)
-		.then(function(response) {
+		.then(function (response) {
 			console.log(
 				'glacier library returned',
 				response,
@@ -276,7 +277,7 @@ function bleh_profile_chart(panel: HTMLElement) {
 
 			return response.text();
 		})
-		.then(function(html) {
+		.then(function (html) {
 			const doc = new DOMParser().parseFromString(
 				html,
 				'text/html',
@@ -408,9 +409,9 @@ export function bleh_profile_chart_render(
 	});
 
 	scrobble_canvas_container.appendChild(
-		<div class='monthly-chart-line'>
+		<Div class='monthly-chart-line'>
 			{scrobble_canvas}
-		</div>,
+		</Div>,
 	);
 
 	//
@@ -443,8 +444,8 @@ export function bleh_profile_chart_render(
 	});
 
 	scrobble_canvas_container.appendChild(
-		<div class='monthly-chart-pie'>
+		<Div class='monthly-chart-pie'>
 			{scrobble_canvas_2}
-		</div>,
+		</Div>,
 	);
 }

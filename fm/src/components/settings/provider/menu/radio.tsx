@@ -17,6 +17,7 @@ import { MenuContents } from '@/components/menu/menu';
 import { Button } from '@/components/button/button';
 import { menu_tooltip } from '@/components/shared/tooltips';
 import { Icon, icons } from '@/components/shared/icon';
+import { exclude } from '@/types/generic';
 
 interface MenuRadioProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -175,7 +176,7 @@ export function MenuRadio({
 					},
 				)}
 				{body && (
-					<p class='menu-item-description'>{body}</p>
+					<p class='menu-item-description' {...exclude}>{body}</p>
 				)}
 			</>
 		);
@@ -200,6 +201,7 @@ export function MenuRadio({
 			onMouseEnter={onMouseEnter}
 			onMouseLeave={onMouseLeave}
 			ref={ref}
+			{...exclude}
 		/>
 	) as MenuRadioElement;
 

@@ -55892,7 +55892,7 @@ var bleh = (() => {
   function PanelHeadExtra({
     children
   }) {
-    return /* @__PURE__ */ jsx("div", { class: "panel-head-extra", children: [
+    return /* @__PURE__ */ jsx("div", { class: "panel-head-extra", ...exclude, children: [
       /* @__PURE__ */ jsx(Icon, { name: icons.dot }),
       children
     ] });
@@ -65129,7 +65129,7 @@ var bleh = (() => {
               return elem2;
             }
           ),
-          body2 && /* @__PURE__ */ jsx("p", { class: "menu-item-description", children: body2 })
+          body2 && /* @__PURE__ */ jsx("p", { class: "menu-item-description", ...exclude, children: body2 })
         ] })
       );
       buttons.forEach((elem2) => {
@@ -65146,7 +65146,8 @@ var bleh = (() => {
         menu: true,
         onMouseEnter,
         onMouseLeave,
-        ref: ref2
+        ref: ref2,
+        ...exclude
       }
     );
     const menu = /* @__PURE__ */ jsx(MenuContents, {});
@@ -70239,7 +70240,8 @@ var bleh = (() => {
         onClick: () => {
           set2(!value);
         },
-        ref: ref2
+        ref: ref2,
+        ...exclude
       }
     );
     update();
@@ -90185,6 +90187,11 @@ var bleh = (() => {
     };
   }
 
+  // src/components/jsx/elements.tsx
+  function Div({ ...props }) {
+    return /* @__PURE__ */ jsx("div", { ...props, ...exclude });
+  }
+
   // src/components/profile/summary.tsx
   function profile_summary(recent_tracks, top_artists) {
     const graph_blocks = [];
@@ -90232,10 +90239,10 @@ var bleh = (() => {
           return elem;
         }) }),
         /* @__PURE__ */ jsx(ProfileSummarySeparator, {}),
-        /* @__PURE__ */ jsx("div", { class: "summary-line-graph", children: [
-          /* @__PURE__ */ jsx("div", { class: "summary-line-axes", ref: axes }),
-          /* @__PURE__ */ jsx("div", { class: "month-graph", ref: graph_container, children: page.state.scrobbles > 0 ? /* @__PURE__ */ jsx(
-            "div",
+        /* @__PURE__ */ jsx(Div, { class: "summary-line-graph", children: [
+          /* @__PURE__ */ jsx(Div, { class: "summary-line-axes", ref: axes }),
+          /* @__PURE__ */ jsx(Div, { class: "month-graph", ref: graph_container, children: page.state.scrobbles > 0 ? /* @__PURE__ */ jsx(
+            Div,
             {
               class: [
                 "scrobble-canvas-container",
@@ -90247,7 +90254,7 @@ var bleh = (() => {
               }) })
             }
           ) : auth.name && /* @__PURE__ */ jsx(
-            "div",
+            Div,
             {
               class: [
                 "scrobble-canvas-container",
@@ -90471,7 +90478,7 @@ var bleh = (() => {
       options: page.state.chart_library_line_options_mini
     });
     scrobble_canvas_container.appendChild(
-      /* @__PURE__ */ jsx("div", { class: "monthly-chart-line", children: scrobble_canvas })
+      /* @__PURE__ */ jsx(Div, { class: "monthly-chart-line", children: scrobble_canvas })
     );
     const scrobble_canvas_2 = document.createElement("canvas");
     scrobble_canvas_2.classList.add("scrobble-canvas", "monthly-canvas-pie");
@@ -90499,7 +90506,7 @@ var bleh = (() => {
       options: page.state.chart_library_pie_options
     });
     scrobble_canvas_container.appendChild(
-      /* @__PURE__ */ jsx("div", { class: "monthly-chart-pie", children: scrobble_canvas_2 })
+      /* @__PURE__ */ jsx(Div, { class: "monthly-chart-pie", children: scrobble_canvas_2 })
     );
   }
 
@@ -96268,7 +96275,7 @@ var bleh = (() => {
       }
       if (image2 && !image_wrap.classList.contains("grid-items-cover-default") && use_colour) {
         grid.classList.add("colourful");
-        const gridColour = /* @__PURE__ */ jsx("div", { class: "grid-item-colour-bg" });
+        const gridColour = /* @__PURE__ */ jsx("div", { class: "grid-item-colour-bg", ...exclude });
         image_wrap.appendChild(gridColour);
         image2.setAttribute("crossorigin", "anonymous");
         lazy(grid, () => {
@@ -96424,7 +96431,7 @@ var bleh = (() => {
             /* @__PURE__ */ jsx(SmartTitle, { title: formatted.song_title, tags: formatted.song_tags, grid: true })
           );
           artist_elem.replaceWith(
-            /* @__PURE__ */ jsx("span", { class: ["grid-items-item-aux-block", "grid-item-text", "grid-item-artist-no-link", "smart-artist"], children: /* @__PURE__ */ jsx(SmartArtist, { artist: formatted.song_artist, guests: formatted.song_guests }) })
+            /* @__PURE__ */ jsx("span", { class: ["grid-items-item-aux-block", "grid-item-text", "grid-item-artist-no-link", "smart-artist"], ...exclude, children: /* @__PURE__ */ jsx(SmartArtist, { artist: formatted.song_artist, guests: formatted.song_guests }) })
           );
           insights.album.labels.push(formatted.corrected_title);
         } else {
@@ -115062,7 +115069,7 @@ var bleh = (() => {
     if (old_date_btn) old_date_btn.remove();
     const date = button2.querySelector(".date-range-picker-button-inner")?.textContent.trim();
     const wrapped = isWrappedEligible();
-    const date_btn = /* @__PURE__ */ jsx(Button, { className: "date-range-picker-button", children: date == String(wrapped) ? /* @__PURE__ */ jsx("strong", { class: "wrapped-year", children: date }) : date });
+    const date_btn = /* @__PURE__ */ jsx(Button, { className: "date-range-picker-button", children: date == String(wrapped) ? /* @__PURE__ */ jsx("strong", { class: "wrapped-year", ...exclude, children: date }) : date });
     date_picker.appendChild(date_btn);
     const picker_content = page.structure.glacier.date_panel.querySelector(
       ".date-range-picker-content:not([data-glacier-library-date])"
@@ -115097,7 +115104,7 @@ var bleh = (() => {
           /* @__PURE__ */ jsx("li", { class: [
             "date-range-picker-preset",
             selected && "date-range-picker-preset--selected"
-          ], children: /* @__PURE__ */ jsx(
+          ], ...exclude, children: /* @__PURE__ */ jsx(
             Button,
             {
               className: "date-picker-preset-item",
@@ -115105,7 +115112,7 @@ var bleh = (() => {
               onClick: () => {
                 modal2.hide();
               },
-              children: year2 == wrapped2 ? /* @__PURE__ */ jsx("strong", { class: "wrapped-year", children: year2 }) : year2
+              children: year2 == wrapped2 ? /* @__PURE__ */ jsx("strong", { class: "wrapped-year", ...exclude, children: year2 }) : year2
             }
           ) })
         );
@@ -115245,7 +115252,7 @@ var bleh = (() => {
         text4 = tl2(trans.tracks);
       }
       const more = createRef();
-      glacier_top = /* @__PURE__ */ jsx("section", { class: "glacier-library-top", children: [
+      glacier_top = /* @__PURE__ */ jsx("section", { class: "glacier-library-top", ...exclude, children: [
         /* @__PURE__ */ jsx(PanelTop, { children: [
           /* @__PURE__ */ jsx(PanelHead, { icon: icons.library, top: true, children: [
             tl2(trans.library),
@@ -115262,7 +115269,7 @@ var bleh = (() => {
             }
           ) })
         ] }),
-        /* @__PURE__ */ jsx("div", { class: "glacier-components" })
+        /* @__PURE__ */ jsx("div", { class: "glacier-components", ...exclude })
       ] });
       menu_tooltip(
         more.current,
@@ -115289,7 +115296,7 @@ var bleh = (() => {
     const glacier_top_components = glacier_top.querySelector(".glacier-components");
     let glacier_meta;
     if (first_run) {
-      glacier_meta = /* @__PURE__ */ jsx("div", { class: "glacier-library-metadata" });
+      glacier_meta = /* @__PURE__ */ jsx("div", { class: "glacier-library-metadata", ...exclude });
     } else {
       glacier_meta = page.structure.glacier.top.querySelector(
         ".glacier-library-metadata"
@@ -115332,7 +115339,7 @@ var bleh = (() => {
     if (first_run) glacier_top_components.appendChild(glacier_meta);
     if (!first_run) return;
     const top_wrap = page.structure.main.querySelector(".library-top-wrap");
-    const view_buttons = /* @__PURE__ */ jsx("div", { class: "glacier-library-buttons" });
+    const view_buttons = /* @__PURE__ */ jsx("div", { class: "glacier-library-buttons", ...exclude });
     if (!static_page && page.subpage != "library_tracks") {
       const format_button = /* @__PURE__ */ jsx(Button, { onClick: () => {
         const format = page.structure.main.querySelector(
@@ -115774,7 +115781,7 @@ var bleh = (() => {
     let new_run = false;
     let scrobble_canvas_container = page.structure.glacier.date_panel.querySelector(".scrobble-canvas-container");
     if (scrobble_canvas_container == null) {
-      scrobble_canvas_container = /* @__PURE__ */ jsx("div", { class: ["scrobble-canvas-container", "icon-mask"] });
+      scrobble_canvas_container = /* @__PURE__ */ jsx("div", { class: ["scrobble-canvas-container", "icon-mask"], ...exclude });
       new_run = true;
     } else {
       scrobble_canvas_container.innerHTML = "";
@@ -115924,12 +115931,12 @@ var bleh = (() => {
           }
         ) })
       ] }),
-      /* @__PURE__ */ jsx("div", { class: "glacier-overview", children: [
-        /* @__PURE__ */ jsx("div", { class: ["glacier-overview-avatar", "cover-art"], children: image2 }),
-        /* @__PURE__ */ jsx("div", { class: "glacier-overview-body", children: [
-          /* @__PURE__ */ jsx("a", { class: "glacier-overview-title", href: link, children: type == "artist" ? correct_artist(header_title) : correct_item_by_artist(header_title, artist) }),
-          type != "artist" && /* @__PURE__ */ jsx("a", { class: "glacier-overview-artist", href: `${root}user/${page.name}/library/music/${redirect()}${sanitise(artist)}${current_suffix}`, children: correct_artist(artist) }),
-          duration2 && /* @__PURE__ */ jsx("span", { class: "glacier-overview-duration", children: duration2.textContent })
+      /* @__PURE__ */ jsx("div", { class: "glacier-overview", ...exclude, children: [
+        /* @__PURE__ */ jsx("div", { class: ["glacier-overview-avatar", "cover-art"], ...exclude, children: image2 }),
+        /* @__PURE__ */ jsx("div", { class: "glacier-overview-body", ...exclude, children: [
+          /* @__PURE__ */ jsx("a", { class: "glacier-overview-title", href: link, ...exclude, children: type == "artist" ? correct_artist(header_title) : correct_item_by_artist(header_title, artist) }),
+          type != "artist" && /* @__PURE__ */ jsx("a", { class: "glacier-overview-artist", href: `${root}user/${page.name}/library/music/${redirect()}${sanitise(artist)}${current_suffix}`, ...exclude, children: correct_artist(artist) }),
+          duration2 && /* @__PURE__ */ jsx("span", { class: "glacier-overview-duration", ...exclude, children: duration2.textContent })
         ] })
       ] })
     ] });
@@ -115948,9 +115955,9 @@ var bleh = (() => {
       ] })
     );
     header.appendChild(metadata);
-    const components = /* @__PURE__ */ jsx("div", { class: "glacier-components" });
+    const components = /* @__PURE__ */ jsx(Div, { class: "glacier-components" });
     header.appendChild(components);
-    const view_buttons = /* @__PURE__ */ jsx("div", { class: "glacier-library-buttons" });
+    const view_buttons = /* @__PURE__ */ jsx(Div, { class: "glacier-library-buttons" });
     const cta = legacy_header.querySelector(".library-header-ctas");
     const love_form = legacy_header.querySelector(
       ".library-header-love-form:not(:has(button))"

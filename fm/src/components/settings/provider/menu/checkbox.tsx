@@ -14,6 +14,7 @@ import { SettingIcon } from '@/components/settings/provider/icon.tsx';
 import { useSettings } from '@/page.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { Checkbox } from '@/components/settings/clickables/checkbox.tsx';
+import { exclude } from '@/types/generic';
 
 interface MenuCheckboxProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -127,6 +128,7 @@ export function MenuCheckbox({
 				set(!value);
 			}}
 			ref={ref}
+			{...exclude}
 		/>
 	) as MenuCheckboxElement;
 

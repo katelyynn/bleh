@@ -24,6 +24,7 @@ import { header_colour } from '../page/colour';
 import { useSettings } from '@/page.tsx';
 import { Wordmark } from './wordmark';
 import { SmartArtist, SmartTitle } from './smart_title';
+import { exclude } from '@/types/generic';
 
 export function music_grids(search = page.structure.main, use_colour = true) {
 	if (!search) return;
@@ -107,7 +108,7 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 			grid.classList.add('colourful');
 
 			const gridColour = (
-				<div class='grid-item-colour-bg' />
+				<div class='grid-item-colour-bg' {...exclude} />
 			);
 			image_wrap.appendChild(gridColour);
 
@@ -322,7 +323,7 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 				);
 
 				artist_elem.replaceWith(
-					<span class={['grid-items-item-aux-block', 'grid-item-text', 'grid-item-artist-no-link', 'smart-artist']}>
+					<span class={['grid-items-item-aux-block', 'grid-item-text', 'grid-item-artist-no-link', 'smart-artist']} {...exclude}>
 						<SmartArtist artist={formatted.song_artist} guests={formatted.song_guests} />
 					</span>
 				);

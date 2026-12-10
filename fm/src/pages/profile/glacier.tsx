@@ -41,6 +41,8 @@ import { IconLabel } from '@/components/text/text';
 import { MenuRadio } from '@/components/settings/provider/menu/radio';
 import { PageToolbar } from '@/components/page/toolbar';
 import { isWrappedEligible } from './wrapped';
+import { exclude } from '@/types/generic';
+import { Div } from '@/components/jsx/elements';
 
 export function bleh_user_library() {
 	// date sidebar into its own panel
@@ -254,7 +256,7 @@ function bleh_glacier_library_date() {
 	const date_btn = (
 		<Button className='date-range-picker-button'>
 			{date == String(wrapped) ? (
-				<strong class='wrapped-year'>{date}</strong>
+				<strong class='wrapped-year' {...exclude}>{date}</strong>
 			) : date}
 		</Button>
 	);
@@ -306,7 +308,7 @@ function bleh_glacier_library_date() {
 				<li class={[
 					'date-range-picker-preset',
 					selected && 'date-range-picker-preset--selected'
-				]}>
+				]} {...exclude}>
 					<Button
 						className='date-picker-preset-item'
 						href={`${window.location.href.replace(window.location.search, '')}?from=${year}-01-01&rangetype=year`}
@@ -315,7 +317,7 @@ function bleh_glacier_library_date() {
 						}}
 					>
 						{year == wrapped ? (
-							<strong class='wrapped-year'>{year}</strong>
+							<strong class='wrapped-year' {...exclude}>{year}</strong>
 						) : year}
 					</Button>
 				</li>
@@ -500,7 +502,7 @@ function bleh_glacier_library_top(static_page = false) {
 		const more = createRef();
 
 		glacier_top = (
-			<section class='glacier-library-top'>
+			<section class='glacier-library-top' {...exclude}>
 				<PanelTop>
 					<PanelHead icon={icons.library} top>
 						{tl(trans.library)}
@@ -519,7 +521,7 @@ function bleh_glacier_library_top(static_page = false) {
 						</SeeMore>
 					</ViewButtons>
 				</PanelTop>
-				<div class='glacier-components' />
+				<div class='glacier-components' {...exclude} />
 			</section>
 		);
 
@@ -562,7 +564,7 @@ function bleh_glacier_library_top(static_page = false) {
 	let glacier_meta;
 	if (first_run) {
 		glacier_meta = (
-			<div class='glacier-library-metadata' />
+			<div class='glacier-library-metadata' {...exclude} />
 		);
 	} else {
 		glacier_meta = page.structure.glacier.top.querySelector(
@@ -621,7 +623,7 @@ function bleh_glacier_library_top(static_page = false) {
 	const top_wrap = page.structure.main!.querySelector('.library-top-wrap')!;
 
 	const view_buttons = (
-		<div class='glacier-library-buttons' />
+		<div class='glacier-library-buttons' {...exclude} />
 	);
 
 	if (!static_page && page.subpage != 'library_tracks') {
@@ -1215,7 +1217,7 @@ export function bleh_glacier_date_graph_generate() {
 		.querySelector('.scrobble-canvas-container');
 	if (scrobble_canvas_container == null) {
 		scrobble_canvas_container = (
-			<div class={['scrobble-canvas-container', 'icon-mask']} />
+			<div class={['scrobble-canvas-container', 'icon-mask']} {...exclude} />
 		);
 		new_run = true;
 	} else {
@@ -1397,21 +1399,21 @@ function bleh_glacier_library_focused() {
 					</SeeMore>
 				</ViewButtons>
 			</PanelTop>
-			<div class='glacier-overview'>
-				<div class={['glacier-overview-avatar', 'cover-art']}>
+			<div class='glacier-overview' {...exclude}>
+				<div class={['glacier-overview-avatar', 'cover-art']} {...exclude}>
 					{image}
 				</div>
-				<div class='glacier-overview-body'>
-					<a class='glacier-overview-title' href={link}>
+				<div class='glacier-overview-body' {...exclude}>
+					<a class='glacier-overview-title' href={link} {...exclude}>
 						{type == 'artist' ? correct_artist(header_title) : correct_item_by_artist(header_title, artist)}
 					</a>
 					{type != 'artist' && (
-						<a class='glacier-overview-artist' href={`${root}user/${page.name}/library/music/${redirect()}${sanitise(artist)}${current_suffix}`}>
+						<a class='glacier-overview-artist' href={`${root}user/${page.name}/library/music/${redirect()}${sanitise(artist)}${current_suffix}`} {...exclude}>
 							{correct_artist(artist)}
 						</a>
 					)}
 					{duration && (
-						<span class='glacier-overview-duration'>{duration.textContent}</span>
+						<span class='glacier-overview-duration' {...exclude}>{duration.textContent}</span>
 					)}
 				</div>
 			</div>
@@ -1436,12 +1438,12 @@ function bleh_glacier_library_focused() {
 	header.appendChild(metadata);
 
 	const components = (
-		<div class='glacier-components' />
+		<Div class='glacier-components' />
 	);
 	header.appendChild(components);
 
 	const view_buttons = (
-		<div class='glacier-library-buttons' />
+		<Div class='glacier-library-buttons' />
 	);
 
 	const cta = legacy_header.querySelector('.library-header-ctas');
