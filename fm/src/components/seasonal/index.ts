@@ -16,7 +16,6 @@ export class SnowfallCanvas {
 	private options: SnowfallCanvasOptions;
 
 	private lastTime: number;
-	private frameInterval: number;
 
 	constructor(canvas: HTMLCanvasElement, options: Partial<SnowfallCanvasOptions> = {}) {
 		this.canvas = canvas;
@@ -113,13 +112,9 @@ export class SnowfallCanvas {
 	animate(currentTime = 0) {
 		if (!this.isRunning) return;
 
-		// Control frame rate
-		const elapsed = currentTime - this.lastTime;
-		if (elapsed < this.frameInterval) {
-			this.animationFrame = requestAnimationFrame(this.animate);
-			return;
-		}
-		this.lastTime = currentTime - (elapsed % this.frameInterval);
+		const delta = Math.min((currentTime - this.lastTime) / 16.667, 3);
+
+		this.lastTime = currentTime;
 
 		const { width, height } = this.canvas;
 		const { wind } = this.options;
@@ -129,7 +124,7 @@ export class SnowfallCanvas {
 		// Update and draw in a single loop
 		for (let i = 0; i < this.snowflakes.length; i++) {
 			const snowflake = this.snowflakes[i];
-			snowflake.update(height, wind);
+			snowflake.update(height, wind, delta);
 
 			if (snowflake.isReset) {
 				const x = Math.random() * width;

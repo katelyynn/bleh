@@ -36,9 +36,9 @@ export class Snowflake {
 		this.opacity = Math.max(minOpacity, Math.min(maxOpacity, minOpacity + ((radius - minRadius) / (maxRadius - minRadius)) * (maxOpacity - minOpacity)));
 	}
 
-	update(canvasHeight: number, wind: number) {
-		this.y += this.speed;
-		this.x += wind;
+	update(canvasHeight: number, wind: number, delta: number) {
+		this.y += this.speed * delta;
+		this.x += wind * delta;
 
 		// simple bounds check
 		this.isReset = this.y > canvasHeight + this.radius * 2;

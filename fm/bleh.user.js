@@ -125170,9 +125170,9 @@ var bleh = (() => {
       const maxOpacity = 1;
       this.opacity = Math.max(minOpacity, Math.min(maxOpacity, minOpacity + (radius - minRadius) / (maxRadius - minRadius) * (maxOpacity - minOpacity)));
     }
-    update(canvasHeight, wind) {
-      this.y += this.speed;
-      this.x += wind;
+    update(canvasHeight, wind, delta) {
+      this.y += this.speed * delta;
+      this.x += wind * delta;
       this.isReset = this.y > canvasHeight + this.radius * 2;
     }
     draw(ctx) {
@@ -125204,7 +125204,6 @@ var bleh = (() => {
     ctx;
     options;
     lastTime;
-    frameInterval;
     constructor(canvas, options = {}) {
       this.canvas = canvas;
       this.ctx = canvas.getContext("2d", { alpha: true });
@@ -125278,18 +125277,14 @@ var bleh = (() => {
     }
     animate(currentTime = 0) {
       if (!this.isRunning) return;
-      const elapsed = currentTime - this.lastTime;
-      if (elapsed < this.frameInterval) {
-        this.animationFrame = requestAnimationFrame(this.animate);
-        return;
-      }
-      this.lastTime = currentTime - elapsed % this.frameInterval;
+      const delta = Math.min((currentTime - this.lastTime) / 16.667, 3);
+      this.lastTime = currentTime;
       const { width, height } = this.canvas;
       const { wind } = this.options;
       this.ctx.clearRect(0, 0, width, height);
       for (let i2 = 0; i2 < this.snowflakes.length; i2++) {
         const snowflake = this.snowflakes[i2];
-        snowflake.update(height, wind);
+        snowflake.update(height, wind, delta);
         if (snowflake.isReset) {
           const x = Math.random() * width;
           const radiusRatio = (snowflake.radius - this.options.minRadius) / (this.options.maxRadius - this.options.minRadius);
