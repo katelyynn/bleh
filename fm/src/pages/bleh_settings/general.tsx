@@ -47,7 +47,7 @@ import { Button } from '@/components/button/button.tsx';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { Brand } from '@/pages/brand/brand.tsx';
 import { exclude } from '@/types/generic';
-import { wait, Wait } from '@/components/page/wait';
+import { Wait } from '@/components/page/wait';
 
 export function general() {
 	if (auth.pro == null) {
@@ -111,17 +111,18 @@ export function general() {
 				<SettingGroup>
 					{auth.name
 						? (
-							<div class='setting' data-type='info'>
-								<div class='avatar-container'>
-									<div class='avatar-inner'>
+							<div class='setting' data-type='info' {...exclude}>
+								<div class='avatar-container' {...exclude}>
+									<div class='avatar-inner' {...exclude}>
 										<img
 											src={auth.avatar!}
 											alt={auth.name}
+											{...exclude}
 										/>
 									</div>
 								</div>
-								<div class='heading'>
-									<h5>@{auth.name}</h5>
+								<div class='heading' {...exclude}>
+									<h5 {...exclude}>@{auth.name}</h5>
 								</div>
 								<div class='info'>
 									<p>
@@ -145,7 +146,7 @@ export function general() {
 						)
 						: ''}
 					<SettingInfo name={tl(trans.badge_version)}>
-						<p>{sponsor_list.version}</p>
+						<p {...exclude}>{sponsor_list.version}</p>
 						<SeeMore
 							className='sponsor-related'
 							icon={icons.update}
@@ -171,7 +172,7 @@ export function general() {
 									className='sponsor-related'
 									onClick={sponsor_manage}
 								>
-									<Icon name={icons.heart_fill} />
+									<Icon name={icons.sponsor} />
 									{tl(trans.manage)}
 								</Button>
 								<Button
@@ -187,14 +188,15 @@ export function general() {
 								name={tl(trans.news_sponsor_cta)}
 								body={tl(trans.sponsor_get_badge)}
 							>
-								<button
-									type='button'
-									class='btn primary icon sponsor colourful'
-									data-type='sponsor'
-									onClick={() => sponsor()}
+								<Button
+									primary
+									colourful
+									className='sponsor-related'
+									onClick={sponsor}
 								>
+									<Icon name={icons.sponsor} />
 									{tl(trans.sponsor)}
-								</button>
+								</Button>
 							</SettingAction>
 						)}
 				</SettingGroup>

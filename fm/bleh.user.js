@@ -55869,6 +55869,7 @@ var bleh = (() => {
           small && "is-small",
           top2 && "is-top"
         ],
+        ...exclude,
         children: [
           icon4 && /* @__PURE__ */ jsx(Icon, { name: icon4 }),
           children
@@ -58440,7 +58441,7 @@ var bleh = (() => {
     spaceAbove,
     children
   }) {
-    return /* @__PURE__ */ jsx("div", { class: ["see-more-row", spaceBetween && "space-between", spaceAbove && "space-above"], children });
+    return /* @__PURE__ */ jsx("div", { class: ["see-more-row", spaceBetween && "space-between", spaceAbove && "space-above"], ...exclude, children });
   }
   function SeeMore({
     ref: ref2,
@@ -58557,18 +58558,18 @@ var bleh = (() => {
   function SeeMoreGroup({
     children
   }) {
-    return /* @__PURE__ */ jsx("div", { class: "see-more-row", children });
+    return /* @__PURE__ */ jsx("div", { class: "see-more-row", ...exclude, children });
   }
   function SeeMoreContainer({
     children
   }) {
-    return /* @__PURE__ */ jsx("div", { class: "see-more-cont", children });
+    return /* @__PURE__ */ jsx("div", { class: "see-more-cont", ...exclude, children });
   }
   function PanelTop({
     margin = true,
     children
   }) {
-    const elem = /* @__PURE__ */ jsx("div", { class: ["top-container", !margin && "no-margin"], children });
+    const elem = /* @__PURE__ */ jsx("div", { class: ["top-container", !margin && "no-margin"], ...exclude, children });
     function update() {
       elem.setAttribute("data-theme", useSettings.get("theme"));
     }
@@ -58591,6 +58592,7 @@ var bleh = (() => {
           blendV2 && "blend-v2",
           accompany && "accompany"
         ],
+        ...exclude,
         children
       }
     );
@@ -58598,7 +58600,7 @@ var bleh = (() => {
   function BlendText({
     children
   }) {
-    return /* @__PURE__ */ jsx("p", { class: "blend-text", children });
+    return /* @__PURE__ */ jsx("p", { class: "blend-text", ...exclude, children });
   }
 
   // src/components/text/sub.tsx
@@ -120856,9 +120858,9 @@ var bleh = (() => {
     body: body2,
     children
   }) {
-    return /* @__PURE__ */ jsx("div", { class: "setting", "data-type": "action", id, children: [
+    return /* @__PURE__ */ jsx("div", { class: "setting", "data-type": "action", id, ...exclude, children: [
       /* @__PURE__ */ jsx(SettingLabel, { name, body: body2 }),
-      /* @__PURE__ */ jsx("div", { class: "toggle-wrap", children })
+      /* @__PURE__ */ jsx("div", { class: "toggle-wrap", ...exclude, children })
     ] });
   }
 
@@ -120872,9 +120874,9 @@ var bleh = (() => {
     children
   }) {
     const info = createRef();
-    const elem = /* @__PURE__ */ jsx("div", { class: "setting", "data-type": "info", ref: ref2, children: [
+    const elem = /* @__PURE__ */ jsx("div", { class: "setting", "data-type": "info", ref: ref2, ...exclude, children: [
       /* @__PURE__ */ jsx(SettingLabel, { name, body: body2, icon: icon4 }),
-      /* @__PURE__ */ jsx("div", { class: "info", ref: info })
+      /* @__PURE__ */ jsx("div", { class: "info", ref: info, ...exclude })
     ] });
     function update() {
       elem.setAttribute("data-hidden", String(hidden));
@@ -121004,15 +121006,16 @@ var bleh = (() => {
         /* @__PURE__ */ jsx("section", { class: "bleh--panel", children: [
           /* @__PURE__ */ jsx(PanelHead, { icon: icons.user, children: tl2(trans.profile) }),
           /* @__PURE__ */ jsx(SettingGroup, { children: [
-            auth.name ? /* @__PURE__ */ jsx("div", { class: "setting", "data-type": "info", children: [
-              /* @__PURE__ */ jsx("div", { class: "avatar-container", children: /* @__PURE__ */ jsx("div", { class: "avatar-inner", children: /* @__PURE__ */ jsx(
+            auth.name ? /* @__PURE__ */ jsx("div", { class: "setting", "data-type": "info", ...exclude, children: [
+              /* @__PURE__ */ jsx("div", { class: "avatar-container", ...exclude, children: /* @__PURE__ */ jsx("div", { class: "avatar-inner", ...exclude, children: /* @__PURE__ */ jsx(
                 "img",
                 {
                   src: auth.avatar,
-                  alt: auth.name
+                  alt: auth.name,
+                  ...exclude
                 }
               ) }) }),
-              /* @__PURE__ */ jsx("div", { class: "heading", children: /* @__PURE__ */ jsx("h5", { children: [
+              /* @__PURE__ */ jsx("div", { class: "heading", ...exclude, children: /* @__PURE__ */ jsx("h5", { ...exclude, children: [
                 "@",
                 auth.name
               ] }) }),
@@ -121032,7 +121035,7 @@ var bleh = (() => {
               ] })
             ] }) : "",
             /* @__PURE__ */ jsx(SettingInfo, { name: tl2(trans.badge_version), children: [
-              /* @__PURE__ */ jsx("p", { children: sponsor_list.version }),
+              /* @__PURE__ */ jsx("p", { ...exclude, children: sponsor_list.version }),
               /* @__PURE__ */ jsx(
                 SeeMore,
                 {
@@ -121062,7 +121065,7 @@ var bleh = (() => {
                       className: "sponsor-related",
                       onClick: sponsor_manage,
                       children: [
-                        /* @__PURE__ */ jsx(Icon, { name: icons.heart_fill }),
+                        /* @__PURE__ */ jsx(Icon, { name: icons.sponsor }),
                         tl2(trans.manage)
                       ]
                     }
@@ -121085,13 +121088,16 @@ var bleh = (() => {
                 name: tl2(trans.news_sponsor_cta),
                 body: tl2(trans.sponsor_get_badge),
                 children: /* @__PURE__ */ jsx(
-                  "button",
+                  Button,
                   {
-                    type: "button",
-                    class: "btn primary icon sponsor colourful",
-                    "data-type": "sponsor",
-                    onClick: () => sponsor(),
-                    children: tl2(trans.sponsor)
+                    primary: true,
+                    colourful: true,
+                    className: "sponsor-related",
+                    onClick: sponsor,
+                    children: [
+                      /* @__PURE__ */ jsx(Icon, { name: icons.sponsor }),
+                      tl2(trans.sponsor)
+                    ]
                   }
                 )
               }

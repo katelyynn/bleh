@@ -23,7 +23,7 @@ export function SeeMoreRow({
 	children
 }: SeeMoreRowProps) {
 	return (
-		<div class={['see-more-row', spaceBetween && 'space-between', spaceAbove && 'space-above']}>
+		<div class={['see-more-row', spaceBetween && 'space-between', spaceAbove && 'space-above']} {...exclude}>
 			{children}
 		</div>
 	)
@@ -187,7 +187,7 @@ export function SeeMoreGroup({
 	children,
 }: SeeMoreGroupProps) {
 	return (
-		<div class='see-more-row'>
+		<div class='see-more-row' {...exclude}>
 			{children}
 		</div>
 	);
@@ -197,7 +197,7 @@ export function SeeMoreContainer({
 	children,
 }: WithChildren) {
 	return (
-		<div class='see-more-cont'>
+		<div class='see-more-cont' {...exclude}>
 			{children}
 		</div>
 	);
@@ -213,7 +213,7 @@ export function PanelTop({
 	children,
 }: PanelTopProps) {
 	const elem = (
-		<div class={['top-container', !margin && 'no-margin']}>
+		<div class={['top-container', !margin && 'no-margin']} {...exclude}>
 			{children}
 		</div>
 	);
@@ -250,6 +250,7 @@ export function ViewButtons({
 				blendV2 && 'blend-v2',
 				accompany && 'accompany',
 			]}
+			{...exclude}
 		>
 			{children}
 		</div>
@@ -260,7 +261,7 @@ export function BlendText({
 	children
 }: WithChildren) {
 	return (
-		<p class='blend-text'>
+		<p class='blend-text' {...exclude}>
 			{children}
 		</p>
 	);

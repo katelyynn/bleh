@@ -6,6 +6,7 @@
 
 import { createRef, ReactNode } from 'jsx-dom';
 import { SettingLabel } from '@/components/settings/provider/main.tsx';
+import { exclude } from '@/types/generic';
 
 interface SettingInfoProps {
 	ref?: ReturnType<typeof createRef<SettingInfoElement>>;
@@ -32,9 +33,9 @@ export function SettingInfo({
 	const info = createRef();
 
 	const elem = (
-		<div class='setting' data-type='info' ref={ref}>
+		<div class='setting' data-type='info' ref={ref} {...exclude}>
 			<SettingLabel name={name} body={body} icon={icon} />
-			<div class='info' ref={info} />
+			<div class='info' ref={info} {...exclude} />
 		</div>
 	) as SettingInfoElement;
 

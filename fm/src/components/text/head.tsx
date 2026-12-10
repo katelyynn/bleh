@@ -7,7 +7,7 @@
 import { ReactElement, ReactNode } from 'jsx-dom';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { useSettings } from '@/page.tsx';
-import { WithChildren } from '@/types/generic.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
 import { hover_tooltip } from '@/components/shared/tooltips.tsx';
 
 interface PanelHeadProps {
@@ -35,6 +35,7 @@ export function PanelHead({
 				small && 'is-small',
 				top && 'is-top',
 			]}
+			{...exclude}
 		>
 			{icon && <Icon name={icon} />}
 			{children}
