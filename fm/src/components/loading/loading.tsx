@@ -5,6 +5,7 @@
  */
 
 import { createRef, ReactNode } from 'jsx-dom';
+import { Div } from '../jsx/elements';
 
 interface LoadingDataProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -18,13 +19,13 @@ export function LoadingData({
 	children,
 }: LoadingDataProps) {
 	return (
-		<div class='loading-data-container'>
-			<div
+		<Div class='loading-data-container'>
+			<Div
 				class={['loading-data-text', type != 'loading' && type]}
 				ref={ref}
 			>
 				{children}
-			</div>
-		</div>
+			</Div>
+		</Div>
 	);
 }

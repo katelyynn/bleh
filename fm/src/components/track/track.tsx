@@ -13,6 +13,8 @@ import { Button } from "../button/button";
 import { Icon, icons } from "../shared/icon";
 import { MenuContents } from "../menu/menu";
 import { TrackElement, TrackMenu } from "../music/track";
+import { exclude } from "@/types/generic";
+import { Div } from "../jsx/elements";
 
 interface TracklistProps {
 	art?: boolean;
@@ -28,8 +30,8 @@ export function Tracklist({
 			'chartlist',
 			'chartlist--with-artist',
 			art && 'chartlist--with-image'
-		]}>
-			<tbody>
+		]} {...exclude}>
+			<tbody {...exclude}>
 				{children}
 			</tbody>
 		</table>
@@ -69,36 +71,36 @@ export function Track({
 			'chartlist-row',
 			active && 'chartlist-row--now-scrobbling',
 			!margin && 'no-side-margin'
-		]} data-show-album-text={String(album && active)} data-album-name-location='column' data-has-bar='false'>
-			<td class='chartlist-image'>
-				<a href={url} class='cover-art' ref={coverArt}>
+		]} data-show-album-text={String(album && active)} data-album-name-location='column' data-has-bar='false' {...exclude}>
+			<td class='chartlist-image' {...exclude}>
+				<a href={url} class='cover-art' ref={coverArt} {...exclude}>
 					{art ? (
-						<img src={art} alt={name} loading='lazy' />
+						<img src={art} alt={name} loading='lazy' {...exclude} />
 					) : (
-						<img class='missing-track' />
+						<img class='missing-track' {...exclude} />
 					)}
 				</a>
 			</td>
-			<div class='track-info' data-track-layout='column' data-album-name-location='column'>
-				<td class='chartlist-name'>
-					<a href={url} ref={trackName} data-name={name}>
+			<Div class='track-info' data-track-layout='column' data-album-name-location='column'>
+				<td class='chartlist-name' {...exclude}>
+					<a href={url} ref={trackName} data-name={name} {...exclude}>
 						{romanise(correct_item_by_artist(name, artist))}
 					</a>
 				</td>
-				<td class='chartlist-artist' ref={artists}>
-					<a href={`${root}music/${redirect()}${sanitise(artist)}`}>
+				<td class='chartlist-artist' ref={artists} {...exclude}>
+					<a href={`${root}music/${redirect()}${sanitise(artist)}`} {...exclude}>
 						{romanise(correct_artist(artist))}
 					</a>
 				</td>
 				{album && (
-					<td class={['chartlist-album', 'custom-album-text']}>
-						<a href={`${root}music/${redirect()}${sanitise(artist)}/${sanitise(album)}`} ref={albumLink}>
+					<td class={['chartlist-album', 'custom-album-text']} {...exclude}>
+						<a href={`${root}music/${redirect()}${sanitise(artist)}/${sanitise(album)}`} ref={albumLink} {...exclude}>
 							{romanise(correct_item_by_artist(album, artist))}
 						</a>
 					</td>
 				)}
-			</div>
-			<td class='more-button-wrapper'>
+			</Div>
+			<td class='more-button-wrapper' {...exclude}>
 				<Button
 					className='track-more-button'
 					tooltip={tl(trans.more)}

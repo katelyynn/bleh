@@ -57,9 +57,10 @@ import {
 	hover_tooltip,
 	menu_tooltip,
 	Tooltip,
+	TOOLTIP_DELAY,
 	TooltipInstance,
 } from '@/components/shared/tooltips.tsx';
-import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
+import { MenuContents, MenuLabel, MenuSeparator } from '@/components/menu/menu.tsx';
 import {
 	NavWindow,
 	NavWindowContents,
@@ -74,6 +75,8 @@ import { InboxButton } from '../button/inbox';
 import { LoadingData } from '../loading/loading';
 import { Track, Tracklist } from '../track/track';
 import { redirect } from '../music/music';
+import { Div, Span } from '../jsx/elements';
+import { exclude } from '@/types/generic';
 
 export function update_branding_type(state = useSettings.get('branding_type')) {
 	const season = useSeasons.get().current?.id || '';
@@ -86,17 +89,17 @@ export function update_branding_type(state = useSettings.get('branding_type')) {
 
 	if (state == 'bleh') {
 		logo.replaceChildren(
-			<div class={['home-logo', 'bleh-logo']} data-season={season}>
-				<div class='brand-inner' data-season={season}>
+			<Div class={['home-logo', 'bleh-logo']} data-season={season}>
+				<Div class='brand-inner' data-season={season}>
 					{version.brand}
-				</div>
-			</div>,
+				</Div>
+			</Div>,
 		);
 	} else if (state == 'lastfm') {
 		logo.replaceChildren(
-			<div class={['home-logo', 'lastfm-logo']} data-season={season}>
-				<div class='brand-inner' data-season={season}>Last.fm</div>
-			</div>,
+			<Div class={['home-logo', 'lastfm-logo']} data-season={season}>
+				<Div class='brand-inner' data-season={season}>Last.fm</Div>
+			</Div>,
 		);
 	}
 
@@ -108,11 +111,11 @@ export function update_branding_type(state = useSettings.get('branding_type')) {
 		page.state.home_link.setAttribute('href', `${root}bleh?setting=update`);
 
 		page.state.home_link.appendChild(
-			<span class='home-version'>
-				<div class='update-container'>
+			<Span class='home-version'>
+				<Div class='update-container'>
 					<Icon name={icons.update} />
-				</div>
-			</span>,
+				</Div>
+			</Span>,
 		);
 
 		hover_tooltip(
@@ -134,11 +137,11 @@ export function append_nav() {
 
 	if (!page.structure.loader) {
 		const loader = (
-			<div class='page-loader'>
-				<div class='page-loader-bar'>
-					<div class='page-loader-bar-fill' />
-				</div>
-			</div>
+			<Div class='page-loader'>
+				<Div class='page-loader-bar'>
+					<Div class='page-loader-bar-fill' />
+				</Div>
+			</Div>
 		);
 		document.body.appendChild(loader);
 		page.structure.loader = loader;
@@ -301,13 +304,14 @@ export function append_nav() {
 
 	masthead_logo.replaceChildren(
 		<>
-			<a class='hidden-link'>
+			<a class='hidden-link' {...exclude}>
 				Last.fm
 			</a>
 			<a
 				class={['btn', 'navigation-item', 'home-link']}
 				href={`${root}music`}
 				ref={home_link}
+				{...exclude}
 			/>
 			<nav
 				class={[
@@ -317,8 +321,9 @@ export function append_nav() {
 					'masthead-nav-top',
 				]}
 				ref={new_links}
+				{...exclude}
 			>
-				<ul class='navlist-items'>
+				<ul class='navlist-items' {...exclude}>
 					<Button className='masthead-nav-control' href={`${root}charts`}>
 						<Icon name={icons.charts} />
 						{tl(trans.charts)}
@@ -398,7 +403,7 @@ export function append_nav() {
 		</>,
 	);
 	masthead_logo.after(
-		<span class='navlist-search' ref={search_wrap} />
+		<Span class='navlist-search' ref={search_wrap} />
 	);
 
 	page.state.home_link = home_link.current;
@@ -431,9 +436,9 @@ export function append_nav() {
 	submit.setAttribute('data-type', 'search');
 
 	search_wrap.current.replaceChildren(
-		<span class='navlist-search-container'>
+		<Span class='navlist-search-container'>
 			{search}
-		</span>,
+		</Span>,
 	);
 
 	// 2025-04-14
@@ -606,7 +611,7 @@ export function append_nav() {
 			);
 			bleh_container_tooltip.replaceChildren(
 				<>
-					<div
+					<Div
 						class={['icon-combo', 'colourful']}
 						data-season={state.current ? state.current.id : 'none'}
 					>
@@ -618,7 +623,7 @@ export function append_nav() {
 								],
 							)}
 						</p>
-					</div>
+					</Div>
 				</>,
 			);
 		}
@@ -688,7 +693,7 @@ export function append_nav() {
 							}}
 						/>
 					</Tracklist>
-					<div class='status-time'>
+					<Div class='status-time'>
 						{status.active ? (
 							<p class={['status-text', 'status-time-text', 'chartlist-now-scrobbling']}>
 								{tl(trans.scrobbling_now)}
@@ -698,7 +703,7 @@ export function append_nav() {
 								{tl(trans.recent_scrobble)}
 							</p>
 						)}
-					</div>
+					</Div>
 				</>
 			);
 		}
@@ -1112,7 +1117,7 @@ export function append_nav() {
 							class='auth-menu-v2'
 							style={{ '--page-height': `${height}px` } as CSSProperties}
 						>
-							<div
+							<Div
 								class={['side', 'primary']}
 								onClick={() => {
 									auth_menu.hide();
@@ -1240,7 +1245,7 @@ export function append_nav() {
 											</Button>
 										)}
 								</div>
-							</div>
+							</Div>
 							<div class='side' data-page='1' ref={side}>
 								<NavigationPage1
 									instance={auth_menu}
@@ -2152,9 +2157,8 @@ function NavigationTheme({
 	let active = false;
 
 	const elem = (
-		<button
-			type='button'
-			class={['dropdown-menu-clickable-item', 'v2', 'flex-button']}
+		<Button
+			menu
 			onClick={() => {
 				useSettings.set('theme_schedule', false, uuid);
 				useSettings.set('theme', id, uuid);
@@ -2163,7 +2167,7 @@ function NavigationTheme({
 		>
 			<Icon name={item.icon} />
 			{tl(item.name)}
-		</button>
+		</Button>
 	) as NavigationThemeElement;
 
 	list.push(elem);
@@ -2201,16 +2205,15 @@ function NavigationLanguages({
 
 	return (
 		<>
-			<button
-				type='button'
-				class='dropdown-menu-clickable-item'
-				data-type='back'
+			<Button
+				menu
 				onClick={() => {
 					side.current!.setAttribute('data-page', '1');
 				}}
 			>
+				<Icon name={icons.arrow_left} />
 				{tl(trans.back)}
-			</button>
+			</Button>
 			<NavigationLanguage
 				code={lang}
 				active
@@ -2218,7 +2221,10 @@ function NavigationLanguages({
 					instance.hide();
 				}}
 			/>
-			<div class='sep' />
+			<MenuSeparator />
+			<MenuLabel>
+				{tl(trans.all)}
+			</MenuLabel>
 			{languages.map((code, i) => (
 				<NavigationLanguage
 					code={code}
@@ -2248,6 +2254,8 @@ function NavigationLanguage({
 	onChange,
 	active,
 }: NavigationLanguageProps) {
+	const checkmark = createRef();
+
 	const button = (
 		<button
 			name={code}
@@ -2255,24 +2263,31 @@ function NavigationLanguage({
 			class={['dropdown-menu-clickable-item', 'v2', 'flex-button']}
 			onClick={onChange}
 			aria-selected={active}
+			{...exclude}
 		>
-			<div class='auth-dropdown-item-row'>
-				<span class='auth-dropdown-item-left'>
+			<Div class='auth-dropdown-item-row'>
+				<Span class='auth-dropdown-item-left'>
 					<Flag
 						code={(convert_lang_to_country[code] || code)
 							.toUpperCase()}
 						className='small-flag'
 					/>
 					{get_language_name(code)}
-				</span>
+				</Span>
 				{code in lang_info && (
-					<span class='auth-dropdown-item-right'>
-						<div class='bleh-icon checkmark' />
-					</span>
+					<Span class='auth-dropdown-item-right'>
+						<Div class='bleh-icon checkmark' ref={checkmark} />
+					</Span>
 				)}
-			</div>
+			</Div>
 		</button>
 	);
+
+	if (checkmark.current) {
+		hover_tooltip(checkmark.current, (
+			<Tooltip>{tl(trans.amount_translated, { c: `${lang_info[code].percent}%` })}</Tooltip>
+		), { delay: TOOLTIP_DELAY })
+	}
 
 	if (active || code == 'fae') return button;
 
@@ -2299,6 +2314,7 @@ function NavigationLanguage({
 					window.location.href = res.url;
 				});
 			}}
+			{...exclude}
 		>
 			<input type='hidden' name='language' value={code} />
 			{button}

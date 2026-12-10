@@ -1,4 +1,5 @@
 import { ReactElement, ReactNode } from "jsx-dom";
+import { Span } from "../jsx/elements";
 
 interface TextFlipProps {
 	items: ReactNode[];
@@ -13,7 +14,7 @@ export function TextFlip({
 	const references: ReactElement[] = [];
 
 	const wrapper = (
-		<span class='text-flipper'>
+		<Span class='text-flipper'>
 			{items.map((item) => {
 				const elem = (
 					<span class='text-flipper-inner'>
@@ -25,7 +26,7 @@ export function TextFlip({
 
 				return elem;
 			})}
-		</span>
+		</Span>
 	);
 
 	function flip() {

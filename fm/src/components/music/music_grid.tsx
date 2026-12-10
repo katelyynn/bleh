@@ -26,7 +26,7 @@ import { Wordmark } from './wordmark';
 import { SmartArtist, SmartTitle } from './smart_title';
 import { exclude } from '@/types/generic';
 
-export function music_grids(search = page.structure.main, use_colour = true) {
+export function music_grids(search = page.structure.main, useColour = true) {
 	if (!search) return;
 
 	const insights = {
@@ -67,7 +67,7 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 
 	const grids = search.querySelectorAll(
 		'.grid-items-item:not([data-bleh-music-grids])',
-	);
+	) as NodeListOf<HTMLElement>;
 	grids.forEach((grid, index) => {
 		const is_loading =
 			grid.querySelector('.grid-items-empty-inner') != null;
@@ -77,426 +77,431 @@ export function music_grids(search = page.structure.main, use_colour = true) {
 
 		grid.setAttribute('data-bleh-music-grids', 'true');
 
-		const is_obsession = grid.classList.contains('obsessions-item');
-		const is_comparison = grid.classList.contains('compare-item');
+		// TODO: lazy load in a way that still works with insights
+		parseItem(grid, index, useColour, insights);
+	});
 
-		let isAlbum;
-		if (page.type == 'search') {
-			// search, tag pages
-			isAlbum = grid.querySelector('.stat-name') == null;
-		} else {
-			// profiles
-			isAlbum = grid.querySelector('.grid-items-item-aux-block') != null;
-		}
+	if (page.subpage.startsWith('library')) bleh_glacier_insights(insights);
+}
 
-		grid.classList.toggle('album-grid-item', isAlbum);
+function parseItem(grid: HTMLElement, index: number, useColour: boolean, insights: {}) {
+	const is_obsession = grid.classList.contains('obsessions-item');
+	const is_comparison = grid.classList.contains('compare-item');
 
-		const cover = grid.querySelector('.grid-items-cover-image');
-		const image_wrap = cover.querySelector('.grid-items-cover-image-image');
-		const large = grid.classList.contains('grid-items-item--big');
-		const image = image_wrap.querySelector('img');
+	let isAlbum;
+	if (page.type == 'search') {
+		// search, tag pages
+		isAlbum = grid.querySelector('.stat-name') == null;
+	} else {
+		// profiles
+		isAlbum = grid.querySelector('.grid-items-item-aux-block') != null;
+	}
 
-		if (large) {
-			image.src = image.src.replace('/avatar300s/', '/500x500/');
-		}
+	grid.classList.toggle('album-grid-item', isAlbum);
 
-		if (
-			image &&
-			!image_wrap.classList.contains('grid-items-cover-default') &&
-			use_colour
-		) {
-			grid.classList.add('colourful');
+	const cover = grid.querySelector('.grid-items-cover-image');
+	const image_wrap = cover.querySelector('.grid-items-cover-image-image');
+	const large = grid.classList.contains('grid-items-item--big');
+	const image = image_wrap.querySelector('img');
 
-			const gridColour = (
-				<div class='grid-item-colour-bg' {...exclude} />
+	if (large) {
+		image.src = image.src.replace('/avatar300s/', '/500x500/');
+	}
+
+	if (
+		image &&
+		!image_wrap.classList.contains('grid-items-cover-default') &&
+		useColour
+	) {
+		grid.classList.add('colourful');
+
+		const gridColour = (
+			<div class='grid-item-colour-bg' {...exclude} />
+		);
+		image_wrap.appendChild(gridColour);
+
+		image.setAttribute('crossorigin', 'anonymous');
+
+		lazy(grid, () => {
+			console.info('scrolled', grid, 'into view');
+
+			header_colour(image, false, [grid]);
+			cover.classList.add('colourful');
+			grid.classList.add('grid-items-item-has-colour');
+		});
+	} else {
+		grid.classList.add('generic-cover');
+	}
+
+	let plays_elem;
+	if (page.type == 'search') {
+		if (!isAlbum) {
+			const aux_text = grid.querySelector(
+				'.grid-items-item-aux-text',
 			);
-			image_wrap.appendChild(gridColour);
-
-			image.setAttribute('crossorigin', 'anonymous');
-
-			lazy(grid, () => {
-				console.info('scrolled', grid, 'into view');
-
-				header_colour(image, false, [grid]);
-				cover.classList.add('colourful');
-				grid.classList.add('grid-items-item-has-colour');
-			});
-		} else {
-			grid.classList.add('generic-cover');
-		}
-
-		let plays_elem;
-		if (page.type == 'search') {
-			if (!isAlbum) {
-				const aux_text = grid.querySelector(
-					'.grid-items-item-aux-text',
-				);
-				const stat_name = aux_text.querySelector('.stat-name');
-
-				aux_text.removeChild(stat_name);
-
-				plays_elem = aux_text;
-			}
-		} else if (page.type == 'tag') {
-			const aux_text = grid.querySelector('.grid-items-item-aux-text');
 			const stat_name = aux_text.querySelector('.stat-name');
-			if (!stat_name) return;
 
 			aux_text.removeChild(stat_name);
 
 			plays_elem = aux_text;
+		}
+	} else if (page.type == 'tag') {
+		const aux_text = grid.querySelector('.grid-items-item-aux-text');
+		const stat_name = aux_text.querySelector('.stat-name');
+		if (!stat_name) return;
 
-			if (isAlbum) {
-				const artist = grid.querySelector('.grid-items-item-aux-block');
+		aux_text.removeChild(stat_name);
 
-				aux_text.removeChild(artist);
+		plays_elem = aux_text;
 
-				plays_elem = document.createElement('a');
-				plays_elem.textContent = aux_text.textContent;
+		if (isAlbum) {
+			const artist = grid.querySelector('.grid-items-item-aux-block');
 
-				aux_text.textContent = '';
+			aux_text.removeChild(artist);
 
-				aux_text.appendChild(artist);
-				aux_text.appendChild(plays_elem);
-			}
+			plays_elem = document.createElement('a');
+			plays_elem.textContent = aux_text.textContent;
+
+			aux_text.textContent = '';
+
+			aux_text.appendChild(artist);
+			aux_text.appendChild(plays_elem);
+		}
+	} else {
+		plays_elem = grid.querySelector(
+			'.grid-items-item-aux-text a:last-child',
+		);
+	}
+
+	if (
+		plays_elem &&
+		!is_obsession &&
+		!is_comparison
+	) {
+		const plays = int_from_string(plays_elem.textContent.trim());
+		plays_elem.classList.add('grid-item-plays', 'icon-mask');
+		if (isAlbum) {
+			plays_elem.textContent = plays.toLocaleString(lang);
 		} else {
-			plays_elem = grid.querySelector(
-				'.grid-items-item-aux-text a:last-child',
-			);
-		}
-
-		if (
-			plays_elem &&
-			!is_obsession &&
-			!is_comparison
-		) {
-			const plays = int_from_string(plays_elem.textContent.trim());
-			plays_elem.classList.add('grid-item-plays', 'icon-mask');
-			if (isAlbum) {
-				plays_elem.textContent = plays.toLocaleString(lang);
-			} else {
-				plays_elem.textContent = tl(trans.count_plays, {
-					c: plays.toLocaleString(lang),
-				});
-			}
-
-			if (!isAlbum) {
-				insights.artist.display = true;
-				insights.artist.values.push(plays);
-
-				if (plays > insights.artist.highest.value) {
-					insights.artist.highest.value = plays;
-				}
-			} else {
-				insights.album.display = true;
-				insights.album.values.push(plays);
-
-				if (plays > insights.album.highest.value) {
-					insights.album.highest.value = plays;
-				}
-			}
-
-			if (page.type == 'search' || page.type == 'tag') {
-				plays_elem.classList.add('grid-item-listeners');
-			}
-
-			if (!isAlbum && settings.colourful_counts && page.type == 'user') {
-				if (
-					!plays_elem.getAttribute('href').includes('?from=') &&
-					(!plays_elem
-						.getAttribute('href')
-						.includes('?date_preset=') ||
-						plays_elem
-							.getAttribute('href')
-							.endsWith('?date_preset=ALL') ||
-						plays_elem
-							.getAttribute('href')
-							.endsWith('?date_preset=null'))
-				) {
-					const parsed_scrobble_as_rank = parse_scrobbles_as_rank(
-						plays,
-					);
-
-					plays_elem.classList.add('colourful');
-
-					if (parsed_scrobble_as_rank.contrast) {
-						plays_elem.classList.add('plays-contrast');
-					}
-
-					plays_elem.setAttribute(
-						'data-bleh--scrobble-milestone',
-						parsed_scrobble_as_rank.milestone,
-					);
-					plays_elem.style.setProperty(
-						'--hue-over',
-						parsed_scrobble_as_rank.hue,
-					);
-					plays_elem.style.setProperty(
-						'--sat-over',
-						parsed_scrobble_as_rank.sat,
-					);
-					plays_elem.style.setProperty(
-						'--lit-over',
-						parsed_scrobble_as_rank.lit,
-					);
-				}
-			}
-		}
-
-		const details = grid.querySelector('.grid-items-item-details');
-
-		if (details) {
-			const links = details.querySelectorAll('a');
-			links.forEach((link) => {
-				link.classList.add('grid-item-text');
+			plays_elem.textContent = tl(trans.count_plays, {
+				c: plays.toLocaleString(lang),
 			});
 		}
 
-		const name = grid.querySelector('.grid-items-item-main-text > a');
-		if (!name) return;
-
-		function update() {
-			const theme = useSettings.get('theme') as string;
-
-			grid.setAttribute('data-theme', theme);
-			cover?.setAttribute('data-theme', theme);
-			image_wrap?.setAttribute('data-theme', theme);
-			details?.setAttribute('data-theme', theme);
-		}
-
-		grid.addEventListener('mouseenter', () => {
-			name.classList.add('hovered');
-		});
-
-		grid.addEventListener('mouseleave', () => {
-			name.classList.remove('hovered');
-		});
-
-		update();
-
-		useSettings.on('theme', update);
-
-		let artist;
-
 		if (!isAlbum) {
-			name.textContent = romanise(
-				correct_artist(name.textContent.trim()),
-			);
-			insights.artist.labels.push(name.textContent);
+			insights.artist.display = true;
+			insights.artist.values.push(plays);
 
-			if (large) {
-				name.replaceChildren(
-					<Wordmark name={name.textContent} small />
-				);
-			} else {
-				/*name.replaceChildren(
-					<Wordmark name={name.textContent} smallest />
-				);*/
+			if (plays > insights.artist.highest.value) {
+				insights.artist.highest.value = plays;
 			}
 		} else {
-			artist = grid.querySelector('.grid-items-item-aux-block');
-			if (!artist) {
-				artist = grid.querySelector('.grid-items-item-aux-text');
-			}
-			if (!artist) return;
+			insights.album.display = true;
+			insights.album.values.push(plays);
 
-			save_hoshino_artwork(
-				image.src.replace('/500x500/', '/avatar300s/'),
-				name.textContent.trim(),
-				artist.textContent.trim(),
-			);
-
-			if (useSettings.get('format_guest_features')) {
-				const name_elem = name;
-				const artist_elem = artist;
-
-				const song_title = name_elem.getAttribute('title');
-
-				const formatted = name_includes(
-					song_title,
-					artist_elem.textContent.trim(),
-				);
-
-				name_elem.classList.add('smart-title');
-				name_elem.replaceChildren(
-					<SmartTitle title={formatted.song_title} tags={formatted.song_tags} grid />
-				);
-
-				artist_elem.replaceWith(
-					<span class={['grid-items-item-aux-block', 'grid-item-text', 'grid-item-artist-no-link', 'smart-artist']} {...exclude}>
-						<SmartArtist artist={formatted.song_artist} guests={formatted.song_guests} />
-					</span>
-				);
-
-				insights.album.labels.push(formatted.corrected_title);
-			} else {
-				artist.textContent = romanise(
-					correct_artist(artist.textContent.trim()),
-				);
-
-				name.textContent = romanise(
-					correct_item_by_artist(
-						name.textContent.trim(),
-						artist.textContent.trim(),
-					),
-				);
+			if (plays > insights.album.highest.value) {
+				insights.album.highest.value = plays;
 			}
 		}
 
-		name.removeAttribute('title');
+		if (page.type == 'search' || page.type == 'tag') {
+			plays_elem.classList.add('grid-item-listeners');
+		}
 
-		const menu = tippy(grid, {
-			theme: 'context-menu',
-			content: html.node`
+		if (!isAlbum && settings.colourful_counts && page.type == 'user') {
+			if (
+				!plays_elem.getAttribute('href').includes('?from=') &&
+				(!plays_elem
+					.getAttribute('href')
+					.includes('?date_preset=') ||
+					plays_elem
+						.getAttribute('href')
+						.endsWith('?date_preset=ALL') ||
+					plays_elem
+						.getAttribute('href')
+						.endsWith('?date_preset=null'))
+			) {
+				const parsed_scrobble_as_rank = parse_scrobbles_as_rank(
+					plays,
+				);
+
+				plays_elem.classList.add('colourful');
+
+				if (parsed_scrobble_as_rank.contrast) {
+					plays_elem.classList.add('plays-contrast');
+				}
+
+				plays_elem.setAttribute(
+					'data-bleh--scrobble-milestone',
+					parsed_scrobble_as_rank.milestone,
+				);
+				plays_elem.style.setProperty(
+					'--hue-over',
+					parsed_scrobble_as_rank.hue,
+				);
+				plays_elem.style.setProperty(
+					'--sat-over',
+					parsed_scrobble_as_rank.sat,
+				);
+				plays_elem.style.setProperty(
+					'--lit-over',
+					parsed_scrobble_as_rank.lit,
+				);
+			}
+		}
+	}
+
+	const details = grid.querySelector('.grid-items-item-details');
+
+	if (details) {
+		const links = details.querySelectorAll('a');
+		links.forEach((link) => {
+			link.classList.add('grid-item-text');
+		});
+	}
+
+	const name = grid.querySelector('.grid-items-item-main-text > a');
+	if (!name) return;
+
+	function update() {
+		const theme = useSettings.get('theme') as string;
+
+		grid.setAttribute('data-theme', theme);
+		cover?.setAttribute('data-theme', theme);
+		image_wrap?.setAttribute('data-theme', theme);
+		details?.setAttribute('data-theme', theme);
+	}
+
+	grid.addEventListener('mouseenter', () => {
+		name.classList.add('hovered');
+	});
+
+	grid.addEventListener('mouseleave', () => {
+		name.classList.remove('hovered');
+	});
+
+	update();
+
+	useSettings.on('theme', update);
+
+	let artist;
+
+	if (!isAlbum) {
+		name.textContent = romanise(
+			correct_artist(name.textContent.trim()),
+		);
+		insights.artist.labels.push(name.textContent);
+
+		if (large) {
+			name.replaceChildren(
+				<Wordmark name={name.textContent} small />
+			);
+		} else {
+			/*name.replaceChildren(
+				<Wordmark name={name.textContent} smallest />
+			);*/
+		}
+	} else {
+		artist = grid.querySelector('.grid-items-item-aux-block');
+		if (!artist) {
+			artist = grid.querySelector('.grid-items-item-aux-text');
+		}
+		if (!artist) return;
+
+		save_hoshino_artwork(
+			image.src.replace('/500x500/', '/avatar300s/'),
+			name.textContent.trim(),
+			artist.textContent.trim(),
+		);
+
+		if (useSettings.get('format_guest_features')) {
+			const name_elem = name;
+			const artist_elem = artist;
+
+			const song_title = name_elem.getAttribute('title');
+
+			const formatted = name_includes(
+				song_title,
+				artist_elem.textContent.trim(),
+			);
+
+			name_elem.classList.add('smart-title');
+			name_elem.replaceChildren(
+				<SmartTitle title={formatted.song_title} tags={formatted.song_tags} grid />
+			);
+
+			artist_elem.replaceWith(
+				<span class={['grid-items-item-aux-block', 'grid-item-text', 'grid-item-artist-no-link', 'smart-artist']} {...exclude}>
+					<SmartArtist artist={formatted.song_artist} guests={formatted.song_guests} />
+				</span>
+			);
+
+			insights.album.labels.push(formatted.corrected_title);
+		} else {
+			artist.textContent = romanise(
+				correct_artist(artist.textContent.trim()),
+			);
+
+			name.textContent = romanise(
+				correct_item_by_artist(
+					name.textContent.trim(),
+					artist.textContent.trim(),
+				),
+			);
+		}
+	}
+
+	name.removeAttribute('title');
+
+	const menu = tippy(grid, {
+		theme: 'context-menu',
+		content: html.node`
                 ${!is_obsession
-					? html.node`
+				? html.node`
                     ${!isAlbum
-							? html.node`
+						? html.node`
                     <div class="button-combo">
                         ${() => {
-									return html.node`
+								return html.node`
                                 <a class="dropdown-menu-clickable-item" data-type="artist" href=${name.getAttribute('href')
-										}>
+									}>
                                     ${tl(trans.artist)}
                                 </a>
                             `;
-								}}
+							}}
                         <div class="button-combo-sep"/>
                         ${() => {
-									const button = html.node`
+								const button = html.node`
                                 <a class="dropdown-menu-clickable-item chibi" data-type="continue" href="${root}user/${page.name}/library${name.getAttribute('href')
-										}">
+									}">
                                     ${tl(trans.explore_in_library)}
                                 </a>
                             `;
 
-									tippy(button, {
-										content: tl(trans.explore_in_library),
-										delay: [500, 0],
-										appendTo: document.body,
-									});
+								tippy(button, {
+									content: tl(trans.explore_in_library),
+									delay: [500, 0],
+									appendTo: document.body,
+								});
 
-									return button;
-								}}
+								return button;
+							}}
                     </div>
                     `
-							: html.node`
+						: html.node`
                     <div class="button-combo">
                         ${() => {
-									return html.node`
+								return html.node`
                                 <a class="dropdown-menu-clickable-item" data-type="album" href=${name.getAttribute('href')
-										}>
+									}>
                                     ${tl(trans.album)}
                                 </a>
                             `;
-								}}
+							}}
                         <div class="button-combo-sep"/>
                         ${() => {
-									const button = html.node`
+								const button = html.node`
                                 <a class="dropdown-menu-clickable-item chibi" data-type="continue" href="${root}user/${page.name}/library${name.getAttribute('href')
-										}">
+									}">
                                     ${tl(trans.explore_in_library)}
                                 </a>
                             `;
 
-									tippy(button, {
-										content: tl(trans.explore_in_library),
-										delay: [500, 0],
-										appendTo: document.body,
-									});
+								tippy(button, {
+									content: tl(trans.explore_in_library),
+									delay: [500, 0],
+									appendTo: document.body,
+								});
 
-									return button;
-								}}
+								return button;
+							}}
                     </div>
                     <div class="button-combo">
                         ${() => {
-									return html.node`
+								return html.node`
                                 <a class="dropdown-menu-clickable-item" data-type="artist" href=${artist.getAttribute('href')
-										}>
+									}>
                                     ${tl(trans.artist)}
                                 </a>
                             `;
-								}}
+							}}
                         <div class="button-combo-sep"/>
                         ${() => {
-									const button = html.node`
+								const button = html.node`
                                 <a class="dropdown-menu-clickable-item chibi" data-type="continue" href="${root}user/${page.name}/library${artist.getAttribute('href')
-										}">
+									}">
                                     ${tl(trans.explore_in_library)}
                                 </a>
                             `;
 
-									tippy(button, {
-										content: tl(trans.explore_in_library),
-										delay: [500, 0],
-										appendTo: document.body,
-									});
+								tippy(button, {
+									content: tl(trans.explore_in_library),
+									delay: [500, 0],
+									appendTo: document.body,
+								});
 
-									return button;
-								}}
+								return button;
+							}}
                     </div>
                     `
-						}
+					}
                     <a class="dropdown-menu-clickable-item" data-type="gallery" href="${name.getAttribute('href')
-						}/+images">
+					}/+images">
                         ${isAlbum ? tl(trans.artwork) : tl(trans.photos)}
                     </a>
                     <a class="dropdown-menu-clickable-item" data-type="wiki" href="${name.getAttribute('href')
-						}/+wiki">
+					}/+wiki">
                         ${isAlbum ? tl(trans.wiki) : tl(trans.biography)}
                     </a>
                     ${!isAlbum
-							? html.node`
+						? html.node`
                     <a class="dropdown-menu-clickable-item" data-type="listeners" href="${name.getAttribute('href')
-								}/+listeners/you-know">
+							}/+listeners/you-know">
                         ${tl(trans.listeners)}
                     </a>
                     `
-							: ''
-						}
+						: ''
+					}
                     <a class="dropdown-menu-clickable-item" data-type="shouts" href="${name.getAttribute('href')
-						}/+shoutbox">
+					}/+shoutbox">
                         ${tl(trans.shouts)}
                     </a>
                     <a class="dropdown-menu-clickable-item" data-type="tags" href="${name.getAttribute('href')
-						}/+tags">
+					}/+tags">
                         ${tl(trans.tags)}
                     </a>
                     <div class="sep" />
                 `
-					: ''
-				}
+				: ''
+			}
                 <button class="dropdown-menu-clickable-item" data-type="expand" onclick=${() => {
-					expand_avatar(
-						image.src
-							.replace('/avatar300s/', '/ar0/')
-							.replace('/500x500/', 'ar0'),
-					);
-				}}>
+				expand_avatar(
+					image.src
+						.replace('/avatar300s/', '/ar0/')
+						.replace('/500x500/', 'ar0'),
+				);
+			}}>
                     ${tl(trans.expand)}
                 </button>
                 <button class="dropdown-menu-clickable-item" data-type="link" onclick=${() => {
-					copy(name.href);
-				}}>
+				copy(name.href);
+			}}>
                     ${tl(trans.copy_link)}
                 </button>
             `,
-			placement: 'right-start',
-			trigger: 'manual',
-			interactive: true,
-			interactiveBorder: 10,
-			offset: [0, 0],
-			appendTo: document.body,
+		placement: 'right-start',
+		trigger: 'manual',
+		interactive: true,
+		interactiveBorder: 10,
+		offset: [0, 0],
+		appendTo: document.body,
 
-			onCreate(instance) {
-				instance.popper.addEventListener('click', (event) => {
-					instance.hide();
-				});
-			},
-		});
-
-		register_menu(grid, menu);
+		onCreate(instance) {
+			instance.popper.addEventListener('click', (event) => {
+				instance.hide();
+			});
+		},
 	});
 
-	if (page.subpage.startsWith('library')) bleh_glacier_insights(insights);
+	register_menu(grid, menu);
 }

@@ -114,7 +114,7 @@ body,
 		--primary-shadow: 0 0 transparent;
 		--bar-shadow: 0 0 transparent;
 
-		--auth-bg-opacity: 0.5;
+		--auth-bg-opacity: 0.1;
 		--snowflake-opacity: 0.9;
 
 		--card-gradient: oklch(var(--k4) / 12%);

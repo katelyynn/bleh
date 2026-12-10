@@ -16,6 +16,7 @@ import {
 } from '@/components/shared/tooltips.tsx';
 import { exclude, WithChildren } from '@/types/generic';
 import { ScreenSize, hideScreenSizeClasses, showScreenSizeClasses, shrinkScreenSizeClasses } from '../responsive/responsive';
+import { Span } from '../jsx/elements';
 
 type ButtonProps =
 	& {
@@ -243,7 +244,7 @@ export function ButtonInnerContent({
 	...props
 }: WithChildren<'span'>) {
 	return (
-		<span class={[
+		<Span class={[
 			'button-inner-content',
 			hideBelow && hideScreenSizeClasses[hideBelow],
 			shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
@@ -251,7 +252,7 @@ export function ButtonInnerContent({
 			className
 		]} {...props}>
 			{children}
-		</span>
+		</Span>
 	)
 }
 

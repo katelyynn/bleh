@@ -5,16 +5,17 @@
  */
 
 import { CSSProperties } from 'jsx-dom';
-import { WithChildren } from '@/types/generic.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
 import { useSettings } from '@/page.tsx';
+import { Div } from '../jsx/elements';
 
 export function GraphBlocks({
 	children,
 }: WithChildren) {
 	const elem = (
-		<div class='graph-blocks'>
+		<Div class='graph-blocks'>
 			{children}
-		</div>
+		</Div>
 	);
 
 	function update() {
@@ -44,6 +45,7 @@ export function GraphBlock({
 		<a
 			class={['graph-block']}
 			style={{ '--delay': `${index * 0.04}s` } as CSSProperties}
+			{...exclude}
 		/>
 	) as GraphBlockElement;
 

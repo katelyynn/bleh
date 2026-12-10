@@ -54,6 +54,7 @@ import { non_pro_edit } from '@/components/music/non_pro_edit.tsx';
 import { queue_popup } from '@/components/dialog/popup.tsx';
 import { lyricsFromMenu } from '../lyrics/lyrics';
 import { exclude } from '@/types/generic';
+import { Div } from '../jsx/elements';
 
 export type TrackElement = HTMLElement & {
 	symbol: symbol;
@@ -234,25 +235,23 @@ export function patch_titles(search = page.structure.main) {
 
 			if (!track_info) {
 				track_info = (
-					<div
+					<Div
 						class='track-info'
 						data-has-bar={String(hasBar)}
-						{...exclude}
 					>
 						{track_title.parentElement}
-					</div>
+					</Div>
 				);
 				track.appendChild(track_info);
 
 				// add a stub to fix bulk edit being fragile as hell
 				track.insertBefore(
-					<div
+					<Div
 						class='chartlist-name chartlist-stub'
 						style={{ display: 'none' }}
-						{...exclude}
 					>
 						{track_title.textContent}
-					</div>,
+					</Div>,
 					track.firstElementChild,
 				);
 			}
