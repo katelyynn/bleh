@@ -19,10 +19,11 @@ import {
 	icons,
 	SaveIcon,
 } from '@/components/shared/icon.tsx';
+import { Div } from '../jsx/elements';
 
 export function load_dialogs() {
 	const elem = (
-		<div
+		<Div
 			class='bleh-modals'
 			onClick={() => {
 				const latest = Object.keys(dialogs).at(-1);
@@ -119,7 +120,7 @@ export function dialog({
 	}
 
 	const modal = (
-		<div
+		<Div
 			class={[
 				'bleh-modal',
 				colourful && 'colourful',
@@ -372,19 +373,19 @@ export function Modal({
 	const body = createRef();
 
 	const elem = (
-		<div
+		<Div
 			className={['bleh-modal-v2']}
 			data-reduced-motion={useSettings.get('reduced_motion')}
 		>
-			<div class='bleh-modal-v2-content'>
+			<Div class='bleh-modal-v2-content'>
 				<h1 className='bleh-modal-v2-title'>{title}</h1>
 				{children && (
-					<div class='bleh-modal-v2-body' ref={body}>
+					<Div class='bleh-modal-v2-body' ref={body}>
 						{children}
-					</div>
+					</Div>
 				)}
-			</div>
-			<div class='bleh-modal-v2-actions'>
+			</Div>
+			<Div class='bleh-modal-v2-actions'>
 				{canClose && (
 					<Button className='bleh-modal-v2-action' onClick={onClose}>
 						{close}
@@ -426,8 +427,8 @@ export function Modal({
 						</>
 					);
 				})}
-			</div>
-		</div>
+			</Div>
+		</Div>
 	) as ModalElement;
 
 	Object.defineProperty(elem, 'body', {
@@ -450,5 +451,5 @@ export function Modal({
 }
 
 function ModalActionSeparator() {
-	return <div class='modal-action-separator' />;
+	return <Div class='modal-action-separator' />;
 }

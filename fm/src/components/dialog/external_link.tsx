@@ -17,6 +17,7 @@ import { SeeMore } from '@/components/text/see_more.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { IconLabel } from '../text/text';
+import { Div, Span } from '../jsx/elements';
 
 export function external_url_prompt(url: string, dangerous = false) {
 	log(
@@ -37,25 +38,25 @@ export function external_url_prompt(url: string, dangerous = false) {
 		body: (
 			<>
 				<p>{tl(trans.leaving_site.body)}</p>
-				<div
+				<Div
 					class={['external-warn-input']}
 					data-dangerous={String(dangerous)}
 				>
-					<span class='scheme'>
+					<Span class='scheme'>
 						{scheme}
 						{'//'}
-					</span>
-					<span class='hostname'>
+					</Span>
+					<Span class='hostname'>
 						{hostname || path}
-					</span>
+					</Span>
 					{(path != '/' && hostname)
 						? (
-							<span class='path'>
+							<Span class='path'>
 								{path}
-							</span>
+							</Span>
 						)
 						: ''}
-				</div>
+				</Div>
 				{hostname != '' && (
 					<SettingCheckbox
 						name={tl(trans.leaving_site_checkbox, {

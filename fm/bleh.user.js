@@ -55898,10 +55898,18 @@ var bleh = (() => {
     ] });
   }
 
+  // src/components/jsx/elements.tsx
+  function Div({ ...props }) {
+    return /* @__PURE__ */ jsx("div", { ...props, ...exclude });
+  }
+  function Span({ ...props }) {
+    return /* @__PURE__ */ jsx("span", { ...props, ...exclude });
+  }
+
   // src/components/dialog/dialog.tsx
   function load_dialogs() {
     const elem = /* @__PURE__ */ jsx(
-      "div",
+      Div,
       {
         class: "bleh-modals",
         onClick: () => {
@@ -55965,7 +55973,7 @@ var bleh = (() => {
       }
     }
     const modal2 = /* @__PURE__ */ jsx(
-      "div",
+      Div,
       {
         class: [
           "bleh-modal",
@@ -56140,16 +56148,16 @@ var bleh = (() => {
     }
     const body2 = createRef();
     const elem = /* @__PURE__ */ jsx(
-      "div",
+      Div,
       {
         className: ["bleh-modal-v2"],
         "data-reduced-motion": useSettings.get("reduced_motion"),
         children: [
-          /* @__PURE__ */ jsx("div", { class: "bleh-modal-v2-content", children: [
+          /* @__PURE__ */ jsx(Div, { class: "bleh-modal-v2-content", children: [
             /* @__PURE__ */ jsx("h1", { className: "bleh-modal-v2-title", children: title }),
-            children && /* @__PURE__ */ jsx("div", { class: "bleh-modal-v2-body", ref: body2, children })
+            children && /* @__PURE__ */ jsx(Div, { class: "bleh-modal-v2-body", ref: body2, children })
           ] }),
-          /* @__PURE__ */ jsx("div", { class: "bleh-modal-v2-actions", children: [
+          /* @__PURE__ */ jsx(Div, { class: "bleh-modal-v2-actions", children: [
             canClose && /* @__PURE__ */ jsx(Button, { className: "bleh-modal-v2-action", onClick: onClose, children: close }),
             actions.map((action, i2) => {
               if (canClose) i2++;
@@ -56197,7 +56205,7 @@ var bleh = (() => {
     return elem;
   }
   function ModalActionSeparator() {
-    return /* @__PURE__ */ jsx("div", { class: "modal-action-separator" });
+    return /* @__PURE__ */ jsx(Div, { class: "modal-action-separator" });
   }
 
   // src/build/flags.ts
@@ -56951,17 +56959,17 @@ var bleh = (() => {
       body: /* @__PURE__ */ jsx(Fragment, { children: [
         /* @__PURE__ */ jsx("p", { children: tl2(trans.leaving_site.body) }),
         /* @__PURE__ */ jsx(
-          "div",
+          Div,
           {
             class: ["external-warn-input"],
             "data-dangerous": String(dangerous),
             children: [
-              /* @__PURE__ */ jsx("span", { class: "scheme", children: [
+              /* @__PURE__ */ jsx(Span, { class: "scheme", children: [
                 scheme,
                 "//"
               ] }),
-              /* @__PURE__ */ jsx("span", { class: "hostname", children: hostname || path }),
-              path != "/" && hostname ? /* @__PURE__ */ jsx("span", { class: "path", children: path }) : ""
+              /* @__PURE__ */ jsx(Span, { class: "hostname", children: hostname || path }),
+              path != "/" && hostname ? /* @__PURE__ */ jsx(Span, { class: "path", children: path }) : ""
             ]
           }
         ),
@@ -90185,11 +90193,6 @@ var bleh = (() => {
       values,
       dates
     };
-  }
-
-  // src/components/jsx/elements.tsx
-  function Div({ ...props }) {
-    return /* @__PURE__ */ jsx("div", { ...props, ...exclude });
   }
 
   // src/components/profile/summary.tsx

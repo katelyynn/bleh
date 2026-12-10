@@ -1,5 +1,4 @@
-import { exclude, WithChildren } from "@/types/generic";
-import { RefObject } from "jsx-dom";
+import { exclude } from "@/types/generic";
 
 export function Div({ ...props }: JSX.IntrinsicElements['div']) {
 	return (
