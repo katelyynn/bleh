@@ -15,7 +15,7 @@
 	},
 	"dependencies": {
 		"@floating-ui/dom": "^1.8.0",
-		"@tealmiku/florence": "^2026.1210.0",
+		"@tealmiku/florence": "^2026.1211.0",
 		"@types/luxon": "^3.7.6",
 		"@zachleat/hypercard": "^2.0.3",
 		"chart.js": "^4.6.3",

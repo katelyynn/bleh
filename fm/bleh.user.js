@@ -117716,10 +117716,10 @@ var bleh = (() => {
     }
   }
 
-  // node_modules/.pnpm/@tealmiku+florence@2026.1210.0/node_modules/@tealmiku/florence/dist/florence.js
-  function n2(e4, i2, a = "info", l2 = {}) {
+  // node_modules/.pnpm/@tealmiku+florence@2026.1211.0/node_modules/@tealmiku/florence/dist/florence.js
+  function n2(e4, a, i2 = "info", d = {}) {
     let r2;
-    switch (i2) {
+    switch (a) {
       case "load":
         r2 = "#8CB9D9";
         break;
@@ -117751,40 +117751,47 @@ var bleh = (() => {
         r2 = "#C8DD88";
         break;
     }
-    Object.keys(l2).length > 0 ? console[a](`%c${i2}%c ${e4}`, `background: ${r2}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`, "color: unset", l2) : console[a](`%c${i2}%c ${e4}`, `background: ${r2}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`, "color: unset");
+    Object.keys(d).length > 0 ? console[i2](`%c${a}%c ${e4}`, `background: ${r2}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`, "color: unset", d) : console[i2](`%c${a}%c ${e4}`, `background: ${r2}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`, "color: unset");
   }
-  var T = "2026.1210";
+  var T = "2026.1211";
   var M3 = {};
   var D = {};
   var N = ["clipPath", "g", "mask", "iframe", "desc", "defs", "text", "rect", "#text", "select", "option", "input"];
-  function q({ page: e4, on_head_load: i2, on_body_load: a, on_mutation: l2, on_page_change: r2, on_subpage_change: y, on_error: f3, on_dedicated_page: p4 }) {
+  function q({ page: e4, on_head_load: a, on_body_load: i2, on_mutation: d, on_page_change: r2, on_subpage_change: y, on_error: f3, on_dedicated_page: p4 }) {
     let g = false, h = true;
-    n2(`starting florence ${T}`, "load", "info", { page: e4, on_head_load: i2, on_body_load: a, on_mutation: l2, on_page_change: r2, on_subpage_change: y, on_error: f3, on_dedicated_page: p4 });
+    n2(`starting florence ${T}`, "load", "info", { page: e4, on_head_load: a, on_body_load: i2, on_mutation: d, on_page_change: r2, on_subpage_change: y, on_error: f3, on_dedicated_page: p4 });
     let m = new MutationObserver(() => {
       v(), m.disconnect();
     });
     function v() {
       if (!document.head) return false;
       let o = window.location.pathname.split("/"), t2 = o.length - 1;
-      return o[t2] == "playback" && o[t2 - 3] == "listening-report" || o[0] == "pro" || o[1] == "pro" ? (m.disconnect(), g = true, true) : (document.documentElement.classList.add("florence-supports-loading"), i2 && i2(), true);
+      return o[t2] == "playback" && o[t2 - 3] == "listening-report" || o[0] == "pro" || o[1] == "pro" ? (m.disconnect(), g = true, true) : (document.documentElement.classList.add("florence-supports-loading"), a && a(), true);
     }
     v() || m.observe(document.documentElement, { childList: true });
-    let d = new MutationObserver((o) => {
+    let l2 = new MutationObserver((o) => {
       if (g) {
-        d.disconnect();
+        l2.disconnect();
         return;
       }
       if (n2("awaiting a body element", "load", "info", { mutations: o }), !document.body) return;
       n2(`located: ${JSON.stringify(document.body.classList)}`, "load"), document.body.classList.add("florence");
       let t2 = document.body.querySelector(".adaptive-skin-container"), s2 = document.body.querySelector(".footer");
-      n2("here is the current situation", "load", "info", { skin: t2, foot: s2 }), t2 && s2 ? (n2("found adaptive skin & footer, proceeding to main", "load"), d.disconnect(), O()) : (document.body.querySelector(":scope > .container") || document.body.classList.contains("namespace--user_now")) && (n2("presumed to be a dedicated page", "load"), d.disconnect(), document.body.classList.add("florence-loaded"), document.body.querySelector(":scope > .container") ? p4?.("503") : document.body.classList.contains("namespace--user_now") && p4?.("now")), n2("no outcome from this round", "load");
+      if (n2("here is the current situation", "load", "info", { skin: t2, foot: s2 }), t2 && s2) {
+        n2("found adaptive skin & footer, proceeding to main", "load"), l2.disconnect(), O();
+        return;
+      } else if (document.body.querySelector(":scope > .container") || document.body.classList.contains("namespace--user_now")) {
+        n2("presumed to be a dedicated page", "load"), l2.disconnect(), document.body.classList.add("florence-loaded"), document.body.querySelector(":scope > .container") ? (n2("detected as 503", "load"), p4?.("503")) : document.body.classList.contains("namespace--user_now") && (n2("detected as now", "load"), p4?.("now"));
+        return;
+      }
+      n2("no outcome from this round", "load");
     });
-    d.observe(document.documentElement, { childList: true });
+    l2.observe(document.documentElement, { childList: true, subtree: true });
     function O() {
       n2("main thread starting", "page", "info", { document, body: document.body });
       let o = performance.now();
       try {
-        a?.();
+        i2?.();
         let t2 = new MutationObserver((k4) => {
           if (!h) {
             t2.disconnect();
@@ -117814,7 +117821,7 @@ var bleh = (() => {
         try {
           let t2 = performance.now();
           if ($(), e4.state.error) return;
-          l2?.();
+          d?.();
           let s2 = performance.now();
           n2(`finished in ${(s2 - t2) / 1e3} seconds`, "loop");
         } catch (t2) {
