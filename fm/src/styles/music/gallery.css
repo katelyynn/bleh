@@ -506,7 +506,8 @@ a.gallery-image-preferred-off {
 	margin-top: unset;
 	width: fit-content;
 	white-space: inherit;
-	min-width: 300px;
+
+	text-align: right;
 
 	&>a {
 		font-weight: var(--font-weight-medium);
