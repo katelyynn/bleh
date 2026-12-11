@@ -19,6 +19,9 @@ import {
 } from '@/components/music/lotus';
 import { set_storage } from '@/build/tools';
 import { PageToolbar } from '@/components/page/toolbar';
+import { Breadcrumb } from '@/components/text/breadcrumb';
+import { SubText } from '@/components/text/sub';
+import { Div } from '@/components/jsx/elements';
 
 export function bleh_gallery() {
 	if (page.subpage != 'image') return;
@@ -84,24 +87,23 @@ export function bleh_gallery() {
 	const breadcrumb_root = breadcrumbs.querySelector('a');
 	const breadcrumb_name = breadcrumbs.querySelector('.subpage-title');
 
-	const image_title_container = document.createElement('div');
-	image_title_container.classList.add('image-title-container');
-	image_title_container.innerHTML = `
-        <div class="sub-text">
-            <div class="breadcrumb">
-                ${breadcrumb_root.outerHTML}
-                <div class="breadcrumb-name">
-                    ${breadcrumb_name.textContent}
-                </div>
-            </div>
-            ${image_date.outerHTML}
-        </div>
-        <div class="title-layer">
-            ${image_title.outerHTML}
-        </div>
-    `;
+	image_details.insertBefore((
+		<Div class='image-title-container'>
+			<SubText>
+				<Breadcrumb items={[
+					{
+						href: breadcrumb_root.getAttribute('href'),
+						children: tl(trans.photos)
+					}
+				]} current={breadcrumb_name.textContent.trim()} />
+				{image_date}
+			</SubText>
+			<Div class='title-layer'>
+				{image_title}
+			</Div>
+		</Div>
+	), image_sidebar);
 
-	image_details.insertBefore(image_title_container, image_sidebar);
 	breadcrumbs.style.setProperty('display', 'none');
 
 	page.structure.main.insertBefore(

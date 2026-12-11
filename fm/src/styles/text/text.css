@@ -1,4 +1,5 @@
 @import './text_flip.css';
+@import './breadcrumb.css';
 
 .sub-text {
 	color: oklch(var(--c3));

@@ -1,0 +1,18 @@
+.breadcrumb-history {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 2px;
+}
+
+.breadcrumb-item {
+	color: oklch(var(--c3));
+
+	&:hover {
+		color: oklch(var(--l3-c));
+	}
+}
+
+.current-item {
+	pointer-events: none;
+}
