@@ -3704,6 +3704,9 @@ export const trans = {
 		pt: 'Wiki',
 		pl: 'Wiki',
 	},
+	edit_history: {
+		en: 'Edit history',
+	},
 	listeners: {
 		en: 'Listeners',
 		de: 'Hörer:innen',

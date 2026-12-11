@@ -14,7 +14,7 @@ interface BreadcrumbProps {
 }
 
 export function Breadcrumb({
-	items,
+	items = [],
 	current
 }: BreadcrumbProps) {
 	return (

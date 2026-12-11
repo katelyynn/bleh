@@ -22,6 +22,10 @@ import { SeeMore } from '@/components/text/see_more.tsx';
 import { SubText } from '@/components/text/sub.tsx';
 import { useSettings } from '@/page.tsx';
 import { link_strings } from '@/components/markdown/links.tsx';
+import { Breadcrumb } from '@/components/text/breadcrumb';
+import { Section } from '@/components/jsx/page';
+import { SideAction, SideActions } from '@/components/button/side';
+import { PanelHead } from '@/components/text/head';
 
 export function bleh_wiki() {
 	// make a new panel
@@ -77,31 +81,23 @@ export function bleh_wiki() {
 	}
 
 	// author
-	const wiki_author = wiki_panel.querySelector('.wiki-author');
+	const wiki_author = wiki_panel.querySelector('.wiki-author') as HTMLElement;
 	// this cant be null i believe but still
 	if (wiki_author) {
-		const h2 = wiki_panel.querySelector('h2.text-18');
+		let h2 = wiki_panel.querySelector('h2.text-18');
+		h2?.remove();
 
-		const sub_text = document.createElement('div');
-		sub_text.classList.add('sub-text', 'space-below', 'header-style');
-		sub_text.innerHTML = `
-            <div class="breadcrumb-origin prominent">
-                ${
-			h2
-				? h2.innerHTML
-				: page.structure.container.querySelector('.content-top-header')
-					.textContent
+		if (!h2) {
+			h2 = page.structure.container.querySelector(
+				'.content-top-header',
+			) as HTMLElement;
 		}
-            </div>
-            <div class="wiki-author-side">
-                ${wiki_author.innerHTML}
-            </div>
-        `;
 
-		wiki_panel.insertBefore(sub_text, wiki_panel.firstElementChild);
-		if (h2) {
-			wiki_panel.removeChild(h2);
-		}
+		wiki_panel.insertBefore((
+			<PanelHead icon={icons.wiki}>
+				{h2.textContent.trim()}
+			</PanelHead>
+		), wiki_panel.firstElementChild);
 	}
 
 	const wiki = wiki_panel.querySelector('.wiki');
@@ -109,92 +105,88 @@ export function bleh_wiki() {
 
 	patch_wiki_contents(wiki);
 
-	const factbox = wiki_panel.querySelector('.factbox');
+	const factbox = wiki_panel.querySelector('.factbox') as HTMLElement;
 	if (factbox) {
-		const facts = html.node`
-            <section class="facts">
-                ${factbox}
-            </section>
-        `;
-
-		side_actions.after(facts);
+		side_actions.after(
+			<Section class='facts'>
+				{factbox}
+			</Section>
+		);
 	}
 }
 
 export function bleh_wiki_history() {
 	let breadcrumb_root = page.structure.container.querySelector(
 		'.subpage-breadcrumb',
-	);
+	) as HTMLElement;
 	let breadcrumb_name = page.structure.container.querySelector(
 		'.subpage-title',
-	);
+	) as HTMLElement;
 
 	// tags
 	if (!breadcrumb_root) {
 		breadcrumb_root = page.structure.container.querySelector(
 			'.content-top-back-link',
-		);
+		) as HTMLElement;
 		breadcrumb_name = page.structure.container.querySelector(
 			'.content-top-header',
-		);
+		) as HTMLElement;
 	}
 
-	const sub_text = document.createElement('div');
-	sub_text.classList.add('sub-text', 'space-below', 'header-style');
-	sub_text.innerHTML = `
-        <div class="breadcrumb">
-            ${breadcrumb_root.querySelector('a').outerHTML}
-            <div class="breadcrumb-name prominent">
-                ${breadcrumb_name.textContent}
-            </div>
-        </div>
-    `;
+	const link = breadcrumb_root.querySelector('a') as HTMLAnchorElement;
+	const now = breadcrumb_name.textContent.trim();
 
-	breadcrumb_root.style.setProperty('display', 'none');
-	breadcrumb_name.style.setProperty('display', 'none');
+	breadcrumb_root.style.display = 'none';
+	breadcrumb_name.style.display = 'none';
 
 	let buffer_container = page.structure.container.querySelector(
 		'.row ~ .buffer-4',
-	);
+	) as HTMLElement;
 
 	// tags
 	if (!buffer_container) {
 		buffer_container = page.structure.container.querySelector(
 			'.wiki-history',
-		);
+		) as HTMLElement;
 	}
 
 	const wiki_history_table = buffer_container.querySelector(
 		'.wiki-history-table',
-	);
+	) as HTMLElement;
 
 	// nav
-	const pagination = buffer_container.querySelector('.pagination');
+	const pagination = buffer_container.querySelector('.pagination') as HTMLElement;
 
 	// put this in col-main
-	const wiki_panel = document.createElement('section');
-	wiki_panel.classList.add('wiki-history-panel');
+	page.structure.main.appendChild(
+		<Section class='wiki-history-panel'>
+			<SubText>
+				<Breadcrumb items={[
+					{
+						href: link.getAttribute('href'),
+						children: link.textContent.trim()
+					}
+				]} current={now} />
+			</SubText>
+			<PanelHead icon={icons.history}>
+				{tl(trans.edit_history)}
+			</PanelHead>
+			{wiki_history_table}
+			{pagination}
+		</Section>
+	);
 
-	wiki_panel.appendChild(sub_text);
-	wiki_panel.appendChild(wiki_history_table);
-
-	page.structure.main.appendChild(wiki_panel);
-	buffer_container.style.setProperty('display', 'none');
-
-	if (pagination) {
-		wiki_panel.appendChild(pagination);
-	}
+	buffer_container.style.display = 'none';
 
 	// latest
-	const side_actions = html.node`
-        <section class="side-actions">
-            <a class="btn side-action icon-mask" data-type="latest-wiki" href="${
-		sub_text.querySelector('a').getAttribute('href')
-	}">
-                ${tl(trans.view_latest)}
-            </a>
-        </section>
-    `;
+	const side_actions = (
+		<SideActions>
+			<SideAction href={link.getAttribute('href')}>
+				<Icon name={icons.latest_wiki} />
+				{tl(trans.view_latest)}
+			</SideAction>
+		</SideActions>
+	);
 
 	if (!page.mobile) {
 		page.structure.side.appendChild(side_actions);
@@ -239,71 +231,59 @@ export function bleh_wiki_editor() {
 		body?.classList.add('wiki-editor-body');
 	}
 
-	// make a new panel
-	const wiki_edit_panel = document.createElement('section');
-	wiki_edit_panel.classList.add('wiki-edit-panel');
-	wiki_edit_panel.innerHTML = page.structure.main.innerHTML;
-
-	page.structure.main.innerHTML = '';
-	page.structure.main.appendChild(wiki_edit_panel);
-	page.structure.main.classList.add('not-a-panel');
-
 	let breadcrumb_root = page.structure.container.querySelector(
 		'.subpage-breadcrumb',
-	);
+	) as HTMLElement;
 	let breadcrumb_name = page.structure.container.querySelector(
 		'.subpage-title',
-	);
-
-	// probably moved to a content-top by bleh prior
-	if (!breadcrumb_name) {
-		breadcrumb_name = page.structure.content_top.querySelector(
-			'.content-top-header',
-		);
-
-		if (breadcrumb_name) {
-			page.structure.content_top.style.setProperty('display', 'none');
-		}
-	}
+	) as HTMLElement;
 
 	// tags
 	if (!breadcrumb_root) {
 		breadcrumb_root = page.structure.container.querySelector(
 			'.content-top-back-link',
-		);
+		) as HTMLElement;
+	}
+	if (!breadcrumb_name) {
 		breadcrumb_name = page.structure.container.querySelector(
 			'.content-top-header',
-		);
+		) as HTMLElement;
 	}
 
-	const sub_text = document.createElement('div');
-	sub_text.classList.add('sub-text', 'space-below', 'header-style');
-	sub_text.innerHTML = `
-        <div class="breadcrumb">
-            ${breadcrumb_root.querySelector('a').outerHTML}
-            <div class="breadcrumb-name prominent">
-                ${breadcrumb_name.textContent}
-            </div>
-        </div>
-    `;
+	const link = breadcrumb_root.querySelector('a') as HTMLAnchorElement;
+	const now = breadcrumb_name.textContent.trim();
 
-	breadcrumb_root.style.setProperty('display', 'none');
-	breadcrumb_name.style.setProperty('display', 'none');
+	breadcrumb_root.style.display = 'none';
+	breadcrumb_name.style.display = 'none';
 
-	wiki_edit_panel.insertBefore(sub_text, wiki_edit_panel.firstElementChild);
+	page.structure.main.appendChild(
+		<Section class='wiki-edit-panel'>
+			<SubText>
+				<Breadcrumb items={[
+					{
+						href: link.getAttribute('href'),
+						children: link.textContent.trim()
+					}
+				]} current={now} />
+			</SubText>
+			<PanelHead icon={icons.edit}>
+				{tl(trans.edit_wiki)}
+			</PanelHead>
+			{page.structure.main.children}
+		</Section>
+	);
 
 	page.structure.side.innerHTML = '';
 
 	// latest
-	const side_actions = html.node`
-        <section class="side-actions">
-            <a class="btn side-action icon-mask" data-type="latest-wiki" href="${
-		sub_text.querySelector('a').getAttribute('href')
-	}">
-                ${tl(trans.view_latest)}
-            </a>
-        </section>
-    `;
+	const side_actions = (
+		<SideActions>
+			<SideAction href={link.getAttribute('href')}>
+				<Icon name={icons.latest_wiki} />
+				{tl(trans.view_latest)}
+			</SideAction>
+		</SideActions>
+	);
 
 	if (!page.mobile) {
 		page.structure.side.appendChild(side_actions);
@@ -323,29 +303,29 @@ export function bleh_wiki_editor() {
                 <div class="syntax-listing-item">
                     <div class="code-side">[artist]julie[/artist]</div>
                     <div class="detail-side">${{
-		html: tl(trans.links_to).replace(
-			'{link}',
-			`<a href="${root}music/julie" data-link-type="artist" target="_blank">julie</a>`,
-		),
-	}}</div>
+			html: tl(trans.links_to).replace(
+				'{link}',
+				`<a href="${root}music/julie" data-link-type="artist" target="_blank">julie</a>`,
+			),
+		}}</div>
                 </div>
                 <div class="syntax-listing-item">
                     <div class="code-side">[album artist=julie]pushing daisies[/album]</div>
                     <div class="detail-side">${{
-		html: tl(trans.links_to).replace(
-			'{link}',
-			`<a href="${root}music/julie/pushing+daisies" data-link-type="album" target="_blank">pushing daisies</a>`,
-		),
-	}}</div>
+			html: tl(trans.links_to).replace(
+				'{link}',
+				`<a href="${root}music/julie/pushing+daisies" data-link-type="album" target="_blank">pushing daisies</a>`,
+			),
+		}}</div>
                 </div>
                 <div class="syntax-listing-item">
                     <div class="code-side">[track artist=julie]very little effort[/track]</div>
                     <div class="detail-side">${{
-		html: tl(trans.links_to).replace(
-			'{link}',
-			`<a href="${root}music/julie/_/very+little+effort" data-link-type="track" target="_blank">very little effort</a>`,
-		),
-	}}</div>
+			html: tl(trans.links_to).replace(
+				'{link}',
+				`<a href="${root}music/julie/_/very+little+effort" data-link-type="track" target="_blank">very little effort</a>`,
+			),
+		}}</div>
                 </div>
             </div>
             <div class="sep"></div>
@@ -353,20 +333,20 @@ export function bleh_wiki_editor() {
                 <div class="syntax-listing-item">
                     <div class="code-side">[url]https://katelyn.moe/bleh[/url]</div>
                     <div class="detail-side">${{
-		html: tl(trans.links_to).replace(
-			'{link}',
-			`<a href="https://katelyn.moe/bleh" target="_blank">https://katelyn.moe/bleh</a>`,
-		),
-	}}</div>
+			html: tl(trans.links_to).replace(
+				'{link}',
+				`<a href="https://katelyn.moe/bleh" target="_blank">https://katelyn.moe/bleh</a>`,
+			),
+		}}</div>
                 </div>
                 <div class="syntax-listing-item">
                     <div class="code-side">[url=https://katelyn.moe/bleh]blehhh[/url]</div>
                     <div class="detail-side">${{
-		html: tl(trans.links_to).replace(
-			'{link}',
-			`<a href="https://katelyn.moe/bleh" target="_blank">blehhh</a>`,
-		),
-	}}</div>
+			html: tl(trans.links_to).replace(
+				'{link}',
+				`<a href="https://katelyn.moe/bleh" target="_blank">blehhh</a>`,
+			),
+		}}</div>
                 </div>
             </div>
             <div class="sep"></div>
@@ -374,20 +354,20 @@ export function bleh_wiki_editor() {
                 <div class="syntax-listing-item">
                     <div class="code-side">[tag]grunge[/tag]</div>
                     <div class="detail-side">${{
-		html: tl(trans.links_to).replace(
-			'{link}',
-			`<a href="${root}tag/grunge" data-link-type="tag" target="_blank">grunge</a>`,
-		),
-	}}</div>
+			html: tl(trans.links_to).replace(
+				'{link}',
+				`<a href="${root}tag/grunge" data-link-type="tag" target="_blank">grunge</a>`,
+			),
+		}}</div>
                 </div>
                 <div class="syntax-listing-item">
                     <div class="code-side">[user]${auth.name}[/user]</div>
                     <div class="detail-side">${{
-		html: tl(trans.links_to).replace(
-			'{link}',
-			`<a class="mention" href="${root}user/${auth.name}" target="_blank">@${auth.name}</a>`,
-		),
-	}}</div>
+			html: tl(trans.links_to).replace(
+				'{link}',
+				`<a class="mention" href="${root}user/${auth.name}" target="_blank">@${auth.name}</a>`,
+			),
+		}}</div>
                 </div>
             </div>
         </section>

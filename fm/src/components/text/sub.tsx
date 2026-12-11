@@ -9,15 +9,17 @@ import { ReactNode } from 'jsx-dom';
 
 interface SubTextProps {
 	className?: string;
+	spaceBelow?: boolean;
 	children: ReactNode;
 }
 
 export function SubText({
 	className,
+	spaceBelow,
 	children,
 }: SubTextProps) {
 	return (
-		<label class={['sub-text', className]} {...exclude}>
+		<label class={['sub-text', className, spaceBelow && 'space-below']} {...exclude}>
 			{children}
 		</label>
 	);
