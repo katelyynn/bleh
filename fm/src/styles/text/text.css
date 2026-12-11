@@ -53,30 +53,6 @@
 		margin: unset;
 	}
 
-	.breadcrumb {
-		display: flex;
-		gap: 0 16px;
-
-		.breadcrumb-origin,
-		a {
-			position: relative;
-			--left: none;
-			--right: -16px;
-			--mask: var(--icon-16-dot);
-			--mask-size: 16px;
-			color: inherit;
-		}
-	}
-
-	.gallery-image-uploaded-by {
-		position: relative;
-		padding-left: calc(var(--icon-size) + var(--icon-gap));
-		--icon-size: 14px;
-		--mask: var(--icon-16-upload);
-		--left: 0;
-		min-width: unset;
-	}
-
 	&.header-style {
 		.breadcrumb {
 			flex-direction: column;
