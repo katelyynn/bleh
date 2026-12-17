@@ -140,6 +140,7 @@ export const trans = {
 		de: ' und ',
 		es: ', y ',
 		pt: ' e ',
+		it: ', e ',
 	},
 	or: {
 		// this is within a sentence
@@ -148,6 +149,7 @@ export const trans = {
 		en: ' or ',
 		es: ' o ',
 		pt: ' ou ',
+		it: ' o ',
 	},
 	page_templates: {
 		// these are used for browser tab titles
@@ -789,6 +791,7 @@ export const trans = {
 	delete_obsession: {
 		en: 'Delete obsession',
 		es: 'Eliminar obsesión',
+		it: 'Elimina ossessione',
 	},
 	obsession_first: {
 		en: 'First to claim this obsession!',
@@ -2339,41 +2342,49 @@ export const trans = {
 				en: 'Graves',
 				es: 'Graves',
 				pt: 'Mortícia', //translation from the deadlock wiki (https://deadlock.coach/pt-BR/heroes/graves)
+				it: 'Cripta', //ref from https://deadlock.coach/it/heroes/graves
 			},
 			gloom: {
 				en: 'Gloom',
 				es: 'Penumbra',
 				pt: 'Melancolia',
+				it: 'Tenebra',
 			},
 			smoke: {
 				en: 'Smoke',
 				es: 'Humo',
 				pt: 'Fumaça',
 				de: 'Rauch',
+				it: 'Fumo',
 			},
 			burgundy: {
 				en: 'Burgundy',
 				es: 'Borgoña',
 				pt: 'Borgonha',
+				it: 'Borgogna',
 			},
 			lantern: {
 				en: 'Lantern',
 				es: 'Linterna',
 				pt: 'Lanterna',
 				de: 'Laterne',
+				it: 'Lanterna',
 			},
 			chestnut: {
 				en: 'Chestnut',
 				es: 'Castaña',
+				it: 'Castagna',
 			},
 			pine: {
 				// like the tree
 				en: 'Pine',
 				es: 'Pino',
+				it: 'Pino',
 			},
 			glacier: {
 				en: 'Glacier',
 				es: 'Glaciar',
+				it: 'Ghiacciaio',
 			},
 		},
 		exclusive: {
@@ -2501,7 +2512,8 @@ export const trans = {
 			en: 'Features image overlays like cobwebs and snow in certain seasons',
 			es: 'Incluye capas como telarañas y nieve en ciertas temporadas',
 			pt: 'Apresenta sobreposições de imagem, como teias de aranha e neve, em determinadas estações.',
-			de: 'Enthält Bildüberlagerungen zbsp. wie Spinnweben und Schnee, die je zur bestimmten Jahreszeit auftreten'
+			de: 'Enthält Bildüberlagerungen zbsp. wie Spinnweben und Schnee, die je zur bestimmten Jahreszeit auftreten',
+			it: 'Include sovrapposizioni di immagini, come ragnatele e neve, in alcune stagioni',
 		},
 	},
 	seasonal_masks: {
@@ -2509,13 +2521,15 @@ export const trans = {
 			en: 'Change button and grid shapes',
 			es: 'Las temporadas pueden elegir un diseño personalizado para botones, menús, y cuadrículas',
 			pt: 'Alterar formatos de botões e grades',
-			de: 'Tasten und Rasterelemente ändern'
+			de: 'Tasten und Rasterelemente ändern',
+			it: 'Cambia la forma di pulsanti e griglie',
 		},
 		body: {
 			en: 'Seasons can choose a custom look for buttons, menus, and grids',
 			es: 'Las temporadas pueden elegir un diseño personalizado para botones, menús, y cuadrículas',
 			pt: 'As temporadas permitem escolher um visual personalizado para botões, menus e grades.',
 			de: 'Jahreszeiten können spezielle Tasten, Menus und Rasterelemente in einem saisonalen Erscheinungsbild darstellen', //Too long and weird?!?
+			it: 'Le stagioni possono scegliere un aspetto personalizzato per pulsanti, menu e griglie',
 		},
 	},
 	seasonal_offset: {
@@ -4018,6 +4032,7 @@ export const trans = {
 	artists_top_tracks: {
 		en: '{a}’s Top Tracks',
 		es: 'Temas más escuchados de {a}',
+		it: 'Brani più ascoltati di {a}',
 	},
 	top_track: {
 		en: 'Top Track',
@@ -4037,6 +4052,7 @@ export const trans = {
 		es: 'Tienen a {artists} en común',
 		pt: 'Vocês tem {artists} em comum.',
 		de: 'Ihr hört {artists} gemeinsam',
+		it: 'Hai {artists} in comune.',
 	},
 	you_are_a_value_match: {
 		// valentines easter egg
@@ -5234,6 +5250,7 @@ export const trans = {
 		en: '{v} you follow',
 		es: '{v} que sigues',
 		pt: '{v} você segue',
+		it: '{v} che segui',
 	},
 	loading_album_plays: {
 		en: 'Collecting your album plays',
@@ -5953,6 +5970,7 @@ export const trans = {
 		en: 'Enter a URL',
 		es: 'Ingresa una URL',
 		pt: 'Insira uma URL',
+		it: 'Inserisci un URL',
 	},
 	block: {
 		en: 'Block',
@@ -6579,10 +6597,12 @@ export const trans = {
 		name: {
 			en: 'Album art shape',
 			es: 'Forma de carátula de álbum',
+			it: 'Forma della copertina dell’album',
 		},
 		body: {
 			en: 'Applies to page headers and grids, only for you',
 			es: 'Se aplica en encabezados de página y en cuadrículas, solo para ti',
+			it: 'Si applica alle intestazioni delle pagine e alle griglie, solo per te',
 		},
 	},
 	circle: {
@@ -6823,6 +6843,7 @@ export const trans = {
 		grad: {
 			en: 'Gradient',
 			es: 'Degradado',
+			it: 'Sfumatura',
 		},
 		noph: {
 			// unused, dont translate
@@ -6831,6 +6852,7 @@ export const trans = {
 		post: {
 			en: 'Poster',
 			es: 'Póster',
+			it: 'Poster',
 		},
 	},
 	font_weight: {
@@ -6903,6 +6925,7 @@ export const trans = {
 		en: 'Use a fallback font for emojis',
 		es: 'Usar una fuente de reserva para emojis',
 		pt: 'Usar uma fonte reserva para emojis',
+		it: 'Usa un font di riserva per le emoji',
 	},
 	font_example: {
 		// the trans flag is used to demonstrate the improper
@@ -8015,6 +8038,7 @@ export const trans = {
 		en: 'Choose a timeframe',
 		es: 'Elige un periodo',
 		pt: 'Escolha um período',
+		it: 'Scegli un periodo',
 	},
 	choose_a_timeframe_above: {
 		en: 'Choose a timeframe above',
@@ -8456,6 +8480,7 @@ export const trans = {
 		en: '{v} is {v2}',
 		es: '{v} es {v2}',
 		pt: '{v} é {v2}',
+		it: '{v} è {v2}',
 	},
 	bulk_edit_extension: {
 		// yes the extension
@@ -8658,11 +8683,13 @@ export const trans = {
 		en: 'Creating collage ({phase}), {progress}%',
 		es: 'Creando collage ({phase}), {progress}%',
 		pt: 'Criando colagem ({phase}), {progress}%',
+		it: 'Creazione del collage ({phase}), {progress}%',
 	},
 	collage_tip: {
 		en: 'Click the collage above or use the sidebar to download. Adjusting visual settings now will refresh faster.',
 		es: 'Haz clic en el collage arriba o usa la barra lateral para descargarlo. Ahora se actualizará más rápido al cambiar los ajustes visuales.',
 		pt: 'Clique na colagem acima ou use a barra lateral para baixar. Ajustar as configurações visuais agora tornará a atualização mais rápida.',
+		it: 'Fai clic sul collage sopra o usa la barra laterale per scaricarlo. Modificare ora le impostazioni visive renderà il collage più rapido da aggiornare.',
 	},
 	collage_title: {
 		name: {
@@ -9218,11 +9245,13 @@ export const trans = {
 		en: 'Copy scrobble',
 		es: 'Copiar scrobbling',
 		pt: 'Copiar scrobble',
+		it: 'Copia scrobble',
 	},
 	replace_scrobble: {
 		en: 'Replace scrobble',
 		es: 'Reemplazar scrobbling',
 		pt: 'Substituir scrobble',
+		it: 'Sostituisci scrobble',
 	},
 	edit_scrobbles_in_bulk: {
 		en: 'Edit scrobbles in bulk',
@@ -9743,11 +9772,13 @@ export const trans = {
 			en: 'Reduce flashing effects',
 			es: 'Reducir efectos parpadeantes',
 			pt: 'Reduzir efeitos visuais intermitentes',
+			it: 'Riduci gli effetti lampeggianti',
 		},
 		body: {
 			en: 'Prevents distracting or discomforting animations from taking place',
 			es: 'Evita que se produzcan animaciones que distraigan o resulten incomódas',
 			pt: 'Evita a exibição de animações que causam distração ou desconforto.',
+			it: 'Impedisce la riproduzione di animazioni distraenti o fastidiose',
 		},
 	},
 	banners: {
@@ -11196,6 +11227,7 @@ export const trans = {
 		en: 'Romanise lyrics',
 		es: 'Romanizar letra',
 		pt: 'Romanizar letras',
+		it: 'Traslittera il testo',
 	},
 	romanise_require: {
 		en: 'Romanisation requires either lotus corrections or smart song tags be enabled',
@@ -11854,6 +11886,7 @@ export const trans = {
 		en: 'You and {u} are a perfect match!',
 		es: '¡Tú y {u} hacen una pareja perfecta!',
 		pt: 'Você e {u} formam um par perfeito!',
+		it: 'Tu e {u} siete una coppia perfetta!',
 	},
 	valentine_info: {
 		en: 'You’re seeing this as {u} is on your bleh close friends list, you have a high compatibility, and it’s Valentines Day!',
@@ -12019,11 +12052,13 @@ export const trans = {
 			en: 'Bulk Edit has been detected!',
 			es: '¡Edición Masiva detectada!',
 			pt: 'Edição em massa detectada!',
+			it: 'Modifica in massa rilevata!',
 		},
 		body: {
 			en: 'You can find it neatly packed into this button now',
 			es: 'Puedes ahora encontrarla en este excelente botón',
 			pt: 'Agora você pode encontrá-lo organizado dentro deste botão.',
+			it: 'Ora lo trovi comodamente in questo pulsante',
 		},
 	},
 	send_a_reply: {
@@ -12484,6 +12519,7 @@ export const trans = {
 			en: 'add a close friend',
 			es: 'añade un amigo cercano',
 			ru: 'добавьте близкого друга',
+			it: 'aggiungi un amico stretto',
 		},
 	},
 	collage_cta: {
@@ -13045,6 +13081,7 @@ export const trans = {
 		pt: 'Ligado',
 		de: 'An',
 		ru: 'Вкл',
+		it: 'Attivo',
 	},
 	off: {
 		// switch state
@@ -13053,12 +13090,14 @@ export const trans = {
 		pt: 'Desligado',
 		de: 'Aus',
 		ru: 'Выкл',
+		it: 'Disattivo',
 	},
 	select_arbitrary: {
 		en: 'Type to add to this list',
 		es: 'Escribe para añadir a esta lista',
 		pt: 'Digite para adicionar a esta lista',
 		ru: 'Начните печатать', // "Start typing". since this is used in the context of an arbitrary selection box, i think it's unneccessary to repeat. -eldritchT
+		it: 'Digita per aggiungere alla lista',
 	},
 	value_to_close: {
 		// keybind
@@ -13067,6 +13106,7 @@ export const trans = {
 		pt: '{v} para fechar',
 		de: '{v} um zu Schließen',
 		ru: '{v}, чтобы закрыть',
+		it: '{v} per chiudere',
 	},
 	hover_to_view: {
 		// hover mouse
@@ -13075,16 +13115,19 @@ export const trans = {
 		es: 'Pasa el cursor para ver',
 		pt: 'Passe o mouse para visualizar',
 		ru: 'Наведите курсор для просмотра',
+		it: 'Passa il puntatore per visualizzare',
 	},
 	click_to_view: {
 		en: 'Click to view',
 		es: 'Haz clic para ver',
+		it: 'Clicca per visualizzare',
 	},
 	collage_style: {
 		en: 'Collage style',
 		es: 'Estilo de collage',
 		pt: 'Estilo colagem',
 		ru: 'Стиль коллажа',
+		it: 'Stile collage',
 	},
 	stack: {
 		// a collage style, stacks items behind eachother
@@ -13092,6 +13135,7 @@ export const trans = {
 		es: 'Estantería',
 		pt: 'Agrupar', //im not 100% sure on this cause idk the context of 'stack' but it should work on most cases -lagb2ck
 		ru: 'Полка', // "a shelf", as if items were vinyl recordings in the boxes, stacked on a shelf -eldritchT
+		it: 'In pila',
 	},
 	music_and_data: {
 		en: 'Music & Data',
@@ -13099,6 +13143,7 @@ export const trans = {
 		pt: 'Música e Dados',
 		de: 'Musik & Daten',
 		ru: 'Музыка и данные',
+		it: 'Musica e dati',
 	},
 	streak_information: {
 		en: 'Streaks are calculated locally and max 100 at the moment.',
@@ -13106,6 +13151,7 @@ export const trans = {
 		pt: 'As sequências são calculadas localmente e limitadas a um máximo de 100 no momento.',
 		de: 'Serien werden Lokal kalkuliert und sind derzeit maximal bis zu 100',
 		ru: 'Серии обрабатываются локально и на данный момент не могут превышать 100.',
+		it: 'Le serie vengono calcolate localmente e al momento hanno un limite massimo di 100.',
 	},
 	view_your_compatibility: {
 		// taste
@@ -13113,6 +13159,7 @@ export const trans = {
 		es: 'Ver tu compatibilidad',
 		pt: 'Veja sua compatibilidade',
 		de: 'Kompatibalität einsehen',
+		it: 'Visualizza la tua compatibilità',
 	},
 	insight: {
 		// used on profiles
@@ -13121,6 +13168,7 @@ export const trans = {
 		pt: 'Análise',
 		de: 'Einblick',
 		ru: 'Обзор', // translates back to english as "overview" in this context -eldritchT
+		it: 'Panoramica',
 	},
 	profile_summary_pie_chart: {
 		en: 'Show pie chart',
@@ -13128,6 +13176,7 @@ export const trans = {
 		pt: 'Exibir gráfico de pizza',
 		de: 'Kreisdiagramm zeigen',
 		ru: 'Показать круговую диаграмму',
+		it: 'Mostra grafico a torta',
 	},
 	chart_position: {
 		// shown on artist/album pages
@@ -13136,6 +13185,7 @@ export const trans = {
 		es: '{v} en el mundo',
 		pt: '{v}º no mundo', // appended 'º' for ordinal ranking (e.g., 1st -> 1º)
 		ru: '{v} в мире',
+		it: '{v} nel mondo',
 	},
 	artist_wordmarks: {
 		name: {
@@ -13143,12 +13193,14 @@ export const trans = {
 			es: 'Mostrar nombres estilizados para algunos artistas',
 			pt: 'Exibir nomes estilizados de alguns artistas',
 			ru: 'Показывать стилизованные имена для некоторых исполнителей',
+			it: 'Mostra nomi stilizzati per alcuni artisti',
 		},
 		body: {
 			en: 'Adds personalisation to each page, sourced from Apple Music and official websites',
 			es: 'Añade personalización a cada página, con datos de Apple Music y sitios oficiales',
 			pt: 'Adiciona personalização a cada página, com dados do Apple Music e sites oficiais',
 			ru: 'Добавляет персонализацию на каждую страницу на основе информации из Apple Music и официальных сайтов',
+			it: 'Aggiunge personalizzazione a ogni pagina, utilizzando dati da Apple Music e dai siti ufficiali',
 		},
 	},
 	loading_lyrics: {
@@ -13156,51 +13208,60 @@ export const trans = {
 		es: 'Descifrando las palabras',
 		pt: 'Buscando a letra',
 		ru: 'Вслушиваемся в слова', // "[we are] listening closely to the lyrics". sounds more casual, informal and natural -eldritchT
+		it: 'Recupero del testo in corso',
 	},
 	no_lyrics: {
 		en: 'Couldn’t find this song',
 		es: 'No se pudo encontrar este tema',
 		pt: 'Não encontramos a letra desta música',
 		ru: 'Не нашли эту песню', // "[we] haven't found this song". same as above -eldritchT
+		it: 'Impossibile trovare questa canzone',
 	},
 	lyrics_instrumental: {
 		en: 'This song has no lyrics',
 		es: 'Este tema no tiene letra',
 		pt: 'Esta música não tem letra',
 		ru: 'В этой песне нет слов',
+		it: 'Questa canzone non ha testo',
 	},
 	sourced_from: {
 		en: 'Sourced from {v}',
 		es: 'Obtenido de {v}',
 		pt: 'Fonte: {v}',
 		ru: 'Источник: {v}',
+		it: 'Fonte: {v}',
 	},
 	search_lyrics: {
 		en: 'Search for a lyric',
 		es: 'Busca una letra',
 		pt: 'Buscar uma letra',
 		ru: 'Найти слова',
+		it: 'Cerca un testo',
 	},
 	view_lyrics: {
 		en: 'View lyrics',
 		es: 'Ver letra',
 		pt: 'Ver letra',
-		ru: 'Просмотреть текст'
+		ru: 'Просмотреть текст',
+		it: 'Visualizza il testo',
 	},
 	lyrics_for_value: {
 		en: 'Lyrics for {v}',
 		es: 'Letra para {v}',
 		pt: 'Letra de {v}',
 		ru: 'Текст для {v}',
+		it: 'Testo di {v}',
 	},
 	minimise_until_open: {
 		en: 'Open minimised by default',
 		es: 'Abrir minimizado por defecto',
+		it: 'Apri minimizzato per impostazione predefinita',
 	},
 	view_top_of_year: {
 		// top albums, top artists, top songs
 		en: 'Top of {y}',
 		es: 'Top de {y}',
+		it: 'I migliori del {y}',
 	},
 } as const satisfies Record<string, any>;
 
