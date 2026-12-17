@@ -41042,7 +41042,7 @@ var bleh = (() => {
     es: {
       name: get_language_name("es"),
       by: ["soleilth"],
-      last_updated: "2026-07-20"
+      last_updated: "2026-12-03"
     },
     it: {
       name: get_language_name("it"),
@@ -41122,6 +41122,7 @@ var bleh = (() => {
       // there if the language puts spaces in lists
       en: ", and ",
       de: " und ",
+      es: ", y ",
       pt: " e "
     },
     or: {
@@ -41129,6 +41130,7 @@ var bleh = (() => {
       // the spaces around it are intentional and should be
       // there if the language puts spaces
       en: " or ",
+      es: " o ",
       pt: " ou "
     },
     page_templates: {
@@ -41441,6 +41443,7 @@ var bleh = (() => {
     badge_types: {
       reserved: {
         en: "This badge is specially reserved for {u}",
+        es: "Este emblema est\xE1 especialmente reservado para {u}",
         pt: "Este emblema \xE9 especialmente reservado para {u}",
         pl: "Ta odznaka jest specjalnie dla Ciebie {u}",
         it: "Questo distintivo \xE8 riservato per {u}",
@@ -41450,6 +41453,7 @@ var bleh = (() => {
       cute: {
         // (female)
         en: "The creator of bleh",
+        es: "La creadora de bleh",
         pt: "A criadora do bleh",
         pl: "Tw\xF3rca bleh",
         it: "Ha creato bleh",
@@ -41459,6 +41463,7 @@ var bleh = (() => {
       },
       sponsor: {
         en: "{u} sponsors the development of bleh",
+        es: "{u} patrocina el desarrollo de bleh",
         pt: "{u} apoia o desenvolvimento do bleh",
         pl: "{u} wspiera rozw\xF3j bleh",
         it: "{u} sponsorizza lo sviluppo di bleh",
@@ -41467,6 +41472,7 @@ var bleh = (() => {
       },
       contributor: {
         en: "{u} contributed to the development of bleh",
+        es: "{u} contribuy\xF3 al desarrollo del bleh",
         pt: "{u} contribuiu para o desenvolvimento do bleh",
         pl: "{u} przyczynili si\u0119 do rozwoju bleh",
         //gonna try to correct the translations to they/them, also correcting any spelling errors i encounter
@@ -41476,6 +41482,7 @@ var bleh = (() => {
       },
       translation: {
         en: "{u} helped in translating bleh",
+        es: "{u} ayud\xF3 en la traducci\xF3n de bleh",
         pt: "{u} ajudou na tradu\xE7\xE3o do bleh",
         pl: "{u} pomogli t\u0142umaczy\u0107 bleh",
         it: "{u} ha aiutato a tradurre bleh",
@@ -41620,7 +41627,7 @@ var bleh = (() => {
       // about me panel
       en: "About",
       de: "\xDCber",
-      es: "Sobre m\xED",
+      es: "Acerca de",
       it: "Informazioni",
       ja: "\u81EA\u5206\u306B\u3064\u3044\u3066",
       pt: "Sobre mim",
@@ -41634,7 +41641,7 @@ var bleh = (() => {
       // About Me
       en: "About (preview)",
       de: "\xDCber (Vorschau)",
-      es: "Sobre m\xED (vista previa)",
+      es: "Acerca de (vista previa)",
       it: "Informazioni (anteprima)",
       ja: "\u81EA\u5206\u306B\u3064\u3044\u3066\uFF08\u30D7\u30EC\u30D3\u30E5\u30FC\uFF09",
       pt: "Sobre mim (pr\xE9via)",
@@ -41776,7 +41783,8 @@ var bleh = (() => {
       tr: "Tutkunu ayarla"
     },
     delete_obsession: {
-      en: "Delete obsession"
+      en: "Delete obsession",
+      es: "Eliminar obsesi\xF3n"
     },
     obsession_first: {
       en: "First to claim this obsession!",
@@ -42674,6 +42682,7 @@ var bleh = (() => {
     adapt_theme: {
       // matches your theme to your system theme
       en: "Match system settings",
+      es: "Ajustar a la configuraci\xF3n del sistema",
       it: "Segui le impostazioni di sistema",
       pt: "Seguir o padr\xE3o do sistema",
       de: "Systemeinstellungen \xDCbernehmen"
@@ -42767,6 +42776,7 @@ var bleh = (() => {
       rose_pine: {
         // https://rosepinetheme.com
         en: "Ros\xE9 Pine",
+        es: "Ros\xE9 Pine",
         it: "Ros\xE9 Pine",
         pt: "Ros\xE9 Pine",
         de: "Ros\xE9 Pine"
@@ -42774,6 +42784,7 @@ var bleh = (() => {
       rose_pine_dawn: {
         // https://rosepinetheme.com
         en: "Ros\xE9 Pine Dawn",
+        es: "Ros\xE9 Pine Dawn",
         it: "Ros\xE9 Pine Dawn",
         pt: "Ros\xE9 Pine Dawn",
         de: "Ros\xE9 Pine Dawn"
@@ -42781,6 +42792,7 @@ var bleh = (() => {
       kanagawa: {
         // https://github.com/rebelot/kanagawa.nvim
         en: "Kanagawa",
+        es: "Kanagawa",
         it: "Kanagawa",
         pt: "Kanagawa",
         de: "Kanagawa"
@@ -42788,6 +42800,7 @@ var bleh = (() => {
       kanagawa_dragon: {
         // https://github.com/rebelot/kanagawa.nvim
         en: "Kanagawa Dragon",
+        es: "Kanagawa Dragon",
         it: "Kanagawa Dragon",
         pt: "Kanagawa Dragon",
         de: "Kanagawa Dragon"
@@ -42797,12 +42810,14 @@ var bleh = (() => {
       // light themes
       name: {
         en: "Bright",
+        es: "Claro",
         pt: "Claro",
         it: "Chiaro",
         de: "Hell"
       },
       body: {
         en: "Perfect for daylight",
+        es: "Perfecto para la luz del d\xEDa",
         pt: "Perfeito para a luz do dia",
         it: "Perfetto per la luce del giorno",
         de: "Perfekt f\xFCr Tageslicht"
@@ -42812,11 +42827,13 @@ var bleh = (() => {
       // dark themes
       name: {
         en: "Moody",
+        es: "Sombr\xEDo",
         pt: "Melanc\xF3lico",
         it: "Cupo"
       },
       body: {
         en: "Get cosy under the moonlight",
+        es: "Acurr\xFAcate bajo la luz de la luna",
         pt: "Aconchegue-se sob o luar",
         it: "Accomodati sotto la luce della luna"
       }
@@ -42835,6 +42852,7 @@ var bleh = (() => {
     },
     edit_colour: {
       en: "Edit colour",
+      es: "Editar color",
       it: "Modifica colore",
       pt: "Editar cor",
       de: "Farbe \xE4ndern"
@@ -43323,36 +43341,44 @@ var bleh = (() => {
           // use the link above and check if there's already
           // a translation of her that would work
           en: "Graves",
+          es: "Graves",
           pt: "Mort\xEDcia"
           //translation from the deadlock wiki (https://deadlock.coach/pt-BR/heroes/graves)
         },
         gloom: {
           en: "Gloom",
+          es: "Penumbra",
           pt: "Melancolia"
         },
         smoke: {
           en: "Smoke",
+          es: "Humo",
           pt: "Fuma\xE7a",
           de: "Rauch"
         },
         burgundy: {
           en: "Burgundy",
+          es: "Borgo\xF1a",
           pt: "Borgonha"
         },
         lantern: {
           en: "Lantern",
+          es: "Linterna",
           pt: "Lanterna",
           de: "Laterne"
         },
         chestnut: {
-          en: "Chestnut"
+          en: "Chestnut",
+          es: "Casta\xF1a"
         },
         pine: {
           // like the tree
-          en: "Pine"
+          en: "Pine",
+          es: "Pino"
         },
         glacier: {
-          en: "Glacier"
+          en: "Glacier",
+          es: "Glaciar"
         }
       },
       exclusive: {
@@ -43428,6 +43454,7 @@ var bleh = (() => {
     },
     particles: {
       en: "Particles",
+      es: "Part\xEDculas",
       it: "Particelle",
       pt: "Part\xEDculas",
       de: "Partikel"
@@ -43458,6 +43485,7 @@ var bleh = (() => {
     },
     effects: {
       en: "Effects",
+      es: "Efectos",
       it: "Effetti",
       pt: "Efeitos",
       de: "Effekte"
@@ -43476,6 +43504,7 @@ var bleh = (() => {
       },
       body: {
         en: "Features image overlays like cobwebs and snow in certain seasons",
+        es: "Incluye capas como telara\xF1as y nieve en ciertas temporadas",
         pt: "Apresenta sobreposi\xE7\xF5es de imagem, como teias de aranha e neve, em determinadas esta\xE7\xF5es.",
         de: "Enth\xE4lt Bild\xFCberlagerungen zbsp. wie Spinnweben und Schnee, die je zur bestimmten Jahreszeit auftreten"
       }
@@ -43483,11 +43512,13 @@ var bleh = (() => {
     seasonal_masks: {
       name: {
         en: "Change button and grid shapes",
+        es: "Las temporadas pueden elegir un dise\xF1o personalizado para botones, men\xFAs, y cuadr\xEDculas",
         pt: "Alterar formatos de bot\xF5es e grades",
         de: "Tasten und Rasterelemente \xE4ndern"
       },
       body: {
         en: "Seasons can choose a custom look for buttons, menus, and grids",
+        es: "Las temporadas pueden elegir un dise\xF1o personalizado para botones, men\xFAs, y cuadr\xEDculas",
         pt: "As temporadas permitem escolher um visual personalizado para bot\xF5es, menus e grades.",
         de: "Jahreszeiten k\xF6nnen spezielle Tasten, Menus und Rasterelemente in einem saisonalen Erscheinungsbild darstellen"
         //Too long and weird?!?
@@ -44236,6 +44267,7 @@ var bleh = (() => {
     },
     theme_no_saturation_support: {
       en: "This theme defines its own colours independently",
+      es: "Este aspecto define sus propios colores independientemente",
       it: "Questo tema definisce i suoi colori indipendentemente",
       pt: "Este tema define suas pr\xF3prias cores independentemente."
     },
@@ -44996,7 +45028,8 @@ var bleh = (() => {
       pl: "Najpopularniejsze utwory"
     },
     artists_top_tracks: {
-      en: "{a}\u2019s Top Tracks"
+      en: "{a}\u2019s Top Tracks",
+      es: "Temas m\xE1s escuchados de {a}"
     },
     top_track: {
       en: "Top Track",
@@ -45013,6 +45046,7 @@ var bleh = (() => {
       // as in your musical taste % between you and someone else
       // you are {percentage%} compatible (in taste) {list of artists}
       en: "You share {artists} in common.",
+      es: "Tienen a {artists} en com\xFAn",
       pt: "Voc\xEAs tem {artists} em comum.",
       de: "Ihr h\xF6rt {artists} gemeinsam"
     },
@@ -45189,12 +45223,14 @@ var bleh = (() => {
     },
     sponsor_get_badge: {
       en: "A sponsorship gives you awesome profile perks visible to all bleh users",
+      es: "Un patrocinio te da ventajas geniales que son visibles para todos los usuarios de bleh",
       pt: "Um patroc\xEDnio oferece vantagens incr\xEDveis para o seu perfil, vis\xEDveis a todos os usu\xE1rios do bleh",
       it: "Una sponsorizzazione ti offre fantastici vantaggi del profilo visibili a tutti gli utenti di bleh",
       de: "Mit einem Sponsor erh\xE4ltst du besondere Profil-Extras, die Jede Person auf bleh sehen kann"
     },
     sponsor_monthly: {
       en: "If you sponsored monthly, you can request an extra profile badge (or two if over $6) by messaging. Other profile perks can be used by simply editing your profile.",
+      es: "Si patrocinas mensualmente, puedes solicitar un emblema adicional (o dos si es mayor a $6) enviando un mensaje. Otras ventajas pueden ser usadas simplemente editando tu perfil.",
       it: "Se sponsorizzi mensilmente, puoi richiedere un distintivo extra (o due se pi\xF9 di $6) via messaggio. Altri vantaggi del profilo possono essere usati semplicemente modificando il tuo profilo.",
       // keeping dollars here? change later if necessary ~cuto
       pt: "Se voc\xEA contribui mensalmente, pode solicitar um emblema de perfil extra (ou dois, caso a contribui\xE7\xE3o seja maior que $6) enviando uma mensagem. Outros benef\xEDcios de perfil podem ser utilizados simplesmente editando o seu perfil."
@@ -45244,6 +45280,7 @@ var bleh = (() => {
     },
     badge_version: {
       en: "Sponsor list version",
+      es: "Versi\xF3n de lista de patrocinadores",
       pt: "Vers\xE3o da lista de apoiadores",
       it: "Versione della lista delle sponsorizzazioni"
     },
@@ -46212,6 +46249,7 @@ var bleh = (() => {
     value_you_follow: {
       // number of people who also listen to an artist
       en: "{v} you follow",
+      es: "{v} que sigues",
       pt: "{v} voc\xEA segue"
     },
     loading_album_plays: {
@@ -46475,6 +46513,7 @@ var bleh = (() => {
     },
     cancelled: {
       en: "Cancelled",
+      es: "Cancelado",
       it: "Annullato",
       pt: "Cancelado"
     },
@@ -46741,7 +46780,7 @@ var bleh = (() => {
     default_timeframe: {
       en: "Default timeframe",
       de: "Standardzeitraum",
-      es: "Duraci\xF3n predeterminada",
+      es: "Periodo predeterminado",
       it: "Periodo di tempo predefinito",
       pt: "Per\xEDodo padr\xE3o",
       ja: "\u65E2\u5B9A\u306E\u671F\u9593",
@@ -46752,7 +46791,7 @@ var bleh = (() => {
     timeframe: {
       en: "Timeframe",
       de: "Zeitraum",
-      es: "Duraci\xF3n",
+      es: "Periodo",
       it: "Durata",
       ja: "\u671F\u9593",
       pt: "Per\xEDodo",
@@ -46929,6 +46968,7 @@ var bleh = (() => {
     },
     enter_link: {
       en: "Enter a URL",
+      es: "Ingresa una URL",
       pt: "Insira uma URL"
     },
     block: {
@@ -47207,6 +47247,7 @@ var bleh = (() => {
     },
     lotus_edit_notice: {
       en: "This is visual-only, your scrobbles will not be actually modified.",
+      es: "Esto es solo visual, tus scrobblings no ser\xE1n modificados en realidad",
       pt: "Isso \xE9 apenas visual, seus scrobbles n\xE3o ser\xE3o realmente modificados",
       it: "Questo \xE8 solamente estetico, i tuoi scrobbling non saranno veramente modificati."
     },
@@ -47553,14 +47594,17 @@ var bleh = (() => {
     },
     album_radius: {
       name: {
-        en: "Album art shape"
+        en: "Album art shape",
+        es: "Forma de car\xE1tula de \xE1lbum"
       },
       body: {
-        en: "Applies to page headers and grids, only for you"
+        en: "Applies to page headers and grids, only for you",
+        es: "Se aplica en encabezados de p\xE1gina y en cuadr\xEDculas, solo para ti"
       }
     },
     circle: {
       en: "Circular",
+      es: "Circular",
       pt: "Circular",
       pl: "Okr\u0105g\u0142y",
       it: "Circolare",
@@ -47568,6 +47612,7 @@ var bleh = (() => {
     },
     squircle: {
       en: "Rounded",
+      es: "Redondeado",
       pt: "Arredondado",
       pl: "Zaokr\u0105glony kwadrat",
       it: "Arrotondato",
@@ -47575,6 +47620,7 @@ var bleh = (() => {
     },
     square: {
       en: "Square",
+      es: "Cuadrado",
       pt: "Quadrado",
       pl: "Kwadratowy",
       it: "Quadrato",
@@ -47774,6 +47820,7 @@ var bleh = (() => {
       },
       out: {
         en: "Outline",
+        es: "Contorno",
         pt: "Contorno",
         de: "Umriss",
         it: "Contorno",
@@ -47791,14 +47838,16 @@ var bleh = (() => {
         pl: "Rozb\u0142ysk"
       },
       grad: {
-        en: "Gradient"
+        en: "Gradient",
+        es: "Degradado"
       },
       noph: {
         // unused, dont translate
         en: "Blink"
       },
       post: {
-        en: "Poster"
+        en: "Poster",
+        es: "P\xF3ster"
       }
     },
     font_weight: {
@@ -47869,6 +47918,7 @@ var bleh = (() => {
     },
     font_emoji: {
       en: "Use a fallback font for emojis",
+      es: "Usar una fuente de reserva para emojis",
       pt: "Usar uma fonte reserva para emojis"
     },
     font_example: {
@@ -48497,7 +48547,7 @@ var bleh = (() => {
       body: {
         en: "Allows the use of line breaks, bold text, italics, and images in all \u201CAbout Me\u201D panels",
         de: "Erm\xF6glicht die Verwendung von Zeilenumbr\xFCchen, fettem Text, Kursivschrift und Bildern in allen \u201E\xDCber mich\u201C-Bereichen",
-        es: "Permite el uso de saltos de l\xEDnea, negrita, cursiva, e im\xE1genes en todos los paneles \u201CSobre m\xED\u201D",
+        es: "Permite el uso de saltos de l\xEDnea, negrita, cursiva, e im\xE1genes en todos los paneles \u201CAcerca de\u201D",
         it: "Permette l\u2019uso di interruzioni di linea, grassetto, corsivo e immagini in tutti i pannelli \u201CInformazioni\u201D",
         pt: "Permite o uso de quebras de linha, texto em negrito, it\xE1lico e imagens em todos os pain\xE9is \u201CSobre mim\u201D",
         sv: "Till\xE5ter radbrytning, fet stil, kursiv stil, och bilder inom alla \u201COm mig\u201D-paneler",
@@ -48979,12 +49029,13 @@ var bleh = (() => {
     },
     choose_a_timeframe: {
       en: "Choose a timeframe",
+      es: "Elige un periodo",
       pt: "Escolha um per\xEDodo"
     },
     choose_a_timeframe_above: {
       en: "Choose a timeframe above",
       de: "W\xE4hle oben einen Zeitraum",
-      es: "Elige una duraci\xF3n arriba",
+      es: "Elige un periodo arriba",
       it: "Seleziona un intervallo sopra",
       pt: "Escolha um per\xEDodo acima",
       sv: "V\xE4lj en tidsram ovan",
@@ -49398,6 +49449,7 @@ var bleh = (() => {
     },
     incompatible: {
       en: "Incompatible",
+      es: "Incompatible",
       it: "Incompatibile",
       pt: "Incompat\xEDvel",
       de: "Inkompatibel"
@@ -49405,6 +49457,7 @@ var bleh = (() => {
     value_is_enabled: {
       // a setting is enabled
       en: "{v} is enabled",
+      es: "{v} est\xE1 activado",
       it: "{v} \xE8 attivato",
       // this, and value_is_disabled, assume {v} is masculine as there is not really a "natural" way to say this in a neutral way ~cuto
       pt: "{v} est\xE1 ativado"
@@ -49412,18 +49465,20 @@ var bleh = (() => {
     value_is_disabled: {
       // a setting is disabled
       en: "{v} is disabled",
+      es: "{v} est\xE1 desactivado",
       it: "{v} \xE8 disattivato",
       pt: "{v} est\xE1 desativado"
     },
     value_is_value: {
       en: "{v} is {v2}",
+      es: "{v} es {v2}",
       pt: "{v} \xE9 {v2}"
     },
     bulk_edit_extension: {
       // yes the extension
       en: "Last.fm Bulk Edit",
       de: "Last.fm-Massenbearbeitung",
-      es: "Edici\xF3n en masa de Last.fm",
+      es: "Edici\xF3n Masiva de Last.fm",
       it: "Modifica di massa per Last.fm",
       pt: "Edi\xE7\xE3o em massa do Last.fm",
       sv: "Last.fm bulkredigering",
@@ -49618,10 +49673,12 @@ var bleh = (() => {
     },
     creating_collage_phase: {
       en: "Creating collage ({phase}), {progress}%",
+      es: "Creando collage ({phase}), {progress}%",
       pt: "Criando colagem ({phase}), {progress}%"
     },
     collage_tip: {
       en: "Click the collage above or use the sidebar to download. Adjusting visual settings now will refresh faster.",
+      es: "Haz clic en el collage arriba o usa la barra lateral para descargarlo. Ahora se actualizar\xE1 m\xE1s r\xE1pido al cambiar los ajustes visuales.",
       pt: "Clique na colagem acima ou use a barra lateral para baixar. Ajustar as configura\xE7\xF5es visuais agora tornar\xE1 a atualiza\xE7\xE3o mais r\xE1pida."
     },
     collage_title: {
@@ -50176,10 +50233,12 @@ var bleh = (() => {
     },
     copy_scrobble: {
       en: "Copy scrobble",
+      es: "Copiar scrobbling",
       pt: "Copiar scrobble"
     },
     replace_scrobble: {
       en: "Replace scrobble",
+      es: "Reemplazar scrobbling",
       pt: "Substituir scrobble"
     },
     edit_scrobbles_in_bulk: {
@@ -50699,10 +50758,12 @@ var bleh = (() => {
     reduced_flashing: {
       name: {
         en: "Reduce flashing effects",
+        es: "Reducir efectos parpadeantes",
         pt: "Reduzir efeitos visuais intermitentes"
       },
       body: {
         en: "Prevents distracting or discomforting animations from taking place",
+        es: "Evita que se produzcan animaciones que distraigan o resulten incom\xF3das",
         pt: "Evita a exibi\xE7\xE3o de anima\xE7\xF5es que causam distra\xE7\xE3o ou desconforto."
       }
     },
@@ -52155,6 +52216,7 @@ var bleh = (() => {
     },
     romanise_lyrics: {
       en: "Romanise lyrics",
+      es: "Romanizar letra",
       pt: "Romanizar letras"
     },
     romanise_require: {
@@ -52561,7 +52623,7 @@ var bleh = (() => {
         en: "Embed your current status onto your profile, can be moved around freely by editing your about me",
         de: "F\xFCge deinen aktuellen Status in dein Profil ein, kann durch Bearbeiten deines \u201E\xDCber mich\u201C-Bereichs frei verschoben werden",
         ru: "\u0412\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0441\u0432\u043E\u0439 \u0442\u0435\u043A\u0443\u0449\u0438\u0439 \u0441\u0442\u0430\u0442\u0443\u0441 \u0432 \u043F\u0440\u043E\u0444\u0438\u043B\u044C, \u0435\u0433\u043E \u043C\u043E\u0436\u043D\u043E \u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0430\u0442\u044C \u043F\u043E \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u043E\u043C\u0443 \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0443, \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u0443\u044F \u0441\u0432\u043E\u0439 \u043F\u0440\u043E\u0444\u0438\u043B\u044C",
-        es: "A\xF1ade tu estado actual a tu perfil, puede ser movido libremente al editar tu sobre m\xED",
+        es: "A\xF1ade tu estado actual a tu perfil, puede ser movido libremente al editar tu acerca de",
         it: "Incorpora il tuo stato attuale nel tuo profilo, pu\xF2 essere spostato liberamente modificando la sezione su di me",
         pt: "Insira seu status atual em seu perfil, pode ser movido livremente apenas editando seu sobre mim",
         pl: "Umie\u015B\u0107 sw\xF3j aktualny status na profilu. Mo\u017Cesz dowolnie zmienia\u0107 jego po\u0142o\u017Cenie, edytuj\u0105c sekcj\u0119 \u201EO mnie\u201D."
@@ -52817,6 +52879,7 @@ var bleh = (() => {
     },
     valentine_header: {
       en: "You and {u} are a perfect match!",
+      es: "\xA1T\xFA y {u} hacen una pareja perfecta!",
       pt: "Voc\xEA e {u} formam um par perfeito!"
     },
     valentine_info: {
@@ -52985,10 +53048,12 @@ var bleh = (() => {
     popup_bulk_edit: {
       title: {
         en: "Bulk Edit has been detected!",
+        es: "\xA1Edici\xF3n Masiva detectada!",
         pt: "Edi\xE7\xE3o em massa detectada!"
       },
       body: {
         en: "You can find it neatly packed into this button now",
+        es: "Puedes ahora encontrarla en este excelente bot\xF3n",
         pt: "Agora voc\xEA pode encontr\xE1-lo organizado dentro deste bot\xE3o."
       }
     },
@@ -53171,6 +53236,7 @@ var bleh = (() => {
       // body 1, body 2
       // page background colour
       en: "Body {v}",
+      es: "Cuerpo {v}",
       it: "Corpo {v}",
       pt: "Corpo {v}"
     },
@@ -53241,6 +53307,7 @@ var bleh = (() => {
     },
     value_listeners_recently: {
       en: "{v} listeners recently",
+      es: "{v} oyentes recientes",
       it: "{v} ascoltatori recenti",
       pt: "{v} ouvintes recentemente",
       ru: "{v} \u0441\u043B\u0443\u0448\u0430\u0442\u0435\u043B\u0435\u0439 \u0437\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0435 \u0432\u0440\u0435\u043C\u044F"
@@ -53337,7 +53404,7 @@ var bleh = (() => {
       en: "nothing here...",
       pt: "nada aqui...",
       de: "hier gibt\u2019s nichts zu sehen...",
-      es: "Nada aqu\xED...",
+      es: "nada aqu\xED...",
       ru: "\u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435\u0442...",
       it: "Niente qui...",
       pl: "Nic tu nie ma..."
@@ -53433,6 +53500,7 @@ var bleh = (() => {
       // location of a play number
       // either left or right
       en: "Text location",
+      es: "Posici\xF3n del texto",
       pt: "Posi\xE7\xE3o do texto",
       it: "Posizione del testo",
       ru: "\u041F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0442\u0435\u043A\u0441\u0442\u0430"
@@ -53447,6 +53515,7 @@ var bleh = (() => {
       ru: "\u041C\u0443\u0437\u044B\u043A\u0430 \u0437\u0432\u0443\u0447\u0438\u0442 \u043B\u0443\u0447\u0448\u0435 \u0441 \u0434\u0440\u0443\u0437\u044C\u044F\u043C\u0438, {add_friend}",
       add_friend: {
         en: "add a close friend",
+        es: "a\xF1ade un amigo cercano",
         ru: "\u0434\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u0431\u043B\u0438\u0437\u043A\u043E\u0433\u043E \u0434\u0440\u0443\u0433\u0430"
       }
     },
@@ -53605,7 +53674,7 @@ var bleh = (() => {
       // used in the dialog for adding a data source
       en: "Here you can add media to your graph, for example an artist or an album/track. Listing an album or track is optional, as you can instead add an entire artist.",
       pt: "Aqui voc\xEA pode adicionar m\xFAsica ao seu gr\xE1fico, por exemplo, um artista ou um \xE1lbum/faixa. Informar um \xE1lbum ou uma faixa \xE9 opcional, pois voc\xEA pode adicionar o artista inteiro.",
-      es: "Aqu\xED puedes a\xF1adir multimedia a tu gr\xE1fico, por ejemplo un artista o un \xE1lbum/tema. A\xF1adir un \xE1lbum o tema es opcional, ya que puedes a\xF1adir un artista entero.",
+      es: "Aqu\xED puedes a\xF1adir multimedia a tu gr\xE1fico, como por ejemplo un artista o un \xE1lbum/tema. A\xF1adir un \xE1lbum o tema es opcional, ya que puedes a\xF1adir un artista entero en su lugar.",
       pl: "Tutaj mo\u017Cesz doda\u0107 dane do swojego wykresu, na przyk\u0142ad artyst\u0119, album lub utw\xF3r. Dodanie albumu lub utworu jest opcjonalne \u2014 mo\u017Cesz zamiast tego doda\u0107 ca\u0142ego artyst\u0119.",
       it: "Qui puoi aggiungere musica al tuo grafico, per esempio un artista o un album/traccia. Selezionare un album o traccia \xE8 opzionale, puoi anche aggiungere un intero artista.",
       ru: "\u0417\u0434\u0435\u0441\u044C \u0432\u044B \u043C\u043E\u0436\u0435\u0442\u0435 \u0434\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u043D\u0430 \u0433\u0440\u0430\u0444\u0438\u043A \u0438\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044F \u0438\u043B\u0438 \u0430\u043B\u044C\u0431\u043E\u043C/\u0442\u0440\u0435\u043A. \u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0442\u044C \u0430\u043B\u044C\u0431\u043E\u043C \u0438\u043B\u0438 \u0442\u0440\u0435\u043A \u043D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E: \u043C\u043E\u0436\u043D\u043E \u0434\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432\u0441\u0435\u0433\u043E \u0438\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044F \u0441\u0440\u0430\u0437\u0443."
@@ -53773,6 +53842,7 @@ var bleh = (() => {
     },
     daily: {
       en: "Daily",
+      es: "Diario",
       pt: "Diariamente",
       pl: "Dziennie",
       it: "Giornalmente",
@@ -53782,6 +53852,7 @@ var bleh = (() => {
     },
     weekly: {
       en: "Weekly",
+      es: "Semanal",
       pt: "Semanalmente",
       pl: "Tygodniowo",
       it: "Settimanalmente",
@@ -53791,6 +53862,7 @@ var bleh = (() => {
     },
     explore: {
       en: "Explore",
+      es: "Explorar",
       pt: "Explorar",
       pl: "Odkrywaj",
       it: "Esplora",
@@ -53803,6 +53875,7 @@ var bleh = (() => {
       // idk how well this translates but like 'hot 100' is a thing
       // this is referencing, like the top 100 tracks at the moment
       en: "The {b} Hot 100",
+      es: "Los Hot 100 de {b}",
       pt: "As 100 mais populares do {b}",
       pl: "Hot 100 utwor\xF3w {b}",
       it: "Le 100 pi\xF9 popolari di {b}",
@@ -53811,6 +53884,7 @@ var bleh = (() => {
     developer_mode: {
       name: {
         en: "Developer mode",
+        es: "Modo de desarrollador",
         pt: "Modo de desenvolvedor",
         pl: "Tryb deweloperski",
         it: "Modalit\xE0 sviluppatore",
@@ -53819,6 +53893,7 @@ var bleh = (() => {
       },
       body: {
         en: "Enable developer-specific features used for debugging purposes",
+        es: "Activa funciones para desarrolladores utilizadas para debugging",
         pt: "Ative recursos espec\xEDficos de desenvolvedor usados para fins de depura\xE7\xE3o",
         pl: "W\u0142\u0105cz okre\u015Blone funkcje dla programist\xF3w s\u0142u\u017C\u0105ce do debugowania",
         it: "Attiva funzioni per sviluppatori usate per il debug",
@@ -53828,18 +53903,21 @@ var bleh = (() => {
     },
     developer_setting_names: {
       en: "Show internal setting ids",
+      es: "Mostrar ID de opciones internas",
       pt: "Mostrar IDs internos das configura\xE7\xF5es",
       pl: "Poka\u017C wewn\u0119trzne identyfikatory ustawie\u0144",
       it: "Mostra ID interni delle impostazioni"
     },
     show_scroller: {
       en: "Show page scrollbar",
+      es: "Mostrar barra de scroll de p\xE1gina",
       pt: "Mostrar barra de rolagem da p\xE1gina",
       pl: "Poka\u017C pasek przewijania strony",
       it: "Mostra barra di scorrimento della pagina"
     },
     badge_only_user: {
       en: "Owned by 1 person",
+      es: "Pertenece a 1 persona",
       pt: "Pertence a 1 pessoa",
       it: "Assegnato a 1 persona",
       // translating "owned" to "assigned to" as it fits somewhat better i think ~cuto
@@ -53849,6 +53927,7 @@ var bleh = (() => {
     },
     badge_multiple_users: {
       en: "Owned by {c} people",
+      es: "Pertenece a {c} personas",
       pt: "Pertence a {c} pessoas",
       it: "Assegnato a {c} persone",
       de: "Im Besitz von {c} Personen",
@@ -53856,6 +53935,7 @@ var bleh = (() => {
     },
     miscellaneous: {
       en: "Miscellaneous",
+      es: "Miscel\xE1neo",
       pt: "Diversos",
       it: "Altro",
       de: "Divers",
@@ -53863,28 +53943,33 @@ var bleh = (() => {
     },
     count_bar_style: {
       en: "Bar styling",
+      es: "Estilo de barra",
       pt: "Estilo da barra",
       it: "Stile della barra"
     },
     classic: {
       en: "Classic",
+      es: "Cl\xE1sico",
       pt: "Cl\xE1ssico(a)",
       it: "Classico",
       de: "Klassik"
     },
     minimal: {
       en: "Minimal",
+      es: "M\xEDnimo",
       pt: "M\xEDnimo",
       it: "Minimale",
       de: "Minimal"
     },
     motion: {
       en: "Motion",
+      es: "Movimiento",
       pt: "Movimento",
       it: "Movimento"
     },
     track_in_top_listeners: {
       en: "Top listened",
+      es: "M\xE1s escuchado",
       pt: "Mais ouvidos",
       it: "Pi\xF9 ascoltata",
       // assuming singular "track" ("traccia"), which is feminine ~cuto
@@ -53892,17 +53977,20 @@ var bleh = (() => {
     },
     behaviour: {
       en: "Behaviour",
+      es: "Comportamiento",
       pt: "Comportamento",
       it: "Comportamento"
     },
     bleh_settings_notice: {
       en: "These settings apply to your device and are bleh-only",
+      es: "Estas opciones se aplican a tu dispositivo y son exclusivas de bleh",
       pt: "Essas configura\xE7\xF5es se aplicam ao seu dispositivo e s\xE3o exclusivas do bleh",
       it: "Queste impostazioni si applicano al tuo dispositivo e sono solamente su bleh",
       ru: "\u042D\u0442\u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u043F\u0440\u0438\u043C\u0435\u043D\u044F\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043A \u0432\u0430\u0448\u0435\u043C\u0443 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0443 \u0438 \u0435\u0441\u0442\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u0432 bleh"
     },
     start_streak: {
       en: "Start a streak to see your profile update live",
+      es: "Empieza una racha para ver a tu perfil actualizarse en tiempo real",
       pt: "Comece uma sequ\xEAncia para ver seu perfil ser atualizado em tempo real",
       it: "Avvia una serie per vedere il tuo profilo aggiornarsi in tempo reale",
       // it's either "series" or "sequence", series sounds a bit better, to me at least ~cuto
@@ -53913,6 +54001,7 @@ var bleh = (() => {
       // a streak of artists, albums, or tracks
       // on a profile
       en: "{v}x streak",
+      es: "Racha de {v}x",
       pt: "{v}x sequ\xEAncias",
       it: "{v}x serie",
       de: "{v}x serie",
@@ -53923,6 +54012,7 @@ var bleh = (() => {
       // on a profile
       // 100 or over
       en: "{v}+ streak or higher",
+      es: "Racha de {v}+ o m\xE1s",
       pt: "{v}+ sequ\xEAncia ou maior",
       it: "{v}+ serie o pi\xF9",
       de: "{v}+ serie oder h\xF6her",
@@ -53931,6 +54021,7 @@ var bleh = (() => {
     streak_started: {
       // v = 2 days ago etc.
       en: "Streak started {v}",
+      es: "Racha empezada {v}",
       pt: "Sequ\xEAncia come\xE7ou {v}",
       it: "Serie avviata {v}",
       de: "Serie vor {v} angefangen",
@@ -53940,6 +54031,7 @@ var bleh = (() => {
       // newspaper title
       // i guess like the NY times?
       en: "The {b} Times",
+      es: "The {b} Times",
       pt: "O {b} Times",
       it: "La Gazzetta di {b}",
       de: "Die {b} Zeitung",
@@ -53951,6 +54043,7 @@ var bleh = (() => {
       // timeframe
       // from date to date
       en: "From",
+      es: "Desde",
       pt: "Desde",
       it: "Da",
       de: "Von",
@@ -53960,6 +54053,7 @@ var bleh = (() => {
       // timeframe
       // from date to date
       en: "To",
+      es: "Hasta",
       pt: "a",
       it: "a",
       de: "An",
@@ -53967,6 +54061,7 @@ var bleh = (() => {
     },
     related_setting: {
       en: "Related setting: {v}",
+      es: "Opci\xF3n relacionada: {v}",
       pt: "Configura\xE7\xF5es relacionadas {v}",
       it: "Impostazione correlata: {v}",
       de: "Verwandte Einstellung: {v}",
@@ -53974,6 +54069,7 @@ var bleh = (() => {
     },
     markdown_disabled_profile: {
       en: "You have Markdown disabled, text may render incorrectly and profile decorations will not function. {v}",
+      es: "Has desactivado Markdown, el texto puede renderizarse incorrectamente y las decoraciones de perfil no funcionar\xE1n",
       pt: "O Markdown est\xE1 desativado. O texto pode n\xE3o ser exibido corretamente e as decora\xE7\xF5es de perfil n\xE3o funcionar\xE3o. {v}",
       it: "Hai disattivato Markdown, il testo potrebbe non essere mostrato correttamente e le decorazioni del profilo non funzioneranno. {v}",
       de: "Markdown ist deaktiviert, es werden m\xF6glicherweise Textdarstellungs fehler erscheinen, und Profildekorationen k\xF6nnen probleme darstellen. {v}",
@@ -53981,6 +54077,7 @@ var bleh = (() => {
     },
     empty_list: {
       en: "This list is empty",
+      es: "Esta lista est\xE1 vac\xEDa",
       pt: "Esta lista est\xE1 vazia",
       it: "Questa lista \xE8 vuota",
       de: "Diese Liste ist Leer",
@@ -53989,6 +54086,7 @@ var bleh = (() => {
     on: {
       // switch state
       en: "On",
+      es: "Encendido",
       pt: "Ligado",
       de: "An",
       ru: "\u0412\u043A\u043B"
@@ -53996,12 +54094,14 @@ var bleh = (() => {
     off: {
       // switch state
       en: "Off",
+      es: "Apagado",
       pt: "Desligado",
       de: "Aus",
       ru: "\u0412\u044B\u043A\u043B"
     },
     select_arbitrary: {
       en: "Type to add to this list",
+      es: "Escribe para a\xF1adir a esta lista",
       pt: "Digite para adicionar a esta lista",
       ru: "\u041D\u0430\u0447\u043D\u0438\u0442\u0435 \u043F\u0435\u0447\u0430\u0442\u0430\u0442\u044C"
       // "Start typing". since this is used in the context of an arbitrary selection box, i think it's unneccessary to repeat. -eldritchT
@@ -54009,6 +54109,7 @@ var bleh = (() => {
     value_to_close: {
       // keybind
       en: "{v} to close",
+      es: "{v} para cerrar",
       pt: "{v} para fechar",
       de: "{v} um zu Schlie\xDFen",
       ru: "{v}, \u0447\u0442\u043E\u0431\u044B \u0437\u0430\u043A\u0440\u044B\u0442\u044C"
@@ -54017,20 +54118,24 @@ var bleh = (() => {
       // hover mouse
       // used for listen leaderboards
       en: "Hover to view",
+      es: "Pasa el cursor para ver",
       pt: "Passe o mouse para visualizar",
       ru: "\u041D\u0430\u0432\u0435\u0434\u0438\u0442\u0435 \u043A\u0443\u0440\u0441\u043E\u0440 \u0434\u043B\u044F \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430"
     },
     click_to_view: {
-      en: "Click to view"
+      en: "Click to view",
+      es: "Haz clic para ver"
     },
     collage_style: {
       en: "Collage style",
+      es: "Estilo de collage",
       pt: "Estilo colagem",
       ru: "\u0421\u0442\u0438\u043B\u044C \u043A\u043E\u043B\u043B\u0430\u0436\u0430"
     },
     stack: {
       // a collage style, stacks items behind eachother
       en: "Stack",
+      es: "Estanter\xEDa",
       pt: "Agrupar",
       //im not 100% sure on this cause idk the context of 'stack' but it should work on most cases -lagb2ck
       ru: "\u041F\u043E\u043B\u043A\u0430"
@@ -54038,12 +54143,14 @@ var bleh = (() => {
     },
     music_and_data: {
       en: "Music & Data",
+      es: "M\xFAsica & Datos",
       pt: "M\xFAsica e Dados",
       de: "Musik & Daten",
       ru: "\u041C\u0443\u0437\u044B\u043A\u0430 \u0438 \u0434\u0430\u043D\u043D\u044B\u0435"
     },
     streak_information: {
       en: "Streaks are calculated locally and max 100 at the moment.",
+      es: "Las rachas se calculan localmente y alcanzan un m\xE1ximo de 100 por el momento",
       pt: "As sequ\xEAncias s\xE3o calculadas localmente e limitadas a um m\xE1ximo de 100 no momento.",
       de: "Serien werden Lokal kalkuliert und sind derzeit maximal bis zu 100",
       ru: "\u0421\u0435\u0440\u0438\u0438 \u043E\u0431\u0440\u0430\u0431\u0430\u0442\u044B\u0432\u0430\u044E\u0442\u0441\u044F \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E \u0438 \u043D\u0430 \u0434\u0430\u043D\u043D\u044B\u0439 \u043C\u043E\u043C\u0435\u043D\u0442 \u043D\u0435 \u043C\u043E\u0433\u0443\u0442 \u043F\u0440\u0435\u0432\u044B\u0448\u0430\u0442\u044C 100."
@@ -54051,12 +54158,14 @@ var bleh = (() => {
     view_your_compatibility: {
       // taste
       en: "View your compatibility",
+      es: "Ver tu compatibilidad",
       pt: "Veja sua compatibilidade",
       de: "Kompatibalit\xE4t einsehen"
     },
     insight: {
       // used on profiles
       en: "Insight",
+      es: "Insight",
       pt: "An\xE1lise",
       de: "Einblick",
       ru: "\u041E\u0431\u0437\u043E\u0440"
@@ -54064,6 +54173,7 @@ var bleh = (() => {
     },
     profile_summary_pie_chart: {
       en: "Show pie chart",
+      es: "Mostrar gr\xE1fico de pastel",
       pt: "Exibir gr\xE1fico de pizza",
       de: "Kreisdiagramm zeigen",
       ru: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043A\u0440\u0443\u0433\u043E\u0432\u0443\u044E \u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0443"
@@ -54072,6 +54182,7 @@ var bleh = (() => {
       // shown on artist/album pages
       // v = the number placement with a leading #
       en: "{v} in the world",
+      es: "{v} en el mundo",
       pt: "{v}\xBA no mundo",
       // appended 'º' for ordinal ranking (e.g., 1st -> 1º)
       ru: "{v} \u0432 \u043C\u0438\u0440\u0435"
@@ -54079,58 +54190,69 @@ var bleh = (() => {
     artist_wordmarks: {
       name: {
         en: "Show stylised names for some artists",
+        es: "Mostrar nombres estilizados para algunos artistas",
         pt: "Exibir nomes estilizados de alguns artistas",
         ru: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0441\u0442\u0438\u043B\u0438\u0437\u043E\u0432\u0430\u043D\u043D\u044B\u0435 \u0438\u043C\u0435\u043D\u0430 \u0434\u043B\u044F \u043D\u0435\u043A\u043E\u0442\u043E\u0440\u044B\u0445 \u0438\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u0435\u0439"
       },
       body: {
         en: "Adds personalisation to each page, sourced from Apple Music and official websites",
+        es: "A\xF1ade personalizaci\xF3n a cada p\xE1gina, con datos de Apple Music y sitios oficiales",
         pt: "Adiciona personaliza\xE7\xE3o a cada p\xE1gina, com dados do Apple Music e sites oficiais",
         ru: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u0435\u0440\u0441\u043E\u043D\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E \u043D\u0430 \u043A\u0430\u0436\u0434\u0443\u044E \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443 \u043D\u0430 \u043E\u0441\u043D\u043E\u0432\u0435 \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u0438 \u0438\u0437 Apple Music \u0438 \u043E\u0444\u0438\u0446\u0438\u0430\u043B\u044C\u043D\u044B\u0445 \u0441\u0430\u0439\u0442\u043E\u0432"
       }
     },
     loading_lyrics: {
       en: "Figuring out the words",
+      es: "Descifrando las palabras",
       pt: "Buscando a letra",
       ru: "\u0412\u0441\u043B\u0443\u0448\u0438\u0432\u0430\u0435\u043C\u0441\u044F \u0432 \u0441\u043B\u043E\u0432\u0430"
       // "[we are] listening closely to the lyrics". sounds more casual, informal and natural -eldritchT
     },
     no_lyrics: {
       en: "Couldn\u2019t find this song",
+      es: "No se pudo encontrar este tema",
       pt: "N\xE3o encontramos a letra desta m\xFAsica",
       ru: "\u041D\u0435 \u043D\u0430\u0448\u043B\u0438 \u044D\u0442\u0443 \u043F\u0435\u0441\u043D\u044E"
       // "[we] haven't found this song". same as above -eldritchT
     },
     lyrics_instrumental: {
       en: "This song has no lyrics",
+      es: "Este tema no tiene letra",
       pt: "Esta m\xFAsica n\xE3o tem letra",
       ru: "\u0412 \u044D\u0442\u043E\u0439 \u043F\u0435\u0441\u043D\u0435 \u043D\u0435\u0442 \u0441\u043B\u043E\u0432"
     },
     sourced_from: {
       en: "Sourced from {v}",
+      es: "Obtenido de {v}",
       pt: "Fonte: {v}",
       ru: "\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A: {v}"
     },
     search_lyrics: {
       en: "Search for a lyric",
+      es: "Busca una letra",
       pt: "Buscar uma letra",
       ru: "\u041D\u0430\u0439\u0442\u0438 \u0441\u043B\u043E\u0432\u0430"
     },
     view_lyrics: {
       en: "View lyrics",
+      es: "Ver letra",
       pt: "Ver letra",
       ru: "\u041F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0442\u0435\u043A\u0441\u0442"
     },
     lyrics_for_value: {
       en: "Lyrics for {v}",
+      es: "Letra para {v}",
       pt: "Letra de {v}",
       ru: "\u0422\u0435\u043A\u0441\u0442 \u0434\u043B\u044F {v}"
     },
     minimise_until_open: {
-      en: "Open minimised by default"
+      en: "Open minimised by default",
+      es: "Abrir minimizado por defecto"
     },
     view_top_of_year: {
       // top albums, top artists, top songs
-      en: "Top of {y}"
+      en: "Top of {y}",
+      es: "Top de {y}"
     }
   };
   var translation_fallback = "NO_TRANSLATION_FOUND";
@@ -66177,6 +66299,11 @@ var bleh = (() => {
         page.structure.container = document.body.querySelector(
           ".full-bleed-ad-container + .page-content:not(.visible-xs)"
         );
+        if (!page.structure.container) {
+          page.structure.container = document.body.querySelector(
+            "#skin_left + .page-content:not(.visible-xs)"
+          );
+        }
         if (!page.structure.container) {
           page.structure.container = document.body.querySelector(
             ".page-content"
@@ -124896,6 +125023,11 @@ var bleh = (() => {
         );
         if (!page.structure.container) {
           page.structure.container = document.body.querySelector(
+            "#skin_left + .page-content:not(.visible-xs)"
+          );
+        }
+        if (!page.structure.container) {
+          page.structure.container = document.body.querySelector(
             ".page-content"
           );
         }
@@ -125363,6 +125495,11 @@ var bleh = (() => {
         page.structure.container = document.body.querySelector(
           ".full-bleed-ad-container + .page-content:not(.visible-xs)"
         );
+        if (!page.structure.container) {
+          page.structure.container = document.body.querySelector(
+            "#skin_left + .page-content:not(.visible-xs)"
+          );
+        }
         if (!page.structure.container) {
           page.structure.container = document.body.querySelector(
             ".page-content"
