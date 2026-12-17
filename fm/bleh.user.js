@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         bleh
 // @namespace    https://last.fm/
-// @version      2026.1204
+// @version      2026.1217
 // @description  bleh!!! ^-^
 // @author       katelyn
 // @match        https://www.last.fm/*
@@ -136240,12 +136240,12 @@ ${version.build} (${version.sku})`;
   // src/build/build.json
   var build_default = {
     brand: "bleh",
-    build: "2026.1204",
+    build: "2026.1217",
     sku: "yuzucchi",
     bio: "bleh!!! ^-^",
     author: "katelyn",
     url: "https://bleh.yuzu.pet/download",
-    built_on: "2026-12-04T16:44:01.273Z"
+    built_on: "2026-12-17T21:15:38.158Z"
   };
 
   // node_modules/.pnpm/chartjs-adapter-luxon@1.3.1_chart.js@4.5.1_luxon@3.7.2/node_modules/chartjs-adapter-luxon/dist/chartjs-adapter-luxon.esm.js
