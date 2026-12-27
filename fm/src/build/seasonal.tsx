@@ -17,6 +17,7 @@ import { page } from '@/build/page.ts';
 import { CSSProperties } from 'jsx-dom';
 import { icons } from '@/components/shared/icon.tsx';
 import { SnowfallCanvas } from '../components/seasonal/index';
+import { onIdle } from '@/components/page/idle';
 
 export const seasonal_timer = {
 	state: undefined,
@@ -220,8 +221,8 @@ export class Seasons {
 			});
 		});
 
-		const last_season_seen = localStorage.getItem(keys.last_season_seen) ||
-			'';
+		const last_season_seen =
+			localStorage.getItem(keys.last_season_seen) || '';
 
 		if (!this.current) return;
 
@@ -243,7 +244,7 @@ function apply_season(current?: processedSeason) {
 	if (!current || useSettings.get('seasonal_particles') == 'none') {
 		if (page.state.snow && page.state.snowCanvas) {
 			page.state.snowCanvas.updateOptions({
-				count: 0
+				count: 0,
 			});
 			page.state.snowCanvas.stop();
 			page.state.snowflakes = 0;
@@ -262,7 +263,10 @@ function apply_season(current?: processedSeason) {
 
 	const decrease = useSettings.get('seasonal_particles') == 'less';
 
-	if (page.state.snowflakes == current.snowflakes.count && page.state.snowflakes_decrease == decrease) {
+	if (
+		page.state.snowflakes == current.snowflakes.count &&
+		page.state.snowflakes_decrease == decrease
+	) {
 		return;
 	}
 
@@ -280,10 +284,7 @@ function apply_season(current?: processedSeason) {
 		const snowflakes_enabled = true;
 		let snowflakes_count = current.snowflakes.count || 0;
 
-		if (
-			decrease &&
-			snowflakes_count > 10
-		) {
+		if (decrease && snowflakes_count > 10) {
 			snowflakes_count *= 0.45;
 		}
 
@@ -407,16 +408,19 @@ function process_date(date: date, type: 'start' | 'end', year: number) {
 		second = 59;
 	}
 
-	return DateTime.fromObject({
-		year,
-		month: date.month,
-		day: date.day,
-		hour,
-		minute,
-		second,
-	}, {
-		zone: 'local',
-	});
+	return DateTime.fromObject(
+		{
+			year,
+			month: date.month,
+			day: date.day,
+			hour,
+			minute,
+			second,
+		},
+		{
+			zone: 'local',
+		},
+	);
 }
 
 function prep_snow() {
@@ -440,7 +444,7 @@ export interface SnowfallCanvasOptions {
 function pageLoad(): Promise<void> {
 	if (document.readyState == 'complete') return Promise.resolve();
 
-	return new Promise(resolve => {
+	return new Promise((resolve) => {
 		window.addEventListener('load', () => resolve(), { once: true });
 	});
 }
@@ -448,7 +452,7 @@ function pageLoad(): Promise<void> {
 async function beginSnowflakes(enabled: boolean, count: number) {
 	if (!enabled) {
 		page.state.snowCanvas?.updateOptions({
-			count: 0
+			count: 0,
 		});
 		page.state.snowCanvas?.stop();
 		return;
@@ -458,17 +462,20 @@ async function beginSnowflakes(enabled: boolean, count: number) {
 
 	await pageLoad();
 
-	requestIdleCallback(() => {
-		page.state.snowCanvas = new SnowfallCanvas(page.state.snow as HTMLCanvasElement, {
-			count,
-			minRadius: 1.3,
-			maxRadius: 6,
-			minSpeed: 0.05,
-			maxSpeed: 1.7,
-			wind: 0.03,
-			color: '#fff',
-			opacity: 0.4
-		});
+	onIdle(() => {
+		page.state.snowCanvas = new SnowfallCanvas(
+			page.state.snow as HTMLCanvasElement,
+			{
+				count,
+				minRadius: 1.3,
+				maxRadius: 6,
+				minSpeed: 0.05,
+				maxSpeed: 1.7,
+				wind: 0.03,
+				color: '#fff',
+				opacity: 0.4,
+			},
+		);
 
 		page.state.snowCanvas.start();
 	});

@@ -16,12 +16,10 @@ import {
 import { HTMLAttributes, ReactElement } from 'jsx-dom';
 import { log } from '@/build/log.ts';
 import { arrow } from '@floating-ui/dom';
+import { onIdle } from '../page/idle';
 
 type AnimationPreset =
-	| 'slide-down-bottom'
-	| 'slide-up-bottom'
-	| 'slide-down-top'
-	| 'slide-up-top';
+	'slide-down-bottom' | 'slide-up-bottom' | 'slide-down-top' | 'slide-up-top';
 export type TooltipConfig = Partial<
 	ComputePositionConfig & {
 		enterAnimation: AnimationPreset;
@@ -31,20 +29,21 @@ export type TooltipConfig = Partial<
 		onShow: (element: ReactElement) => void;
 		onHide: () => void;
 		delay: [number, number];
-		menu?: TooltipInstance<ReactElement, ReactElement>,
+		menu?: TooltipInstance<ReactElement, ReactElement>;
 		mouse: {
 			x?: number;
 			y?: number;
-		},
+		};
 		arrow?: boolean;
 	}
 >;
 
 export const TOOLTIP_DELAY = [500, 0];
 
-function animation_for_preset(
-	preset: AnimationPreset,
-): { keyframes: Keyframe[]; options: KeyframeAnimationOptions } {
+function animation_for_preset(preset: AnimationPreset): {
+	keyframes: Keyframe[];
+	options: KeyframeAnimationOptions;
+} {
 	let keyframes: Keyframe[];
 	switch (preset) {
 		case 'slide-down-bottom':
@@ -82,10 +81,7 @@ function animation_for_preset(
 	};
 }
 
-export class TooltipInstance<
-	H extends ReactElement,
-	E extends ReactElement,
-> {
+export class TooltipInstance<H extends ReactElement, E extends ReactElement> {
 	private host: H;
 	public element: E;
 	private config: TooltipConfig;
@@ -103,16 +99,15 @@ export class TooltipInstance<
 	public onShow: ((element: ReactElement) => void) | null = null;
 	public onHide: (() => void) | null = null;
 
-	public constructor(
-		host: H,
-		element: E,
-		config: TooltipConfig = {},
-	) {
+	public constructor(host: H, element: E, config: TooltipConfig = {}) {
 		if (config.arrow == null) config.arrow = true;
 
 		const arr = (
 			<div class='tooltip-arrow'>
-				<svg class='tooltip-arrow-svg' xmlns="http://www.w3.org/2000/svg">
+				<svg
+					class='tooltip-arrow-svg'
+					xmlns='http://www.w3.org/2000/svg'
+				>
 					<path d='M0 6s1.796-.013 4.67-3.615C5.851.9 6.93.006 8 0c1.07-.006 2.148.887 3.343 2.385C14.233 6.005 16 6 16 6H0z' />
 				</svg>
 			</div>
@@ -136,8 +131,8 @@ export class TooltipInstance<
 				offsetMiddleware(2),
 				arrow({
 					element: this.arrow,
-					padding: 3
-				})
+					padding: 3,
+				}),
 			],
 			ariaEnabled: false,
 			delay: [0, 0],
@@ -208,12 +203,14 @@ export class TooltipInstance<
 		if (this.onHide) this.onHide();
 
 		// delay unmount until exit animation finishes
-		animation.finished.then(() => {
-			if (this.current_animation === animation) {
-				this.unmount();
-				this.current_animation = null;
-			}
-		}).catch(() => { });
+		animation.finished
+			.then(() => {
+				if (this.current_animation === animation) {
+					this.unmount();
+					this.current_animation = null;
+				}
+			})
+			.catch(() => {});
 	}
 
 	private cancel_animation() {
@@ -263,27 +260,28 @@ export class TooltipInstance<
 		}
 
 		if (this.config.strategy != 'fixed') {
-			computePosition(this.host, this.element as HTMLElement, this.config)
-				.then(
-					({ strategy, x, y, middlewareData, placement }) => {
-						Object.assign(this.element.style, {
-							position: strategy,
-							left: `${x}px`,
-							top: `${y}px`,
-						});
+			computePosition(
+				this.host,
+				this.element as HTMLElement,
+				this.config,
+			).then(({ strategy, x, y, middlewareData, placement }) => {
+				Object.assign(this.element.style, {
+					position: strategy,
+					left: `${x}px`,
+					top: `${y}px`,
+				});
 
-						if (middlewareData.arrow) {
-							const { x, y } = middlewareData.arrow;
+				if (middlewareData.arrow) {
+					const { x, y } = middlewareData.arrow;
 
-							this.arrow.setAttribute('data-placement', placement);
+					this.arrow.setAttribute('data-placement', placement);
 
-							Object.assign(this.arrow.style, {
-								left: x != null ? `${x}px` : '',
-								top: y != null ? `${y}px` : ''
-							});
-						}
-					},
-				);
+					Object.assign(this.arrow.style, {
+						left: x != null ? `${x}px` : '',
+						top: y != null ? `${y}px` : '',
+					});
+				}
+			});
 		} else {
 			const virtual = {
 				getBoundingClientRect: () => ({
@@ -294,18 +292,16 @@ export class TooltipInstance<
 					bottom: this.config.mouse.y,
 					left: this.config.mouse.x,
 					width: 0,
-					height: 0
-				})
+					height: 0,
+				}),
 			};
 
 			computePosition(virtual, this.element as HTMLElement, {
 				placement: 'bottom-start',
 				ariaEnabled: true,
 				strategy: 'fixed',
-				middleware: [
-					flip()
-				],
-				...this.config
+				middleware: [flip()],
+				...this.config,
 			}).then(({ x, y }) => {
 				Object.assign(this.element.style, {
 					position: 'fixed',
@@ -320,10 +316,7 @@ export class TooltipInstance<
 /**
  * tooltip with hover behaviour
  */
-export function hover_tooltip<
-	H extends ReactElement,
-	E extends ReactElement,
->(
+export function hover_tooltip<H extends ReactElement, E extends ReactElement>(
 	host: H,
 	element: E,
 	config: TooltipConfig = {},
@@ -334,7 +327,7 @@ export function hover_tooltip<
 	let leave: ReturnType<typeof setTimeout>;
 
 	// TODO: test
-	requestIdleCallback(() => {
+	onIdle(() => {
 		host.addEventListener('mouseenter', () => {
 			if (enter) clearTimeout(enter);
 			if (leave) clearTimeout(leave);
@@ -378,10 +371,7 @@ export function hover_tooltip<
 /**
  * tooltip with menu behaviour
  */
-export function menu_tooltip<
-	H extends ReactElement,
-	E extends ReactElement,
->(
+export function menu_tooltip<H extends ReactElement, E extends ReactElement>(
 	host: H,
 	element: E,
 	config: TooltipConfig = {},
@@ -423,8 +413,10 @@ export function menu_tooltip<
 		// below:
 		const target = t as HTMLElement | null;
 		if (
-			target && target instanceof HTMLElement &&
-			target != tooltip.element && target != host &&
+			target &&
+			target instanceof HTMLElement &&
+			target != tooltip.element &&
+			target != host &&
 			!tooltip.element.contains(target) &&
 			!target.closest('.tippy-box') &&
 			!tooltip.element.querySelector('[aria-expanded="true"]') &&
@@ -466,14 +458,10 @@ export function menu_tooltip<
 export function context_menu_tooltip<
 	H extends ReactElement,
 	E extends ReactElement,
->(
-	host: H,
-	element: E,
-	config: TooltipConfig = {},
-) {
+>(host: H, element: E, config: TooltipConfig = {}) {
 	const mouse = {
 		x: 0,
-		y: 0
+		y: 0,
 	};
 
 	const tooltip = new TooltipInstance(host, element, {
@@ -496,8 +484,10 @@ export function context_menu_tooltip<
 
 		const target = t as HTMLElement | null;
 		if (
-			target && target instanceof HTMLElement &&
-			target != tooltip.element && target != host &&
+			target &&
+			target instanceof HTMLElement &&
+			target != tooltip.element &&
+			target != host &&
 			target.parentElement != host &&
 			!tooltip.element.contains(target) &&
 			!target.closest('.tippy-box')
@@ -531,20 +521,18 @@ export function context_menu_tooltip<
 	return tooltip;
 }
 
-export function Tooltip(
-	{ class: className, theme = 'generic', children, ...props }:
-		& { class?: string; theme?: string }
-		& Omit<HTMLAttributes<HTMLDivElement>, 'className' | 'class'>,
-) {
+export function Tooltip({
+	class: className,
+	theme = 'generic',
+	children,
+	...props
+}: { class?: string; theme?: string } & Omit<
+	HTMLAttributes<HTMLDivElement>,
+	'className' | 'class'
+>) {
 	return (
-		<div
-			data-theme={theme}
-			className={['tippy-box', className]}
-			{...props}
-		>
-			<div className='tippy-content'>
-				{children}
-			</div>
+		<div data-theme={theme} className={['tippy-box', className]} {...props}>
+			<div className='tippy-content'>{children}</div>
 		</div>
 	);
 }

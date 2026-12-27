@@ -18,6 +18,7 @@ import {
 	offset as offsetMiddleware,
 	shift as shiftMiddleware,
 } from '@floating-ui/dom';
+import { onIdle } from '../page/idle';
 
 type popup_queue = {
 	key: string;
@@ -64,7 +65,7 @@ function check_queue() {
 
 	if (first.visible) return;
 
-	requestIdleCallback(() => {
+	onIdle(() => {
 		popup(first);
 	});
 }

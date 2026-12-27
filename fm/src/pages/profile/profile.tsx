@@ -44,11 +44,19 @@ import { keys } from '@/components/settings/storage';
 import { beta_indicator } from '@/components/shared/indicator';
 import { present_badge } from '@/components/dialog/badge';
 import { useSettings } from '@/page.tsx';
-import { bleh_event_profile, profile_event_list } from '@/pages/profile/event.tsx';
+import {
+	bleh_event_profile,
+	profile_event_list,
+} from '@/pages/profile/event.tsx';
 import { PanelHead } from '@/components/text/head.tsx';
 import { icons } from '@/components/shared/icon.tsx';
 import { ActivityItem, ActivityList } from '@/components/activity/activity.tsx';
-import { PanelTop, SeeMore, SeeMoreContainer, ViewButtons } from '@/components/text/see_more.tsx';
+import {
+	PanelTop,
+	SeeMore,
+	SeeMoreContainer,
+	ViewButtons,
+} from '@/components/text/see_more.tsx';
 import { createRef, ReactElement, ReactNode } from 'jsx-dom';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { SubTextDot, SubTextPair } from '@/components/profile/sub.tsx';
@@ -83,6 +91,7 @@ import { PageToolbar } from '@/components/page/toolbar.tsx';
 import { IconLabel } from '@/components/text/text.tsx';
 import { Track, Tracklist } from '@/components/track/track.tsx';
 import { redirect } from '@/components/music/music.tsx';
+import { onIdle } from '@/components/page/idle.ts';
 
 export function bleh_profiles() {
 	// the obsessions page is a user subpage but works very differently
@@ -112,9 +121,8 @@ export function bleh_profiles() {
 		'.page-content:not(.profile-cards-container, .report-box-container .page-content)',
 	)!;
 	try {
-		page.structure.row = page.structure.container.querySelector(
-			'.row:not(._buffer)',
-		)!;
+		page.structure.row =
+			page.structure.container.querySelector('.row:not(._buffer)')!;
 		page.structure.main = page.structure.row.querySelector('.col-main')!;
 		page.structure.side = page.structure.row.querySelector('.col-sidebar')!;
 	} catch {
@@ -123,9 +131,9 @@ export function bleh_profiles() {
 
 	checkup_page_structure(is_subpage, profile_header);
 
-	page.supports_shoutbox = !!(page.structure.nav!.querySelector(
+	page.supports_shoutbox = !!page.structure.nav!.querySelector(
 		'.secondary-nav-item--shoutbox',
-	));
+	);
 
 	let new_account = false;
 
@@ -175,7 +183,7 @@ export function bleh_profiles() {
 				about_me_text.after(result);
 				about_me_text.remove();
 
-				requestIdleCallback(() => {
+				onIdle(() => {
 					const height = result.offsetHeight;
 					result.style.setProperty('--height', `${height}px`);
 
@@ -206,7 +214,10 @@ export function bleh_profiles() {
 								'data-showing',
 								showing.toString(),
 							);
-							result.setAttribute('data-showing', showing.toString());
+							result.setAttribute(
+								'data-showing',
+								showing.toString(),
+							);
 
 							if (showing) {
 								show_all_btn.current.classList.add('left-icon');
@@ -218,7 +229,9 @@ export function bleh_profiles() {
 									'up',
 								);
 							} else {
-								show_all_btn.current.classList.remove('left-icon');
+								show_all_btn.current.classList.remove(
+									'left-icon',
+								);
 								show_all_btn.current.textContent = tl(
 									trans.read_more,
 								);
@@ -287,11 +300,7 @@ export function bleh_profiles() {
 			const trans_instance = trans.badges[type];
 
 			if (trans_instance && trans_instance.name) {
-				badge.replaceChildren(
-					<>
-						{tl(trans_instance.name)}
-					</>,
-				);
+				badge.replaceChildren(<>{tl(trans_instance.name)}</>);
 			}
 
 			hover_tooltip(
@@ -359,22 +368,26 @@ export function bleh_profiles() {
 	const redesigned_profile_header = (
 		<PageHeader
 			type='profile'
-			avatar={!new_account
-				? (
+			avatar={
+				!new_account ? (
 					<PageHeaderAvatar
 						url={(profile_avatar as HTMLImageElement).src}
 					/>
+				) : (
+					(profile_avatar as ReactElement)
 				)
-				: profile_avatar as ReactElement}
+			}
 			extra={
 				<>
-					{sub_wrap ? sub_wrap : cache.created &&
-						render_sub_text(
-							<p class='header-title-secondary' />,
-							cache.aka,
-							cache.created,
-							cache.username,
-						)}
+					{sub_wrap
+						? sub_wrap
+						: cache.created &&
+							render_sub_text(
+								<p class='header-title-secondary' />,
+								cache.aka,
+								cache.created,
+								cache.username,
+							)}
 					{badge_elements.length > 0 && (
 						<ProfileBadges>
 							{badge_elements.toReversed().map((badge) => badge)}
@@ -383,9 +396,7 @@ export function bleh_profiles() {
 				</>
 			}
 		>
-			<PageHeaderTitle>
-				{profile_name as ReactElement}
-			</PageHeaderTitle>
+			<PageHeaderTitle>{profile_name as ReactElement}</PageHeaderTitle>
 		</PageHeader>
 	);
 
@@ -612,8 +623,7 @@ export function bleh_profiles() {
 			if (buttons.length > 0) {
 				const wrap = document.createElement('div');
 				wrap.classList.add('view-buttons-wrapper');
-				wrap.innerHTML =
-					`<div class="info"><div class="alert alert-info">Playlists are a work in progress</div></div>`;
+				wrap.innerHTML = `<div class="info"><div class="alert alert-info">Playlists are a work in progress</div></div>`;
 
 				const button_header = html.node`
                     <div class="view-buttons playlist-home-buttons blend" />
@@ -627,9 +637,7 @@ export function bleh_profiles() {
 						button.classList.add('primary');
 						render(
 							button,
-							html`
-								${tl(trans.new)}${beta_indicator()}
-							`,
+							html` ${tl(trans.new)}${beta_indicator()} `,
 						);
 					} else if (action == 'import') {
 						button.setAttribute('data-type', 'import');
@@ -665,8 +673,8 @@ export function bleh_profiles() {
 				new_panel.appendChild(no_data);
 			}
 		} else if (page.subpage == 'loved') {
-			const count_text = page.structure.content_top!
-				.querySelector('h1')!
+			const count_text = page.structure
+				.content_top!.querySelector('h1')!
 				.textContent.trim();
 			const chr = count_text.indexOf('(');
 
@@ -678,7 +686,8 @@ export function bleh_profiles() {
 					.replace(')', '');
 			}
 
-			page.structure.nav!.querySelector('.secondary-nav-item--loved a')!
+			page.structure
+				.nav!.querySelector('.secondary-nav-item--loved a')!
 				.appendChild(
 					<div class={['new-badge', 'count-badge']}>{count}</div>,
 				);
@@ -690,7 +699,7 @@ export function bleh_profiles() {
 					{tl(trans.loved)}
 					<div class={['new-badge', 'count-badge']}>{count}</div>
 				</PanelHead>,
-				panel.firstElementChild
+				panel.firstElementChild,
 			);
 		}
 	}
@@ -704,9 +713,8 @@ export function bleh_profiles() {
 }
 
 export function create_profile_note_panel(has_note?: string) {
-	const about_me_sidebar = page.structure.row!.querySelector(
-		'.about-me-sidebar',
-	);
+	const about_me_sidebar =
+		page.structure.row!.querySelector('.about-me-sidebar');
 	if (!about_me_sidebar) return;
 
 	let note;
@@ -717,37 +725,49 @@ export function create_profile_note_panel(has_note?: string) {
                 <h2>${tl(trans.notes)}</h2>
                 <div class="view-buttons blend blend-v2">
                     <button class="btn left-icon blend-v2-btn" data-type="delete" onclick=${() => {
-			const notes = JSON.parse(
-				localStorage.getItem('bleh_profile_notes') || '{}',
-			);
-			delete notes[page.name];
+						const notes = JSON.parse(
+							localStorage.getItem('bleh_profile_notes') || '{}',
+						);
+						delete notes[page.name];
 
-			note.value = '';
-			set_storage('bleh_profile_notes', JSON.stringify(notes));
-			status({
-				id: 'note',
-				title: tl(trans.cleared_note_for_user, { u: page.name }),
-			});
-		}}>${tl(trans.clear)}</button>
+						note.value = '';
+						set_storage(
+							'bleh_profile_notes',
+							JSON.stringify(notes),
+						);
+						status({
+							id: 'note',
+							title: tl(trans.cleared_note_for_user, {
+								u: page.name,
+							}),
+						});
+					}}>${tl(trans.clear)}</button>
                     <button class="btn left-icon blend-v2-btn" data-type="save" onclick=${() => {
-			const notes = JSON.parse(
-				localStorage.getItem('bleh_profile_notes'),
-			) || {};
+						const notes =
+							JSON.parse(
+								localStorage.getItem('bleh_profile_notes'),
+							) || {};
 
-			notes[page.name] = note.value;
+						notes[page.name] = note.value;
 
-			set_storage('bleh_profile_notes', JSON.stringify(notes));
-			status({
-				id: 'note',
-				title: tl(trans.saved_note_for_user, { u: page.name }),
-				body: note.value,
-			});
-		}}>${tl(trans.save)}</button>
+						set_storage(
+							'bleh_profile_notes',
+							JSON.stringify(notes),
+						);
+						status({
+							id: 'note',
+							title: tl(trans.saved_note_for_user, {
+								u: page.name,
+							}),
+							body: note.value,
+						});
+					}}>${tl(trans.save)}</button>
                 </div>
             </div>
             <div class="content-form">
-                <textarea id="bleh--profile-note" placeholder=${tl(trans.anything_you_can_imagine)
-		} ref=${(el) => (note = el)}>${has_note ?? has_note}</textarea>
+                <textarea id="bleh--profile-note" placeholder=${tl(
+					trans.anything_you_can_imagine,
+				)} ref=${(el) => (note = el)}>${has_note ?? has_note}</textarea>
             </div>
         </section>
     `);
@@ -816,10 +836,7 @@ function patch_profile_following() {
 	link.href = `${root}user/${page.name}/friends`;
 	link.textContent = tl(trans.friends);
 
-	page.structure.row!.insertBefore(
-		friends_nav,
-		page.structure.content!,
-	);
+	page.structure.row!.insertBefore(friends_nav, page.structure.content!);
 	page.structure.row!.classList.add('col-main-is-primary');
 
 	following_tab = friends_nav.querySelector(
@@ -863,7 +880,9 @@ function patch_profile_following() {
 function bleh_featured_profile_track(object) {
 	const art = object.querySelector('.featured-item-art');
 	const details = object.querySelector('.featured-item-details');
-	const form = document.body.querySelector('.header-info-primary form') as HTMLFormElement;
+	const form = document.body.querySelector(
+		'.header-info-primary form',
+	) as HTMLFormElement;
 
 	const heading = details.querySelector('.featured-item-heading');
 	const link = heading.querySelector('a')?.getAttribute('href');
@@ -885,13 +904,12 @@ function bleh_featured_profile_track(object) {
 		const button = form.querySelector('button') as HTMLButtonElement;
 		button.classList = 'left-icon blend-v2-btn';
 		button.replaceChildren(
-			<IconLabel icon={icons.trash}>
-				{tl(trans.remove)}
-			</IconLabel>
+			<IconLabel icon={icons.trash}>{tl(trans.remove)}</IconLabel>,
 		);
 	}
 
-	const obsession = name_elem.getAttribute('data-analytics-action') == 'ObsessionTrackName';
+	const obsession =
+		name_elem.getAttribute('data-analytics-action') == 'ObsessionTrackName';
 
 	const name = name_elem.textContent.trim();
 	const artist = artist_elem.textContent.trim();
@@ -908,22 +926,22 @@ function bleh_featured_profile_track(object) {
 						{tl(trans.top_track)}
 					</PanelHead>
 				)}
-				{form && (
-					<ViewButtons>
-						{form}
-					</ViewButtons>
-				)}
+				{form && <ViewButtons>{form}</ViewButtons>}
 			</PanelTop>
 			<Tracklist>
 				<Track
 					name={name}
 					artist={artist}
-					url={obsession ? link : `${root}music/${redirect()}${sanitise(artist)}/_/${sanitise(name)}`}
+					url={
+						obsession
+							? link
+							: `${root}music/${redirect()}${sanitise(artist)}/_/${sanitise(name)}`
+					}
 					art={img.src}
 				/>
 			</Tracklist>
 		</section>
-	)
+	);
 
 	page.structure.side!.insertBefore(
 		panel,
@@ -940,7 +958,7 @@ function bio_parse(text, cache = true, take_effect = true) {
 
 	if (body.childElementCount == 0) {
 		body.replaceChildren(
-			<p class='subtle'>{tl(trans.no_about, { u: page.name })}</p>
+			<p class='subtle'>{tl(trans.no_about, { u: page.name })}</p>,
 		);
 	}
 
@@ -962,7 +980,9 @@ export function save_profile_cache(
 		font_style,
 		username,
 	}: profile_cache,
-	profile_cache = JSON.parse(localStorage.getItem(keys.profile_cache) || '{}'),
+	profile_cache = JSON.parse(
+		localStorage.getItem(keys.profile_cache) || '{}',
+	),
 	name = page.name,
 ) {
 	const profile_cache_o = Object.keys(profile_cache);
@@ -972,7 +992,10 @@ export function save_profile_cache(
 		const keys = Reflect.ownKeys(profile_cache);
 
 		// we dont delete logged in user or users on local friends list
-		const protected_users = new Set([auth.name, ...(useSettings.get('friends') as string[])]);
+		const protected_users = new Set([
+			auth.name,
+			...(useSettings.get('friends') as string[]),
+		]);
 		const key_to_delete = keys.find(
 			(key) => !protected_users.has(profile_cache[key]),
 		);
@@ -1049,8 +1072,9 @@ export async function load_profile_cache_externally(name = page.name) {
 
 	log(`requested profile cache for ${name}`, 'cache');
 
-	const profile_cache =
-		JSON.parse(localStorage.getItem(keys.profile_cache) || '{}');
+	const profile_cache = JSON.parse(
+		localStorage.getItem(keys.profile_cache) || '{}',
+	);
 	const cache: profile_cache = profile_cache[name];
 
 	if (cache) {
@@ -1092,7 +1116,9 @@ function load_profile_cache(
 	if (!name) return;
 
 	if (!profile_cache) {
-		profile_cache = JSON.parse(localStorage.getItem(keys.profile_cache) || '{}');
+		profile_cache = JSON.parse(
+			localStorage.getItem(keys.profile_cache) || '{}',
+		);
 	}
 	if (!cache) cache = profile_cache[name] || {};
 
@@ -1111,12 +1137,20 @@ function load_profile_cache(
 		const lit = cache.lit;
 		const banner = cache.banner;
 
-		if (hue != undefined) document.body.style.setProperty('--hue-album', hue);
-		if (sat != undefined) document.body.style.setProperty('--sat-album', sat);
-		if (lit != undefined) document.body.style.setProperty('--lit-album', lit);
+		if (hue != undefined)
+			document.body.style.setProperty('--hue-album', hue);
+		if (sat != undefined)
+			document.body.style.setProperty('--sat-album', sat);
+		if (lit != undefined)
+			document.body.style.setProperty('--lit-album', lit);
 		if (banner) register_background(banner, 'bio');
 
-		log('saved subpage profile settings', 'cache', 'info', { cache, hue, sat, lit });
+		log('saved subpage profile settings', 'cache', 'info', {
+			cache,
+			hue,
+			sat,
+			lit,
+		});
 
 		if (hue != undefined || sat != undefined || lit != undefined) {
 			page.state.replaced_accent = true;
@@ -1139,8 +1173,8 @@ function request_profile_cache(
 	const will_cache = !cache || !profile_cache;
 
 	if (!profile_cache) {
-		profile_cache = JSON.parse(localStorage.getItem(keys.profile_cache)!) ||
-			{};
+		profile_cache =
+			JSON.parse(localStorage.getItem(keys.profile_cache)!) || {};
 	}
 	if (!cache) cache = profile_cache![name] || {};
 
@@ -1171,7 +1205,9 @@ function request_profile_cache(
 
 				cache.date = DateTime.now().toISO();
 
-				const avatar = doc.querySelector('.header-avatar .avatar img') as HTMLImageElement;
+				const avatar = doc.querySelector(
+					'.header-avatar .avatar img',
+				) as HTMLImageElement;
 				if (avatar) cache.avatar = avatar.src;
 
 				const secondary = doc.querySelector('.header-title-secondary');
@@ -1285,8 +1321,11 @@ function bleh_profile_events(no_events) {
 
 	const value_panel = html.node`
         <section class="value-panel">
-            <h2 class="text-18">${selected_tab ? selected_tab.firstChild.textContent : tl(trans.events)
-		}</h2>
+            <h2 class="text-18">${
+				selected_tab
+					? selected_tab.firstChild.textContent
+					: tl(trans.events)
+			}</h2>
         </section>
     `;
 
@@ -1341,9 +1380,8 @@ function bleh_profile_events(no_events) {
         `);
 	}
 
-	const legacy_metadata = page.structure.main!.querySelector(
-		'.metadata-list',
-	);
+	const legacy_metadata =
+		page.structure.main!.querySelector('.metadata-list');
 	if (legacy_metadata) page.structure.main!.removeChild(legacy_metadata);
 
 	page.structure.side!.innerHTML = '';

@@ -9,13 +9,7 @@ import {
 	subscribe_to_events,
 } from '@/components/shared/activity';
 import { log } from '@/build/log';
-import {
-	auth,
-	discord,
-	page,
-	root,
-	shout_parse_queue,
-} from '@/build/page';
+import { auth, discord, page, root, shout_parse_queue } from '@/build/page';
 import { Seasons } from '@/build/seasonal';
 import { lookup_lang, tl, trans, translation_stats } from '@/build/trans';
 import { load_dialogs, modal } from '@/components/dialog/dialog';
@@ -81,6 +75,7 @@ import { decidePageLoad } from './pages/load/decide';
 import { pageTitle } from './pages/load/title';
 import { detectPlatform } from './pages/load/platform';
 import { processBackground } from './pages/load/banner';
+import { onIdle } from './components/page/idle';
 
 export const useSettings: Settings = new Settings();
 export let useSeasons: Seasons;
@@ -159,7 +154,7 @@ function body() {
 	dynamic_theming();
 	solarium();
 
-	requestIdleCallback(() => {
+	onIdle(() => {
 		clean_storage();
 
 		translation_stats();
@@ -172,9 +167,15 @@ function body() {
 
 		checkup_friend_cache();
 
-		document.documentElement.classList.toggle('show-scrollbar', useSettings.get('show_scroller') as boolean);
+		document.documentElement.classList.toggle(
+			'show-scrollbar',
+			useSettings.get('show_scroller') as boolean,
+		);
 		useSettings.on('show_scroller', (v) => {
-			document.documentElement.classList.toggle('show-scrollbar', v as boolean);
+			document.documentElement.classList.toggle(
+				'show-scrollbar',
+				v as boolean,
+			);
 		});
 
 		remove_lastfm_styles();
@@ -198,9 +199,7 @@ function body() {
 	oracle_data();
 	sponsors();
 
-	page.state.colour_preview = (
-		<div class={['colour-preview', 'colourful']} />
-	);
+	page.state.colour_preview = <div class={['colour-preview', 'colourful']} />;
 	document.body.appendChild(page.state.colour_preview);
 
 	useSettings.on('branding_type', update_branding_type);
@@ -209,12 +208,22 @@ function body() {
 
 function solarium() {
 	document.body.appendChild(
-		<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style={{ position: 'absolute' }}>
-			<filter id="solarium" x="-30%" y="-30%" width="160%" height="160%">
-				<feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="10" result="noise" />
-				<feDisplacementMap in="SourceGraphic" in2="noise" scale="61" />
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='0'
+			height='0'
+			style={{ position: 'absolute' }}
+		>
+			<filter id='solarium' x='-30%' y='-30%' width='160%' height='160%'>
+				<feTurbulence
+					type='fractalNoise'
+					baseFrequency='0.5'
+					numOctaves='10'
+					result='noise'
+				/>
+				<feDisplacementMap in='SourceGraphic' in2='noise' scale='61' />
 			</filter>
-		</svg>
+		</svg>,
 	);
 }
 
@@ -241,7 +250,8 @@ ${version.build} (${version.sku})`;
 				<pre class={['error-info', 'colourful']}>
 					{e && (
 						<>
-							<span class='error-type'>{e.name}</span>: {e.message}
+							<span class='error-type'>{e.name}</span>:{' '}
+							{e.message}
 						</>
 					)}
 					{e.stack && (
@@ -450,7 +460,7 @@ function main_flow() {
 
 		shout_messages();
 
-		requestIdleCallback(() => {
+		onIdle(() => {
 			subscribe_to_events();
 		});
 
@@ -463,13 +473,9 @@ function main_flow() {
 				page.type,
 			)
 		) {
-			if (
-				page.subpage.startsWith('shoutbox')
-			) {
+			if (page.subpage.startsWith('shoutbox')) {
 				shout_header(
-					page.structure.main.querySelector(
-						'.section-controls',
-					),
+					page.structure.main.querySelector('.section-controls'),
 				);
 			} else if (page.subpage == 'overview' || page.subpage == 'image') {
 				shout_header(page.structure.main.querySelector('.shoutbox'));
@@ -578,7 +584,10 @@ export function update_page() {
 	page.structure.container.setAttribute('data-page-subpage', page.subpage);
 	page.structure.container.setAttribute('data-beret', ff('beret'));
 	page.structure.container.setAttribute('data-short', ff('short'));
-	page.structure.container.setAttribute('data-lacrimosa', String(ff('lacrimosa')));
+	page.structure.container.setAttribute(
+		'data-lacrimosa',
+		String(ff('lacrimosa')),
+	);
 
 	page.structure.row?.setAttribute('data-lacrimosa', String(ff('lacrimosa')));
 
@@ -675,9 +684,7 @@ export function register_banner(url: string | null, origin = null) {
 	let background = page.structure.banner;
 
 	if (!background) {
-		background = (
-			<div class='page-banner' />
-		);
+		background = <div class='page-banner' />;
 		document.body.appendChild(background);
 		page.structure.banner = background;
 	} else {
@@ -706,7 +713,10 @@ export function register_banner(url: string | null, origin = null) {
 	}
 
 	background.replaceChildren(
-		<span class='background-inner' style={{ backgroundImage: `url(${url})` }} />
+		<span
+			class='background-inner'
+			style={{ backgroundImage: `url(${url})` }}
+		/>,
 	);
 
 	background.setAttribute('data-url', url);
@@ -741,10 +751,10 @@ function favi() {
 	window
 		.matchMedia('(prefers-color-scheme: dark)')
 		.addEventListener('change', function () {
-			favicon.href =
-				window.matchMedia('(prefers-color-scheme: dark)').matches
-					? dark
-					: light;
+			favicon.href = window.matchMedia('(prefers-color-scheme: dark)')
+				.matches
+				? dark
+				: light;
 		});
 }
 
@@ -753,6 +763,8 @@ export function is_same_page() {
 		return false;
 	}
 
-	return page.previous.type == page.type &&
-		page.previous.name.toLowerCase() == page.name.toLowerCase();
+	return (
+		page.previous.type == page.type &&
+		page.previous.name.toLowerCase() == page.name.toLowerCase()
+	);
 }

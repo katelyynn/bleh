@@ -1,6 +1,8 @@
+import { onIdle } from '@/components/page/idle';
+
 export async function processBackground(url: string): Promise<string> {
 	return new Promise((resolve, reject) => {
-		requestIdleCallback(async () => {
+		onIdle(async () => {
 			try {
 				const res = await GM.xmlHttpRequest({
 					method: 'GET',

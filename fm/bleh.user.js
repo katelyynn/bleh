@@ -35729,6 +35729,14 @@ var bleh = (() => {
     });
   };
 
+  // src/components/page/idle.ts
+  function onIdle(callback2) {
+    if (typeof requestIdleCallback == "function") {
+      return requestIdleCallback(callback2);
+    }
+    return setTimeout(callback2, 100);
+  }
+
   // src/components/shared/tooltips.tsx
   var TOOLTIP_DELAY = [500, 0];
   function animation_for_preset(preset) {
@@ -35786,7 +35794,14 @@ var bleh = (() => {
     onHide = null;
     constructor(host, element, config = {}) {
       if (config.arrow == null) config.arrow = true;
-      const arr = /* @__PURE__ */ jsx("div", { class: "tooltip-arrow", children: /* @__PURE__ */ jsx("svg", { class: "tooltip-arrow-svg", xmlns: "http://www.w3.org/2000/svg", children: /* @__PURE__ */ jsx("path", { d: "M0 6s1.796-.013 4.67-3.615C5.851.9 6.93.006 8 0c1.07-.006 2.148.887 3.343 2.385C14.233 6.005 16 6 16 6H0z" }) }) });
+      const arr = /* @__PURE__ */ jsx("div", { class: "tooltip-arrow", children: /* @__PURE__ */ jsx(
+        "svg",
+        {
+          class: "tooltip-arrow-svg",
+          xmlns: "http://www.w3.org/2000/svg",
+          children: /* @__PURE__ */ jsx("path", { d: "M0 6s1.796-.013 4.67-3.615C5.851.9 6.93.006 8 0c1.07-.006 2.148.887 3.343 2.385C14.233 6.005 16 6 16 6H0z" })
+        }
+      ) });
       if (config.arrow) element.appendChild(arr);
       this.arrow = arr;
       this.host = host;
@@ -35909,23 +35924,25 @@ var bleh = (() => {
         return;
       }
       if (this.config.strategy != "fixed") {
-        computePosition2(this.host, this.element, this.config).then(
-          ({ strategy, x, y, middlewareData, placement }) => {
-            Object.assign(this.element.style, {
-              position: strategy,
-              left: `${x}px`,
-              top: `${y}px`
+        computePosition2(
+          this.host,
+          this.element,
+          this.config
+        ).then(({ strategy, x, y, middlewareData, placement }) => {
+          Object.assign(this.element.style, {
+            position: strategy,
+            left: `${x}px`,
+            top: `${y}px`
+          });
+          if (middlewareData.arrow) {
+            const { x: x2, y: y2 } = middlewareData.arrow;
+            this.arrow.setAttribute("data-placement", placement);
+            Object.assign(this.arrow.style, {
+              left: x2 != null ? `${x2}px` : "",
+              top: y2 != null ? `${y2}px` : ""
             });
-            if (middlewareData.arrow) {
-              const { x: x2, y: y2 } = middlewareData.arrow;
-              this.arrow.setAttribute("data-placement", placement);
-              Object.assign(this.arrow.style, {
-                left: x2 != null ? `${x2}px` : "",
-                top: y2 != null ? `${y2}px` : ""
-              });
-            }
           }
-        );
+        });
       } else {
         const virtual = {
           getBoundingClientRect: () => ({
@@ -35943,9 +35960,7 @@ var bleh = (() => {
           placement: "bottom-start",
           ariaEnabled: true,
           strategy: "fixed",
-          middleware: [
-            flip3()
-          ],
+          middleware: [flip3()],
           ...this.config
         }).then(({ x, y }) => {
           Object.assign(this.element.style, {
@@ -35961,7 +35976,7 @@ var bleh = (() => {
     const tooltip = new TooltipInstance(host, element, config);
     let enter;
     let leave;
-    requestIdleCallback(() => {
+    onIdle(() => {
       host.addEventListener("mouseenter", () => {
         if (enter) clearTimeout(enter);
         if (leave) clearTimeout(leave);
@@ -36094,16 +36109,13 @@ var bleh = (() => {
     });
     return tooltip;
   }
-  function Tooltip({ class: className2, theme: theme4 = "generic", children, ...props }) {
-    return /* @__PURE__ */ jsx(
-      "div",
-      {
-        "data-theme": theme4,
-        className: ["tippy-box", className2],
-        ...props,
-        children: /* @__PURE__ */ jsx("div", { className: "tippy-content", children })
-      }
-    );
+  function Tooltip({
+    class: className2,
+    theme: theme4 = "generic",
+    children,
+    ...props
+  }) {
+    return /* @__PURE__ */ jsx("div", { "data-theme": theme4, className: ["tippy-box", className2], ...props, children: /* @__PURE__ */ jsx("div", { className: "tippy-content", children }) });
   }
 
   // src/components/responsive/responsive.tsx
@@ -69686,7 +69698,7 @@ var bleh = (() => {
     const first = popup_queue[0];
     if (!first) return;
     if (first.visible) return;
-    requestIdleCallback(() => {
+    onIdle(() => {
       popup(first);
     });
   }
@@ -94337,7 +94349,9 @@ var bleh = (() => {
     };
     let expand_tracks = useSettings.get("expand_tracks");
     let track_layout = useSettings.get("track_layout");
-    let album_name_location = useSettings.get("track_album_name_location");
+    let album_name_location = useSettings.get(
+      "track_album_name_location"
+    );
     const season = page.state.seasons.current?.id || "none";
     tracklists.forEach((tracklist) => {
       if (!tracklist) return;
@@ -94356,10 +94370,7 @@ var bleh = (() => {
       );
       function update() {
         const theme4 = useSettings.get("theme");
-        tracklist.setAttribute(
-          "data-theme",
-          theme4
-        );
+        tracklist.setAttribute("data-theme", theme4);
       }
       useSettings.on("theme", update);
       update();
@@ -94385,15 +94396,20 @@ var bleh = (() => {
         function update2() {
           const theme4 = useSettings.get("theme");
           track_layout = useSettings.get("track_layout");
-          album_name_location = useSettings.get("track_album_name_location");
-          expand_tracks = useSettings.get("expand_tracks");
-          track.setAttribute(
-            "data-theme",
-            theme4
+          album_name_location = useSettings.get(
+            "track_album_name_location"
           );
-          track.setAttribute("data-album-name-location", album_name_location);
+          expand_tracks = useSettings.get("expand_tracks");
+          track.setAttribute("data-theme", theme4);
+          track.setAttribute(
+            "data-album-name-location",
+            album_name_location
+          );
           const show_album_text = (is_active2 || expand_tracks == "always") && expand_tracks != "never" && track_layout == "column";
-          track.setAttribute("data-show-album-text", String(show_album_text));
+          track.setAttribute(
+            "data-show-album-text",
+            String(show_album_text)
+          );
           if (track_info) {
             track_info.setAttribute("data-track-layout", track_layout);
             track_info.setAttribute(
@@ -94423,14 +94439,7 @@ var bleh = (() => {
         }
         const hasBar = tracklist.classList.contains("chartlist--with-bar");
         if (!track_info) {
-          track_info = /* @__PURE__ */ jsx(
-            Div,
-            {
-              class: "track-info",
-              "data-has-bar": String(hasBar),
-              children: track_title.parentElement
-            }
-          );
+          track_info = /* @__PURE__ */ jsx(Div, { class: "track-info", "data-has-bar": String(hasBar), children: track_title.parentElement });
           track.appendChild(track_info);
           track.insertBefore(
             /* @__PURE__ */ jsx(
@@ -94444,10 +94453,7 @@ var bleh = (() => {
             track.firstElementChild
           );
         }
-        track.setAttribute(
-          "data-has-bar",
-          String(hasBar)
-        );
+        track.setAttribute("data-has-bar", String(hasBar));
         update2();
         let is_user = track.querySelector(".chartlist-image .avatar");
         let is_artist = false;
@@ -94522,7 +94528,9 @@ var bleh = (() => {
           is_album
         );
         log(
-          `returned ${track_artist} from url ${track_title.getAttribute("href")}`,
+          `returned ${track_artist} from url ${track_title.getAttribute(
+            "href"
+          )}`,
           "track"
         );
         if (!wide) track.classList.add("chartlist-row--with-artist");
@@ -94551,13 +94559,9 @@ var bleh = (() => {
         );
         let track_timestamp_contents;
         if (track_timestamp && !is_active2) {
-          track_timestamp_contents = track_timestamp.getAttribute(
-            "title"
-          );
+          track_timestamp_contents = track_timestamp.getAttribute("title");
           if (!track_timestamp_contents) {
-            track_timestamp_contents = track_timestamp.getAttribute(
-              "data-title"
-            );
+            track_timestamp_contents = track_timestamp.getAttribute("data-title");
           }
           if (track_timestamp_contents) {
             track_timestamp.removeAttribute("title");
@@ -94596,10 +94600,7 @@ var bleh = (() => {
               track_artist
             )
           );
-          hover_tooltip(
-            image_wrap,
-            /* @__PURE__ */ jsx(Tooltip, { children: alt })
-          );
+          hover_tooltip(image_wrap, /* @__PURE__ */ jsx(Tooltip, { children: alt }));
         }
         let song_artist_element = track.querySelector(".chartlist-artist");
         if (song_artist_element) {
@@ -94638,13 +94639,21 @@ var bleh = (() => {
             );
             song_artist_element.classList.add("smart-artist");
             song_artist_element.replaceChildren(
-              /* @__PURE__ */ jsx(SmartArtist, { artist: formatted.song_artist, guests: formatted.song_guests })
+              /* @__PURE__ */ jsx(
+                SmartArtist,
+                {
+                  artist: formatted.song_artist,
+                  guests: formatted.song_guests
+                }
+              )
             );
           }
           if (track.getAttribute("data-disambig") == "explicit") {
             song_artist_element.insertBefore(
               html.node`
-                        <span class="track-explicit icon">${tl2(trans.explicit)}</span>
+                        <span class="track-explicit icon">${tl2(
+                trans.explicit
+              )}</span>
                     `,
               song_artist_element.firstChild
             );
@@ -94707,10 +94716,7 @@ var bleh = (() => {
           const can_copy_scrobble = !is_album && !has_bar && !is_active2 && ["user", "overview"].includes(page.type);
           const timestamp = parseInt(track.getAttribute("data-timestamp")) || Math.floor(
             new Date(
-              track_timestamp_contents?.replace(
-                /^[A-Za-z]+\s+/,
-                ""
-              ).replace(",", "").trim()
+              track_timestamp_contents?.replace(/^[A-Za-z]+\s+/, "").replace(",", "").trim()
             ).getTime() / 1e3
           );
           const more_button2 = /* @__PURE__ */ jsx(
@@ -94727,16 +94733,14 @@ var bleh = (() => {
           track.appendChild(
             /* @__PURE__ */ jsx("td", { class: "more-button-wrapper", ...exclude, children: more_button2 })
           );
-          requestIdleCallback(() => {
+          onIdle(() => {
             const edit_button = track_legacy_menu.querySelector(
               '[data-analytics-action="EditScrobbleOpen"]:not([href$="login?next=/pro"])'
             );
             const bulk_edit_button = track_legacy_menu.querySelector(
               '[data-analytics-action="BulkEditScrobblesOpen"]'
             );
-            const delete_button = track_legacy_menu.querySelector(
-              ".more-item--delete"
-            );
+            const delete_button = track_legacy_menu.querySelector(".more-item--delete");
             if (edit_button) {
               log("has edit button", "track", "info", {
                 edit_button
@@ -94926,7 +94930,9 @@ var bleh = (() => {
         }
         if (is_album) {
           log(
-            `pushed insight album label of ${track_title.getAttribute("data-name")}`,
+            `pushed insight album label of ${track_title.getAttribute(
+              "data-name"
+            )}`,
             "glacier library",
             "log"
           );
@@ -94935,7 +94941,9 @@ var bleh = (() => {
           );
         } else {
           log(
-            `pushed insight track label of ${track_title.getAttribute("data-name")}`,
+            `pushed insight track label of ${track_title.getAttribute(
+              "data-name"
+            )}`,
             "glacier library",
             "log"
           );
@@ -94949,12 +94957,11 @@ var bleh = (() => {
           loved.setAttribute("data-season", season);
           const container = loved.firstElementChild;
           container?.classList.add("chartlist-loved-form");
-          const love = loved.querySelector(".chartlist-love-button");
-          love.classList.add("btn", "icon-mask");
-          hover_tooltip(
-            love,
-            /* @__PURE__ */ jsx(Tooltip, { children: tl2(trans.love_track) })
+          const love = loved.querySelector(
+            ".chartlist-love-button"
           );
+          love.classList.add("btn", "icon-mask");
+          hover_tooltip(love, /* @__PURE__ */ jsx(Tooltip, { children: tl2(trans.love_track) }));
         }
         const album_text = track.querySelector(
           ".chartlist-album.custom-album-text"
@@ -94962,13 +94969,21 @@ var bleh = (() => {
         if (image_wrap) {
           if (!is_album && !has_bar && !album_text) {
             track_info.appendChild(
-              /* @__PURE__ */ jsx("td", { class: ["chartlist-album", "custom-album-text"], ...exclude, children: /* @__PURE__ */ jsx("a", { href: link.getAttribute("href"), ...exclude, children: alt }) })
+              /* @__PURE__ */ jsx(
+                "td",
+                {
+                  class: ["chartlist-album", "custom-album-text"],
+                  ...exclude,
+                  children: /* @__PURE__ */ jsx("a", { href: link.getAttribute("href"), ...exclude, children: alt })
+                }
+              )
             );
           }
           if (!useSettings.get("colourful_tracks") && !useSettings.get("colourful_tracks_all")) {
             return;
           }
-          if (!useSettings.get("colourful_tracks_all") && !is_active2) return;
+          if (!useSettings.get("colourful_tracks_all") && !is_active2)
+            return;
           image2.setAttribute("crossorigin", "anonymous");
           try {
             image2.onload = async () => {
@@ -94997,9 +95012,7 @@ var bleh = (() => {
     });
     if (page.subpage.startsWith("library")) bleh_glacier_insights(insights);
   }
-  function TrackStar({
-    active
-  }) {
+  function TrackStar({ active }) {
     const elem = /* @__PURE__ */ jsx("div", { class: ["track-star", active && "track-star-active"], ...exclude, children: [
       /* @__PURE__ */ jsx(Icon, { name: active ? icons.star_fill : icons.star }),
       active && tl2(trans.track_in_top_listeners)
@@ -95022,35 +95035,22 @@ var bleh = (() => {
       button2.addEventListener("click", onClick);
       button2.replaceChildren(
         /* @__PURE__ */ jsx(Fragment, { children: [
-          /* @__PURE__ */ jsx(
-            Icon,
-            {
-              name: icons.bulk_edit
-            }
-          ),
+          /* @__PURE__ */ jsx(Icon, { name: icons.bulk_edit }),
           tl2(trans.bulk_edit)
         ] })
       );
       if (chibi) {
-        hover_tooltip(
-          button2,
-          /* @__PURE__ */ jsx(Tooltip, { children: tl2(trans.bulk_edit) })
-        );
+        hover_tooltip(button2, /* @__PURE__ */ jsx(Tooltip, { children: tl2(trans.bulk_edit) }));
       }
     }
     return button2;
   }
-  function PlayButton({
-    container
-  }) {
+  function PlayButton({ container }) {
     const button2 = container.querySelector(
       ".chartlist-play-button"
     );
     if (!button2) return;
-    button2.classList.add(
-      "dropdown-menu-clickable-item",
-      "v2"
-    );
+    button2.classList.add("dropdown-menu-clickable-item", "v2");
     button2.classList.remove("chartlist-play-button");
     button2.replaceChildren(
       /* @__PURE__ */ jsx(Fragment, { children: [
@@ -95093,11 +95093,7 @@ var bleh = (() => {
       }
     );
   }
-  function DeleteButton({
-    track,
-    track_title,
-    onClick
-  }) {
+  function DeleteButton({ track, track_title, onClick }) {
     const button2 = /* @__PURE__ */ jsx(
       Button,
       {
@@ -95134,38 +95130,26 @@ var bleh = (() => {
                 body: form_data
               }).then((res) => {
                 if (!res.ok) {
-                  log(
-                    "failed to delete",
-                    "form",
-                    "error",
-                    { res }
-                  );
-                  track.removeAttribute(
-                    "data-ajax-form-state"
-                  );
+                  log("failed to delete", "form", "error", {
+                    res
+                  });
+                  track.removeAttribute("data-ajax-form-state");
                   return;
                 }
-                log(
-                  "received response",
-                  "form",
-                  "info",
-                  { res }
-                );
+                log("received response", "form", "info", {
+                  res
+                });
                 notify({
                   id: "delete",
                   title: tl2(trans.deleted),
-                  body: track_title.getAttribute(
-                    "data-name"
-                  ),
+                  body: track_title.getAttribute("data-name"),
                   icon: icons.delete,
                   type: "error"
                 });
               });
             } catch (e5) {
               console.error(e5);
-              track.removeAttribute(
-                "data-ajax-form-state"
-              );
+              track.removeAttribute("data-ajax-form-state");
             }
           },
           ...exclude,
@@ -95231,18 +95215,11 @@ var bleh = (() => {
             {
               style: { margin: "0" },
               method: "post",
-              action: track.getAttribute(
-                "data-action"
-              ),
+              action: track.getAttribute("data-action"),
               "data-edit-scrobble": true,
               ...exclude,
               children: [
-                /* @__PURE__ */ jsx(
-                  Token,
-                  {
-                    value: page.token
-                  }
-                ),
+                /* @__PURE__ */ jsx(Token, { value: page.token }),
                 /* @__PURE__ */ jsx(
                   "input",
                   {
@@ -95298,9 +95275,7 @@ var bleh = (() => {
                   {
                     type: "hidden",
                     name: "count",
-                    value: track.getAttribute(
-                      "data-count"
-                    )
+                    value: track.getAttribute("data-count")
                   }
                 ),
                 /* @__PURE__ */ jsx(
@@ -95310,12 +95285,7 @@ var bleh = (() => {
                     menu: true,
                     onClick: requestClose,
                     children: [
-                      /* @__PURE__ */ jsx(
-                        Icon,
-                        {
-                          name: icons.edit
-                        }
-                      ),
+                      /* @__PURE__ */ jsx(Icon, { name: icons.edit }),
                       tl2(trans.edit_scrobble)
                     ]
                   }
@@ -95327,17 +95297,10 @@ var bleh = (() => {
             {
               style: { margin: "0" },
               method: "post",
-              action: track.getAttribute(
-                "data-action"
-              ),
+              action: track.getAttribute("data-action"),
               "data-edit-scrobble": true,
               children: [
-                /* @__PURE__ */ jsx(
-                  Token,
-                  {
-                    value: page.token
-                  }
-                ),
+                /* @__PURE__ */ jsx(Token, { value: page.token }),
                 /* @__PURE__ */ jsx(
                   "input",
                   {
@@ -95383,9 +95346,7 @@ var bleh = (() => {
                   {
                     type: "hidden",
                     name: "timestamp",
-                    value: track.getAttribute(
-                      "data-timestamp"
-                    )
+                    value: track.getAttribute("data-timestamp")
                   }
                 ),
                 /* @__PURE__ */ jsx(
@@ -95395,12 +95356,7 @@ var bleh = (() => {
                     menu: true,
                     onClick: requestClose,
                     children: [
-                      /* @__PURE__ */ jsx(
-                        Icon,
-                        {
-                          name: icons.edit
-                        }
-                      ),
+                      /* @__PURE__ */ jsx(Icon, { name: icons.edit }),
                       tl2(trans.edit_scrobble)
                     ]
                   }
@@ -95428,9 +95384,7 @@ var bleh = (() => {
               onClick: () => {
                 requestClose();
                 submit_scrobble({
-                  pre_track: name.getAttribute(
-                    "data-name"
-                  ),
+                  pre_track: name.getAttribute("data-name"),
                   pre_artist: artist,
                   pre_album: alt,
                   pre_album_artist: albumArtist,
@@ -95438,12 +95392,7 @@ var bleh = (() => {
                 });
               },
               children: [
-                /* @__PURE__ */ jsx(
-                  Icon,
-                  {
-                    name: icons.copy_scrobble
-                  }
-                ),
+                /* @__PURE__ */ jsx(Icon, { name: icons.copy_scrobble }),
                 tl2(trans.copy_scrobble)
               ]
             }
@@ -95458,9 +95407,7 @@ var bleh = (() => {
             onClick: () => {
               requestClose();
               non_pro_edit({
-                pre_track: name.getAttribute(
-                  "data-name"
-                ),
+                pre_track: name.getAttribute("data-name"),
                 pre_artist: artist,
                 pre_album: alt,
                 pre_album_artist: albumArtist,
@@ -95468,12 +95415,7 @@ var bleh = (() => {
               });
             },
             children: [
-              /* @__PURE__ */ jsx(
-                Icon,
-                {
-                  name: icons.edit
-                }
-              ),
+              /* @__PURE__ */ jsx(Icon, { name: icons.edit }),
               tl2(trans.edit_scrobble)
             ]
           }
@@ -95486,9 +95428,7 @@ var bleh = (() => {
               onClick: () => {
                 requestClose();
                 submit_scrobble({
-                  pre_track: name.getAttribute(
-                    "data-name"
-                  ),
+                  pre_track: name.getAttribute("data-name"),
                   pre_artist: artist,
                   pre_album: alt,
                   pre_album_artist: albumArtist,
@@ -95496,12 +95436,7 @@ var bleh = (() => {
                 });
               },
               children: [
-                /* @__PURE__ */ jsx(
-                  Icon,
-                  {
-                    name: icons.copy_scrobble
-                  }
-                ),
+                /* @__PURE__ */ jsx(Icon, { name: icons.copy_scrobble }),
                 tl2(trans.copy_scrobble)
               ]
             }
@@ -95516,9 +95451,7 @@ var bleh = (() => {
             onClick: () => {
               requestClose();
               submit_scrobble({
-                pre_track: name.getAttribute(
-                  "data-name"
-                ),
+                pre_track: name.getAttribute("data-name"),
                 pre_artist: artist,
                 pre_album: alt,
                 pre_album_artist: albumArtist,
@@ -95563,10 +95496,10 @@ var bleh = (() => {
             menu: true,
             chibi: true,
             onClick: requestClose,
-            tooltip: tl2(
-              trans.explore_in_library
-            ),
-            href: `${root}user/${user}/library${name.getAttribute("href")}`,
+            tooltip: tl2(trans.explore_in_library),
+            href: `${root}user/${user}/library${name.getAttribute(
+              "href"
+            )}`,
             children: [
               /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right }),
               tl2(trans.explore_in_library)
@@ -95580,9 +95513,7 @@ var bleh = (() => {
           {
             menu: true,
             onClick: requestClose,
-            href: albumLink.getAttribute(
-              "href"
-            ),
+            href: albumLink.getAttribute("href"),
             children: [
               /* @__PURE__ */ jsx(Icon, { name: icons.album }),
               tl2(trans.album)
@@ -95596,10 +95527,10 @@ var bleh = (() => {
             menu: true,
             chibi: true,
             onClick: requestClose,
-            tooltip: tl2(
-              trans.explore_in_library
-            ),
-            href: `${root}user/${user}/library${albumLink.getAttribute("href")}`,
+            tooltip: tl2(trans.explore_in_library),
+            href: `${root}user/${user}/library${albumLink.getAttribute(
+              "href"
+            )}`,
             children: [
               /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right }),
               tl2(trans.explore_in_library)
@@ -95612,9 +95543,7 @@ var bleh = (() => {
           {
             menu: true,
             onClick: requestClose,
-            href: name.getAttribute(
-              "href"
-            ),
+            href: name.getAttribute("href"),
             children: [
               /* @__PURE__ */ jsx(Icon, { name: icons.album }),
               tl2(trans.album)
@@ -95628,10 +95557,10 @@ var bleh = (() => {
             menu: true,
             chibi: true,
             onClick: requestClose,
-            tooltip: tl2(
-              trans.explore_in_library
-            ),
-            href: `${root}user/${user}/library${name.getAttribute("href")}`,
+            tooltip: tl2(trans.explore_in_library),
+            href: `${root}user/${user}/library${name.getAttribute(
+              "href"
+            )}`,
             children: [
               /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right }),
               tl2(trans.explore_in_library)
@@ -95659,10 +95588,10 @@ var bleh = (() => {
             menu: true,
             chibi: true,
             onClick: requestClose,
-            tooltip: tl2(
-              trans.explore_in_library
-            ),
-            href: `${root}user/${user}/library/music/${redirect()}${sanitise(artist)}`,
+            tooltip: tl2(trans.explore_in_library),
+            href: `${root}user/${user}/library/music/${redirect()}${sanitise(
+              artist
+            )}`,
             children: [
               /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right }),
               tl2(trans.explore_in_library)
@@ -95859,9 +95788,7 @@ var bleh = (() => {
       ".page-content:not(.profile-cards-container, .report-box-container .page-content)"
     );
     try {
-      page.structure.row = page.structure.container.querySelector(
-        ".row:not(._buffer)"
-      );
+      page.structure.row = page.structure.container.querySelector(".row:not(._buffer)");
       page.structure.main = page.structure.row.querySelector(".col-main");
       page.structure.side = page.structure.row.querySelector(".col-sidebar");
     } catch {
@@ -95906,7 +95833,7 @@ var bleh = (() => {
           result.classList.add("about-me-content");
           about_me_text.after(result);
           about_me_text.remove();
-          requestIdleCallback(() => {
+          onIdle(() => {
             const height = result.offsetHeight;
             result.style.setProperty("--height", `${height}px`);
             if (page.mobile && height > 100) {
@@ -95916,7 +95843,10 @@ var bleh = (() => {
                   "data-showing",
                   showing.toString()
                 );
-                result.setAttribute("data-showing", showing.toString());
+                result.setAttribute(
+                  "data-showing",
+                  showing.toString()
+                );
                 if (showing) {
                   show_all_btn.current.classList.add("left-icon");
                   show_all_btn.current.textContent = tl2(
@@ -95927,7 +95857,9 @@ var bleh = (() => {
                     "up"
                   );
                 } else {
-                  show_all_btn.current.classList.remove("left-icon");
+                  show_all_btn.current.classList.remove(
+                    "left-icon"
+                  );
                   show_all_btn.current.textContent = tl2(
                     trans.read_more
                   );
@@ -95996,9 +95928,7 @@ var bleh = (() => {
         }
         const trans_instance = trans.badges[type];
         if (trans_instance && trans_instance.name) {
-          badge.replaceChildren(
-            /* @__PURE__ */ jsx(Fragment, { children: tl2(trans_instance.name) })
-          );
+          badge.replaceChildren(/* @__PURE__ */ jsx(Fragment, { children: tl2(trans_instance.name) }));
         }
         hover_tooltip(
           badge,
@@ -96247,9 +96177,7 @@ var bleh = (() => {
               button2.classList.add("primary");
               render(
                 button2,
-                html`
-								${tl2(trans.new)}${beta_indicator()}
-							`
+                html` ${tl2(trans.new)}${beta_indicator()} `
               );
             } else if (action == "import") {
               button2.setAttribute("data-type", "import");
@@ -96305,9 +96233,7 @@ var bleh = (() => {
     save_profile_cache(cache2, profile_cache, page.name);
   }
   function create_profile_note_panel(has_note) {
-    const about_me_sidebar = page.structure.row.querySelector(
-      ".about-me-sidebar"
-    );
+    const about_me_sidebar = page.structure.row.querySelector(".about-me-sidebar");
     if (!about_me_sidebar) return;
     let note;
     about_me_sidebar.after(html.node`
@@ -96321,10 +96247,15 @@ var bleh = (() => {
       );
       delete notes[page.name];
       note.value = "";
-      set_storage("bleh_profile_notes", JSON.stringify(notes));
+      set_storage(
+        "bleh_profile_notes",
+        JSON.stringify(notes)
+      );
       status({
         id: "note",
-        title: tl2(trans.cleared_note_for_user, { u: page.name })
+        title: tl2(trans.cleared_note_for_user, {
+          u: page.name
+        })
       });
     }}>${tl2(trans.clear)}</button>
                     <button class="btn left-icon blend-v2-btn" data-type="save" onclick=${() => {
@@ -96332,17 +96263,24 @@ var bleh = (() => {
         localStorage.getItem("bleh_profile_notes")
       ) || {};
       notes[page.name] = note.value;
-      set_storage("bleh_profile_notes", JSON.stringify(notes));
+      set_storage(
+        "bleh_profile_notes",
+        JSON.stringify(notes)
+      );
       status({
         id: "note",
-        title: tl2(trans.saved_note_for_user, { u: page.name }),
+        title: tl2(trans.saved_note_for_user, {
+          u: page.name
+        }),
         body: note.value
       });
     }}>${tl2(trans.save)}</button>
                 </div>
             </div>
             <div class="content-form">
-                <textarea id="bleh--profile-note" placeholder=${tl2(trans.anything_you_can_imagine)} ref=${(el) => note = el}>${has_note ?? has_note}</textarea>
+                <textarea id="bleh--profile-note" placeholder=${tl2(
+      trans.anything_you_can_imagine
+    )} ref=${(el) => note = el}>${has_note ?? has_note}</textarea>
             </div>
         </section>
     `);
@@ -96389,10 +96327,7 @@ var bleh = (() => {
     following_tab.classList.add("secondary-nav-item--friends");
     link.href = `${root}user/${page.name}/friends`;
     link.textContent = tl2(trans.friends);
-    page.structure.row.insertBefore(
-      friends_nav,
-      page.structure.content
-    );
+    page.structure.row.insertBefore(friends_nav, page.structure.content);
     page.structure.row.classList.add("col-main-is-primary");
     following_tab = friends_nav.querySelector(
       ".secondary-nav-item--following a"
@@ -96426,7 +96361,9 @@ var bleh = (() => {
   function bleh_featured_profile_track(object) {
     const art = object.querySelector(".featured-item-art");
     const details = object.querySelector(".featured-item-details");
-    const form = document.body.querySelector(".header-info-primary form");
+    const form = document.body.querySelector(
+      ".header-info-primary form"
+    );
     const heading = details.querySelector(".featured-item-heading");
     const link = heading.querySelector("a")?.getAttribute("href");
     details.removeChild(heading);
@@ -96490,11 +96427,16 @@ var bleh = (() => {
     font,
     font_style,
     username: username2
-  }, profile_cache = JSON.parse(localStorage.getItem(keys3.profile_cache) || "{}"), name = page.name) {
+  }, profile_cache = JSON.parse(
+    localStorage.getItem(keys3.profile_cache) || "{}"
+  ), name = page.name) {
     const profile_cache_o = Object.keys(profile_cache);
     if (profile_cache_o.length > 400) {
       const keys4 = Reflect.ownKeys(profile_cache);
-      const protected_users = /* @__PURE__ */ new Set([auth.name, ...useSettings.get("friends")]);
+      const protected_users = /* @__PURE__ */ new Set([
+        auth.name,
+        ...useSettings.get("friends")
+      ]);
       const key_to_delete = keys4.find(
         (key) => !protected_users.has(profile_cache[key])
       );
@@ -96559,7 +96501,9 @@ var bleh = (() => {
   async function load_profile_cache_externally(name = page.name) {
     if (!name) return {};
     log(`requested profile cache for ${name}`, "cache");
-    const profile_cache = JSON.parse(localStorage.getItem(keys3.profile_cache) || "{}");
+    const profile_cache = JSON.parse(
+      localStorage.getItem(keys3.profile_cache) || "{}"
+    );
     const cache2 = profile_cache[name];
     if (cache2) {
       if (!is_sponsor(name)) {
@@ -96580,7 +96524,9 @@ var bleh = (() => {
   function load_profile_cache(name = page.name, cache2, profile_cache) {
     if (!name) return;
     if (!profile_cache) {
-      profile_cache = JSON.parse(localStorage.getItem(keys3.profile_cache) || "{}");
+      profile_cache = JSON.parse(
+        localStorage.getItem(keys3.profile_cache) || "{}"
+      );
     }
     if (!cache2) cache2 = profile_cache[name] || {};
     if (cache2) {
@@ -96596,11 +96542,19 @@ var bleh = (() => {
       const sat = cache2.sat;
       const lit = cache2.lit;
       const banner = cache2.banner;
-      if (hue4 != void 0) document.body.style.setProperty("--hue-album", hue4);
-      if (sat != void 0) document.body.style.setProperty("--sat-album", sat);
-      if (lit != void 0) document.body.style.setProperty("--lit-album", lit);
+      if (hue4 != void 0)
+        document.body.style.setProperty("--hue-album", hue4);
+      if (sat != void 0)
+        document.body.style.setProperty("--sat-album", sat);
+      if (lit != void 0)
+        document.body.style.setProperty("--lit-album", lit);
       if (banner) register_background(banner, "bio");
-      log("saved subpage profile settings", "cache", "info", { cache: cache2, hue: hue4, sat, lit });
+      log("saved subpage profile settings", "cache", "info", {
+        cache: cache2,
+        hue: hue4,
+        sat,
+        lit
+      });
       if (hue4 != void 0 || sat != void 0 || lit != void 0) {
         page.state.replaced_accent = true;
         load_chart_colours();
@@ -96637,7 +96591,9 @@ var bleh = (() => {
           delete cache2.lit;
         }
         cache2.date = DateTime.now().toISO();
-        const avatar4 = doc.querySelector(".header-avatar .avatar img");
+        const avatar4 = doc.querySelector(
+          ".header-avatar .avatar img"
+        );
         if (avatar4) cache2.avatar = avatar4.src;
         const secondary = doc.querySelector(".header-title-secondary");
         parse_sub_text(secondary, name, cache2);
@@ -96785,9 +96741,7 @@ var bleh = (() => {
             </div>
         `);
     }
-    const legacy_metadata = page.structure.main.querySelector(
-      ".metadata-list"
-    );
+    const legacy_metadata = page.structure.main.querySelector(".metadata-list");
     if (legacy_metadata) page.structure.main.removeChild(legacy_metadata);
     page.structure.side.innerHTML = "";
     page.structure.side.appendChild(value_panel);
@@ -125787,16 +125741,19 @@ var bleh = (() => {
       minute = 59;
       second = 59;
     }
-    return DateTime.fromObject({
-      year,
-      month: date.month,
-      day: date.day,
-      hour,
-      minute,
-      second
-    }, {
-      zone: "local"
-    });
+    return DateTime.fromObject(
+      {
+        year,
+        month: date.month,
+        day: date.day,
+        hour,
+        minute,
+        second
+      },
+      {
+        zone: "local"
+      }
+    );
   }
   function prep_snow() {
     if (page.state.snow) return;
@@ -125819,17 +125776,20 @@ var bleh = (() => {
     }
     page.state.snowCanvas?.stop();
     await pageLoad();
-    requestIdleCallback(() => {
-      page.state.snowCanvas = new SnowfallCanvas(page.state.snow, {
-        count,
-        minRadius: 1.3,
-        maxRadius: 6,
-        minSpeed: 0.05,
-        maxSpeed: 1.7,
-        wind: 0.03,
-        color: "#fff",
-        opacity: 0.4
-      });
+    onIdle(() => {
+      page.state.snowCanvas = new SnowfallCanvas(
+        page.state.snow,
+        {
+          count,
+          minRadius: 1.3,
+          maxRadius: 6,
+          minSpeed: 0.05,
+          maxSpeed: 1.7,
+          wind: 0.03,
+          color: "#fff",
+          opacity: 0.4
+        }
+      );
       page.state.snowCanvas.start();
     });
   }
@@ -126935,7 +126895,9 @@ var bleh = (() => {
 
   // src/components/profile/auth.tsx
   function register_auth() {
-    const handler = document.body.querySelector(".site-auth.hidden-xs > .auth-link");
+    const handler = document.body.querySelector(
+      ".site-auth.hidden-xs > .auth-link"
+    );
     if (handler) {
       log("found handler", "auth", "info", { handler });
       const image2 = handler.querySelector(
@@ -126957,9 +126919,15 @@ var bleh = (() => {
       );
       if (auth.avatar != previous_avatar) {
         image2.onload = async () => {
-          requestIdleCallback(async () => {
+          onIdle(async () => {
             const { hue: hue4, sat, lit } = await header_colour(
-              /* @__PURE__ */ jsx("img", { src: avatar(image2.src, "avatar300s"), crossOrigin: "anonymous" })
+              /* @__PURE__ */ jsx(
+                "img",
+                {
+                  src: avatar(image2.src, "avatar300s"),
+                  crossOrigin: "anonymous"
+                }
+              )
             );
             auth.sets.hue = hue4;
             auth.sets.sat = sat;
@@ -136982,7 +136950,7 @@ Either way, you've had one hell of a night, are you feeling alright?
   // src/pages/load/banner.tsx
   async function processBackground(url) {
     return new Promise((resolve2, reject) => {
-      requestIdleCallback(async () => {
+      onIdle(async () => {
         try {
           const res = await GM.xmlHttpRequest({
             method: "GET",
@@ -137064,7 +137032,7 @@ Either way, you've had one hell of a night, are you feeling alright?
     load_settings();
     dynamic_theming();
     solarium();
-    requestIdleCallback(() => {
+    onIdle(() => {
       clean_storage();
       translation_stats();
       verified();
@@ -137072,9 +137040,15 @@ Either way, you've had one hell of a night, are you feeling alright?
       start_rain();
       notify_if_new_update();
       checkup_friend_cache();
-      document.documentElement.classList.toggle("show-scrollbar", useSettings.get("show_scroller"));
+      document.documentElement.classList.toggle(
+        "show-scrollbar",
+        useSettings.get("show_scroller")
+      );
       useSettings.on("show_scroller", (v) => {
-        document.documentElement.classList.toggle("show-scrollbar", v);
+        document.documentElement.classList.toggle(
+          "show-scrollbar",
+          v
+        );
       });
       remove_lastfm_styles();
     });
@@ -137096,10 +137070,27 @@ Either way, you've had one hell of a night, are you feeling alright?
   }
   function solarium() {
     document.body.appendChild(
-      /* @__PURE__ */ jsx("svg", { xmlns: "http://www.w3.org/2000/svg", width: "0", height: "0", style: { position: "absolute" }, children: /* @__PURE__ */ jsx("filter", { id: "solarium", x: "-30%", y: "-30%", width: "160%", height: "160%", children: [
-        /* @__PURE__ */ jsx("feTurbulence", { type: "fractalNoise", baseFrequency: "0.5", numOctaves: "10", result: "noise" }),
-        /* @__PURE__ */ jsx("feDisplacementMap", { in: "SourceGraphic", in2: "noise", scale: "61" })
-      ] }) })
+      /* @__PURE__ */ jsx(
+        "svg",
+        {
+          xmlns: "http://www.w3.org/2000/svg",
+          width: "0",
+          height: "0",
+          style: { position: "absolute" },
+          children: /* @__PURE__ */ jsx("filter", { id: "solarium", x: "-30%", y: "-30%", width: "160%", height: "160%", children: [
+            /* @__PURE__ */ jsx(
+              "feTurbulence",
+              {
+                type: "fractalNoise",
+                baseFrequency: "0.5",
+                numOctaves: "10",
+                result: "noise"
+              }
+            ),
+            /* @__PURE__ */ jsx("feDisplacementMap", { in: "SourceGraphic", in2: "noise", scale: "61" })
+          ] })
+        }
+      )
     );
   }
   function handle_error(e4 = null) {
@@ -137121,7 +137112,8 @@ ${version.build} (${version.sku})`;
         /* @__PURE__ */ jsx("pre", { class: ["error-info", "colourful"], children: [
           e4 && /* @__PURE__ */ jsx(Fragment, { children: [
             /* @__PURE__ */ jsx("span", { class: "error-type", children: e4.name }),
-            ": ",
+            ":",
+            " ",
             e4.message
           ] }),
           e4.stack && /* @__PURE__ */ jsx(Fragment, { children: [
@@ -137266,7 +137258,7 @@ ${version.build} (${version.sku})`;
         }
       }
       shout_messages();
-      requestIdleCallback(() => {
+      onIdle(() => {
         subscribe_to_events();
       });
       dialog_extender();
@@ -137276,9 +137268,7 @@ ${version.build} (${version.sku})`;
       )) {
         if (page.subpage.startsWith("shoutbox")) {
           shout_header(
-            page.structure.main.querySelector(
-              ".section-controls"
-            )
+            page.structure.main.querySelector(".section-controls")
           );
         } else if (page.subpage == "overview" || page.subpage == "image") {
           shout_header(page.structure.main.querySelector(".shoutbox"));
@@ -137354,7 +137344,10 @@ ${version.build} (${version.sku})`;
     page.structure.container.setAttribute("data-page-subpage", page.subpage);
     page.structure.container.setAttribute("data-beret", ff("beret"));
     page.structure.container.setAttribute("data-short", ff("short"));
-    page.structure.container.setAttribute("data-lacrimosa", String(ff("lacrimosa")));
+    page.structure.container.setAttribute(
+      "data-lacrimosa",
+      String(ff("lacrimosa"))
+    );
     page.structure.row?.setAttribute("data-lacrimosa", String(ff("lacrimosa")));
     page.structure.row?.setAttribute("data-refresh", String(refresh));
   }
@@ -137440,7 +137433,13 @@ ${version.build} (${version.sku})`;
       background.setAttribute("data-refresh", ff("header_refresh"));
     }
     background.replaceChildren(
-      /* @__PURE__ */ jsx("span", { class: "background-inner", style: { backgroundImage: `url(${url})` } })
+      /* @__PURE__ */ jsx(
+        "span",
+        {
+          class: "background-inner",
+          style: { backgroundImage: `url(${url})` }
+        }
+      )
     );
     background.setAttribute("data-url", url);
     if (page.type == "user") {
