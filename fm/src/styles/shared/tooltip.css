@@ -16,13 +16,13 @@
 	max-width: var(--max-tooltip-width) !important;
 	z-index: 9999;
 
-	&[data-theme="mobile"] {
+	&[data-theme='mobile'] {
 		padding: var(--card-gap) var(--card-gap) calc(var(--card-gap) * 3) !important;
-		background: oklch(var(--b5) / var(--solarium-opacity,
-					var(--menu-opacity))) !important;
+		background: oklch(
+			var(--b5) / var(--solarium-opacity, var(--menu-opacity))
+		) !important;
 		border-radius: var(--item-big-radius) !important;
-		box-shadow: var(--override-full-shadow,
-				var(--menu-shadow)) !important;
+		box-shadow: var(--override-full-shadow, var(--menu-shadow)) !important;
 		color: oklch(var(--c2));
 
 		backdrop-filter: var(--solarium);
@@ -42,13 +42,13 @@
 		}
 	}
 
-	&[data-theme="window"] {
+	&[data-theme='window'] {
 		padding: var(--card-gap) !important;
-		background-color: oklch(var(--menu-bg) / var(--solarium-opacity,
-					var(--menu-opacity))) !important;
+		background-color: oklch(
+			var(--menu-bg) / var(--solarium-opacity, var(--menu-opacity))
+		) !important;
 		border-radius: var(--item-big-radius) !important;
-		box-shadow: var(--override-full-shadow,
-				var(--menu-shadow)) !important;
+		box-shadow: var(--override-full-shadow, var(--menu-shadow)) !important;
 		color: oklch(var(--c2));
 
 		backdrop-filter: var(--solarium);
@@ -59,8 +59,7 @@
 		font-size: var(--font-size);
 
 		background-image:
-			var(--cards-overlay-image-subtle, unset),
-			var(--cards-overlay-mini) !important;
+			var(--cards-overlay-image-subtle, unset), var(--cards-overlay-mini) !important;
 		background-repeat: repeat-x !important;
 		background-position: 0 0 !important;
 
@@ -71,7 +70,7 @@
 			max-width: 96vw !important;
 		}
 
-		&>.tippy-content {
+		& > .tippy-content {
 			display: flex;
 		}
 
@@ -107,7 +106,7 @@
 		}
 	}
 
-	&[data-theme="stack"] {
+	&[data-theme='stack'] {
 		.tippy-content {
 			display: flex;
 			align-items: center;
@@ -124,7 +123,7 @@
 		}
 	}
 
-	&[data-theme="seasonal-swatch"] {
+	&[data-theme='seasonal-swatch'] {
 		.tippy-content {
 			display: flex;
 			flex-direction: column;
@@ -144,7 +143,7 @@
 		}
 	}
 
-	&[data-theme="badge"] {
+	&[data-theme='badge'] {
 		.tippy-content {
 			display: flex;
 			flex-direction: column;
@@ -164,8 +163,8 @@
 		}
 	}
 
-	&[data-theme="key_value"] {
-		&>.tippy-content {
+	&[data-theme='key_value'] {
+		& > .tippy-content {
 			display: flex;
 			gap: 10px;
 
@@ -181,25 +180,25 @@
 		}
 	}
 
-	&[data-theme="generic"] {
+	&[data-theme='generic'] {
 		pointer-events: none;
 	}
 
-	&[data-theme="name-sister-combo"] {
-		&>.tippy-content {
+	&[data-theme='name-sister-combo'] {
+		& > .tippy-content {
 			display: flex;
 			flex-direction: column;
 			text-align: center;
 
-			&>.name {
+			& > .name {
 				font-weight: var(--font-weight-medium);
 
-				&>.link {
+				& > .link {
 					justify-content: center;
 				}
 			}
 
-			&>.sister {
+			& > .sister {
 				font-size: var(--font-size-sm);
 				margin-top: -2px;
 				color: oklch(var(--c3));
@@ -220,11 +219,11 @@
 
 	display: flex;
 
-	&[data-placement="top"] {
+	&[data-placement='top'] {
 		top: unset;
 		bottom: calc(-1 * var(--h));
 
-		&>.tooltip-arrow-svg {
+		& > .tooltip-arrow-svg {
 			rotate: 180deg;
 		}
 	}
@@ -238,22 +237,22 @@
 	fill: oklch(var(--tooltip) / var(--solarium-opacity, 80%));
 }
 
-[data-animation="bleh"] {
+[data-animation='bleh'] {
 	transition-property: visibility, opacity, translate, transform !important;
 	transition-duration: 0.22s !important;
 	transition-timing-function: var(--trans-function-ani);
 
 	opacity: 0 !important;
 
-	&[data-placement="bottom"] {
+	&[data-placement='bottom'] {
 		translate: 0 -4px;
 	}
 
-	&[data-placement="top"] {
+	&[data-placement='top'] {
 		translate: 0 4px;
 	}
 
-	&[data-state="visible"] {
+	&[data-state='visible'] {
 		opacity: 1 !important;
 		translate: 0 0 !important;
 	}
@@ -289,11 +288,11 @@
 .library-search-results,
 .events-filter-location-dropdown {
 	margin: unset !important;
-	background: oklch(var(--menu-bg) / var(--solarium-opacity,
-				var(--menu-opacity))) !important;
+	background-color: oklch(
+		var(--menu-bg) / var(--solarium-opacity, var(--menu-opacity))
+	) !important;
 	border-radius: var(--menu-radius) !important;
-	box-shadow: var(--override-full-shadow,
-			var(--menu-shadow)) !important;
+	box-shadow: var(--override-full-shadow, var(--menu-shadow)) !important;
 	border: unset !important;
 	color: oklch(var(--c2));
 	overflow: hidden;
@@ -301,35 +300,16 @@
 	backdrop-filter: var(--solarium);
 	-webkit-backdrop-filter: var(--solarium);
 
-	&:before {
-		content: "";
-		position: absolute;
-		left: 0;
-		top: 0;
-		right: 0;
-		height: var(--cards-overlay-height);
-		max-height: 100%;
-		display: var(--cards-overlay-display);
-
-		background-image: var(--cards-overlay-image,
-				unset), var(--cards-overlay) !important;
-		background-size: 100px;
-		background-repeat: repeat-x !important;
-		background-position: 0 -60px !important;
-		opacity: 0.9;
-		border-top-left-radius: var(--card-radius);
-		border-top-right-radius: var(--card-radius);
-		pointer-events: none;
-
-		/* fix for no-data-message overriding and stuff */
-		margin: unset;
-		width: unset;
-	}
+	background-image: var(--cards-overlay-image-subtle, unset) !important;
+	background-repeat: repeat-x !important;
+	background-position: 0 -2px !important;
 
 	&.modal-body {
 		background: oklch(var(--b5) / var(--solarium-opacity, 90%)) !important;
-		box-shadow: var(--override-full-shadow,
-				var(--overlay-shadow)) !important;
+		box-shadow: var(
+			--override-full-shadow,
+			var(--overlay-shadow)
+		) !important;
 		border-radius: var(--item-big-radius) !important;
 
 		backdrop-filter: var(--solarium);
@@ -343,10 +323,10 @@
 	-webkit-backdrop-filter: unset;
 }
 
-.tippy-box[data-theme="popup"] {
+.tippy-box[data-theme='popup'] {
 	padding: 12px;
 
-	&>.tippy-content {
+	& > .tippy-content {
 		display: flex;
 		flex-direction: column;
 		gap: 6px;

@@ -1,8 +1,8 @@
-@import "./mobile.css";
+@import './mobile.css';
 
-.tippy-box[data-theme="search"],
-.tippy-box[data-theme="nav-window"],
-.tippy-box[data-theme="auth-menu-v2"] {
+.tippy-box[data-theme='search'],
+.tippy-box[data-theme='nav-window'],
+.tippy-box[data-theme='auth-menu-v2'] {
 	background: oklch(
 		var(--menu-bg) / var(--solarium-opacity, var(--menu-opacity))
 	) !important;
@@ -14,44 +14,38 @@
 
 	text-align: left;
 
-	&[data-theme="nav-window"] {
+	&[data-theme='nav-window'] {
 		max-width: 980px !important;
 	}
 
 	font-size: var(--font-size);
 
-	background-image:
-		var(--cards-overlay-image-subtle, unset), var(--cards-overlay-mini) !important;
+	background-image: var(--cards-overlay-image-subtle, unset) !important;
 	background-repeat: repeat-x !important;
-	background-position: 0 0 !important;
+	background-position: 0 -2px !important;
 
 	.sep {
-		margin: 6px var(--button-sides);
 		width: unset !important;
-
-		&:first-child {
-			display: none;
-		}
 	}
 }
 
-.tippy-box[data-theme="search"] {
+.tippy-box[data-theme='search'] {
 	width: 500px;
 	max-width: 500px !important;
 }
 
-.tippy-box[data-theme="auth-menu-v2"] {
+.tippy-box[data-theme='auth-menu-v2'] {
 	padding: var(--vertical-menu-padding, 4px)
 		var(--horizontal-menu-padding, 4px) !important;
 	border-radius: var(--menu-radius) !important;
 
-	--page-width: 270px;
+	--page-width: 230px;
 
 	overflow: hidden;
 
 	&:before,
 	&:after {
-		content: "";
+		content: '';
 		position: absolute;
 		display: var(--menu-lines-display, none);
 		background-color: var(--menu-lines);
@@ -105,19 +99,19 @@
 			}
 		}
 
-		&[data-page="2"] [data-page="2"],
-		&[data-page="1"] [data-page="1"] {
+		&[data-page='2'] [data-page='2'],
+		&[data-page='1'] [data-page='1'] {
 			left: var(--item-list-gap);
 			transform: translateX(0);
 		}
 
-		&[data-page="2"] [data-page="1"] {
+		&[data-page='2'] [data-page='1'] {
 			transform: translateX(-100px);
 			opacity: 0;
 			pointer-events: none;
 		}
 
-		&[data-page="1"] [data-page="2"] {
+		&[data-page='1'] [data-page='2'] {
 			transform: translateX(100px);
 			opacity: 0;
 			pointer-events: none;
@@ -126,16 +120,15 @@
 
 	.primary {
 		display: flex;
+		flex-direction: column;
 		gap: var(--item-list-gap);
 		overflow: unset;
 
 		height: unset;
 
-		padding-bottom: 8px;
-
 		& > .floating {
+			flex-direction: row-reverse;
 			justify-content: space-between;
-			flex-direction: column-reverse;
 			gap: 1px;
 
 			position: relative;
@@ -156,7 +149,7 @@
 .auth-bg-container > .bg {
 	z-index: 0;
 	pointer-events: none;
-	opacity: var(--auth-bg-opacity, 0.17);
+	opacity: var(--auth-bg-opacity, 0.25);
 
 	background-size: cover;
 	background-position: center;
@@ -186,45 +179,46 @@
 	gap: 2px var(--item-list-gap);
 	flex: 1;
 	position: relative;
-	padding: 8px 0 8px
-		calc(var(--menu-item-sides) + var(--avatar-size) + var(--item-list-gap));
+	padding: 8px 0 8px calc(var(--menu-item-sides) + var(--avatar-size) + 6px);
 
-	--avatar-size: 44px;
+	--avatar-size: 28px;
 
 	& > .link-block-cover-link {
 		position: absolute;
 		inset: -100px 0 0 0;
 		z-index: 2;
 	}
+}
 
-	& > .avatar {
-		width: var(--avatar-size);
-		height: var(--avatar-size);
-		position: absolute;
-		top: 50%;
-		margin-top: calc(-1 * (var(--avatar-size) / 2));
-		left: var(--menu-item-sides);
+.auth-menu-avatar {
+	width: var(--avatar-size);
+	height: var(--avatar-size);
+	position: absolute;
+	top: 50%;
+	margin-top: calc(-1 * (var(--avatar-size) / 2));
+	left: var(--menu-item-sides);
 
-		grid-row: span 2;
+	grid-row: span 2;
 
-		transition-property: transform;
-		transition-duration: var(--trans);
-		transition-timing-function: var(--trans-function);
+	transition-property: transform;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
 
-		z-index: 2;
-	}
+	z-index: 2;
 
-	& > .name {
-		color: oklch(var(--c1));
-		font-weight: var(--font-weight-medium);
+	--icon-size: 12px;
+}
+.auth-menu-name {
+	color: oklch(var(--c1));
+	font-weight: var(--font-weight-medium);
 
-		z-index: 2;
+	z-index: 2;
 
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		max-width: 150px;
-	}
+	overflow: hidden;
+	text-overflow: ellipsis;
+	-webkit-box-orient: vertical;
+	display: -webkit-box;
+	-webkit-line-clamp: 1;
 }
 
 .music-status {
@@ -260,7 +254,7 @@
 	}
 
 	&:before {
-		content: "";
+		content: '';
 		position: absolute;
 		display: block;
 		inset: 0;
@@ -269,7 +263,7 @@
 		border-radius: inherit;
 	}
 
-	&[data-live="true"] {
+	&[data-live='true'] {
 		animation: animate_status 3s linear infinite;
 	}
 }

@@ -3,8 +3,8 @@
 .dropdown-menu-clickable,
 .auth-dropdown-menu,
 .navlist-hidden-list-wrap .navlist-hidden-list {
-	padding: var(--vertical-menu-padding, 4px) var(--horizontal-menu-padding,
-			4px) !important;
+	padding: var(--vertical-menu-padding, 4px)
+		var(--horizontal-menu-padding, 4px) !important;
 	animation: solarium_menu 0.25s var(--trans-function);
 
 	display: flex;
@@ -45,7 +45,6 @@
 	--radius: var(--menu-item-radius);
 	font-size: var(--menu-item-font-size, var(--font-size)) !important;
 	position: relative !important;
-	min-width: 190px !important;
 	--show-icon: block;
 
 	--button-height: var(--menu-item-height);
@@ -71,9 +70,9 @@
 		--radius: 50px;
 	}
 
-	&[aria-checked="true"],
-	&[aria-selected="true"],
-	.date-range-picker-preset--selected>&,
+	&[aria-checked='true'],
+	&[aria-selected='true'],
+	.date-range-picker-preset--selected > &,
 	&.dropdown-menu-clickable-item--selected,
 	&.display-options-clickable-item--selected,
 	&.active {
@@ -87,9 +86,11 @@
 			--bg-hov: oklch(var(--h4) / 30%) !important;
 			--bg-atv: oklch(var(--h4) / 40%) !important;
 			--col: oklch(var(--l3-c)) !important;
-			--mask-colour: color-mix(in oklch,
-					oklch(var(--l3-c)),
-					oklch(var(--l4-c)) 40%);
+			--mask-colour: color-mix(
+				in oklch,
+				oklch(var(--l3-c)),
+				oklch(var(--l4-c)) 40%
+			);
 		}
 	}
 
@@ -121,7 +122,7 @@
 	}
 }
 
-.dropdown-menu-clickable-item[aria-checked="true"],
+.dropdown-menu-clickable-item[aria-checked='true'],
 .dropdown-menu-clickable-item--selected {
 	--mask: var(--selected-icon) !important;
 	--mask-size: 12px !important;
@@ -139,7 +140,6 @@
 }
 
 @keyframes candidate {
-
 	from,
 	to {
 		opacity: 0;
@@ -151,7 +151,7 @@
 }
 
 .dropdown-menu-clickable-item {
-	&>.new-badge {
+	& > .new-badge {
 		cursor: inherit;
 		margin-left: unset !important;
 	}
@@ -181,7 +181,7 @@
 
 	max-width: 150px;
 
-	&>.notification-count-badge {
+	& > .notification-count-badge {
 		margin: unset !important;
 	}
 }
@@ -245,7 +245,7 @@ li:first-child .more-item--delete {
 	order: -10;
 
 	&.user-preview {
-		&>.track-preview-image>.inner-image {
+		& > .track-preview-image > .inner-image {
 			border-radius: var(--avatar-radius);
 		}
 	}
@@ -254,7 +254,7 @@ li:first-child .more-item--delete {
 	border-bottom: 1px solid var(--separator-base);
 	margin: 2px var(--button-sides) 6px;
 
-	&+.track-preview {
+	& + .track-preview {
 		display: none;
 	}
 }
@@ -267,7 +267,7 @@ li:first-child .more-item--delete {
 	display: flex;
 	justify-content: center;
 
-	&>.inner-image {
+	& > .inner-image {
 		--w: 42px;
 
 		width: var(--w);
@@ -278,7 +278,7 @@ li:first-child .more-item--delete {
 		overflow: hidden;
 		pointer-events: auto;
 
-		&>img {
+		& > img {
 			width: 100%;
 		}
 	}
@@ -292,7 +292,7 @@ li:first-child .more-item--delete {
 	line-height: calc(var(--line-height) - 1px);
 	position: relative;
 
-	&>.hoshino-marker {
+	& > .hoshino-marker {
 		position: absolute;
 		top: 2px;
 		left: calc(-1 * (48px + 8px));
@@ -363,7 +363,7 @@ li:first-child .more-item--delete {
 
 /*     DANGEROUS     */
 .accented-menu-item,
-.dropdown-menu-clickable-item[data-starred="true"]:not(.no-colour),
+.dropdown-menu-clickable-item[data-starred='true']:not(.no-colour),
 .dropdown-menu-clickable-item.update,
 .dropdown-menu-clickable-item.swatch,
 .dropdown-menu-clickable-item.colourful,
@@ -373,9 +373,11 @@ li:first-child .more-item--delete {
 	--bg-hov: var(--menu-item-accent-hov) !important;
 	--bg-atv: var(--menu-item-accent-atv) !important;
 	--col: oklch(var(--l3-c)) !important;
-	--mask-colour: color-mix(in oklch,
-			oklch(var(--l3-c)),
-			oklch(var(--l4-c)) 40%);
+	--mask-colour: color-mix(
+		in oklch,
+		oklch(var(--l3-c)),
+		oklch(var(--l4-c)) 40%
+	);
 }
 
 .delete,
@@ -391,7 +393,7 @@ li:first-child .more-item--delete {
 	display: flex;
 	flex-direction: column;
 
-	&>.sep {
+	& > .sep {
 		margin: 6px var(--button-sides);
 		width: unset !important;
 	}
@@ -423,7 +425,7 @@ li:first-child .more-item--delete {
 
 	display: flex;
 
-	&>img {
+	& > img {
 		width: 100%;
 		height: 100%;
 	}
@@ -467,17 +469,18 @@ li:first-child .more-item--delete {
 	margin-top: 4px;
 }
 
-[data-theme="context-menu"],
-[data-theme="auth-menu"],
-[data-theme="select-menu"],
-[data-theme="language-menu"],
-[data-theme="menu"] {
-	padding: var(--vertical-menu-padding, 4px) var(--horizontal-menu-padding, 4px) !important;
-	background-color: oklch(var(--menu-bg) / var(--solarium-opacity,
-				var(--menu-opacity))) !important;
+[data-theme='context-menu'],
+[data-theme='auth-menu'],
+[data-theme='select-menu'],
+[data-theme='language-menu'],
+[data-theme='menu'] {
+	padding: var(--vertical-menu-padding, 4px)
+		var(--horizontal-menu-padding, 4px) !important;
+	background-color: oklch(
+		var(--menu-bg) / var(--solarium-opacity, var(--menu-opacity))
+	) !important;
 	border-radius: var(--menu-radius) !important;
-	box-shadow: var(--override-full-shadow,
-			var(--menu-shadow)) !important;
+	box-shadow: var(--override-full-shadow, var(--menu-shadow)) !important;
 	border: unset !important;
 	color: oklch(var(--c2));
 
@@ -489,17 +492,15 @@ li:first-child .more-item--delete {
 
 	font-size: var(--font-size);
 
-	background-image:
-		var(--cards-overlay-image-subtle, unset),
-		var(--cards-overlay-mini) !important;
+	background-image: var(--cards-overlay-image-subtle, unset) !important;
 	background-repeat: repeat-x !important;
-	background-position: 0 0 !important;
+	background-position: 0 -2px !important;
 
 	display: flex;
 	flex-direction: column;
 	gap: var(--menu-gap);
 
-	&>.tippy-content {
+	& > .tippy-content {
 		display: flex;
 		flex-direction: column;
 		gap: var(--menu-gap);
@@ -524,14 +525,16 @@ li:first-child .more-item--delete {
 		bottom: var(--menu-lines-vertical);
 	}
 
-	&[data-theme="select-menu"] {
+	&[data-theme='select-menu'] {
 		max-height: 500px;
 		overflow-x: hidden;
 		overflow-y: auto;
 		scroll-behavior: unset;
 
 		.dropdown-menu-clickable-item:not(.v2) {
-			--btn-left: calc(var(--button-sides) + var(--mask-size, 14px) + 6px) !important;
+			--btn-left: calc(
+				var(--button-sides) + var(--mask-size, 14px) + 6px
+			) !important;
 		}
 
 		.active {
@@ -541,7 +544,7 @@ li:first-child .more-item--delete {
 		}
 	}
 
-	&[data-theme="context-menu"] {
+	&[data-theme='context-menu'] {
 		.menu-header {
 			color: oklch(var(--c3));
 			font-weight: var(--font-weight-medium);
@@ -572,7 +575,7 @@ li:first-child .more-item--delete {
 	padding: 4px var(--menu-item-sides) 2px;
 	cursor: default;
 
-	.menu-separator+& {
+	.menu-separator + & {
 		padding-top: 2px;
 	}
 }
