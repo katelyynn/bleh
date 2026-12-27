@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         bleh
 // @namespace    https://last.fm/
-// @version      2026.1208
+// @version      2026.1227
 // @description  bleh!!! ^-^
 // @author       katelyn
 // @match        https://www.last.fm/*
@@ -14,6 +14,8 @@
 // @connect      musicbrainz.org
 // @connect      raw.githubusercontent.com
 // @connect      github.com
+// @connect      yuzu.pet
+// @connect      bleh.yuzu.pet
 // ==/UserScript==
 var bleh = (() => {
   var __create = Object.create;

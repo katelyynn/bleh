@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import esbuild from 'esbuild';
-import * as fs from 'fs';
+import esbuild from "esbuild";
+import * as fs from "fs";
 
 type BuildSchema = {
 	brand: string;
@@ -17,24 +17,24 @@ type BuildSchema = {
 };
 
 const build: BuildSchema = JSON.parse(
-	fs.readFileSync('./src/build/build.json'),
+	fs.readFileSync("./src/build/build.json"),
 );
 
 async function bundle({ ...options }: esbuild.BuildOptions) {
 	const start = Date.now();
 	console.log(
 		`%c📦 building`,
-		'color:grey',
-		'color:grey;font-weight:bold',
-		'font-weight:regular;color:white',
+		"color:grey",
+		"color:grey;font-weight:bold",
+		"font-weight:regular;color:white",
 	);
 
 	await esbuild.build(options);
 
 	console.log(
 		`%c📦 build finished in %c${Date.now() - start}ms`,
-		'color:grey',
-		'color:grey;font-weight:bold;',
+		"color:grey",
+		"color:grey;font-weight:bold;",
 	);
 }
 
@@ -54,6 +54,8 @@ const JS_BANNER = `// ==UserScript==
 // @connect      musicbrainz.org
 // @connect      raw.githubusercontent.com
 // @connect      github.com
+// @connect      yuzu.pet
+// @connect      bleh.yuzu.pet
 // ==/UserScript==`;
 
 const CSS_BANNER = `/* ==UserStyle==
@@ -70,7 +72,7 @@ const CSS_FOOTER = `
 }`;
 
 const bundle_css: esbuild.Plugin = {
-	name: 'bundle_css',
+	name: "bundle_css",
 	setup(build) {
 		build.onLoad({ filter: /\.css$/ }, async (args) => {
 			const result = await esbuild.build({
@@ -79,42 +81,43 @@ const bundle_css: esbuild.Plugin = {
 				minify: true,
 				write: false,
 				loader: {
-					'.css': 'css',
+					".css": "css",
 				},
 			});
 
 			return {
-				contents: `export default ${JSON.stringify(result.outputFiles[0].text)
-					}`,
-				loader: 'js',
+				contents: `export default ${JSON.stringify(
+					result.outputFiles[0].text,
+				)}`,
+				loader: "js",
 			};
 		});
 	},
 };
 
-const shared_opts: Omit<esbuild.BuildOptions, 'name'> = {
-	entryPoints: ['./src/main.ts'],
+const shared_opts: Omit<esbuild.BuildOptions, "name"> = {
+	entryPoints: ["./src/main.ts"],
 	banner: { js: JS_BANNER, css: CSS_BANNER },
 	bundle: true,
 	minify: false,
-	packages: 'bundle',
-	platform: 'browser',
-	format: 'iife',
-	loader: { '.svg': 'text' },
+	packages: "bundle",
+	platform: "browser",
+	format: "iife",
+	loader: { ".svg": "text" },
 	plugins: [bundle_css],
 	minifyWhitespace: false,
 	minifyIdentifiers: false,
 	minifySyntax: false,
-	globalName: 'bleh',
+	globalName: "bleh",
 };
 
 const userscript: esbuild.BuildOptions = {
 	...shared_opts,
-	outfile: 'bleh.user.js',
+	outfile: "bleh.user.js",
 };
 
 const usercss: esbuild.BuildOptions = {
-	entryPoints: ['./src/styles/index.css'],
+	entryPoints: ["./src/styles/index.css"],
 	banner: {
 		css: CSS_BANNER,
 	},
@@ -122,23 +125,23 @@ const usercss: esbuild.BuildOptions = {
 		css: CSS_FOOTER,
 	},
 	bundle: true,
-	outfile: 'bleh.user.css',
-	loader: { '.css': 'css' },
+	outfile: "bleh.user.css",
+	loader: { ".css": "css" },
 	minify: true,
 };
 
 const extension: esbuild.BuildOptions = {
 	...shared_opts,
-	outfile: 'ext/bleh.js',
+	outfile: "ext/bleh.js",
 	minify: true,
 };
 
-if (process.argv[2] == 'serve') {
+if (process.argv[2] == "serve") {
 	const js_context = await esbuild.context(userscript);
 	const css_context = await esbuild.context(usercss);
 
 	const serve = await js_context.serve({
-		servedir: '.',
+		servedir: ".",
 	});
 
 	await js_context.watch();
@@ -150,22 +153,21 @@ if (process.argv[2] == 'serve') {
 } else {
 	build.built_on = new Date().toISOString();
 	fs.writeFileSync(
-		'./src/build/build.json',
-		JSON.stringify(build, null, '\t'),
+		"./src/build/build.json",
+		JSON.stringify(build, null, "\t"),
 	);
 
 	await bundle(userscript);
-	const manifest = JSON.parse(
-		fs.readFileSync('./ext/manifest.json', 'utf8'),
-	);
+	const manifest = JSON.parse(fs.readFileSync("./ext/manifest.json", "utf8"));
 	manifest.name = build.brand;
-	manifest.version = build.build.split('.')
-		.map(part => parseInt(part, 10))
-		.join('.');
+	manifest.version = build.build
+		.split(".")
+		.map((part) => parseInt(part, 10))
+		.join(".");
 	manifest.description = build.bio;
 	fs.writeFileSync(
-		'./ext/manifest.json',
-		JSON.stringify(manifest, null, '\t'),
+		"./ext/manifest.json",
+		JSON.stringify(manifest, null, "\t"),
 	);
 	await bundle(extension);
 }
