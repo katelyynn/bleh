@@ -234,7 +234,7 @@
 	background-image: var(--hazelfae);
 	background-size: 100%;
 	vertical-align: middle;
-	margin: -1px 0;
+	margin: -1px 0 !important;
 	color: transparent;
 	--select-colour: transparent;
 	font-size: 130px;
