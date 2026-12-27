@@ -307,16 +307,6 @@
 			}
 		}
 
-		&:active {
-			.toggle {
-				background: var(--bg-atv) !important;
-				transform: scale(0.98);
-
-				background-repeat: repeat-x !important;
-				background-position: unset !important;
-			}
-		}
-
 		.companion-checkbox {
 			display: none;
 		}
@@ -954,10 +944,26 @@
 	--dot-size: 14px;
 	--toggle-padding: calc((var(--toggle-height) - var(--dot-size)) / 2);
 
-	--bg: oklch(var(--b5));
-	--bg-hov: oklch(var(--b3) / 40%);
-	--bg-atv: oklch(var(--b3) / 60%);
+	--bg: transparent !important;
+	--bg-hov: var(--bg) !important;
+	--bg-atv: var(--bg) !important;
 	--shadow: inset 0 0 0 1px var(--card-border-base);
+
+	&:before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		display: block !important;
+		border-radius: inherit;
+
+		background: oklch(var(--b5));
+		transform: scaleX(0);
+		transform-origin: left;
+
+		transition-property: background-color, transform;
+		transition-duration: var(--trans);
+		transition-timing-function: var(--trans-function);
+	}
 
 	& > .dot {
 		position: absolute;
@@ -969,8 +975,8 @@
 		box-shadow: inset 0 -1px 2px oklch(var(--c2), 15%);
 
 		transition-property: left, background;
-		transition-duration: 0.2s;
-		transition-timing-function: var(--trans-function-ani);
+		transition-duration: var(--trans);
+		transition-timing-function: var(--trans-function);
 
 		--mask-size: 12px;
 		--margin-top: -6px;
@@ -981,19 +987,18 @@
 	}
 
 	&[aria-checked='true'] {
-		--bg: var(--cards-overlay-image-subtlest, none), oklch(var(--h3));
-		--bg-hov:
-			var(--cards-overlay-image-subtlest, none),
-			color-mix(in oklch, oklch(var(--h4)), oklch(var(--h3)) 80%);
-		--bg-atv:
-			var(--cards-overlay-image-subtlest, none),
-			color-mix(in oklch, oklch(var(--h4)), oklch(var(--h3)) 60%);
 		--col: oklch(var(--b7));
 		--shadow:
 			var(--primary-shadow), 0 3px 12px oklch(var(--h4) / 25%),
 			var(--interactable-outer);
 		--shadow-hov:
 			var(--interactable-outer), var(--interactable-active-outer);
+
+		&:before {
+			background:
+				var(--cards-overlay-image-subtlest, none), oklch(var(--h3));
+			transform: scaleX(1);
+		}
 
 		& > .dot {
 			background: var(--col);

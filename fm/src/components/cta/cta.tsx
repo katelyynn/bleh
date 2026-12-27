@@ -6,6 +6,7 @@
 
 import { ReactNode } from 'jsx-dom';
 import { Icon } from '@/components/shared/icon.tsx';
+import { Div } from '../jsx/elements';
 
 interface CtaProps {
 	icon?: string;
@@ -32,15 +33,20 @@ export function Cta({
 					colourful && 'colourful',
 					className,
 					first && 'first priority',
+					'new-cta',
 				]}
 			>
-				<label class='cta-label'>
-					{icon && <Icon name={icon} />}
-					<strong>{label}</strong>
-				</label>
-				<div class='cta-actions'>
-					{children}
-				</div>
+				{icon && (
+					<Div class='cta-icon'>
+						<Icon name={icon} />
+					</Div>
+				)}
+				<Div class='cta-content'>
+					<label class='cta-label'>
+						<strong>{label}</strong>
+					</label>
+					<div class='cta-actions'>{children}</div>
+				</Div>
 			</section>
 		);
 	}

@@ -4,7 +4,7 @@
 }*/
 
 .about-me-content {
-	&[data-showing="false"] {
+	&[data-showing='false'] {
 		max-height: 100px;
 
 		&:after {
@@ -12,7 +12,7 @@
 		}
 	}
 
-	&[data-showing="true"] {
+	&[data-showing='true'] {
 		/*max-height: var(--height, 2000px);*/
 		max-height: 1200px;
 		overflow: hidden;
@@ -43,7 +43,7 @@
 		transition-timing-function: var(--trans-function-ani);
 	}
 
-	&+.translated-notice {
+	& + .translated-notice {
 		margin-top: var(--card-padding);
 		padding-top: var(--card-padding);
 		border-top: 1px solid var(--separator-base);
@@ -55,7 +55,7 @@
 .text-center,
 .text-left,
 .text-right {
-	&+p {
+	& + p {
 		margin-top: 10px !important;
 	}
 }
@@ -79,7 +79,7 @@ del {
 .text-center {
 	text-align: center;
 
-	&>.in-markdown>.markdown-image {
+	& > .in-markdown > .markdown-image {
 		margin: 0 auto;
 	}
 }
@@ -91,7 +91,7 @@ del {
 .text-right {
 	text-align: right;
 
-	&>.in-markdown>.markdown-image {
+	& > .in-markdown > .markdown-image {
 		margin-left: auto;
 	}
 }
@@ -104,16 +104,16 @@ del {
 	cursor: pointer;
 
 	&:not(:hover) {
-		&>.image-interactions {
+		& > .image-interactions {
 			opacity: 0;
 		}
 
-		&>img {
+		& > img {
 			filter: brightness(100%);
 		}
 	}
 
-	&>img {
+	& > img {
 		border-radius: var(--radius-s);
 		transition-property: filter;
 		transition-duration: var(--trans);
@@ -122,7 +122,7 @@ del {
 		filter: brightness(80%);
 	}
 
-	br+& {
+	br + & {
 		margin-top: 5px;
 	}
 
@@ -155,7 +155,7 @@ li.in-markdown {
 		font-size: var(--font-size);
 	}
 
-	&+li {
+	& + li {
 		margin-top: 6px;
 	}
 }
@@ -175,16 +175,16 @@ h5.in-markdown {
 	margin: var(--card-gap) 0 0 0;
 	cursor: default;
 
-	&+p,
-	&+ul {
+	& + p,
+	& + ul {
 		margin-top: var(--item-list-gap);
 	}
 
-	&+p {
+	& + p {
 		&:has(+ ul) {
 			margin-bottom: unset;
 
-			&+ul {
+			& + ul {
 				margin-top: var(--item-list-gap);
 			}
 		}
@@ -199,10 +199,11 @@ h5.in-markdown {
 	contain-intrinsic-size: auto 200px;
 
 	&.news-update-body {
-		li {
-			list-style-type: "+ ";
+		li.in-markdown {
+			margin: 10px 0 10px 12px !important;
+			list-style-type: '+ ';
 
-			&>u {
+			& > u {
 				text-decoration: none;
 				color: oklch(var(--l3-c));
 				text-shadow: 0 0 20px oklch(var(--h4) / 40%);
@@ -215,10 +216,6 @@ h5.in-markdown {
 				code {
 					font-weight: var(--font-weight);
 				}
-			}
-
-			&:has(> u):not(:last-child) {
-				margin-bottom: 10px;
 			}
 		}
 
@@ -276,7 +273,7 @@ h5.in-markdown {
 	height: 20px;
 	display: inline-block;
 
-	&>span:not(.bless) {
+	& > span:not(.bless) {
 		position: relative;
 		bottom: 4px;
 	}

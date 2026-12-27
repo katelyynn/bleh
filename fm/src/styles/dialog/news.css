@@ -51,7 +51,7 @@
 	border-radius: var(--radius-s);
 	box-shadow: inset 0 0 0 1px var(--separator-base);
 
-	&[data-changelog-type="major"] {
+	&[data-changelog-type='major'] {
 		box-shadow: inset 0 0 0 1px oklch(var(--k4) / 20%);
 		background: oklch(var(--k4) / 10%);
 		color: oklch(var(--c2));
@@ -61,27 +61,20 @@
 .news-title {
 	color: oklch(var(--c1));
 	font-family: 'UnifrakturCook', var(--font);
-	font-size: 42px;
+	font-size: 40px;
 	line-height: 56px;
 	font-weight: 100;
 	cursor: default;
 	text-align: center;
-	margin-top: var(--card-gap) !important;
 }
 
 .news-date {
-	font-family: Crimson Text, var(--font) !important;
 	color: oklch(var(--c2) / 90%) !important;
-	font-size: 16px !important;
-	line-height: 20px !important;
+	font-size: 12px !important;
+	line-height: 12px !important;
 	text-align: center;
 	letter-spacing: 1px !important;
 	text-transform: uppercase !important;
-
-	padding-top: var(--card-gap) !important;
-	padding-bottom: var(--card-gap) !important;
-	margin-bottom: var(--card-padding) !important;
-	border-bottom: 1px solid var(--separator-base) !important;
 }
 
 .news-update {
@@ -99,7 +92,7 @@
 	font-weight: var(--font-weight-medium);
 }
 
-.bleh-modal[data-modal-type="changelog"] {
+.bleh-modal[data-modal-type='changelog'] {
 	background: unset;
 	backdrop-filter: unset;
 	-webkit-backdrop-filter: unset;
