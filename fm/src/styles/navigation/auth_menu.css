@@ -1,15 +1,15 @@
-@import './mobile.css';
+@import "./mobile.css";
 
 .tippy-box[data-theme="search"],
 .tippy-box[data-theme="nav-window"],
 .tippy-box[data-theme="auth-menu-v2"] {
-	background: oklch(var(--menu-bg) / var(--solarium-opacity,
-				var(--menu-opacity))) !important;
+	background: oklch(
+		var(--menu-bg) / var(--solarium-opacity, var(--menu-opacity))
+	) !important;
 	padding: var(--item-list-gap) !important;
 	border-radius: var(--card-radius) !important;
 	border: unset !important;
-	box-shadow: var(--override-full-shadow,
-			var(--menu-shadow)) !important;
+	box-shadow: var(--override-full-shadow, var(--menu-shadow)) !important;
 	overflow: hidden;
 
 	text-align: left;
@@ -20,8 +20,8 @@
 
 	font-size: var(--font-size);
 
-	background-image: var(--cards-overlay-image-subtle, unset),
-	var(--cards-overlay-mini) !important;
+	background-image:
+		var(--cards-overlay-image-subtle, unset), var(--cards-overlay-mini) !important;
 	background-repeat: repeat-x !important;
 	background-position: 0 0 !important;
 
@@ -41,8 +41,8 @@
 }
 
 .tippy-box[data-theme="auth-menu-v2"] {
-	padding: var(--vertical-menu-padding, 4px) var(--horizontal-menu-padding,
-			4px) !important;
+	padding: var(--vertical-menu-padding, 4px)
+		var(--horizontal-menu-padding, 4px) !important;
 	border-radius: var(--menu-radius) !important;
 
 	--page-width: 270px;
@@ -51,7 +51,7 @@
 
 	&:before,
 	&:after {
-		content: '';
+		content: "";
 		position: absolute;
 		display: var(--menu-lines-display, none);
 		background-color: var(--menu-lines);
@@ -133,7 +133,7 @@
 
 		padding-bottom: 8px;
 
-		&>.floating {
+		& > .floating {
 			justify-content: space-between;
 			flex-direction: column-reverse;
 			gap: 1px;
@@ -147,12 +147,16 @@
 .auth-bg-container {
 	position: absolute;
 	inset: 0;
+
+	--mask: linear-gradient(180deg, white, transparent);
+	mask-image: var(--mask);
+	-webkit-mask-image: var(--mask);
 }
 
-.auth-bg-container>.bg {
+.auth-bg-container > .bg {
 	z-index: 0;
 	pointer-events: none;
-	opacity: var(--auth-bg-opacity, 0.47);
+	opacity: var(--auth-bg-opacity, 0.17);
 
 	background-size: cover;
 	background-position: center;
@@ -182,17 +186,18 @@
 	gap: 2px var(--item-list-gap);
 	flex: 1;
 	position: relative;
-	padding: 8px 0 8px calc(var(--menu-item-sides) + var(--avatar-size) + var(--item-list-gap));
+	padding: 8px 0 8px
+		calc(var(--menu-item-sides) + var(--avatar-size) + var(--item-list-gap));
 
 	--avatar-size: 44px;
 
-	&>.link-block-cover-link {
+	& > .link-block-cover-link {
 		position: absolute;
 		inset: -100px 0 0 0;
 		z-index: 2;
 	}
 
-	&>.avatar {
+	& > .avatar {
 		width: var(--avatar-size);
 		height: var(--avatar-size);
 		position: absolute;
@@ -209,7 +214,7 @@
 		z-index: 2;
 	}
 
-	&>.name {
+	& > .name {
 		color: oklch(var(--c1));
 		font-weight: var(--font-weight-medium);
 
@@ -249,13 +254,13 @@
 		--mask-size: 20px;
 	}
 
-	&>img {
+	& > img {
 		width: 100%;
 		height: 100%;
 	}
 
 	&:before {
-		content: '';
+		content: "";
 		position: absolute;
 		display: block;
 		inset: 0;
@@ -270,7 +275,6 @@
 }
 
 @keyframes animate_status {
-
 	from,
 	to {
 		filter: brightness(1);
@@ -297,8 +301,8 @@
 		font-size: calc(var(--font-size) - 1px);
 	}
 
-	&>.artist>a,
-	&>a {
+	& > .artist > a,
+	& > a {
 		display: inline-block;
 		min-width: 0;
 		overflow: hidden;
@@ -319,7 +323,7 @@
 	&.status-artist {
 		color: oklch(var(--c2) / 80%);
 
-		&>.artist {
+		& > .artist {
 			display: flex;
 			min-width: 0;
 			overflow: hidden;
@@ -327,7 +331,7 @@
 			white-space: nowrap;
 			flex-shrink: 1;
 
-			&>a+a {
+			& > a + a {
 				margin-left: 4px;
 			}
 		}
@@ -353,11 +357,6 @@
 	user-select: none;
 	cursor: pointer;
 
-	position: absolute;
-	top: var(--item-list-gap);
-	left: 0;
-	right: 0;
-
 	z-index: 30;
 }
 
@@ -374,9 +373,10 @@
 
 	--icon-size: 12px;
 
-	&>.update-container {
+	& > .update-container {
 		display: flex;
-		animation: staggered_spinner 3s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+		animation: staggered_spinner 3s cubic-bezier(0.34, 1.56, 0.64, 1)
+			infinite;
 	}
 
 	padding: 1px 10px;
@@ -399,5 +399,7 @@
 .auth-bg-container {
 	height: 70px;
 
-	margin: calc(-1 * var(--vertical-menu-padding, 4px)) calc(-1 * var(--horizontal-menu-padding, 4px)) -20px calc(-1 * var(--horizontal-menu-padding, 4px));
+	margin: calc(-1 * var(--vertical-menu-padding, 4px))
+		calc(-1 * var(--horizontal-menu-padding, 4px)) -20px
+		calc(-1 * var(--horizontal-menu-padding, 4px));
 }

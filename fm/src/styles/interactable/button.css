@@ -67,9 +67,13 @@
 	--btn-left: var(--button-sides);
 	background: var(--bg) !important;
 	color: var(--col) !important;
-	padding: var(--padding,
-			var(--button-padding,
-				var(--btn-top) var(--btn-right) var(--btn-bottom) var(--btn-left))) !important;
+	padding: var(
+		--padding,
+		var(
+			--button-padding,
+			var(--btn-top) var(--btn-right) var(--btn-bottom) var(--btn-left)
+		)
+	) !important;
 	margin: unset;
 	min-height: var(--button-height) !important;
 	min-width: unset !important;
@@ -86,8 +90,8 @@
 	text-decoration: var(--force-underline, none) !important;
 	text-align: inherit;
 	transition-property:
-		background-color, transform, box-shadow, color, opacity,
-		font-weight, background-size !important;
+		background-color, transform, box-shadow, color, opacity, font-weight,
+		background-size !important;
 	transition-duration: var(--trans) !important;
 	transition-timing-function: var(--trans-function) !important;
 	user-select: none;
@@ -131,7 +135,8 @@
 	&:is(.gallery-next, .gallery-previous):hover .arrow,
 	&:hover {
 		--bg: var(--bg-hov) !important;
-		transition-property: padding, transform, filter, max-width, background-size !important;
+		transition-property:
+			padding, transform, filter, max-width, background-size !important;
 		--transition-property: rotate, opacity, left, transform;
 		/*box-shadow: var(--shadow-hov) !important;*/
 
@@ -166,7 +171,7 @@
 			--icon-size: 16px;
 		}
 
-		&>.bleh-icon {
+		& > .bleh-icon {
 			margin: unset;
 		}
 	}
@@ -281,25 +286,11 @@
 		--mask-colour: var(--col) !important;
 	}
 
-	--shadow: var(--primary-shadow),
-	var(--primary-glow),
-	var(--interactable-outer);
-	--shadow-hov: var(--interactable-outer),
-	var(--interactable-active-outer);
+	--shadow:
+		var(--primary-shadow), var(--primary-glow), var(--interactable-outer);
+	--shadow-hov: var(--interactable-outer), var(--interactable-active-outer);
 
 	text-shadow: var(--button-text-shadow-primary, none);
-
-	[data-bleh--season="christmas"] & {
-		--hue-seasonal: 130;
-		--sat-seasonal: 0.45;
-		--lit-seasonal: 0.75;
-	}
-
-	[data-bleh--season="new_years"] & {
-		--hue-seasonal: 333;
-		--sat-seasonal: 1.1;
-		--lit-seasonal: 1;
-	}
 
 	.new-badge {
 		color: var(--mask-colour);
@@ -319,7 +310,12 @@
 .search-similar-btn,
 .obsession-btn,
 .playlist-home-top-item,
-.image-details :is(.bleh--gallery-bookmark-image-btn, .gallery-image-report, .gallery-image-delete button),
+.image-details
+	:is(
+		.bleh--gallery-bookmark-image-btn,
+		.gallery-image-report,
+		.gallery-image-delete button
+	),
 .btn.back,
 .dropdown-menu-clickable-item:not(.v2),
 .header-new-playlink,
@@ -342,7 +338,9 @@
 .btn-secondary.js-close:not(.modal-action-button),
 .form-group button[type="submit"]:not(.btn-post-shout, .image-upload-remove),
 .modal-button button[type="submit"] {
-	--btn-left: calc(var(--button-sides-icon) + var(--icon-size) + var(--icon-gap)) !important;
+	--btn-left: calc(
+		var(--button-sides-icon) + var(--icon-size) + var(--icon-gap)
+	) !important;
 }
 
 .side-right .setting-item,
@@ -354,7 +352,9 @@
 .gallery-next .arrow,
 .date-range-picker-button,
 .icon-r {
-	--btn-right: calc(var(--button-sides-icon) + var(--icon-size) + var(--icon-gap)) !important;
+	--btn-right: calc(
+		var(--button-sides-icon) + var(--icon-size) + var(--icon-gap)
+	) !important;
 }
 
 .input-group,
@@ -364,7 +364,7 @@
 	gap: var(--button-list-gap);
 	flex-wrap: wrap;
 
-	&>.bleh-icon {
+	& > .bleh-icon {
 		--icon-size: 12px;
 		--icon-colour: oklch(var(--c3));
 	}
@@ -397,11 +397,11 @@
 		flex-shrink: 0;
 	}
 
-	&>form:not(.chibi) {
+	& > form:not(.chibi) {
 		display: flex;
 		flex: 1;
 
-		&>button {
+		& > button {
 			flex: 1;
 		}
 	}
@@ -435,9 +435,11 @@
 
 .accented {
 	--col: oklch(var(--l3-c));
-	--mask-colour: color-mix(in oklch,
-			oklch(var(--l3-c)),
-			oklch(var(--l4-c)) 30%);
+	--mask-colour: color-mix(
+		in oklch,
+		oklch(var(--l3-c)),
+		oklch(var(--l4-c)) 30%
+	);
 }
 
 .danger-subtle,
@@ -447,9 +449,11 @@
 	--sat-over: var(--sat-neg);
 	--lit-over: var(--lit-neg);
 	--col: oklch(var(--l3-c));
-	--mask-colour: color-mix(in oklch,
-			oklch(var(--l3-c)),
-			oklch(var(--l4-c)) 30%);
+	--mask-colour: color-mix(
+		in oklch,
+		oklch(var(--l3-c)),
+		oklch(var(--l4-c)) 30%
+	);
 }
 
 .danger,
