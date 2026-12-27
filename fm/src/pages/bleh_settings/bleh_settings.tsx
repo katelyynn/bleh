@@ -15,9 +15,7 @@ import { version } from '@/main';
 import { update_page, useSettings } from '@/page';
 import { ff } from '@/components/settings/sku.ts';
 import { html, render } from 'lighterhtml';
-import {
-	compile_settings,
-} from '@/components/settings/settings';
+import { compile_settings } from '@/components/settings/settings';
 import tippy from 'tippy.js';
 import {
 	select,
@@ -54,6 +52,7 @@ import { SettingGroup } from '@/components/settings/group.tsx';
 import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
 import { Separator } from '@/components/divider/separator.tsx';
 import { SettingInput } from '@/components/settings/provider/input.tsx';
+import { Section } from '@/components/jsx/page.tsx';
 
 export interface SettingTab {
 	name?: ReactNode;
@@ -89,10 +88,7 @@ export function bleh_settings() {
 		general: {
 			name: tl(trans.general),
 			icon: 'general',
-			settings: [
-				'branding_type',
-				'translator',
-			],
+			settings: ['branding_type', 'translator'],
 		},
 		visual: {
 			name: tl(trans.visual),
@@ -201,10 +197,7 @@ export function bleh_settings() {
 		performance: {
 			name: tl(trans.troubleshooting),
 			icon: 'advanced',
-			settings: [
-				'dev',
-				'branch',
-			],
+			settings: ['dev', 'branch'],
 		},
 		sku: {
 			name: tl(trans.flags),
@@ -246,8 +239,7 @@ export function bleh_settings() {
 									data-password={tab.password}
 									data-should-hide={tab.hide}
 									data-hide={tab != id}
-									onClick={() =>
-										change_settings_page(id)}
+									onClick={() => change_settings_page(id)}
 								>
 									{tab.label ? tab.label : tab.name}
 								</a>
@@ -264,24 +256,24 @@ export function bleh_settings() {
 			<SettingsSearch tabs={tabs} />
 			<Cta
 				icon={icons.sponsor}
-				label={auth.sponsor
-					? tl(trans.you_are_a_sponsor)
-					: tl(trans.news_sponsor_cta)}
+				label={
+					auth.sponsor
+						? tl(trans.you_are_a_sponsor)
+						: tl(trans.news_sponsor_cta)
+				}
 				colourful
 				className='sponsor'
 				first
 			>
-				{auth.sponsor
-					? (
-						<SeeMore onClick={sponsor_manage} external>
-							{tl(trans.manage_sponsor)}
-						</SeeMore>
-					)
-					: (
-						<SeeMore onClick={sponsor} external>
-							{tl(trans.sponsor)}
-						</SeeMore>
-					)}
+				{auth.sponsor ? (
+					<SeeMore onClick={sponsor_manage} external>
+						{tl(trans.manage_sponsor)}
+					</SeeMore>
+				) : (
+					<SeeMore onClick={sponsor} external>
+						{tl(trans.sponsor)}
+					</SeeMore>
+				)}
 			</Cta>
 			<SideActions>
 				<SideAction onClick={import_settings}>
@@ -297,18 +289,20 @@ export function bleh_settings() {
 					{tl(trans.reset_settings)}
 				</SideAction>
 			</SideActions>
-			<section>
-				<CardTip>
-					{version.brand} {version.build} ‘{version.sku}’ - florence
-					{' '}
-					{florence_version}
-				</CardTip>
-				<CardTip>
+			<Section class='bleh-about'>
+				<Icon name={icons.bleh_settings} className='bleh-about-icon' />
+				<p class='bleh-about-name'>{version.brand}</p>
+				<p class='bleh-about-version'>
+					{version.build}.{version.sku}
+				</p>
+				<Separator className='bleh-about-divider' />
+				<p class='bleh-about-extra'>florence {florence_version}</p>
+				<p class='bleh-about-extra'>
 					{DateTime.fromISO(version.built_on).toLocaleString(
 						DateTime.DATETIME_MED,
 					)}
-				</CardTip>
-			</section>
+				</p>
+			</Section>
 		</>,
 	);
 
@@ -346,9 +340,9 @@ export function page_error(e) {
 		html`
 			<div class="bleh--panel">
 				<div class="loading-data-container">
-					<div class="alert alert-error">${e && e.message
-				? e.message
-				: e}</div>
+					<div class="alert alert-error">
+						${e && e.message ? e.message : e}
+					</div>
 				</div>
 			</div>
 		`,
@@ -402,9 +396,7 @@ export async function render_setting_page(page_id) {
 				<PanelHead icon={icons.advanced}>
 					{tl(trans.troubleshooting)}
 				</PanelHead>
-				<Alert type='danger'>
-					{tl(trans.beware_notice)}
-				</Alert>
+				<Alert type='danger'>{tl(trans.beware_notice)}</Alert>
 				<SettingGroup>
 					<SettingSwitch bind='dev' />
 				</SettingGroup>
@@ -413,27 +405,34 @@ export async function render_setting_page(page_id) {
 					<SettingSwitch bind='developer_setting_names' />
 				</SettingGroup>
 				<Separator />
-				<SeeMore onClick={() => {
-					if (useSettings.get('hu_tao') == 'develop') {
-						change_settings_page('sku');
-					} else {
-						modal({
-							id: 'hu_tao',
-							title: tl(trans.development),
-							body: (
-								<SettingInput bind='hu_tao' showLabel={false} />
-							)
-						});
-					}
-				}}>
+				<SeeMore
+					onClick={() => {
+						if (useSettings.get('hu_tao') == 'develop') {
+							change_settings_page('sku');
+						} else {
+							modal({
+								id: 'hu_tao',
+								title: tl(trans.development),
+								body: (
+									<SettingInput
+										bind='hu_tao'
+										showLabel={false}
+									/>
+								),
+							});
+						}
+					}}
+				>
 					{tl(trans.manage_feature_flags)}
 				</SeeMore>
-				<SeeMore onClick={() => {
-					useSettings.set('popups_seen', []);
-				}}>
+				<SeeMore
+					onClick={() => {
+						useSettings.set('popups_seen', []);
+					}}
+				>
 					Forget which popups have been seen
 				</SeeMore>
-			</section>
+			</section>,
 		);
 	} else if (page_id == 'translate') {
 		let translation_view_container;
@@ -442,25 +441,28 @@ export async function render_setting_page(page_id) {
 			page.structure.main,
 			html`
 				<section class="bleh--panel">
-				    ${select({
-				values: select_prepare_convert_from_setting(lang_info),
-				initial: settings.translator_view,
-				func: translation_view,
-				title_func: (val) =>
-					html.node`
+					${select({
+						values: select_prepare_convert_from_setting(lang_info),
+						initial: settings.translator_view,
+						func: translation_view,
+						title_func: (val) =>
+							html.node`
                         <span class="language-header">
                             ${flag(
-						(convert_lang_to_country[val.value] ||
-							val.value).toUpperCase(),
-					)
-						}
+								(
+									convert_lang_to_country[val.value] ||
+									val.value
+								).toUpperCase(),
+							)}
                             <p>${val.text}</p>
                         </span>
                     `,
-				hide: true,
-			})}
-				    <div class="translation-view" ref=${(el) =>
-					translation_view_container = el} />
+						hide: true,
+					})}
+					<div
+						class="translation-view"
+						ref=${(el) => (translation_view_container = el)}
+					/>
 				</section>
 			`,
 		);
@@ -472,52 +474,60 @@ export async function render_setting_page(page_id) {
 				translation_view_container,
 				html`
 					<div class="language-sub">
-					    <div class="language-info colourful translated"><span class="bleh-icon" />${tl(
-					trans.amount_translated,
-					{ c: language.translated },
-				)} (${language.percent}%)</div>
-					    ${() => {
-						const btn = html.node`
+						<div class="language-info colourful translated">
+							<span class="bleh-icon" />${tl(
+								trans.amount_translated,
+								{ c: language.translated },
+							)}
+							(${language.percent}%)
+						</div>
+						${() => {
+							const btn = html.node`
                             <div class="language-info colourful missing" onclick=${() => {
 								copy(
-									language.missing_keys.map((key) =>
-										`${key}: ${get_trans_key(key).en}`
-									).join('\n'),
+									language.missing_keys
+										.map(
+											(key) =>
+												`${key}: ${get_trans_key(key).en}`,
+										)
+										.join('\n'),
 								);
-							}}><span class="bleh-icon" />${tl(trans.missing_translated, {
-								c: language.missing,
-							})
-							}</div>
+							}}><span class="bleh-icon" />${tl(
+								trans.missing_translated,
+								{
+									c: language.missing,
+								},
+							)}</div>
                         `;
 
-						tippy(btn, {
-							content: tl(trans.click_to_copy),
-						});
+							tippy(btn, {
+								content: tl(trans.click_to_copy),
+							});
 
-						return btn;
-					}}
+							return btn;
+						}}
 					</div>
 					<table class="responsive-table">
 						<thead>
 							<tr>
-								<th style="width: 35%">${tl(
-						trans.translation_key,
-					)}</th>
+								<th style="width: 35%">
+									${tl(trans.translation_key)}
+								</th>
 								<th>${tl(trans.original)}</th>
 							</tr>
 						</thead>
 						<tbody>
-					        ${language.missing_keys.map((key) => {
-						const row = html.node`
+							${language.missing_keys.map((key) => {
+								const row = html.node`
                                 <tr>
                                     <td style="width: 35%"><code>${key}</code></td>
                                     <td>${get_trans_key(key).en}</td>
                                 </tr>
                             `;
 
-						return row;
-					})}
-					    </tbody>
+								return row;
+							})}
+						</tbody>
 					</table>
 				`,
 			);
@@ -590,15 +600,16 @@ export function change_settings_page(page_id, setting = null) {
 				<div class="bleh--panel">
 					<div class="loading-data-container">
 						<div class="loading-data-text failed">
-				            ${tl(trans.value_failed_to_load, {
-				v: tl(trans.settings),
-			})}
-				        </div>
+							${tl(trans.value_failed_to_load, {
+								v: tl(trans.settings),
+							})}
+						</div>
 						<pre class="error-info colourful">
-				            ${e
-					? html
-						.node`<span class="error-type">${e.name}</span>: ${e.message}`
-					: ''}
+				            ${
+								e
+									? html.node`<span class="error-type">${e.name}</span>: ${e.message}`
+									: ''
+							}
 				        </pre>
 					</div>
 				</div>
@@ -612,7 +623,8 @@ export function change_settings_page(page_id, setting = null) {
 		);
 
 		if (setting_container != null) {
-			const y = setting_container.getBoundingClientRect().top +
+			const y =
+				setting_container.getBoundingClientRect().top +
 				window.scrollY -
 				300;
 			window.scroll({
@@ -633,10 +645,7 @@ export function load_skus() {
 			current_state = local[flag];
 		}
 
-		document.body.setAttribute(
-			`data-ff--${flag}`,
-			current_state,
-		);
+		document.body.setAttribute(`data-ff--${flag}`, current_state);
 	}
 }
 
@@ -648,19 +657,15 @@ function update_flag_toggle(flag, container) {
 
 	button.setAttribute('aria-checked', !current_state);
 	settings.feature_flags[flag] = !current_state;
-	document.body.setAttribute(
-		`data-ff--${flag}`,
-		`${!current_state}`,
-	);
+	document.body.setAttribute(`data-ff--${flag}`, `${!current_state}`);
 
 	// save to settings
 	compile_settings();
 }
 
 function init_profile_notes() {
-	const profile_notes_table = page.structure.main.querySelector(
-		'.profile-notes',
-	);
+	const profile_notes_table =
+		page.structure.main.querySelector('.profile-notes');
 	if (!profile_notes_table) return;
 
 	const profile_notes =
@@ -679,38 +684,39 @@ function init_profile_notes() {
                     <a class="mention" href="${root}user/${user}">@${user}</a>
                 </div>
                 <div class="text preview">
-                    <p id="profile-note-row-preview--${user}">${profile_notes[user]
-			}</p>
+                    <p id="profile-note-row-preview--${user}">${
+						profile_notes[user]
+					}</p>
                 </div>
                 <div class="actions">
                     ${() => {
-				const btn = html.node`
+						const btn = html.node`
                             <button class="btn icon chibi list-action" data-type="edit" onclick=${() =>
-						edit_profile_note(user)}>
+								edit_profile_note(user)}>
                                 ${tl(trans.edit)}
                             </button>
                         `;
 
-				tippy(btn, {
-					content: btn.textContent,
-				});
+						tippy(btn, {
+							content: btn.textContent,
+						});
 
-				return btn;
-			}}
+						return btn;
+					}}
                     ${() => {
-				const btn = html.node`
+						const btn = html.node`
                             <button class="btn icon chibi danger-subtle list-action" data-type="delete" onclick=${() =>
-						delete_profile_note(user)}>
+								delete_profile_note(user)}>
                                 ${tl(trans.delete)}
                             </button>
                         `;
 
-				tippy(btn, {
-					content: btn.textContent,
-				});
+						tippy(btn, {
+							content: btn.textContent,
+						});
 
-				return btn;
-			}}
+						return btn;
+					}}
                 </div>
             </div>
         `);
@@ -736,16 +742,17 @@ function edit_profile_note(user) {
 		id: 'edit_profile_note',
 		title: tl(trans.edit_profile_note),
 		body: html.node`
-            <textarea class="modal-text" id="bleh--profile-note" placeholder=${tl(trans.anything_you_can_imagine)
-			}>${profile_notes[user]}</textarea>
+            <textarea class="modal-text" id="bleh--profile-note" placeholder=${tl(
+				trans.anything_you_can_imagine,
+			)}>${profile_notes[user]}</textarea>
             <div class="modal-footer">
                 <button class="see-more cancel left-icon" onclick=${() =>
-				dialog_rm({ id: 'edit_profile_note' })}>
+					dialog_rm({ id: 'edit_profile_note' })}>
                     ${tl(trans.cancel)}
                 </button>
                 <div class="fill"></div>
                 <button class="btn primary save" onclick=${() =>
-				save_profile_note_in_window(modal, user)}>
+					save_profile_note_in_window(modal, user)}>
                     ${tl(trans.save)}
                 </button>
             </div>
@@ -773,9 +780,8 @@ function save_profile_note_in_window(modal, user) {
 }
 
 export function prepare_corrections_page() {
-	const corrections_table_artist = document.getElementById(
-		'corrections-artist',
-	);
+	const corrections_table_artist =
+		document.getElementById('corrections-artist');
 
 	for (const artist in artist_corrections) {
 		if (artist == 'version') continue;
@@ -832,9 +838,7 @@ function import_settings() {
 		title: tl(trans.import_settings),
 		body: (
 			<>
-				<Alert type='danger'>
-					{tl(trans.import_notice)}
-				</Alert>
+				<Alert type='danger'>{tl(trans.import_notice)}</Alert>
 				<Alert type='error' hidden ref={failed}>
 					{tl(trans.import_failed.notice)}
 				</Alert>
@@ -907,9 +911,7 @@ function export_settings() {
 					copy(JSON.stringify(compile_settings()));
 				},
 				children: (
-					<IconLabel icon={icons.copy}>
-						{tl(trans.copy)}
-					</IconLabel>
+					<IconLabel icon={icons.copy}>{tl(trans.copy)}</IconLabel>
 				),
 			},
 		],
@@ -941,9 +943,7 @@ function reset_settings() {
 					confirm_reset();
 				},
 				children: (
-					<IconLabel icon={icons.reset}>
-						{tl(trans.reset)}
-					</IconLabel>
+					<IconLabel icon={icons.reset}>{tl(trans.reset)}</IconLabel>
 				),
 			},
 		],

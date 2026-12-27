@@ -42,7 +42,7 @@
 		margin-bottom: var(--card-gap);
 	}
 
-	&+.header-with-icon {
+	& + .header-with-icon {
 		margin-top: 4px;
 	}
 
@@ -80,11 +80,11 @@
 	gap: 12px !important;
 	margin-bottom: 4px !important;
 
-	&>.bleh-icon {
+	& > .bleh-icon {
 		display: none;
 	}
 
-	.chartlist+& {
+	.chartlist + & {
 		margin-top: 10px;
 	}
 }
@@ -100,7 +100,7 @@
 
 h4 {
 	&:not(.source-album-name, .top-header, .factbox-heading) {
-		&+p {
+		& + p {
 			margin-top: -5px;
 		}
 	}
@@ -167,20 +167,20 @@ pre {
 	gap: 2px;
 	opacity: 0.9;
 
-	&>kbd {
+	& > kbd {
 		margin: unset !important;
 		font-family:
 			Funnel Sans,
 			Overpass,
 			-apple-system,
 			BlinkMacSystemFont,
-			"Segoe UI",
-			"Noto Sans",
+			'Segoe UI',
+			'Noto Sans',
 			Helvetica,
 			Arial,
 			sans-serif,
-			"Apple Color Emoji",
-			"Segoe UI Emoji" !important;
+			'Apple Color Emoji',
+			'Segoe UI Emoji' !important;
 		font-weight: var(--font-weight) !important;
 		background: unset;
 		padding: unset;
@@ -195,7 +195,10 @@ pre {
 	background: transparent;
 	border-radius: 4px;
 	padding: 1px 6px;
-	box-shadow: inset 0 0 0 1px var(--separator-base), 0 2px 0 0 oklch(var(--b3)), inset 0 4px 0 0 transparent;
+	box-shadow:
+		inset 0 0 0 1px var(--separator-base),
+		0 2px 0 0 oklch(var(--b3)),
+		inset 0 4px 0 0 transparent;
 	font-family: var(--font) !important;
 	cursor: default;
 	user-select: none;
@@ -204,13 +207,14 @@ pre {
 
 	&:not([data-entering]):active {
 		translate: 0 2px;
-		box-shadow: inset 0 0 0 1px var(--separator-base), 0 2px 0 0 transparent, inset 0 3px 0 0 oklch(var(--b3) / 50%);
+		box-shadow:
+			inset 0 0 0 1px var(--separator-base),
+			0 2px 0 0 transparent,
+			inset 0 3px 0 0 oklch(var(--b3) / 50%);
 		color: oklch(var(--c3));
 	}
 
-	transition-property: box-shadow,
-	translate,
-	color;
+	transition-property: box-shadow, translate, color;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
@@ -288,12 +292,12 @@ pre {
 	color: oklch(var(--c3));
 	cursor: default;
 
-	&[aria-hidden="true"] {
+	&[aria-hidden='true'] {
 		display: none;
 	}
 
-	.bleh--panel>&,
-	.setting>.info>& {
+	.bleh--panel > &,
+	.setting > .info > & {
 		margin-top: unset;
 	}
 
@@ -302,12 +306,12 @@ pre {
 		margin: unset !important;
 	}
 
-	.setting-group+& {
+	.setting-group + & {
 		margin-top: 5px;
 		padding: 0 12px;
 	}
 
-	.bleh--panel>.setting-group+& {
+	.bleh--panel > .setting-group + & {
 		margin-top: -10px;
 	}
 
@@ -360,7 +364,7 @@ pre {
 	on followers/following pages, lastfm returns
 	.no-data-message followed by a blank <p></p>,
 	leading to a gap from their own css */
-	&+p:empty {
+	& + p:empty {
 		display: none;
 	}
 
@@ -392,7 +396,7 @@ pre {
 	width: fit-content;
 	cursor: default;
 
-	&[data-exceeded="true"] {
+	&[data-exceeded='true'] {
 		color: oklch(var(--l3-c)) !important;
 		--hue-over: var(--hue-neg);
 		--sat-over: 1;
@@ -456,14 +460,15 @@ hr {
 
 .placeholder-text {
 	cursor: default !important;
-	font-family: Flow Circular, var(--font) !important;
+	font-family:
+		Flow Circular,
+		var(--font) !important;
 	user-select: none !important;
 
 	animation: placeholder-text 4s var(--trans-function-ani) infinite !important;
 }
 
 @keyframes placeholder-text {
-
 	from,
 	to {
 		opacity: 0.2;
@@ -495,7 +500,7 @@ hr {
 	}
 
 	&:not(.with-margin),
-	.bleh--panel>& {
+	.bleh--panel > & {
 		margin-bottom: unset;
 	}
 
@@ -503,7 +508,7 @@ hr {
 		margin: unset;
 	}
 
-	&[data-theme="nier"] {
+	&[data-theme='nier'] {
 		color: oklch(var(--b5)) !important;
 		--icon-colour: oklch(var(--b5));
 
@@ -514,18 +519,18 @@ hr {
 			margin-left: calc(-1 * var(--card-padding));
 			margin-right: calc(-1 * var(--card-padding));
 
-			section:first-child>& {
+			section:first-child > & {
 				margin-top: calc(-1 * var(--card-padding));
 			}
 		}
 	}
 
-	&[data-theme="yuzu"] {
+	&[data-theme='yuzu'] {
 		color: oklch(var(--l4-c)) !important;
 	}
 
 	&.with-margin {
-		.setting-group+& {
+		.setting-group + & {
 			margin-top: var(--card-padding);
 		}
 	}
@@ -542,7 +547,7 @@ hr {
 	color: oklch(var(--l3-c));
 	--icon-colour: oklch(var(--c3));
 
-	&>.bleh-icon-dot {
+	& > .bleh-icon-dot {
 		margin: 0 -4px;
 	}
 }
