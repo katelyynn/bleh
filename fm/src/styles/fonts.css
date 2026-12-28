@@ -27,7 +27,7 @@
 
 body {
 	--font-head: 'Redaction 10', Instrument Serif, var(--font);
-	--font-head-spacing: -8%;
+	--font-head-spacing: -5%;
 	--font-choice: Hanken Grotesk;
 	--font:
 		var(--font-choice), Inter, Ubuntu Sans, Spline Sans, Roboto,
