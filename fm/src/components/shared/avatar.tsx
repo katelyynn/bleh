@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
 import { auth, root } from '@/build/page';
 import { tl, trans } from '@/build/trans';
 import {
@@ -17,9 +16,6 @@ import tippy from 'tippy.js';
 import { control_gif_pause } from '@/build/tools';
 import { register_menu } from '@/components/menu';
 import { log } from '@/build/log';
-import { Button } from '@/components/button/button.tsx';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { createRef } from 'jsx-dom';
 import { SeeMore } from '../text/see_more';
 
 export function patch_avatar(
@@ -188,7 +184,6 @@ export function expand_avatar(src: string, alt?: string) {
 			<div class='full-avatar-wrapper'>
 				<hyper-card className='avatar-hyper-card'>
 					<div class='full-avatar'>
-
 						<img src={src} alt={alt} />
 					</div>
 				</hyper-card>
@@ -271,8 +266,7 @@ export function avatar(url: string | null, requested: avatar_dimensions) {
 		image = split[split.length - 1];
 	}
 
-	const final =
-		`https://lastfm-img.freetls.fastly.net/i/u/${requested}/${image}`;
+	const final = `https://lastfm-img.freetls.fastly.net/i/u/${requested}/${image}`;
 	log(`created ${requested} image`, 'avatar', 'info', { final, url });
 
 	return final;
