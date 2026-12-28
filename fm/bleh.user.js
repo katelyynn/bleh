@@ -125220,14 +125220,23 @@ var bleh = (() => {
   };
 
   // src/components/seasonal/index.ts
+  var DEFAULT_FPS = 30;
+  var FRAME_DURATION = 1e3 / 60;
+  var MAX_DELTA = 3;
+  var MAX_DPR = 2;
   var SnowfallCanvas = class {
     animationFrame;
     isRunning;
     snowflakes;
+    lastTime = 0;
+    frameInterval;
+    width = 0;
+    height = 0;
+    dpr = 1;
+    resizeObserver;
     canvas;
     ctx;
     options;
-    lastTime;
     constructor(canvas, options = {}) {
       this.canvas = canvas;
       this.ctx = canvas.getContext("2d", { alpha: true });
@@ -125246,7 +125255,7 @@ var bleh = (() => {
       this.isRunning = false;
       this.animationFrame = null;
       this.lastTime = 0;
-      this.frameInterval = 1e3 / 60;
+      this.frameInterval = 1e3 / DEFAULT_FPS;
       this.animate = this.animate.bind(this);
       this.resize();
       this.init();
@@ -125277,20 +125286,30 @@ var bleh = (() => {
       const speed = minSpeed + (maxSpeed - minSpeed) * radiusRatio;
       x = x ?? Math.random() * this.canvas.width;
       y = y ?? Math.random() * -this.canvas.height;
-      return new Snowflake(x, y, radius, speed, wind, color3, minRadius, maxRadius);
+      return new Snowflake(
+        x,
+        y,
+        radius,
+        speed,
+        wind,
+        color3,
+        minRadius,
+        maxRadius
+      );
     }
     resize() {
-      const { offsetWidth, offsetHeight } = this.canvas;
-      this.canvas.width = offsetWidth;
-      this.canvas.height = offsetHeight;
-      this.ctx.fillStyle = "white";
+      const width = this.canvas.clientWidth;
+      const height = this.canvas.clientHeight;
+      this.dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+      this.canvas.width = Math.round(width * this.dpr);
+      this.canvas.height = Math.round(height * this.dpr);
+      this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     }
     start() {
-      if (!this.isRunning) {
-        this.isRunning = true;
-        this.lastTime = performance.now();
-        this.animate();
-      }
+      if (this.isRunning) return;
+      this.isRunning = true;
+      this.lastTime = 0;
+      this.requestFrame();
     }
     stop() {
       this.isRunning = false;
@@ -125299,10 +125318,21 @@ var bleh = (() => {
         this.animationFrame = null;
       }
     }
-    animate(currentTime = 0) {
-      if (!this.isRunning) return;
-      const delta = Math.min((currentTime - this.lastTime) / 16.667, 3);
-      this.lastTime = currentTime;
+    animate(timestamp = 0) {
+      this.animationFrame = null;
+      if (!this.isRunning || document.hidden) return;
+      if (this.lastTime == 0) {
+        this.lastTime = timestamp;
+        this.requestFrame();
+        return;
+      }
+      const elapsed = timestamp - this.lastTime;
+      if (elapsed < this.frameInterval) {
+        this.requestFrame();
+        return;
+      }
+      const delta = Math.min(elapsed / FRAME_DURATION, MAX_DELTA);
+      this.lastTime = timestamp;
       const { width, height } = this.canvas;
       const { wind } = this.options;
       this.ctx.clearRect(0, 0, width, height);
@@ -125317,6 +125347,12 @@ var bleh = (() => {
           snowflake.reset(x, -10);
         }
         snowflake.draw(this.ctx);
+      }
+      this.requestFrame();
+    }
+    requestFrame() {
+      if (!this.isRunning || document.hidden || this.animationFrame != null) {
+        return;
       }
       this.animationFrame = requestAnimationFrame(this.animate);
     }

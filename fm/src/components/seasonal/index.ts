@@ -5,19 +5,34 @@
 import { SnowfallCanvasOptions } from '@/build/seasonal';
 import { Snowflake } from './snowflake';
 
+const DEFAULT_FPS = 30;
+const FRAME_DURATION = 1000 / 60;
+const MAX_DELTA = 3;
+const MAX_DPR = 2;
+
 export class SnowfallCanvas {
 	private animationFrame: number;
 	private isRunning: boolean;
 	private snowflakes: Snowflake[];
+
+	private lastTime = 0;
+	private frameInterval: number;
+
+	private width = 0;
+	private height = 0;
+	private dpr = 1;
+
+	private resizeObserver?: ResizeObserver;
 
 	public canvas: HTMLCanvasElement;
 	public ctx: CanvasRenderingContext2D;
 
 	private options: SnowfallCanvasOptions;
 
-	private lastTime: number;
-
-	constructor(canvas: HTMLCanvasElement, options: Partial<SnowfallCanvasOptions> = {}) {
+	constructor(
+		canvas: HTMLCanvasElement,
+		options: Partial<SnowfallCanvasOptions> = {},
+	) {
 		this.canvas = canvas;
 		this.ctx = canvas.getContext('2d', { alpha: true });
 
@@ -31,14 +46,14 @@ export class SnowfallCanvas {
 			wind: options.wind || 0,
 			color: options.color || 'white',
 			opacity: options.opacity || 0.8,
-			...options
+			...options,
 		};
 
 		this.snowflakes = new Array(this.options.count);
 		this.isRunning = false;
 		this.animationFrame = null;
 		this.lastTime = 0;
-		this.frameInterval = 1000 / 60; // 60fps
+		this.frameInterval = 1000 / DEFAULT_FPS;
 
 		this.animate = this.animate.bind(this);
 
@@ -53,7 +68,7 @@ export class SnowfallCanvas {
 				this.resize();
 
 				const width = this.canvas.width;
-				this.snowflakes.forEach(snowflake => {
+				this.snowflakes.forEach((snowflake) => {
 					snowflake.x = Math.random() * width;
 				});
 			}, 150);
@@ -71,7 +86,8 @@ export class SnowfallCanvas {
 	}
 
 	createSnowflake(x = null, y = null) {
-		const { minRadius, maxRadius, minSpeed, maxSpeed, wind, color } = this.options;
+		const { minRadius, maxRadius, minSpeed, maxSpeed, wind, color } =
+			this.options;
 
 		const radius = Math.random() * (maxRadius - minRadius) + minRadius;
 		// Calculate speed based on radius - bigger snowflakes fall faster
@@ -81,24 +97,37 @@ export class SnowfallCanvas {
 		x = x ?? Math.random() * this.canvas.width;
 		y = y ?? Math.random() * -this.canvas.height;
 
-		return new Snowflake(x, y, radius, speed, wind, color, minRadius, maxRadius);
+		return new Snowflake(
+			x,
+			y,
+			radius,
+			speed,
+			wind,
+			color,
+			minRadius,
+			maxRadius,
+		);
 	}
 
 	resize() {
-		const { offsetWidth, offsetHeight } = this.canvas;
-		this.canvas.width = offsetWidth;
-		this.canvas.height = offsetHeight;
+		const width = this.canvas.clientWidth;
+		const height = this.canvas.clientHeight;
 
-		// Set constant properties
-		this.ctx.fillStyle = 'white';
+		this.dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+
+		this.canvas.width = Math.round(width * this.dpr);
+		this.canvas.height = Math.round(height * this.dpr);
+
+		this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 	}
 
 	start() {
-		if (!this.isRunning) {
-			this.isRunning = true;
-			this.lastTime = performance.now();
-			this.animate();
-		}
+		if (this.isRunning) return;
+
+		this.isRunning = true;
+		this.lastTime = 0;
+
+		this.requestFrame();
 	}
 
 	stop() {
@@ -109,12 +138,27 @@ export class SnowfallCanvas {
 		}
 	}
 
-	animate(currentTime = 0) {
-		if (!this.isRunning) return;
+	animate(timestamp = 0) {
+		this.animationFrame = null;
 
-		const delta = Math.min((currentTime - this.lastTime) / 16.667, 3);
+		if (!this.isRunning || document.hidden) return;
 
-		this.lastTime = currentTime;
+		if (this.lastTime == 0) {
+			this.lastTime = timestamp;
+			this.requestFrame();
+			return;
+		}
+
+		const elapsed = timestamp - this.lastTime;
+
+		if (elapsed < this.frameInterval) {
+			this.requestFrame();
+			return;
+		}
+
+		const delta = Math.min(elapsed / FRAME_DURATION, MAX_DELTA);
+
+		this.lastTime = timestamp;
 
 		const { width, height } = this.canvas;
 		const { wind } = this.options;
@@ -129,13 +173,26 @@ export class SnowfallCanvas {
 			if (snowflake.isReset) {
 				const x = Math.random() * width;
 				// When resetting, recalculate speed based on radius
-				const radiusRatio = (snowflake.radius - this.options.minRadius) / (this.options.maxRadius - this.options.minRadius);
-				snowflake.speed = this.options.minSpeed + (this.options.maxSpeed - this.options.minSpeed) * radiusRatio;
+				const radiusRatio =
+					(snowflake.radius - this.options.minRadius) /
+					(this.options.maxRadius - this.options.minRadius);
+				snowflake.speed =
+					this.options.minSpeed +
+					(this.options.maxSpeed - this.options.minSpeed) *
+						radiusRatio;
 				snowflake.wind = wind;
 				snowflake.reset(x, -10);
 			}
 
 			snowflake.draw(this.ctx);
+		}
+
+		this.requestFrame();
+	}
+
+	private requestFrame() {
+		if (!this.isRunning || document.hidden || this.animationFrame != null) {
+			return;
 		}
 
 		this.animationFrame = requestAnimationFrame(this.animate);
@@ -165,33 +222,39 @@ export class SnowfallCanvas {
 		const { minRadius, maxRadius, minSpeed, maxSpeed, wind } = this.options;
 
 		// Update sizes and speeds if radius changes
-		if (newOptions.minRadius !== undefined || newOptions.maxRadius !== undefined) {
+		if (
+			newOptions.minRadius !== undefined ||
+			newOptions.maxRadius !== undefined
+		) {
 			const oldRadiusRange = oldOptions.maxRadius - oldOptions.minRadius;
 			const newRadiusRange = maxRadius - minRadius;
 
-			this.snowflakes.forEach(snowflake => {
+			this.snowflakes.forEach((snowflake) => {
 				// Keep the same relative size ratio when updating radius
-				const oldRadiusRatio = (snowflake.radius - oldOptions.minRadius) / oldRadiusRange;
+				const oldRadiusRatio =
+					(snowflake.radius - oldOptions.minRadius) / oldRadiusRange;
 
 				// Calculate new radius maintaining the same relative position in the range
-				snowflake.radius = minRadius + (oldRadiusRatio * newRadiusRange);
+				snowflake.radius = minRadius + oldRadiusRatio * newRadiusRange;
 
 				// Update speed based on new radius
-				const radiusRatio = (snowflake.radius - minRadius) / newRadiusRange;
-				snowflake.speed = minSpeed + (maxSpeed - minSpeed) * radiusRatio;
+				const radiusRatio =
+					(snowflake.radius - minRadius) / newRadiusRange;
+				snowflake.speed =
+					minSpeed + (maxSpeed - minSpeed) * radiusRatio;
 			});
 		}
 
 		// Update wind for all snowflakes if wind changes
 		if (newOptions.wind !== undefined) {
-			this.snowflakes.forEach(snowflake => {
+			this.snowflakes.forEach((snowflake) => {
 				snowflake.wind = wind;
 			});
 		}
 
 		// Update color for all snowflakes if color changes
 		if (newOptions.color !== undefined) {
-			this.snowflakes.forEach(snowflake => {
+			this.snowflakes.forEach((snowflake) => {
 				snowflake.color = this.options.color;
 			});
 		}
