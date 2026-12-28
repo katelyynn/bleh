@@ -84,7 +84,12 @@ export function music_grids(search = page.structure.main, useColour = true) {
 	if (page.subpage.startsWith('library')) bleh_glacier_insights(insights);
 }
 
-function parseItem(grid: HTMLElement, index: number, useColour: boolean, insights: {}) {
+function parseItem(
+	grid: HTMLElement,
+	index: number,
+	useColour: boolean,
+	insights: {},
+) {
 	const is_obsession = grid.classList.contains('obsessions-item');
 	const is_comparison = grid.classList.contains('compare-item');
 
@@ -98,6 +103,7 @@ function parseItem(grid: HTMLElement, index: number, useColour: boolean, insight
 	}
 
 	grid.classList.toggle('album-grid-item', isAlbum);
+	grid.classList.toggle('artist-grid-item', !isAlbum);
 
 	const cover = grid.querySelector('.grid-items-cover-image');
 	const image_wrap = cover.querySelector('.grid-items-cover-image-image');
@@ -115,9 +121,7 @@ function parseItem(grid: HTMLElement, index: number, useColour: boolean, insight
 	) {
 		grid.classList.add('colourful');
 
-		const gridColour = (
-			<div class='grid-item-colour-bg' {...exclude} />
-		);
+		const gridColour = <div class='grid-item-colour-bg' {...exclude} />;
 		image_wrap.appendChild(gridColour);
 
 		image.setAttribute('crossorigin', 'anonymous');
@@ -136,9 +140,7 @@ function parseItem(grid: HTMLElement, index: number, useColour: boolean, insight
 	let plays_elem;
 	if (page.type == 'search') {
 		if (!isAlbum) {
-			const aux_text = grid.querySelector(
-				'.grid-items-item-aux-text',
-			);
+			const aux_text = grid.querySelector('.grid-items-item-aux-text');
 			const stat_name = aux_text.querySelector('.stat-name');
 
 			aux_text.removeChild(stat_name);
@@ -173,11 +175,7 @@ function parseItem(grid: HTMLElement, index: number, useColour: boolean, insight
 		);
 	}
 
-	if (
-		plays_elem &&
-		!is_obsession &&
-		!is_comparison
-	) {
+	if (plays_elem && !is_obsession && !is_comparison) {
 		const plays = int_from_string(plays_elem.textContent.trim());
 		plays_elem.classList.add('grid-item-plays', 'icon-mask');
 		if (isAlbum) {
@@ -211,9 +209,7 @@ function parseItem(grid: HTMLElement, index: number, useColour: boolean, insight
 		if (!isAlbum && settings.colourful_counts && page.type == 'user') {
 			if (
 				!plays_elem.getAttribute('href').includes('?from=') &&
-				(!plays_elem
-					.getAttribute('href')
-					.includes('?date_preset=') ||
+				(!plays_elem.getAttribute('href').includes('?date_preset=') ||
 					plays_elem
 						.getAttribute('href')
 						.endsWith('?date_preset=ALL') ||
@@ -221,9 +217,7 @@ function parseItem(grid: HTMLElement, index: number, useColour: boolean, insight
 						.getAttribute('href')
 						.endsWith('?date_preset=null'))
 			) {
-				const parsed_scrobble_as_rank = parse_scrobbles_as_rank(
-					plays,
-				);
+				const parsed_scrobble_as_rank = parse_scrobbles_as_rank(plays);
 
 				plays_elem.classList.add('colourful');
 
@@ -287,15 +281,11 @@ function parseItem(grid: HTMLElement, index: number, useColour: boolean, insight
 	let artist;
 
 	if (!isAlbum) {
-		name.textContent = romanise(
-			correct_artist(name.textContent.trim()),
-		);
+		name.textContent = romanise(correct_artist(name.textContent.trim()));
 		insights.artist.labels.push(name.textContent);
 
 		if (large) {
-			name.replaceChildren(
-				<Wordmark name={name.textContent} small />
-			);
+			name.replaceChildren(<Wordmark name={name.textContent} small />);
 		} else {
 			/*name.replaceChildren(
 				<Wordmark name={name.textContent} smallest />
@@ -327,13 +317,28 @@ function parseItem(grid: HTMLElement, index: number, useColour: boolean, insight
 
 			name_elem.classList.add('smart-title');
 			name_elem.replaceChildren(
-				<SmartTitle title={formatted.song_title} tags={formatted.song_tags} grid />
+				<SmartTitle
+					title={formatted.song_title}
+					tags={formatted.song_tags}
+					grid
+				/>,
 			);
 
 			artist_elem.replaceWith(
-				<span class={['grid-items-item-aux-block', 'grid-item-text', 'grid-item-artist-no-link', 'smart-artist']} {...exclude}>
-					<SmartArtist artist={formatted.song_artist} guests={formatted.song_guests} />
-				</span>
+				<span
+					class={[
+						'grid-items-item-aux-block',
+						'grid-item-text',
+						'grid-item-artist-no-link',
+						'smart-artist',
+					]}
+					{...exclude}
+				>
+					<SmartArtist
+						artist={formatted.song_artist}
+						guests={formatted.song_guests}
+					/>
+				</span>,
 			);
 
 			insights.album.labels.push(formatted.corrected_title);
@@ -356,136 +361,150 @@ function parseItem(grid: HTMLElement, index: number, useColour: boolean, insight
 	const menu = tippy(grid, {
 		theme: 'context-menu',
 		content: html.node`
-                ${!is_obsession
-				? html.node`
-                    ${!isAlbum
+                ${
+					!is_obsession
 						? html.node`
+                    ${
+						!isAlbum
+							? html.node`
                     <div class="button-combo">
                         ${() => {
-								return html.node`
-                                <a class="dropdown-menu-clickable-item" data-type="artist" href=${name.getAttribute('href')
-									}>
+							return html.node`
+                                <a class="dropdown-menu-clickable-item" data-type="artist" href=${name.getAttribute(
+									'href',
+								)}>
                                     ${tl(trans.artist)}
                                 </a>
                             `;
-							}}
+						}}
                         <div class="button-combo-sep"/>
                         ${() => {
-								const button = html.node`
-                                <a class="dropdown-menu-clickable-item chibi" data-type="continue" href="${root}user/${page.name}/library${name.getAttribute('href')
-									}">
+							const button = html.node`
+                                <a class="dropdown-menu-clickable-item chibi" data-type="continue" href="${root}user/${page.name}/library${name.getAttribute(
+									'href',
+								)}">
                                     ${tl(trans.explore_in_library)}
                                 </a>
                             `;
 
-								tippy(button, {
-									content: tl(trans.explore_in_library),
-									delay: [500, 0],
-									appendTo: document.body,
-								});
+							tippy(button, {
+								content: tl(trans.explore_in_library),
+								delay: [500, 0],
+								appendTo: document.body,
+							});
 
-								return button;
-							}}
+							return button;
+						}}
                     </div>
                     `
-						: html.node`
+							: html.node`
                     <div class="button-combo">
                         ${() => {
-								return html.node`
-                                <a class="dropdown-menu-clickable-item" data-type="album" href=${name.getAttribute('href')
-									}>
+							return html.node`
+                                <a class="dropdown-menu-clickable-item" data-type="album" href=${name.getAttribute(
+									'href',
+								)}>
                                     ${tl(trans.album)}
                                 </a>
                             `;
-							}}
+						}}
                         <div class="button-combo-sep"/>
                         ${() => {
-								const button = html.node`
-                                <a class="dropdown-menu-clickable-item chibi" data-type="continue" href="${root}user/${page.name}/library${name.getAttribute('href')
-									}">
+							const button = html.node`
+                                <a class="dropdown-menu-clickable-item chibi" data-type="continue" href="${root}user/${page.name}/library${name.getAttribute(
+									'href',
+								)}">
                                     ${tl(trans.explore_in_library)}
                                 </a>
                             `;
 
-								tippy(button, {
-									content: tl(trans.explore_in_library),
-									delay: [500, 0],
-									appendTo: document.body,
-								});
+							tippy(button, {
+								content: tl(trans.explore_in_library),
+								delay: [500, 0],
+								appendTo: document.body,
+							});
 
-								return button;
-							}}
+							return button;
+						}}
                     </div>
                     <div class="button-combo">
                         ${() => {
-								return html.node`
-                                <a class="dropdown-menu-clickable-item" data-type="artist" href=${artist.getAttribute('href')
-									}>
+							return html.node`
+                                <a class="dropdown-menu-clickable-item" data-type="artist" href=${artist.getAttribute(
+									'href',
+								)}>
                                     ${tl(trans.artist)}
                                 </a>
                             `;
-							}}
+						}}
                         <div class="button-combo-sep"/>
                         ${() => {
-								const button = html.node`
-                                <a class="dropdown-menu-clickable-item chibi" data-type="continue" href="${root}user/${page.name}/library${artist.getAttribute('href')
-									}">
+							const button = html.node`
+                                <a class="dropdown-menu-clickable-item chibi" data-type="continue" href="${root}user/${page.name}/library${artist.getAttribute(
+									'href',
+								)}">
                                     ${tl(trans.explore_in_library)}
                                 </a>
                             `;
 
-								tippy(button, {
-									content: tl(trans.explore_in_library),
-									delay: [500, 0],
-									appendTo: document.body,
-								});
+							tippy(button, {
+								content: tl(trans.explore_in_library),
+								delay: [500, 0],
+								appendTo: document.body,
+							});
 
-								return button;
-							}}
+							return button;
+						}}
                     </div>
                     `
 					}
-                    <a class="dropdown-menu-clickable-item" data-type="gallery" href="${name.getAttribute('href')
-					}/+images">
+                    <a class="dropdown-menu-clickable-item" data-type="gallery" href="${name.getAttribute(
+						'href',
+					)}/+images">
                         ${isAlbum ? tl(trans.artwork) : tl(trans.photos)}
                     </a>
-                    <a class="dropdown-menu-clickable-item" data-type="wiki" href="${name.getAttribute('href')
-					}/+wiki">
+                    <a class="dropdown-menu-clickable-item" data-type="wiki" href="${name.getAttribute(
+						'href',
+					)}/+wiki">
                         ${isAlbum ? tl(trans.wiki) : tl(trans.biography)}
                     </a>
-                    ${!isAlbum
-						? html.node`
-                    <a class="dropdown-menu-clickable-item" data-type="listeners" href="${name.getAttribute('href')
-							}/+listeners/you-know">
+                    ${
+						!isAlbum
+							? html.node`
+                    <a class="dropdown-menu-clickable-item" data-type="listeners" href="${name.getAttribute(
+						'href',
+					)}/+listeners/you-know">
                         ${tl(trans.listeners)}
                     </a>
                     `
-						: ''
+							: ''
 					}
-                    <a class="dropdown-menu-clickable-item" data-type="shouts" href="${name.getAttribute('href')
-					}/+shoutbox">
+                    <a class="dropdown-menu-clickable-item" data-type="shouts" href="${name.getAttribute(
+						'href',
+					)}/+shoutbox">
                         ${tl(trans.shouts)}
                     </a>
-                    <a class="dropdown-menu-clickable-item" data-type="tags" href="${name.getAttribute('href')
-					}/+tags">
+                    <a class="dropdown-menu-clickable-item" data-type="tags" href="${name.getAttribute(
+						'href',
+					)}/+tags">
                         ${tl(trans.tags)}
                     </a>
                     <div class="sep" />
                 `
-				: ''
-			}
+						: ''
+				}
                 <button class="dropdown-menu-clickable-item" data-type="expand" onclick=${() => {
-				expand_avatar(
-					image.src
-						.replace('/avatar300s/', '/ar0/')
-						.replace('/500x500/', 'ar0'),
-				);
-			}}>
+					expand_avatar(
+						image.src
+							.replace('/avatar300s/', '/ar0/')
+							.replace('/500x500/', 'ar0'),
+					);
+				}}>
                     ${tl(trans.expand)}
                 </button>
                 <button class="dropdown-menu-clickable-item" data-type="link" onclick=${() => {
-				copy(name.href);
-			}}>
+					copy(name.href);
+				}}>
                     ${tl(trans.copy_link)}
                 </button>
             `,
