@@ -164,8 +164,8 @@ export const icons = {
 	down: 'arrow-down',
 	arrow_up: 'arrow-up',
 	arrow_down: 'arrow-down',
-	arrow_left: 'arrow-left',
-	arrow_right: 'arrow-right',
+	chevronLeft: 'arrow-left',
+	chevronRight: 'arrow-right',
 	pixel: 'pixel',
 	rainbow: 'rainbow',
 	receipt: 'receipt',
@@ -243,7 +243,7 @@ export const icons = {
 	fall: 'fall',
 	christmas: 'christmas',
 	new_years: 'new-years',
-	wrapped: 'wrapped'
+	wrapped: 'wrapped',
 };
 
 export const seasonalIcons = {
@@ -255,8 +255,8 @@ export const seasonalIcons = {
 	pre_fall: icons.fall,
 	fall: icons.snow,
 	christmas: icons.christmas,
-	new_years: icons.new_years
-}
+	new_years: icons.new_years,
+};
 
 interface icon {
 	name?: string;
@@ -267,8 +267,9 @@ interface icon {
 export function icon({ name, identifier, use_mask = true }: icon) {
 	return (
 		<span
-			className={`bleh-icon bleh-icon-${name} ${use_mask ? 'use-mask' : ''
-				} ${identifier ? `bleh-icon-${identifier}` : ''}`}
+			className={`bleh-icon bleh-icon-${name} ${
+				use_mask ? 'use-mask' : ''
+			} ${identifier ? `bleh-icon-${identifier}` : ''}`}
 			style={icon_mask({ name })}
 		>
 			{name} (icon)
@@ -309,9 +310,7 @@ export function Icon({
 	);
 }
 
-export function SaveIcon({
-	identifier,
-}: Partial<IconProps>) {
+export function SaveIcon({ identifier }: Partial<IconProps>) {
 	return (
 		<Icon
 			name={icons.check_thick}
@@ -321,9 +320,7 @@ export function SaveIcon({
 	);
 }
 
-export function CancelIcon({
-	identifier,
-}: Partial<IconProps>) {
+export function CancelIcon({ identifier }: Partial<IconProps>) {
 	return (
 		<Icon
 			name={icons.x}
@@ -333,9 +330,7 @@ export function CancelIcon({
 	);
 }
 
-export function PlusIcon({
-	identifier,
-}: Partial<IconProps>) {
+export function PlusIcon({ identifier }: Partial<IconProps>) {
 	return (
 		<Icon
 			name={icons.plus}
@@ -345,9 +340,7 @@ export function PlusIcon({
 	);
 }
 
-export function MinusIcon({
-	identifier,
-}: Partial<IconProps>) {
+export function MinusIcon({ identifier }: Partial<IconProps>) {
 	return (
 		<Icon
 			name={icons.minus}
@@ -368,14 +361,14 @@ interface IconArrowIconProps {
 	icon2?: ReactNode;
 }
 
-export function IconArrowIcon({
-	icon1,
-	icon2,
-}: IconArrowIconProps) {
+export function IconArrowIcon({ icon1, icon2 }: IconArrowIconProps) {
 	return (
 		<div class='icon-arrow-icon'>
 			{icon1}
-			<Icon name={icons.arrow_right} className='icon-arrow-icon-middle' />
+			<Icon
+				name={icons.chevronRight}
+				className='icon-arrow-icon-middle'
+			/>
 			{icon2}
 		</div>
 	);

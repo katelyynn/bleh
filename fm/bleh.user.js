@@ -33954,8 +33954,8 @@ var bleh = (() => {
     down: "arrow-down",
     arrow_up: "arrow-up",
     arrow_down: "arrow-down",
-    arrow_left: "arrow-left",
-    arrow_right: "arrow-right",
+    chevronLeft: "arrow-left",
+    chevronRight: "arrow-right",
     pixel: "pixel",
     rainbow: "rainbow",
     receipt: "receipt",
@@ -34084,9 +34084,7 @@ var bleh = (() => {
       }
     );
   }
-  function SaveIcon({
-    identifier
-  }) {
+  function SaveIcon({ identifier }) {
     return /* @__PURE__ */ jsx(
       Icon,
       {
@@ -34096,9 +34094,7 @@ var bleh = (() => {
       }
     );
   }
-  function CancelIcon({
-    identifier
-  }) {
+  function CancelIcon({ identifier }) {
     return /* @__PURE__ */ jsx(
       Icon,
       {
@@ -34108,9 +34104,7 @@ var bleh = (() => {
       }
     );
   }
-  function PlusIcon({
-    identifier
-  }) {
+  function PlusIcon({ identifier }) {
     return /* @__PURE__ */ jsx(
       Icon,
       {
@@ -34120,9 +34114,7 @@ var bleh = (() => {
       }
     );
   }
-  function MinusIcon({
-    identifier
-  }) {
+  function MinusIcon({ identifier }) {
     return /* @__PURE__ */ jsx(
       Icon,
       {
@@ -34136,13 +34128,16 @@ var bleh = (() => {
     if (name == "inherit" || name == "") return "";
     return `--icon: var(--icon-16-${name})`;
   }
-  function IconArrowIcon({
-    icon1,
-    icon2: icon22
-  }) {
+  function IconArrowIcon({ icon1, icon2: icon22 }) {
     return /* @__PURE__ */ jsx("div", { class: "icon-arrow-icon", children: [
       icon1,
-      /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right, className: "icon-arrow-icon-middle" }),
+      /* @__PURE__ */ jsx(
+        Icon,
+        {
+          name: icons.chevronRight,
+          className: "icon-arrow-icon-middle"
+        }
+      ),
       icon22
     ] });
   }
@@ -56153,7 +56148,7 @@ var bleh = (() => {
   }) {
     if (close == "back") {
       close = /* @__PURE__ */ jsx(Fragment, { children: [
-        /* @__PURE__ */ jsx(Icon, { name: icons.arrow_left }),
+        /* @__PURE__ */ jsx(Icon, { name: icons.chevronLeft }),
         tl2(trans.back)
       ] });
     } else if (close == "done") {
@@ -58466,7 +58461,18 @@ var bleh = (() => {
     spaceAbove,
     children
   }) {
-    return /* @__PURE__ */ jsx("div", { class: ["see-more-row", spaceBetween && "space-between", spaceAbove && "space-above"], ...exclude, children });
+    return /* @__PURE__ */ jsx(
+      "div",
+      {
+        class: [
+          "see-more-row",
+          spaceBetween && "space-between",
+          spaceAbove && "space-above"
+        ],
+        ...exclude,
+        children
+      }
+    );
   }
   function SeeMore({
     ref: ref2,
@@ -58499,9 +58505,9 @@ var bleh = (() => {
       if (external) {
         icon4 = icons.external;
       } else if (iconPlacement == "left") {
-        icon4 = icons.arrow_left;
+        icon4 = icons.chevronLeft;
       } else if (iconPlacement == "right") {
-        icon4 = icons.arrow_right;
+        icon4 = icons.chevronRight;
       }
     }
     let elem;
@@ -58544,20 +58550,13 @@ var bleh = (() => {
       );
     }
     if (opens) {
-      instance = menu_tooltip(
-        elem,
-        opens
-      );
+      instance = menu_tooltip(elem, opens);
     }
     if (chibi) {
-      tip = hover_tooltip(
-        elem,
-        /* @__PURE__ */ jsx(Tooltip, { children }),
-        {
-          menu: opens ? instance : void 0,
-          delay: TOOLTIP_DELAY
-        }
-      );
+      tip = hover_tooltip(elem, /* @__PURE__ */ jsx(Tooltip, { children }), {
+        menu: opens ? instance : void 0,
+        delay: TOOLTIP_DELAY
+      });
       tip.onHide = () => {
         if (instance?.is_mounted) return;
         elem.removeAttribute("aria-describedby");
@@ -58580,20 +58579,13 @@ var bleh = (() => {
     });
     return elem;
   }
-  function SeeMoreGroup({
-    children
-  }) {
+  function SeeMoreGroup({ children }) {
     return /* @__PURE__ */ jsx("div", { class: "see-more-row", ...exclude, children });
   }
-  function SeeMoreContainer({
-    children
-  }) {
+  function SeeMoreContainer({ children }) {
     return /* @__PURE__ */ jsx("div", { class: "see-more-cont", ...exclude, children });
   }
-  function PanelTop({
-    margin = true,
-    children
-  }) {
+  function PanelTop({ margin = true, children }) {
     const elem = /* @__PURE__ */ jsx("div", { class: ["top-container", !margin && "no-margin"], ...exclude, children });
     function update() {
       elem.setAttribute("data-theme", useSettings.get("theme"));
@@ -58622,9 +58614,7 @@ var bleh = (() => {
       }
     );
   }
-  function BlendText({
-    children
-  }) {
+  function BlendText({ children }) {
     return /* @__PURE__ */ jsx("p", { class: "blend-text", ...exclude, children });
   }
 
@@ -63545,7 +63535,7 @@ var bleh = (() => {
     return /* @__PURE__ */ jsx(Div, { class: "breadcrumb-history", children: [
       items.map((item) => /* @__PURE__ */ jsx(Fragment, { children: [
         /* @__PURE__ */ jsx("a", { class: "breadcrumb-item", href: item.href, ...exclude, children: item.children }),
-        /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right, className: "breadcrumb-arrow" })
+        /* @__PURE__ */ jsx(Icon, { name: icons.chevronRight, className: "breadcrumb-arrow" })
       ] })),
       /* @__PURE__ */ jsx(Span, { class: ["breadcrumb-item", "current-item"], children: current })
     ] });
@@ -65096,9 +65086,7 @@ var bleh = (() => {
           incompatible,
           list: incompatible_list,
           list_strings: incompatible_strings
-        } = is_incompatible(
-          store
-        ));
+        } = is_incompatible(store));
       }
       if (incompatible) {
         disabled = true;
@@ -65131,7 +65119,7 @@ var bleh = (() => {
             ) }),
             /* @__PURE__ */ jsx("span", { class: "auth-dropdown-item-right", children: /* @__PURE__ */ jsx("p", { class: "radio-menu-value", ref: value_name, children: tl2(values[value].name) }) })
           ] }),
-          /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right }),
+          /* @__PURE__ */ jsx(Icon, { name: icons.chevronRight }),
           /* @__PURE__ */ jsx("select", { class: "hide", name: bind || id, ref: select2 })
         ] })
       );
@@ -65161,7 +65149,9 @@ var bleh = (() => {
         elem2.checked = elem2.value == value;
       });
       select2.current.replaceChildren(
-        /* @__PURE__ */ jsx(Fragment, { children: Object.entries(values).map(([key, val], i2) => /* @__PURE__ */ jsx("option", { value: key, selected: value == key, children: tl2(val.name) })) })
+        /* @__PURE__ */ jsx(Fragment, { children: Object.entries(values).map(
+          ([key, val], i2) => /* @__PURE__ */ jsx("option", { value: key, selected: value == key, children: tl2(val.name) })
+        ) })
       );
     }
     const elem = /* @__PURE__ */ jsx(
@@ -65176,16 +65166,13 @@ var bleh = (() => {
       }
     );
     const menu = /* @__PURE__ */ jsx(MenuContents, {});
-    const popout = menu_tooltip(
-      elem,
-      menu,
-      {
-        placement: "right"
-      }
-    );
+    const popout = menu_tooltip(elem, menu, {
+      placement: "right"
+    });
     document.body.addEventListener("click", () => {
       setTimeout(() => {
-        if (popout.element.matches(":hover") || elem.matches(":hover")) return;
+        if (popout.element.matches(":hover") || elem.matches(":hover"))
+          return;
         popout.hide();
       }, 1);
     });
@@ -65203,7 +65190,9 @@ var bleh = (() => {
         elem2.checked = elem2.value == val;
       });
       select2.current.replaceChildren(
-        /* @__PURE__ */ jsx(Fragment, { children: Object.entries(values).map(([key, val2], i2) => /* @__PURE__ */ jsx("option", { value: key, selected: value == key, children: tl2(val2.name) })) })
+        /* @__PURE__ */ jsx(Fragment, { children: Object.entries(values).map(
+          ([key, val2], i2) => /* @__PURE__ */ jsx("option", { value: key, selected: value == key, children: tl2(val2.name) })
+        ) })
       );
       if (onMouseEnter) onMouseEnter();
       value_name.current.textContent = tl2(values[value].name);
@@ -65219,13 +65208,7 @@ var bleh = (() => {
     elem.update = update;
     return elem;
   }
-  function RadioItem({
-    id,
-    value,
-    name,
-    checked,
-    onChange
-  }) {
+  function RadioItem({ id, value, name, checked, onChange }) {
     const radio2 = createRef();
     function update() {
       radio2.current.checked = checked;
@@ -65812,23 +65795,13 @@ var bleh = (() => {
     }
     const title = desanitise(split[index3]);
     page.name = title;
-    const redesigned_tag_header = /* @__PURE__ */ jsx(
-      PageHeader,
-      {
-        icon: icons.tag,
-        type: "tag",
-        name: title
-      }
-    );
+    const redesigned_tag_header = /* @__PURE__ */ jsx(PageHeader, { icon: icons.tag, type: "tag", name: title });
     const background = document.body.querySelector(
       ".header-background--has-image"
     );
     if (background) {
       register_background(
-        background.style.getPropertyValue("background-image").replace(
-          'url("',
-          ""
-        ).replace('")', "")
+        background.style.getPropertyValue("background-image").replace('url("', "").replace('")', "")
       );
     } else {
       register_background();
@@ -65881,9 +65854,7 @@ var bleh = (() => {
         ] }),
         page.structure.main.firstElementChild
       );
-      const bookmark_form = page.structure.side.querySelector(
-        ":scope > div"
-      );
+      const bookmark_form = page.structure.side.querySelector(":scope > div");
       const side = /* @__PURE__ */ jsx(SideActions, {});
       if (bookmark_form) {
         const bookmark = bookmark_form.querySelector("button");
@@ -65956,10 +65927,7 @@ var bleh = (() => {
     }
     return true;
   }
-  function Recommended({
-    name,
-    image: image2
-  }) {
+  function Recommended({ name, image: image2 }) {
     const name_elem = createRef();
     const elem = /* @__PURE__ */ jsx(
       "a",
@@ -65972,10 +65940,7 @@ var bleh = (() => {
             {
               class: "recommended-goto-bg",
               style: {
-                backgroundImage: `url(${avatar2(
-                  image2.src,
-                  "avatar300s"
-                )})`
+                backgroundImage: `url(${avatar2(image2.src, "avatar300s")})`
               }
             }
           ),
@@ -65990,7 +65955,7 @@ var bleh = (() => {
               }
             )
           ] }),
-          /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right })
+          /* @__PURE__ */ jsx(Icon, { name: icons.chevronRight })
         ]
       }
     );
@@ -86048,7 +86013,7 @@ var bleh = (() => {
             ),
             /* @__PURE__ */ jsx("span", { class: "listen-board-item-plays", ref: item_plays })
           ] }),
-          /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right })
+          /* @__PURE__ */ jsx(Icon, { name: icons.chevronRight })
         ]
       }
     );
@@ -86071,9 +86036,7 @@ var bleh = (() => {
         }
       } else {
         bg.current.style.removeProperty("background-image");
-        item_image.current.replaceChildren(
-          /* @__PURE__ */ jsx("img", { class: "missing-image" })
-        );
+        item_image.current.replaceChildren(/* @__PURE__ */ jsx("img", { class: "missing-image" }));
       }
       item_plays.current.classList.remove("waiting-for-hover");
       if (plays != void 0) {
@@ -86138,13 +86101,17 @@ var bleh = (() => {
           request();
         });
       } else {
-        elem.addEventListener("mouseenter", () => {
-          request();
-          waitForHover = false;
-          update();
-        }, {
-          once: true
-        });
+        elem.addEventListener(
+          "mouseenter",
+          () => {
+            request();
+            waitForHover = false;
+            update();
+          },
+          {
+            once: true
+          }
+        );
       }
     }
     return elem;
@@ -94556,7 +94523,7 @@ var bleh = (() => {
               "href"
             )}`,
             children: [
-              /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right }),
+              /* @__PURE__ */ jsx(Icon, { name: icons.chevronRight }),
               tl2(trans.explore_in_library)
             ]
           }
@@ -94587,7 +94554,7 @@ var bleh = (() => {
               "href"
             )}`,
             children: [
-              /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right }),
+              /* @__PURE__ */ jsx(Icon, { name: icons.chevronRight }),
               tl2(trans.explore_in_library)
             ]
           }
@@ -94617,7 +94584,7 @@ var bleh = (() => {
               "href"
             )}`,
             children: [
-              /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right }),
+              /* @__PURE__ */ jsx(Icon, { name: icons.chevronRight }),
               tl2(trans.explore_in_library)
             ]
           }
@@ -94648,7 +94615,7 @@ var bleh = (() => {
               artist
             )}`,
             children: [
-              /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right }),
+              /* @__PURE__ */ jsx(Icon, { name: icons.chevronRight }),
               tl2(trans.explore_in_library)
             ]
           }
@@ -112307,11 +112274,7 @@ var bleh = (() => {
       b: /* @__PURE__ */ jsx("i", { class: ["news-title-label"], children: version.brand })
     }) });
   }
-  function NewsAction({
-    disabled,
-    onClick,
-    type
-  }) {
+  function NewsAction({ disabled, onClick, type }) {
     const text4 = type == "prev" ? tl2(trans.prev) : tl2(trans.next);
     return /* @__PURE__ */ jsx(
       Button,
@@ -112325,7 +112288,7 @@ var bleh = (() => {
           /* @__PURE__ */ jsx(
             Icon,
             {
-              name: type == "prev" ? icons.arrow_left : icons.arrow_right
+              name: type == "prev" ? icons.chevronLeft : icons.chevronRight
             }
           ),
           text4
@@ -120438,7 +120401,7 @@ var bleh = (() => {
             side.current.setAttribute("data-page", "1");
           },
           children: [
-            /* @__PURE__ */ jsx(Icon, { name: icons.arrow_left }),
+            /* @__PURE__ */ jsx(Icon, { name: icons.chevronLeft }),
             tl2(trans.back)
           ]
         }
@@ -120525,7 +120488,7 @@ var bleh = (() => {
             side.current.setAttribute("data-page", "1");
           },
           children: [
-            /* @__PURE__ */ jsx(Icon, { name: icons.arrow_left }),
+            /* @__PURE__ */ jsx(Icon, { name: icons.chevronLeft }),
             tl2(trans.back)
           ]
         }
@@ -120620,7 +120583,7 @@ var bleh = (() => {
             side.current.setAttribute("data-page", "1");
           },
           children: [
-            /* @__PURE__ */ jsx(Icon, { name: icons.arrow_left }),
+            /* @__PURE__ */ jsx(Icon, { name: icons.chevronLeft }),
             tl2(trans.back)
           ]
         }
@@ -125845,7 +125808,7 @@ var bleh = (() => {
       if (classes == "pagination-previous") {
         link.classList.add("pagination-previous-link");
         link.insertBefore(
-          /* @__PURE__ */ jsx(Icon, { name: icons.arrow_left }),
+          /* @__PURE__ */ jsx(Icon, { name: icons.chevronLeft }),
           link.firstChild
         );
       } else if (link.classList.contains("inline-add-icon")) {
@@ -125868,7 +125831,7 @@ var bleh = (() => {
         );
       } else {
         link.appendChild(
-          /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right })
+          /* @__PURE__ */ jsx(Icon, { name: icons.chevronRight })
         );
       }
     });
@@ -126504,7 +126467,7 @@ var bleh = (() => {
               SeeMore,
               {
                 iconPlacement: "left",
-                icon: icons.arrow_left,
+                icon: icons.chevronLeft,
                 onClick: go_back,
                 children: tl2(trans.back)
               }
@@ -126513,7 +126476,7 @@ var bleh = (() => {
             current_page == pages.length - 1 ? /* @__PURE__ */ jsx(Button, { primary: true, onClick: go_next, children: [
               /* @__PURE__ */ jsx(SaveIcon, {}),
               tl2(trans.finish),
-              /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right, indicator: true })
+              /* @__PURE__ */ jsx(Icon, { name: icons.chevronRight, indicator: true })
             ] }) : /* @__PURE__ */ jsx(Button, { primary: true, onClick: go_next, children: [
               tl2(trans.next),
               /* @__PURE__ */ jsx("div", { class: ["new-badge", "count-badge"], children: [
@@ -126521,7 +126484,7 @@ var bleh = (() => {
                 "/",
                 pages.length - 1
               ] }),
-              /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right, indicator: true })
+              /* @__PURE__ */ jsx(Icon, { name: icons.chevronRight, indicator: true })
             ] })
           ] })
         );
@@ -127149,12 +127112,19 @@ var bleh = (() => {
             if (onChange) onChange(value);
           },
           children: [
-            /* @__PURE__ */ jsx(Icon, { name: icons.arrow_left }),
+            /* @__PURE__ */ jsx(Icon, { name: icons.chevronLeft }),
             tl2(trans.prev)
           ]
         }
       ),
-      /* @__PURE__ */ jsx("div", { class: ["carousel-inner", className2], ref: inner, ...exclude }),
+      /* @__PURE__ */ jsx(
+        "div",
+        {
+          class: ["carousel-inner", className2],
+          ref: inner,
+          ...exclude
+        }
+      ),
       /* @__PURE__ */ jsx(
         CarouselArrow,
         {
@@ -127170,7 +127140,7 @@ var bleh = (() => {
             if (onChange) onChange(value);
           },
           children: [
-            /* @__PURE__ */ jsx(Icon, { name: icons.arrow_right }),
+            /* @__PURE__ */ jsx(Icon, { name: icons.chevronRight }),
             tl2(trans.next)
           ]
         }
@@ -127182,7 +127152,15 @@ var bleh = (() => {
     );
     function update() {
       inner.current.replaceChildren(
-        /* @__PURE__ */ jsx("div", { class: "carousel-inner-value", "data-direction": direction2, ...exclude, children: values[i2].display() })
+        /* @__PURE__ */ jsx(
+          "div",
+          {
+            class: "carousel-inner-value",
+            "data-direction": direction2,
+            ...exclude,
+            children: values[i2].display()
+          }
+        )
       );
       modal2.current.replaceChildren(
         /* @__PURE__ */ jsx("div", { class: "carousel-dialog", ...exclude, children: values.map((val, index3) => /* @__PURE__ */ jsx(
@@ -127211,10 +127189,7 @@ var bleh = (() => {
     });
     return elem;
   }
-  function CarouselArrow({
-    onClick,
-    children
-  }) {
+  function CarouselArrow({ onClick, children }) {
     const elem = /* @__PURE__ */ jsx(Button, { className: "carousel-arrow", onClick, ...exclude, children });
     return elem;
   }
@@ -133805,18 +133780,23 @@ Either way, you've had one hell of a night, are you feeling alright?
 								<h1>${tl2(trans.erm)}</h1>
 								<div class="subtle">${error_line}</div>
 							</div>
-							<div class="error-content">
-			                    ${reason}
-			                </div>
-							<div class="subtle">${window.location.pathname}</div>
+							<div class="error-content">${reason}</div>
+							<div class="subtle">
+								${window.location.pathname}
+							</div>
 							<div class="error-footer">
-								<a class="see-more cancel left-icon" href="${back_link.getAttribute("href")}">
-			                        ${tl2(trans.back)}
-			                    </a>
-								<a class="btn primary continue"
-									href="${root}user/${auth.name}">
-			                        ${tl2(trans.profile)}
-			                    </a>
+								<a
+									class="see-more cancel left-icon"
+									href="${back_link.getAttribute("href")}"
+								>
+									${tl2(trans.back)}
+								</a>
+								<a
+									class="btn primary continue"
+									href="${root}user/${auth.name}"
+								>
+									${tl2(trans.profile)}
+								</a>
 							</div>
 						</section>
 					</div>
@@ -133832,7 +133812,7 @@ Either way, you've had one hell of a night, are you feeling alright?
         /* @__PURE__ */ jsx("p", { class: "large-page-body", children: window.location.pathname }),
         /* @__PURE__ */ jsx("p", { class: "error-page-sad", children: "(\u3063- \u2038 - \u03C2)" }),
         /* @__PURE__ */ jsx(ModalFooter, { children: [
-          /* @__PURE__ */ jsx(SeeMore, { iconPlacement: "left", icon: icons.arrow_left, children: tl2(trans.back) }),
+          /* @__PURE__ */ jsx(SeeMore, { iconPlacement: "left", icon: icons.chevronLeft, children: tl2(trans.back) }),
           /* @__PURE__ */ jsx(FooterFill, {}),
           /* @__PURE__ */ jsx(Button, { primary: true, href: `${root}user/${auth.name}`, children: [
             /* @__PURE__ */ jsx(Icon, { name: icons.profile }),

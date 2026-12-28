@@ -9,7 +9,13 @@ import type { ClassNames, createRef, ReactElement } from 'jsx-dom';
 import { exclude, WithChildren } from '@/types/generic.tsx';
 import { useSettings } from '@/page.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
-import { hover_tooltip, menu_tooltip, Tooltip, TOOLTIP_DELAY, TooltipInstance } from '@/components/shared/tooltips.tsx';
+import {
+	hover_tooltip,
+	menu_tooltip,
+	Tooltip,
+	TOOLTIP_DELAY,
+	TooltipInstance,
+} from '@/components/shared/tooltips.tsx';
 
 interface SeeMoreRowProps {
 	spaceBetween?: boolean;
@@ -20,13 +26,20 @@ interface SeeMoreRowProps {
 export function SeeMoreRow({
 	spaceBetween,
 	spaceAbove,
-	children
+	children,
 }: SeeMoreRowProps) {
 	return (
-		<div class={['see-more-row', spaceBetween && 'space-between', spaceAbove && 'space-above']} {...exclude}>
+		<div
+			class={[
+				'see-more-row',
+				spaceBetween && 'space-between',
+				spaceAbove && 'space-above',
+			]}
+			{...exclude}
+		>
 			{children}
 		</div>
-	)
+	);
 }
 
 interface SeeMoreProps {
@@ -47,7 +60,7 @@ interface SeeMoreProps {
 
 type SeeMoreElement = HTMLElement & {
 	menu?: TooltipInstance<ReactElement, ReactElement>;
-}
+};
 
 export function SeeMore({
 	ref,
@@ -70,7 +83,7 @@ export function SeeMore({
 		blend && 'blend-v2-btn',
 		colourful && 'colourful',
 		chibi && 'btn chibi-see-more',
-		(opens && !icon) && 'select-button link-select',
+		opens && !icon && 'select-button link-select',
 		className && className,
 	];
 
@@ -82,9 +95,9 @@ export function SeeMore({
 		if (external) {
 			icon = icons.external;
 		} else if (iconPlacement == 'left') {
-			icon = icons.arrow_left;
+			icon = icons.chevronLeft;
 		} else if (iconPlacement == 'right') {
-			icon = icons.arrow_right;
+			icon = icons.chevronRight;
 		}
 	}
 
@@ -103,13 +116,9 @@ export function SeeMore({
 				ref={ref as ReturnType<typeof createRef<HTMLButtonElement>>}
 				{...exclude}
 			>
-				{(iconPlacement == 'left' && icon) && (
-					<Icon name={icon} />
-				)}
+				{iconPlacement == 'left' && icon && <Icon name={icon} />}
 				{children}
-				{(iconPlacement == 'right' && icon) && (
-					<Icon name={icon} />
-				)}
+				{iconPlacement == 'right' && icon && <Icon name={icon} />}
 			</button>
 		) as SeeMoreElement;
 	} else {
@@ -123,33 +132,22 @@ export function SeeMore({
 				ref={ref as ReturnType<typeof createRef<HTMLAnchorElement>>}
 				{...exclude}
 			>
-				{(iconPlacement == 'left' && icon) && (
-					<Icon name={icon} />
-				)}
+				{iconPlacement == 'left' && icon && <Icon name={icon} />}
 				{children}
-				{(iconPlacement == 'right' && icon) && (
-					<Icon name={icon} />
-				)}
+				{iconPlacement == 'right' && icon && <Icon name={icon} />}
 			</a>
 		) as SeeMoreElement;
 	}
 
 	if (opens) {
-		instance = menu_tooltip(
-			elem,
-			opens,
-		);
+		instance = menu_tooltip(elem, opens);
 	}
 
 	if (chibi) {
-		tip = hover_tooltip(
-			elem,
-			<Tooltip>{children}</Tooltip>,
-			{
-				menu: opens ? instance! : undefined,
-				delay: TOOLTIP_DELAY
-			}
-		);
+		tip = hover_tooltip(elem, <Tooltip>{children}</Tooltip>, {
+			menu: opens ? instance! : undefined,
+			delay: TOOLTIP_DELAY,
+		});
 
 		tip.onHide = () => {
 			if (instance?.is_mounted) return;
@@ -183,9 +181,7 @@ interface SeeMoreGroupProps {
 	children: ReactNode;
 }
 
-export function SeeMoreGroup({
-	children,
-}: SeeMoreGroupProps) {
+export function SeeMoreGroup({ children }: SeeMoreGroupProps) {
 	return (
 		<div class='see-more-row' {...exclude}>
 			{children}
@@ -193,9 +189,7 @@ export function SeeMoreGroup({
 	);
 }
 
-export function SeeMoreContainer({
-	children,
-}: WithChildren) {
+export function SeeMoreContainer({ children }: WithChildren) {
 	return (
 		<div class='see-more-cont' {...exclude}>
 			{children}
@@ -208,10 +202,7 @@ interface PanelTopProps {
 	children: ReactNode;
 }
 
-export function PanelTop({
-	margin = true,
-	children,
-}: PanelTopProps) {
+export function PanelTop({ margin = true, children }: PanelTopProps) {
 	const elem = (
 		<div class={['top-container', !margin && 'no-margin']} {...exclude}>
 			{children}
@@ -257,9 +248,7 @@ export function ViewButtons({
 	);
 }
 
-export function BlendText({
-	children
-}: WithChildren) {
+export function BlendText({ children }: WithChildren) {
 	return (
 		<p class='blend-text' {...exclude}>
 			{children}

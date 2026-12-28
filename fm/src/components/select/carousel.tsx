@@ -65,10 +65,14 @@ export function Carousel({
 					if (onChange) onChange(value);
 				}}
 			>
-				<Icon name={icons.arrow_left} />
+				<Icon name={icons.chevronLeft} />
 				{tl(trans.prev)}
 			</CarouselArrow>
-			<div class={['carousel-inner', className]} ref={inner} {...exclude} />
+			<div
+				class={['carousel-inner', className]}
+				ref={inner}
+				{...exclude}
+			/>
 			<CarouselArrow
 				onClick={() => {
 					let new_val = i + 1;
@@ -84,7 +88,7 @@ export function Carousel({
 					if (onChange) onChange(value);
 				}}
 			>
-				<Icon name={icons.arrow_right} />
+				<Icon name={icons.chevronRight} />
 				{tl(trans.next)}
 			</CarouselArrow>
 		</div>
@@ -99,7 +103,11 @@ export function Carousel({
 
 	function update() {
 		inner.current.replaceChildren(
-			<div class='carousel-inner-value' data-direction={direction} {...exclude}>
+			<div
+				class='carousel-inner-value'
+				data-direction={direction}
+				{...exclude}
+			>
 				{values[i].display()}
 			</div>,
 		);
@@ -143,10 +151,7 @@ interface CarouselArrowProps {
 	children: ReactNode;
 }
 
-function CarouselArrow({
-	onClick,
-	children,
-}: CarouselArrowProps) {
+function CarouselArrow({ onClick, children }: CarouselArrowProps) {
 	const elem = (
 		<Button className='carousel-arrow' onClick={onClick} {...exclude}>
 			{children}

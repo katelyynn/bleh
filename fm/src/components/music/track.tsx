@@ -1489,7 +1489,7 @@ export function TrackMenu({
 							'href',
 						)}`}
 					>
-						<Icon name={icons.arrow_right} />
+						<Icon name={icons.chevronRight} />
 						{tl(trans.explore_in_library)}
 					</Button>
 				</ButtonCombo>
@@ -1514,7 +1514,7 @@ export function TrackMenu({
 							'href',
 						)}`}
 					>
-						<Icon name={icons.arrow_right} />
+						<Icon name={icons.chevronRight} />
 						{tl(trans.explore_in_library)}
 					</Button>
 				</ButtonCombo>
@@ -1539,7 +1539,7 @@ export function TrackMenu({
 								'href',
 							)}`}
 						>
-							<Icon name={icons.arrow_right} />
+							<Icon name={icons.chevronRight} />
 							{tl(trans.explore_in_library)}
 						</Button>
 					</ButtonCombo>
@@ -1564,7 +1564,7 @@ export function TrackMenu({
 						artist,
 					)}`}
 				>
-					<Icon name={icons.arrow_right} />
+					<Icon name={icons.chevronRight} />
 					{tl(trans.explore_in_library)}
 				</Button>
 			</ButtonCombo>

@@ -24,7 +24,7 @@ export function see_more() {
 		if (classes == 'pagination-previous') {
 			link.classList.add('pagination-previous-link');
 			link.insertBefore(
-				<Icon name={icons.arrow_left} />,
+				<Icon name={icons.chevronLeft} />,
 				link.firstChild,
 			);
 		} else if (link.classList.contains('inline-add-icon')) {
@@ -47,7 +47,7 @@ export function see_more() {
 			);
 		} else {
 			link.appendChild(
-				<Icon name={icons.arrow_right} />,
+				<Icon name={icons.chevronRight} />,
 			);
 		}
 	});

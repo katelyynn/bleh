@@ -474,7 +474,7 @@ export function bleh_setup() {
 						: (
 							<SeeMore
 								iconPlacement='left'
-								icon={icons.arrow_left}
+								icon={icons.chevronLeft}
 								onClick={go_back}
 							>
 								{tl(trans.back)}
@@ -486,7 +486,7 @@ export function bleh_setup() {
 							<Button primary onClick={go_next}>
 								<SaveIcon />
 								{tl(trans.finish)}
-								<Icon name={icons.arrow_right} indicator />
+								<Icon name={icons.chevronRight} indicator />
 							</Button>
 						)
 						: (
@@ -495,7 +495,7 @@ export function bleh_setup() {
 								<div class={['new-badge', 'count-badge']}>
 									{current_page}/{pages.length - 1}
 								</div>
-								<Icon name={icons.arrow_right} indicator />
+								<Icon name={icons.chevronRight} indicator />
 							</Button>
 						)}
 				</>,

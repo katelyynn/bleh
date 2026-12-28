@@ -24,7 +24,7 @@ export function Breadcrumb({
 					<a class='breadcrumb-item' href={item.href} {...exclude}>
 						{item.children}
 					</a>
-					<Icon name={icons.arrow_right} className='breadcrumb-arrow' />
+					<Icon name={icons.chevronRight} className='breadcrumb-arrow' />
 				</>
 			))}
 			<Span class={['breadcrumb-item', 'current-item']}>

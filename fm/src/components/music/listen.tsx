@@ -48,7 +48,7 @@ export function ListenBoard({
 		<div class='listen-board-wrap'>
 			<div class='listen-board' ref={board}>
 				{children}
-				{(extra > 0) && (
+				{extra > 0 && (
 					<div class='listen-board-expand-hint' ref={expand_hint}>
 						<SeeMore
 							icon={icons.arrow_down}
@@ -66,7 +66,7 @@ export function ListenBoard({
 			</div>
 			{(url || others) && (
 				<div class='listen-board-row'>
-					{(others && url) && (
+					{others && url && (
 						<div class='left-align-row'>
 							<SeeMore
 								href={`${root}music/${url}/+listeners/you-know`}
@@ -113,8 +113,7 @@ export function ListenBoard({
 
 						e.preventDefault();
 
-						window.location.href =
-							`${root}user/${input.current.value.trim()}/library/music/${redirect()}${url}`;
+						window.location.href = `${root}user/${input.current.value.trim()}/library/music/${redirect()}${url}`;
 					}}
 					onBlur={() => {
 						if (typing) {
@@ -189,8 +188,9 @@ export function Listen({
 	const elem = (
 		<a
 			class={['listen-board-item', 'colourful']}
-			href={url &&
-				`${root}user/${name}/library/music/${redirect()}${url}`}
+			href={
+				url && `${root}user/${name}/library/music/${redirect()}${url}`
+			}
 		>
 			<span class='listen-board-item-bg' ref={bg} />
 			<span
@@ -206,7 +206,7 @@ export function Listen({
 				</span>
 				<span class='listen-board-item-plays' ref={item_plays} />
 			</span>
-			<Icon name={icons.arrow_right} />
+			<Icon name={icons.chevronRight} />
 		</a>
 	);
 
@@ -233,9 +233,7 @@ export function Listen({
 			}
 		} else {
 			bg.current.style.removeProperty('background-image');
-			item_image.current.replaceChildren(
-				<img class='missing-image' />,
-			);
+			item_image.current.replaceChildren(<img class='missing-image' />);
 		}
 
 		item_plays.current.classList.remove('waiting-for-hover');
@@ -311,13 +309,17 @@ export function Listen({
 				request();
 			});
 		} else {
-			elem.addEventListener('mouseenter', () => {
-				request();
-				waitForHover = false;
-				update();
-			}, {
-				once: true,
-			});
+			elem.addEventListener(
+				'mouseenter',
+				() => {
+					request();
+					waitForHover = false;
+					update();
+				},
+				{
+					once: true,
+				},
+			);
 		}
 	}
 

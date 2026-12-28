@@ -343,7 +343,7 @@ export function Modal({
 	if (close == 'back') {
 		close = (
 			<>
-				<Icon name={icons.arrow_left} />
+				<Icon name={icons.chevronLeft} />
 				{tl(trans.back)}
 			</>
 		);

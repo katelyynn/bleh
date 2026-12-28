@@ -25,9 +25,7 @@ interface NewsDateProps {
 	version: string;
 }
 
-export function NewsDate({
-	version,
-}: NewsDateProps) {
+export function NewsDate({ version }: NewsDateProps) {
 	const date = version_to_date(version);
 
 	return (
@@ -37,44 +35,20 @@ export function NewsDate({
 	);
 }
 
-export function NewsPieces({
-	children,
-}: WithChildren) {
-	return (
-		<div class='news-pieces'>
-			{children}
-		</div>
-	);
+export function NewsPieces({ children }: WithChildren) {
+	return <div class='news-pieces'>{children}</div>;
 }
 
-export function NewsPieceMain({
-	children,
-}: WithChildren) {
-	return (
-		<div class='news-piece-main'>
-			{children}
-		</div>
-	);
+export function NewsPieceMain({ children }: WithChildren) {
+	return <div class='news-piece-main'>{children}</div>;
 }
 
-export function NewsPieceBack({
-	children,
-}: WithChildren) {
-	return (
-		<div class='news-piece-back'>
-			{children}
-		</div>
-	);
+export function NewsPieceBack({ children }: WithChildren) {
+	return <div class='news-piece-back'>{children}</div>;
 }
 
-export function NewsPieceBack2({
-	children,
-}: WithChildren) {
-	return (
-		<div class='news-piece-back-2'>
-			{children}
-		</div>
-	);
+export function NewsPieceBack2({ children }: WithChildren) {
+	return <div class='news-piece-back-2'>{children}</div>;
 }
 
 export function version_to_date(v: string) {
@@ -91,11 +65,7 @@ type NewsActionElement = HTMLButtonElement & {
 	disabled: boolean;
 };
 
-export function NewsAction({
-	disabled,
-	onClick,
-	type,
-}: NewsActionProps) {
+export function NewsAction({ disabled, onClick, type }: NewsActionProps) {
 	const text = type == 'prev' ? tl(trans.prev) : tl(trans.next);
 
 	return (
@@ -107,7 +77,7 @@ export function NewsAction({
 			disabled={disabled}
 		>
 			<Icon
-				name={type == 'prev' ? icons.arrow_left : icons.arrow_right}
+				name={type == 'prev' ? icons.chevronLeft : icons.chevronRight}
 			/>
 			{text}
 		</Button>

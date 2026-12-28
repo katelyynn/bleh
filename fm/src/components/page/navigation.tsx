@@ -2012,7 +2012,7 @@ function NavigationFriends({ instance, side }: NavigationFriendsProps) {
 					side.current!.setAttribute('data-page', '1');
 				}}
 			>
-				<Icon name={icons.arrow_left} />
+				<Icon name={icons.chevronLeft} />
 				{tl(trans.back)}
 			</Button>
 			{starred && (
@@ -2123,7 +2123,7 @@ function NavigationThemes({ side }: NavigationThemesProps) {
 					side.current!.setAttribute('data-page', '1');
 				}}
 			>
-				<Icon name={icons.arrow_left} />
+				<Icon name={icons.chevronLeft} />
 				{tl(trans.back)}
 			</Button>
 			{light_themes.map((id) => {
@@ -2246,7 +2246,7 @@ function NavigationLanguages({ instance, side }: NavigationLanguagesProps) {
 					side.current!.setAttribute('data-page', '1');
 				}}
 			>
-				<Icon name={icons.arrow_left} />
+				<Icon name={icons.chevronLeft} />
 				{tl(trans.back)}
 			</Button>
 			<NavigationLanguage

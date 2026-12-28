@@ -54,20 +54,23 @@ export function bleh_error() {
 								<h1>${tl(trans.erm)}</h1>
 								<div class="subtle">${error_line}</div>
 							</div>
-							<div class="error-content">
-			                    ${reason}
-			                </div>
-							<div class="subtle">${window.location
-								.pathname}</div>
+							<div class="error-content">${reason}</div>
+							<div class="subtle">
+								${window.location.pathname}
+							</div>
 							<div class="error-footer">
-								<a class="see-more cancel left-icon" href="${back_link
-									.getAttribute('href')}">
-			                        ${tl(trans.back)}
-			                    </a>
-								<a class="btn primary continue"
-									href="${root}user/${auth.name}">
-			                        ${tl(trans.profile)}
-			                    </a>
+								<a
+									class="see-more cancel left-icon"
+									href="${back_link.getAttribute('href')}"
+								>
+									${tl(trans.back)}
+								</a>
+								<a
+									class="btn primary continue"
+									href="${root}user/${auth.name}"
+								>
+									${tl(trans.profile)}
+								</a>
 							</div>
 						</section>
 					</div>
@@ -84,7 +87,7 @@ function error_404(content: HTMLElement) {
 			<p class='large-page-body'>{window.location.pathname}</p>
 			<p class='error-page-sad'>(っ- ‸ - ς)</p>
 			<ModalFooter>
-				<SeeMore iconPlacement='left' icon={icons.arrow_left}>
+				<SeeMore iconPlacement='left' icon={icons.chevronLeft}>
 					{tl(trans.back)}
 				</SeeMore>
 				<FooterFill />

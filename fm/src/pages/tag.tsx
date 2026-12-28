@@ -67,11 +67,7 @@ export function bleh_tags() {
 	//const same_page = is_same_page();
 
 	const redesigned_tag_header = (
-		<PageHeader
-			icon={icons.tag}
-			type='tag'
-			name={title}
-		/>
+		<PageHeader icon={icons.tag} type='tag' name={title} />
 	);
 
 	const background = document.body.querySelector(
@@ -79,10 +75,10 @@ export function bleh_tags() {
 	);
 	if (background) {
 		register_background(
-			background.style.getPropertyValue('background-image').replace(
-				'url("',
-				'',
-			).replace('")', ''),
+			background.style
+				.getPropertyValue('background-image')
+				.replace('url("', '')
+				.replace('")', ''),
 		);
 	} else {
 		register_background();
@@ -157,9 +153,8 @@ export function bleh_tags() {
 			page.structure.main!.firstElementChild,
 		);
 
-		const bookmark_form = page.structure.side!.querySelector(
-			':scope > div',
-		);
+		const bookmark_form =
+			page.structure.side!.querySelector(':scope > div');
 
 		const side = <SideActions />;
 
@@ -207,8 +202,9 @@ export function bleh_tags() {
 export function bleh_tags_large(observer = page.structure.main) {
 	const tags = observer.querySelectorAll('.big-tags-item-wrap');
 	tags.forEach((tag) => {
-		const text = tag.querySelector('.big-tags-item-name').textContent
-			.trim();
+		const text = tag
+			.querySelector('.big-tags-item-name')
+			.textContent.trim();
 
 		const result = tag_test(text);
 
@@ -263,10 +259,7 @@ interface RecommendedProps {
 	image: HTMLImageElement;
 }
 
-function Recommended({
-	name,
-	image,
-}: RecommendedProps) {
+function Recommended({ name, image }: RecommendedProps) {
 	const name_elem = createRef();
 
 	const elem = (
@@ -277,12 +270,7 @@ function Recommended({
 			<span
 				class='recommended-goto-bg'
 				style={{
-					backgroundImage: `url(${
-						avatar(
-							image.src,
-							'avatar300s',
-						)
-					})`,
+					backgroundImage: `url(${avatar(image.src, 'avatar300s')})`,
 				}}
 			/>
 			<span class='recommended-goto-text'>
@@ -296,12 +284,12 @@ function Recommended({
 					{name.textContent.trim()}
 				</span>
 			</span>
-			<Icon name={icons.arrow_right} />
+			<Icon name={icons.chevronRight} />
 		</a>
 	);
 
 	header_colour(
-		<img src={avatar(image.src, 'avatar300s')} /> as HTMLImageElement,
+		(<img src={avatar(image.src, 'avatar300s')} />) as HTMLImageElement,
 		false,
 		[elem, name_elem.current],
 	);
