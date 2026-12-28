@@ -128,13 +128,13 @@ export class SnowfallCanvas {
 	}
 
 	resize() {
-		const width = this.canvas.clientWidth;
-		const height = this.canvas.clientHeight;
+		this.width = this.canvas.clientWidth;
+		this.height = this.canvas.clientHeight;
 
 		this.dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
 
-		this.canvas.width = Math.round(width * this.dpr);
-		this.canvas.height = Math.round(height * this.dpr);
+		this.canvas.width = Math.round(this.width * this.dpr);
+		this.canvas.height = Math.round(this.height * this.dpr);
 
 		this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 	}
@@ -180,7 +180,7 @@ export class SnowfallCanvas {
 
 		this.lastTime = timestamp;
 
-		const { width, height } = this.canvas;
+		const { width, height } = this;
 		const { wind } = this.options;
 
 		this.ctx.clearRect(0, 0, width, height);
