@@ -173,6 +173,10 @@
 		z-index: 20;
 	}
 
+	&[data-page-type='charts'][data-page-subpage='overview'] {
+		display: none;
+	}
+
 	&[data-lacrimosa='true'] {
 		height: 500px;
 	}

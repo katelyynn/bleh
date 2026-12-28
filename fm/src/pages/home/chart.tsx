@@ -32,6 +32,8 @@ import { MenuContents } from '@/components/menu/menu';
 import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox';
 import { useSettings } from '@/page';
 import { Section } from '@/components/jsx/page';
+import { Div } from '@/components/jsx/elements';
+import { convertToSeeMore } from '@/components/page/see_more';
 
 export function bleh_charts() {
 	if (page.subpage == 'overview') {
@@ -52,6 +54,45 @@ export function bleh_charts() {
 		const stations = document.body.querySelectorAll('.stationlink');
 		stations.forEach((station) => {
 			station.classList.add('chart-station-button', 'icon-mask', 'chibi');
+		});
+
+		const tiles = document.body.querySelectorAll('.chart-tile');
+		tiles.forEach((tile) => {
+			const listeners = tile.querySelector(
+				'.chart-tile__content__listeners',
+			);
+			if (!listeners) return;
+
+			const svg = listeners.querySelector(':scope>svg'); // icon
+			svg?.remove();
+
+			const count = listeners.firstChild.nextSibling;
+			count?.remove();
+			listeners.insertBefore(
+				<Div class='chart-tile-listeners-block'>
+					<Icon name={icons.listeners} />
+					{count.textContent}
+				</Div>,
+				listeners.firstChild,
+			);
+		});
+
+		const links = document.body.querySelectorAll('.leaderboard-link');
+		links.forEach((link: HTMLAnchorElement) => {
+			convertToSeeMore(link);
+
+			if (link.classList.contains('visible-xs')) {
+				link.remove();
+			}
+		});
+
+		const images = document.body.querySelectorAll(
+			'.charts-header-thumbnail',
+		);
+		images.forEach((image: HTMLImageElement) => {
+			image.parentElement.appendChild(
+				<Div class='chart-header-thumbnail-container'>{image}</Div>,
+			);
 		});
 
 		return;
