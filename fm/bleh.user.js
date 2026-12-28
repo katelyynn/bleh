@@ -125270,6 +125270,7 @@ var bleh = (() => {
           });
         }, 150);
       });
+      document.addEventListener("visibilitychange", this.handleVisibility);
     }
     init() {
       const { width, height } = this.canvas;
@@ -125279,6 +125280,18 @@ var bleh = (() => {
         this.snowflakes[i2] = this.createSnowflake(x, y);
       }
     }
+    handleVisibility = () => {
+      if (!this.isRunning) return;
+      if (document.hidden) {
+        if (this.animationFrame != null) {
+          cancelAnimationFrame(this.animationFrame);
+          this.animationFrame = null;
+        }
+        return;
+      }
+      this.lastTime = 0;
+      this.requestFrame();
+    };
     createSnowflake(x = null, y = null) {
       const { minRadius, maxRadius, minSpeed, maxSpeed, wind, color: color3 } = this.options;
       const radius = Math.random() * (maxRadius - minRadius) + minRadius;
@@ -125313,7 +125326,8 @@ var bleh = (() => {
     }
     stop() {
       this.isRunning = false;
-      if (this.animationFrame) {
+      this.lastTime = 0;
+      if (this.animationFrame != null) {
         cancelAnimationFrame(this.animationFrame);
         this.animationFrame = null;
       }

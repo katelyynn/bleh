@@ -73,6 +73,8 @@ export class SnowfallCanvas {
 				});
 			}, 150);
 		});
+
+		document.addEventListener('visibilitychange', this.handleVisibility);
 	}
 
 	init() {
@@ -84,6 +86,22 @@ export class SnowfallCanvas {
 			this.snowflakes[i] = this.createSnowflake(x, y);
 		}
 	}
+
+	private handleVisibility = () => {
+		if (!this.isRunning) return;
+
+		if (document.hidden) {
+			if (this.animationFrame != null) {
+				cancelAnimationFrame(this.animationFrame);
+				this.animationFrame = null;
+			}
+
+			return;
+		}
+
+		this.lastTime = 0;
+		this.requestFrame();
+	};
 
 	createSnowflake(x = null, y = null) {
 		const { minRadius, maxRadius, minSpeed, maxSpeed, wind, color } =
@@ -132,7 +150,9 @@ export class SnowfallCanvas {
 
 	stop() {
 		this.isRunning = false;
-		if (this.animationFrame) {
+		this.lastTime = 0;
+
+		if (this.animationFrame != null) {
 			cancelAnimationFrame(this.animationFrame);
 			this.animationFrame = null;
 		}
