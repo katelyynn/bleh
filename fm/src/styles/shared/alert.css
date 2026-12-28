@@ -136,6 +136,10 @@
 		padding: 10px var(--card-padding) !important;
 		border-radius: unset !important;
 		--card-specific-background: unset;
+
+		&.new-cta {
+			padding: 0 var(--card-padding) !important;
+		}
 	}
 
 	strong {

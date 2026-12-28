@@ -104,7 +104,7 @@
 	--icon-size: 16px;
 
 	background-repeat: repeat-x;
-	background-position: unset;
+	background-position: 0 -2px;
 
 	position: relative;
 
@@ -131,7 +131,7 @@
 	mask-size: contain !important;
 	-webkit-mask-size: contain !important;
 
-	&[aria-expanded="true"]:not(.delete-icon, .glacier-library-button),
+	&[aria-expanded='true']:not(.delete-icon, .glacier-library-button),
 	&:is(.gallery-next, .gallery-previous):hover .arrow,
 	&:hover {
 		--bg: var(--bg-hov) !important;
@@ -141,7 +141,7 @@
 		/*box-shadow: var(--shadow-hov) !important;*/
 
 		background-repeat: repeat-x;
-		background-position: unset;
+		background-position: 0 -2px;
 	}
 
 	&:is(.gallery-next, .gallery-previous):active .arrow,
@@ -150,7 +150,7 @@
 		transform: var(--button-click, translateY(1px));
 
 		background-repeat: repeat-x;
-		background-position: unset;
+		background-position: 0 -2px;
 	}
 
 	kbd,
@@ -228,7 +228,7 @@
 		--lit-over: 1;
 	}
 
-	&[data-hidden="true"] {
+	&[data-hidden='true'] {
 		display: none;
 	}
 }
@@ -262,10 +262,10 @@
 }
 
 .danger,
-.btn-primary:is([type="submit"], .js-close),
+.btn-primary:is([type='submit'], .js-close),
 .primary,
 .btn-subscribe,
-.view-item[aria-checked="true"],
+.view-item[aria-checked='true'],
 .user-now-empty-state-button,
 .gallery-image-preferred-on,
 .gallery-image-vote-up-on,
@@ -336,8 +336,8 @@
 .upload,
 .save,
 .btn-secondary.js-close:not(.modal-action-button),
-.form-group button[type="submit"]:not(.btn-post-shout, .image-upload-remove),
-.modal-button button[type="submit"] {
+.form-group button[type='submit']:not(.btn-post-shout, .image-upload-remove),
+.modal-button button[type='submit'] {
 	--btn-left: calc(
 		var(--button-sides-icon) + var(--icon-size) + var(--icon-gap)
 	) !important;
