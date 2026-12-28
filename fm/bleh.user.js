@@ -124427,10 +124427,6 @@ var bleh = (() => {
       end: {
         month: 1,
         day: 14
-      },
-      snowflakes: {
-        state: true,
-        count: 90
       }
     },
     {
