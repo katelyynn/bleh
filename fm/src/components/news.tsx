@@ -26,6 +26,7 @@ import {
 import { createRef } from 'jsx-dom';
 import { keys } from './settings/storage';
 import { Div } from './jsx/elements';
+import { proxy_image } from './markdown/proxy';
 
 export function news() {
 	const changelog = localStorage.getItem('bleh_changelog');
@@ -165,6 +166,14 @@ function open_changelog(changelog) {
 								/>
 							</Div>
 						</Div>
+						{version.image && (
+							<Div class='news-image'>
+								<img
+									class='news-image-inner'
+									src={proxy_image(version.image)}
+								/>
+							</Div>
+						)}
 						{markdown(version.bio, {
 							allow_lists: true,
 							allow_headers: true,
