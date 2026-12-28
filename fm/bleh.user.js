@@ -129627,6 +129627,7 @@ Either way, you've had one hell of a night, are you feeling alright?
 
   // src/pages/home/chart.tsx
   function bleh_charts() {
+    return;
     if (page.type == "explore_charts") {
       bleh_explore_charts();
     } else if (page.type == "geo_charts") {
@@ -129716,7 +129717,16 @@ Either way, you've had one hell of a night, are you feeling alright?
         /* @__PURE__ */ jsx("div", { class: "sub-text", children: tl2(trans.charts_for) }),
         /* @__PURE__ */ jsx("h2", { class: "chart-heading", children: DateTime.now().toLocaleString(DateTime.DATE_FULL) })
       ] }),
-      /* @__PURE__ */ jsx("div", { class: "right", children: /* @__PURE__ */ jsx(ViewButtons, { children: /* @__PURE__ */ jsx(SeeMore, { blend: true, iconPlacement: "left", icon: icons.settings, opens: /* @__PURE__ */ jsx(MenuContents, { children: /* @__PURE__ */ jsx(MenuCheckbox, { bind: "simulate_scroll" }) }), children: tl2(trans.settings) }) }) }),
+      /* @__PURE__ */ jsx("div", { class: "right", children: /* @__PURE__ */ jsx(ViewButtons, { children: /* @__PURE__ */ jsx(
+        SeeMore,
+        {
+          blend: true,
+          iconPlacement: "left",
+          icon: icons.settings,
+          opens: /* @__PURE__ */ jsx(MenuContents, { children: /* @__PURE__ */ jsx(MenuCheckbox, { bind: "simulate_scroll" }) }),
+          children: tl2(trans.settings)
+        }
+      ) }) }),
       /* @__PURE__ */ jsx("div", { class: "charts-header-bg" })
     ] }) });
     chart_rows.forEach((row, index3) => {
@@ -129748,28 +129758,68 @@ Either way, you've had one hell of a night, are you feeling alright?
       const items = row.querySelectorAll(".globalchart-item");
       items.forEach((item, item_index) => {
         let list_item;
-        const image2 = item.querySelector(".globalchart-image img");
+        const image2 = item.querySelector(
+          ".globalchart-image img"
+        );
         const rank = item.querySelector(".globalchart-rank");
-        const name = item.querySelector(".globalchart-name a");
+        const name = item.querySelector(
+          ".globalchart-name a"
+        );
         const link = name.getAttribute("href");
         image2.setAttribute(
           "src",
-          image2.getAttribute("src").replace(
-            "/avatar70s/",
-            "/avatar300s/"
-          )
+          image2.getAttribute("src").replace("/avatar70s/", "/avatar300s/")
         );
         const link_block = createRef();
         if (index3 == 1) {
           name.textContent = correct_artist(name.textContent);
-          list_item = /* @__PURE__ */ jsx("li", { class: ["music-bookmarks-artists-item-wrap", "charts-list-item"], children: /* @__PURE__ */ jsx("div", { class: ["music-bookmarks-artists-item", "charts-list-item-inner"], children: [
-            /* @__PURE__ */ jsx("h3", { class: "music-bookmarks-artists-item-name", children: name }),
-            /* @__PURE__ */ jsx("div", { class: "media-item", children: [
-              /* @__PURE__ */ jsx("span", { class: ["music-bookmarks-albums-item-image", "cover-art"], children: image2 }),
-              /* @__PURE__ */ jsx(PageHeaderPosition, { text: rank.textContent.trim() })
-            ] }),
-            /* @__PURE__ */ jsx("a", { class: "link-block-cover-link", href: link, ref: link_block })
-          ] }) });
+          list_item = /* @__PURE__ */ jsx(
+            "li",
+            {
+              class: [
+                "music-bookmarks-artists-item-wrap",
+                "charts-list-item"
+              ],
+              children: /* @__PURE__ */ jsx(
+                "div",
+                {
+                  class: [
+                    "music-bookmarks-artists-item",
+                    "charts-list-item-inner"
+                  ],
+                  children: [
+                    /* @__PURE__ */ jsx("h3", { class: "music-bookmarks-artists-item-name", children: name }),
+                    /* @__PURE__ */ jsx("div", { class: "media-item", children: [
+                      /* @__PURE__ */ jsx(
+                        "span",
+                        {
+                          class: [
+                            "music-bookmarks-albums-item-image",
+                            "cover-art"
+                          ],
+                          children: image2
+                        }
+                      ),
+                      /* @__PURE__ */ jsx(
+                        PageHeaderPosition,
+                        {
+                          text: rank.textContent.trim()
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ jsx(
+                      "a",
+                      {
+                        class: "link-block-cover-link",
+                        href: link,
+                        ref: link_block
+                      }
+                    )
+                  ]
+                }
+              )
+            }
+          );
         } else {
           const artist = item.querySelector(
             ".globalchart-track-artist-name a"
@@ -129779,15 +129829,54 @@ Either way, you've had one hell of a night, are you feeling alright?
             name.textContent,
             artist.textContent
           );
-          list_item = /* @__PURE__ */ jsx("li", { class: ["music-bookmarks-artists-item-wrap", "charts-list-item"], children: /* @__PURE__ */ jsx("div", { class: ["music-bookmarks-artists-item", "charts-list-item-inner"], children: [
-            /* @__PURE__ */ jsx("h3", { class: "music-bookmarks-artists-item-name", children: name }),
-            /* @__PURE__ */ jsx("p", { class: "music-bookmarks-albums-item-artist", children: artist }),
-            /* @__PURE__ */ jsx("div", { class: "media-item", children: [
-              /* @__PURE__ */ jsx("span", { class: ["music-bookmarks-albums-item-image", "cover-art"], children: image2 }),
-              /* @__PURE__ */ jsx(PageHeaderPosition, { text: rank.textContent.trim() })
-            ] }),
-            /* @__PURE__ */ jsx("a", { class: "link-block-cover-link", href: link, ref: link_block })
-          ] }) });
+          list_item = /* @__PURE__ */ jsx(
+            "li",
+            {
+              class: [
+                "music-bookmarks-artists-item-wrap",
+                "charts-list-item"
+              ],
+              children: /* @__PURE__ */ jsx(
+                "div",
+                {
+                  class: [
+                    "music-bookmarks-artists-item",
+                    "charts-list-item-inner"
+                  ],
+                  children: [
+                    /* @__PURE__ */ jsx("h3", { class: "music-bookmarks-artists-item-name", children: name }),
+                    /* @__PURE__ */ jsx("p", { class: "music-bookmarks-albums-item-artist", children: artist }),
+                    /* @__PURE__ */ jsx("div", { class: "media-item", children: [
+                      /* @__PURE__ */ jsx(
+                        "span",
+                        {
+                          class: [
+                            "music-bookmarks-albums-item-image",
+                            "cover-art"
+                          ],
+                          children: image2
+                        }
+                      ),
+                      /* @__PURE__ */ jsx(
+                        PageHeaderPosition,
+                        {
+                          text: rank.textContent.trim()
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ jsx(
+                      "a",
+                      {
+                        class: "link-block-cover-link",
+                        href: link,
+                        ref: link_block
+                      }
+                    )
+                  ]
+                }
+              )
+            }
+          );
         }
         bind_link_block(link_block.current, list_item);
         list.appendChild(list_item);
@@ -129831,9 +129920,9 @@ Either way, you've had one hell of a night, are you feeling alright?
       content2,
       html`
 			<div class="loading-data-container">
-				<div class="loading-data-text">${tl2(
-        trans.gathering_plays
-      )}</div>
+				<div class="loading-data-text">
+					${tl2(trans.gathering_plays)}
+				</div>
 			</div>
 		`
     );
@@ -129844,9 +129933,7 @@ Either way, you've had one hell of a night, are you feeling alright?
           content2,
           html`
 						<div class="loading-data-container">
-							<div class="alert alert-error">
-						        ${data2.message}
-						    </div>
+							<div class="alert alert-error">${data2.message}</div>
 						</div>
 					`
         );
@@ -129866,10 +129953,10 @@ Either way, you've had one hell of a night, are you feeling alright?
 							</tr>
 						</thead>
 						<tbody>
-					        ${data2.tracks.track.map(
+							${data2.tracks.track.map(
           (track, index3) => chart_item(track, index3)
         )}
-					    </tbody>
+						</tbody>
 					</table>
 				`
       );
@@ -129880,14 +129967,25 @@ Either way, you've had one hell of a night, are you feeling alright?
                 <td class="weeklychart-rank weeklychart-rank-bigger">${index3 + 1}</td>
                 <td class="weeklychart-track-info">
                     <div class="weeklychart-track-name">
-                        <a href=${track.url}>${romanise(correct_item_by_artist(track.name, track.artist.name))}</a>
+                        <a href=${track.url}>${romanise(
+        correct_item_by_artist(
+          track.name,
+          track.artist.name
+        )
+      )}</a>
                     </div>
                     <div class="weeklychart-track-artist">
-                        <a href=${track.artist.url}>${romanise(correct_artist(track.artist.name))}</a>
+                        <a href=${track.artist.url}>${romanise(
+        correct_artist(track.artist.name)
+      )}</a>
                     </div>
                 </td>
-                <td class="weeklychart-listeners">${Number(track.listeners).toLocaleString(lang)}</td>
-                <td class="weeklychart-scrobblers">${Number(track.playcount).toLocaleString(lang)}</td>
+                <td class="weeklychart-listeners">${Number(
+        track.listeners
+      ).toLocaleString(lang)}</td>
+                <td class="weeklychart-scrobblers">${Number(
+        track.playcount
+      ).toLocaleString(lang)}</td>
             </tr>
         `;
     }
@@ -129970,12 +130068,7 @@ Either way, you've had one hell of a night, are you feeling alright?
         false,
         [bg]
       );
-      render(
-        content2,
-        html`
-				${val}
-			`
-      );
+      render(content2, html` ${val} `);
     }
     render_geo(selector.value);
     page.structure.main.appendChild(new_panel);
@@ -129983,9 +130076,9 @@ Either way, you've had one hell of a night, are you feeling alright?
       content2,
       html`
 			<div class="loading-data-container">
-				<div class="loading-data-text">${tl2(
-        trans.gathering_plays
-      )}</div>
+				<div class="loading-data-text">
+					${tl2(trans.gathering_plays)}
+				</div>
 			</div>
 		`
     );

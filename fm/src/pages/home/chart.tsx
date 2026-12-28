@@ -33,6 +33,8 @@ import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox';
 import { useSettings } from '@/page';
 
 export function bleh_charts() {
+	return;
+
 	if (page.type == 'explore_charts') {
 		bleh_explore_charts();
 	} else if (page.type == 'geo_charts') {
@@ -44,33 +46,44 @@ export function bleh_charts() {
 	if (ff('aihara')) {
 		const new_nav = html.node`
             <div class="toolbar">
-                <nav class="navlist secondary-nav navlist--more redesigned-navigation ${ff('header_refresh') ? 'header-refresh' : ''
-			}">
+                <nav class="navlist secondary-nav navlist--more redesigned-navigation ${
+					ff('header_refresh') ? 'header-refresh' : ''
+				}">
                     <ul class="navlist-items">
                         <li class="navlist-item secondary-nav-item secondary-nav-item--daily">
-                            <a href="${root}charts" class="secondary-nav-item-link ${page.subpage == 'overview' ? 'secondary-nav-item-link--active' : ''
-			}">
+                            <a href="${root}charts" class="secondary-nav-item-link ${
+								page.subpage == 'overview'
+									? 'secondary-nav-item-link--active'
+									: ''
+							}">
                                 ${tl(trans.daily)}
                             </a>
                         </li>
                         <li class="navlist-item secondary-nav-item secondary-nav-item--weekly">
-                            <a href="${root}charts/weekly" class="secondary-nav-item-link ${page.subpage == 'weekly' ? 'secondary-nav-item-link--active' : ''
-			}">
+                            <a href="${root}charts/weekly" class="secondary-nav-item-link ${
+								page.subpage == 'weekly'
+									? 'secondary-nav-item-link--active'
+									: ''
+							}">
                                 ${tl(trans.weekly)}
                             </a>
                         </li>
                         <li class="navlist-item secondary-nav-item secondary-nav-item--explore">
-                            <a href="${root}charts/explore" class="secondary-nav-item-link ${page.type == 'explore_charts'
-				? 'secondary-nav-item-link--active'
-				: ''
-			}">
+                            <a href="${root}charts/explore" class="secondary-nav-item-link ${
+								page.type == 'explore_charts'
+									? 'secondary-nav-item-link--active'
+									: ''
+							}">
                                 ${tl(trans.explore)}
                                 ${new_indicator()}
                             </a>
                         </li>
                         <li class="navlist-item secondary-nav-item secondary-nav-item--geo">
-                            <a href="${root}charts/geo" class="secondary-nav-item-link ${page.type == 'geo_charts' ? 'secondary-nav-item-link--active' : ''
-			}">
+                            <a href="${root}charts/geo" class="secondary-nav-item-link ${
+								page.type == 'geo_charts'
+									? 'secondary-nav-item-link--active'
+									: ''
+							}">
                                 ${tl(trans.country)}
                                 ${new_indicator()}
                             </a>
@@ -109,7 +122,7 @@ export function bleh_charts() {
 				</div>
 				<div class='right' />
 				<div class='charts-header-bg' />
-			</div>
+			</div>,
 		);
 
 		const items = page.structure.main.querySelectorAll('.weeklychart-item');
@@ -143,15 +156,22 @@ export function bleh_charts() {
 				<div class='left' />
 				<div class='middle'>
 					<div class='sub-text'>{tl(trans.charts_for)}</div>
-					<h2 class='chart-heading'>{DateTime.now().toLocaleString(DateTime.DATE_FULL)}</h2>
+					<h2 class='chart-heading'>
+						{DateTime.now().toLocaleString(DateTime.DATE_FULL)}
+					</h2>
 				</div>
 				<div class='right'>
 					<ViewButtons>
-						<SeeMore blend iconPlacement='left' icon={icons.settings} opens={(
-							<MenuContents>
-								<MenuCheckbox bind='simulate_scroll' />
-							</MenuContents>
-						)}>
+						<SeeMore
+							blend
+							iconPlacement='left'
+							icon={icons.settings}
+							opens={
+								<MenuContents>
+									<MenuCheckbox bind='simulate_scroll' />
+								</MenuContents>
+							}
+						>
 							{tl(trans.settings)}
 						</SeeMore>
 					</ViewButtons>
@@ -196,18 +216,21 @@ export function bleh_charts() {
 		items.forEach((item, item_index) => {
 			let list_item;
 
-			const image = item.querySelector('.globalchart-image img') as HTMLImageElement;
+			const image = item.querySelector(
+				'.globalchart-image img',
+			) as HTMLImageElement;
 			const rank = item.querySelector('.globalchart-rank') as HTMLElement;
-			const name = item.querySelector('.globalchart-name a') as HTMLAnchorElement;
+			const name = item.querySelector(
+				'.globalchart-name a',
+			) as HTMLAnchorElement;
 
 			const link = name.getAttribute('href');
 
 			image.setAttribute(
 				'src',
-				image.getAttribute('src').replace(
-					'/avatar70s/',
-					'/avatar300s/',
-				),
+				image
+					.getAttribute('src')
+					.replace('/avatar70s/', '/avatar300s/'),
 			);
 
 			const link_block = createRef();
@@ -216,18 +239,39 @@ export function bleh_charts() {
 				name.textContent = correct_artist(name.textContent);
 
 				list_item = (
-					<li class={['music-bookmarks-artists-item-wrap', 'charts-list-item']}>
-						<div class={['music-bookmarks-artists-item', 'charts-list-item-inner']}>
+					<li
+						class={[
+							'music-bookmarks-artists-item-wrap',
+							'charts-list-item',
+						]}
+					>
+						<div
+							class={[
+								'music-bookmarks-artists-item',
+								'charts-list-item-inner',
+							]}
+						>
 							<h3 class='music-bookmarks-artists-item-name'>
 								{name}
 							</h3>
 							<div class='media-item'>
-								<span class={['music-bookmarks-albums-item-image', 'cover-art']}>
+								<span
+									class={[
+										'music-bookmarks-albums-item-image',
+										'cover-art',
+									]}
+								>
 									{image}
 								</span>
-								<PageHeaderPosition text={rank.textContent.trim()} />
+								<PageHeaderPosition
+									text={rank.textContent.trim()}
+								/>
 							</div>
-							<a class='link-block-cover-link' href={link} ref={link_block} />
+							<a
+								class='link-block-cover-link'
+								href={link}
+								ref={link_block}
+							/>
 						</div>
 					</li>
 				);
@@ -242,8 +286,18 @@ export function bleh_charts() {
 				);
 
 				list_item = (
-					<li class={['music-bookmarks-artists-item-wrap', 'charts-list-item']}>
-						<div class={['music-bookmarks-artists-item', 'charts-list-item-inner']}>
+					<li
+						class={[
+							'music-bookmarks-artists-item-wrap',
+							'charts-list-item',
+						]}
+					>
+						<div
+							class={[
+								'music-bookmarks-artists-item',
+								'charts-list-item-inner',
+							]}
+						>
 							<h3 class='music-bookmarks-artists-item-name'>
 								{name}
 							</h3>
@@ -251,12 +305,23 @@ export function bleh_charts() {
 								{artist}
 							</p>
 							<div class='media-item'>
-								<span class={['music-bookmarks-albums-item-image', 'cover-art']}>
+								<span
+									class={[
+										'music-bookmarks-albums-item-image',
+										'cover-art',
+									]}
+								>
 									{image}
 								</span>
-								<PageHeaderPosition text={rank.textContent.trim()} />
+								<PageHeaderPosition
+									text={rank.textContent.trim()}
+								/>
 							</div>
-							<a class='link-block-cover-link' href={link} ref={link_block} />
+							<a
+								class='link-block-cover-link'
+								href={link}
+								ref={link_block}
+							/>
 						</div>
 					</li>
 				);
@@ -296,29 +361,28 @@ function bleh_explore_charts() {
             <div class="middle">
                 <div class="sub-text">${tl(trans.charts_for)}</div>
                 <h2 class="chart-heading">${{
-			html: tl(trans.hot_100, { b: '<i>bleh</i>' }),
-		}}${beta_indicator()}</h2>
+					html: tl(trans.hot_100, { b: '<i>bleh</i>' }),
+				}}${beta_indicator()}</h2>
             </div>
             <div class="right">
 
             </div>
             <div class="charts-header-bg" />
         </div>
-        <div class="charts-content charts-row" ref=${(el) => content = el} />
+        <div class="charts-content charts-row" ref=${(el) => (content = el)} />
     `);
 
 	page.structure.main.appendChild(new_panel);
 
-	const url =
-		`https://ws.audioscrobbler.com/2.0/?method=chart.gettoptracks&api_key=${api_key}&format=json&limit=100`;
+	const url = `https://ws.audioscrobbler.com/2.0/?method=chart.gettoptracks&api_key=${api_key}&format=json&limit=100`;
 
 	render(
 		content,
 		html`
 			<div class="loading-data-container">
-				<div class="loading-data-text">${tl(
-			trans.gathering_plays,
-		)}</div>
+				<div class="loading-data-text">
+					${tl(trans.gathering_plays)}
+				</div>
 			</div>
 		`,
 	);
@@ -333,9 +397,7 @@ function bleh_explore_charts() {
 					content,
 					html`
 						<div class="loading-data-container">
-							<div class="alert alert-error">
-						        ${data.message}
-						    </div>
+							<div class="alert alert-error">${data.message}</div>
 						</div>
 					`,
 				);
@@ -357,10 +419,10 @@ function bleh_explore_charts() {
 							</tr>
 						</thead>
 						<tbody>
-					        ${data.tracks.track.map((track, index) =>
-					chart_item(track, index)
-				)}
-					    </tbody>
+							${data.tracks.track.map((track, index) =>
+								chart_item(track, index),
+							)}
+						</tbody>
 					</table>
 				`,
 			);
@@ -369,22 +431,30 @@ function bleh_explore_charts() {
 	function chart_item(track: chart_track, index: number) {
 		return html.node`
             <tr class="weeklychart-item">
-                <td class="weeklychart-rank weeklychart-rank-bigger">${index + 1
-			}</td>
+                <td class="weeklychart-rank weeklychart-rank-bigger">${
+					index + 1
+				}</td>
                 <td class="weeklychart-track-info">
                     <div class="weeklychart-track-name">
-                        <a href=${track.url}>${romanise(correct_item_by_artist(track.name, track.artist.name))
-			}</a>
+                        <a href=${track.url}>${romanise(
+							correct_item_by_artist(
+								track.name,
+								track.artist.name,
+							),
+						)}</a>
                     </div>
                     <div class="weeklychart-track-artist">
-                        <a href=${track.artist.url}>${romanise(correct_artist(track.artist.name))
-			}</a>
+                        <a href=${track.artist.url}>${romanise(
+							correct_artist(track.artist.name),
+						)}</a>
                     </div>
                 </td>
-                <td class="weeklychart-listeners">${Number(track.listeners).toLocaleString(lang)
-			}</td>
-                <td class="weeklychart-scrobblers">${Number(track.playcount).toLocaleString(lang)
-			}</td>
+                <td class="weeklychart-listeners">${Number(
+					track.listeners,
+				).toLocaleString(lang)}</td>
+                <td class="weeklychart-scrobblers">${Number(
+					track.playcount,
+				).toLocaleString(lang)}</td>
             </tr>
         `;
 	}
@@ -436,25 +506,25 @@ function bleh_geo_charts() {
 	let bg;
 
 	new_panel.appendChild(html.node`
-        <div class="charts-header top-header colourful" ref=${(el) => bg = el}>
+        <div class="charts-header top-header colourful" ref=${(el) => (bg = el)}>
             <div class="left">
 
             </div>
             <div class="middle">
                 <div class="sub-text">${tl(trans.charts_for)}</div>
                 <h2 class="chart-heading chart-heading-geo">
-                    ${selector = select({
-		values: geos,
-		func: render_geo,
-		title_func: (val) =>
-			html.node`
+                    ${(selector = select({
+						values: geos,
+						func: render_geo,
+						title_func: (val) =>
+							html.node`
                             <span class="language-header-chart chart-heading">
                                 ${flag(val.flag, 'geo-chart-flag')}
                                 <p>${val.text}</p>
                             </span>
                         `,
-		hide: true,
-	})}
+						hide: true,
+					}))}
                 </h2>
             </div>
             <div class="right">
@@ -462,7 +532,7 @@ function bleh_geo_charts() {
             </div>
             <div class="charts-header-bg" />
         </div>
-        <div class="charts-content" ref=${(el) => content = el} />
+        <div class="charts-content" ref=${(el) => (content = el)} />
     `);
 
 	function render_geo(val: string) {
@@ -476,12 +546,7 @@ function bleh_geo_charts() {
 			[bg],
 		);
 
-		render(
-			content,
-			html`
-				${val}
-			`,
-		);
+		render(content, html` ${val} `);
 	}
 
 	render_geo(selector.value);
@@ -492,9 +557,9 @@ function bleh_geo_charts() {
 		content,
 		html`
 			<div class="loading-data-container">
-				<div class="loading-data-text">${tl(
-			trans.gathering_plays,
-		)}</div>
+				<div class="loading-data-text">
+					${tl(trans.gathering_plays)}
+				</div>
 			</div>
 		`,
 	);
