@@ -294,7 +294,7 @@
 .present-badge-reason,
 .present-badge-type,
 .present-badge-count {
-	animation: badgeIn 1s var(--trans-function-ani);
+	animation: badgeIn 0.8s var(--trans-function-ani);
 	animation-fill-mode: backwards;
 	animation-delay: calc(var(--mult, 0) * 0.08s);
 }
