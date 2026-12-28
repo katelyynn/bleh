@@ -66,7 +66,6 @@
 .auth-menu-v2 {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
 
 	.side {
 		position: relative;
@@ -122,6 +121,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--item-list-gap);
+		margin-bottom: 1px;
 		overflow: unset;
 
 		height: unset;
@@ -187,6 +187,22 @@
 		position: absolute;
 		inset: -100px 0 0 0;
 		z-index: 2;
+	}
+
+	border-radius: var(--menu-item-radius);
+
+	transition-property: background-color, translate;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
+
+	&:hover {
+		background-color: var(--menu-item-hov);
+		transition-property: translate;
+	}
+
+	&:active {
+		background-color: var(--menu-item-atv);
+		translate: 0 1px;
 	}
 }
 
