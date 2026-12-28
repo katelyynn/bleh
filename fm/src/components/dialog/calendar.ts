@@ -64,19 +64,15 @@ export function calendar({
 	const popup_inner = html.node`<div class="calendar" />`;
 
 	const locale = lang;
-	const months = Array.from(
-		{ length: 12 },
-		(_, i) =>
-			new Intl.DateTimeFormat(locale, { month: 'short' }).format(
-				new Date(2000, i, 1),
-			),
+	const months = Array.from({ length: 12 }, (_, i) =>
+		new Intl.DateTimeFormat(locale, { month: 'short' }).format(
+			new Date(2000, i, 1),
+		),
 	);
-	const raw_weekdays = Array.from(
-		{ length: 7 },
-		(_, i) =>
-			new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(
-				new Date(1970, 0, 4 + i),
-			),
+	const raw_weekdays = Array.from({ length: 7 }, (_, i) =>
+		new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(
+			new Date(1970, 0, 4 + i),
+		),
 	);
 	const weekdays = raw_weekdays.slice(1).concat(raw_weekdays[0]);
 
@@ -114,28 +110,27 @@ export function calendar({
 	const container = html.node`
         <div class="input-group">
             <div class="content-form input-container" data-type="date">
-                <input class="legacy-input" type="date" ref=${(
-		el,
-	) => (legacy_date = el)} name=${name} value="${state.year}-${
-		pad2(state.month)
-	}-${pad2(state.day)}">
-                <div class="date-input modern-input" ref=${(
-		el,
-	) => (date_display = el)}>${format_date(state)}</div>
+                <input class="legacy-input" type="date" ref=${(el) =>
+					(legacy_date =
+						el)} name=${name} value="${state.year}-${pad2(
+					state.month,
+				)}-${pad2(state.day)}">
+                <div class="date-input modern-input icon-mask" ref=${(el) =>
+					(date_display = el)}>${format_date(state)}</div>
             </div>
             ${
-		show_time
-			? html.node`
+				show_time
+					? html.node`
             <div class="content-form input-container" data-type="time">
-                <input class="modern-input" type="time" step="1" ref=${(
-				el,
-			) => (time_input = el)} value="${pad2(state.hours)}:${
-				pad2(state.mins)
-			}:${pad2(state.secs)}">
+                <input class="modern-input icon-mask" type="time" step="1" ref=${(
+					el,
+				) => (time_input = el)} value="${pad2(state.hours)}:${pad2(
+					state.mins,
+				)}:${pad2(state.secs)}">
             </div>
             `
-			: ''
-	}
+					: ''
+			}
         </div>
     `;
 
@@ -193,9 +188,9 @@ export function calendar({
 		theme: 'context-menu',
 		content: html.node`
             <button class="dropdown-menu-clickable-item" data-type="manual" onclick=${() => {
-			view.level = 'manual';
-			tooltip.show();
-		}}>
+				view.level = 'manual';
+				tooltip.show();
+			}}>
                 ${tl(trans.manual_date)}
             </button>
         `,
@@ -242,88 +237,90 @@ export function calendar({
 		return html.node`
             <div class="calendar-header">
                 <button class="btn month-year calendar-top-button" type="button" ref=${(
-			el,
-		) => (date_button =
-			el)} onclick=${on_month_year_click} disabled=${!can_nav_month_view()}>
+					el,
+				) =>
+					(date_button =
+						el)} onclick=${on_month_year_click} disabled=${!can_nav_month_view()}>
                     ${months[view.month - 1]} ${view.year}
                 </button>
                 <div class="fill" />
                 <button class="btn chibi icon calendar-top-button" data-type="manual" ref=${(
-			el,
-		) => (manual_button = el)} type="button" onclick=${() => {
-			view.level = 'manual';
-			render_popup();
-		}}>
+					el,
+				) => (manual_button = el)} type="button" onclick=${() => {
+					view.level = 'manual';
+					render_popup();
+				}}>
                     ${tl(trans.manual)}
                 </button>
                 <button class="btn chibi icon calendar-top-button" data-type="up" ref=${(
-			el,
-		) => (up_button =
-			el)} disabled=${!can_prev()} type="button" onclick=${() => {
-			if (!can_prev()) return;
+					el,
+				) =>
+					(up_button =
+						el)} disabled=${!can_prev()} type="button" onclick=${() => {
+					if (!can_prev()) return;
 
-			view.month--;
+					view.month--;
 
-			if (view.month < 1) {
-				view.month = 12;
-				view.year--;
-			}
+					if (view.month < 1) {
+						view.month = 12;
+						view.year--;
+					}
 
-			last_action = 'prev';
-			render_popup();
-		}}>
+					last_action = 'prev';
+					render_popup();
+				}}>
                     ${tl(trans.back)}
                 </button>
                 <button class="btn chibi icon calendar-top-button" data-type="down" ref=${(
-			el,
-		) => (down_button =
-			el)} disabled=${!can_next()} type="button" onclick=${() => {
-			if (!can_next()) return;
+					el,
+				) =>
+					(down_button =
+						el)} disabled=${!can_next()} type="button" onclick=${() => {
+					if (!can_next()) return;
 
-			view.month++;
+					view.month++;
 
-			if (view.month > 12) {
-				view.month = 1;
-				view.year++;
-			}
+					if (view.month > 12) {
+						view.month = 1;
+						view.year++;
+					}
 
-			last_action = 'next';
-			render_popup();
-		}}>
+					last_action = 'next';
+					render_popup();
+				}}>
                     ${tl(trans.next)}
                 </button>
             </div>
             <div class="date-header">
-                ${
-			weekdays.map((day) => html.node`<div class="date">${day}</div>`)
-		}
+                ${weekdays.map(
+					(day) => html.node`<div class="date">${day}</div>`,
+				)}
             </div>
             <div class="days calendar-view" data-last-action=${last_action}>
-                ${
-			days(view.year, view.month).map((cell) =>
-				cell.type == 'empty'
-					? html
-						.node`<button class="btn day empty calendar-entry" type="button" disabled />`
-					: html.node`
+                ${days(view.year, view.month).map((cell) =>
+					cell.type == 'empty'
+						? html.node`<button class="btn day empty calendar-entry" type="button" disabled />`
+						: html.node`
                             <button class="btn day calendar-entry" type="button" aria-selected=${
-						cell.day == state.day && cell.date >= min_date &&
-							cell.date <= max_date && cell.month == view.month
-							? 'true'
-							: 'false'
-					} disabled=${
-						cell.date < min_date || cell.date > max_date
-					} onclick=${() => {
-						state.day = cell.day;
-						state.year = view.year;
-						state.month = view.month;
-						update_display();
-						emit();
-						last_action = '';
-						render_popup();
-					}}>${cell.day}</button>
-                        `
-			)
-		}
+								cell.day == state.day &&
+								cell.date >= min_date &&
+								cell.date <= max_date &&
+								cell.month == view.month
+									? 'true'
+									: 'false'
+							} disabled=${
+								cell.date < min_date || cell.date > max_date
+							} onclick=${() => {
+								state.day = cell.day;
+								state.year = view.year;
+								state.month = view.month;
+								update_display();
+								emit();
+								last_action = '';
+								render_popup();
+							}}>${cell.day}</button>
+                        `,
+				)}
             </div>
         `;
 	}
@@ -335,80 +332,79 @@ export function calendar({
 		return html.node`
             <div class="calendar-header">
                 <button class="btn month-year calendar-top-button" type="button" ref=${(
-			el,
-		) => (date_button =
-			el)} onclick=${on_month_year_click} disabled=${!can_nav_year_view()}>
+					el,
+				) =>
+					(date_button =
+						el)} onclick=${on_month_year_click} disabled=${!can_nav_year_view()}>
                     ${view.year}
                 </button>
                 <div class="fill" />
                 <button class="btn chibi icon calendar-top-button" data-type="manual" ref=${(
-			el,
-		) => (manual_button = el)} type="button" onclick=${() => {
-			view.level = 'manual';
-			render_popup();
-		}}>
+					el,
+				) => (manual_button = el)} type="button" onclick=${() => {
+					view.level = 'manual';
+					render_popup();
+				}}>
                     ${tl(trans.manual)}
                 </button>
                 <button class="btn chibi icon calendar-top-button" data-type="up" ref=${(
-			el,
-		) => (up_button = el)} type="button" disabled=${
-			view.year <= min_year
-		} onclick=${() => {
-			if (view.year < min_year) return;
+					el,
+				) => (up_button = el)} type="button" disabled=${
+					view.year <= min_year
+				} onclick=${() => {
+					if (view.year < min_year) return;
 
-			view.year--;
+					view.year--;
 
-			last_action = 'prev';
-			render_popup();
-		}}>
+					last_action = 'prev';
+					render_popup();
+				}}>
                     ${tl(trans.back)}
                 </button>
                 <button class="btn chibi icon calendar-top-button" data-type="down" ref=${(
-			el,
-		) => (down_button = el)} type="button" disabled=${
-			view.year >= max_year
-		} onclick=${() => {
-			if (view.year > max_year) return;
+					el,
+				) => (down_button = el)} type="button" disabled=${
+					view.year >= max_year
+				} onclick=${() => {
+					if (view.year > max_year) return;
 
-			view.year++;
+					view.year++;
 
-			last_action = 'next';
-			render_popup();
-		}}>
+					last_action = 'next';
+					render_popup();
+				}}>
                     ${tl(trans.next)}
                 </button>
             </div>
             <div class="months calendar-view" data-last-action=${last_action}>
-                ${
-			months.map((label, i) => {
-				const month_start = new Date(view.year, i, 1);
-				const month_end = new Date(
-					view.year,
-					i + 1,
-					0,
-					23,
-					59,
-					59,
-					999,
-				);
-				return html.node`
+                ${months.map((label, i) => {
+					const month_start = new Date(view.year, i, 1);
+					const month_end = new Date(
+						view.year,
+						i + 1,
+						0,
+						23,
+						59,
+						59,
+						999,
+					);
+					return html.node`
                         <button class="btn month calendar-entry" aria-selected=${
-					view.year === state.year && i + 1 === state.month
-				} disabled=${
-					month_end < min_date || month_start > max_date
-				} onclick=${() => {
-					view.month = i + 1;
-					view.level = 'day';
+							view.year === state.year && i + 1 === state.month
+						} disabled=${
+							month_end < min_date || month_start > max_date
+						} onclick=${() => {
+							view.month = i + 1;
+							view.level = 'day';
 
-					last_action = '';
-					update_display();
-					render_popup();
-				}}>
+							last_action = '';
+							update_display();
+							render_popup();
+						}}>
                             ${label}
                         </button>
                     `;
-			})
-		}
+				})}
             </div>
         `;
 	}
@@ -419,66 +415,63 @@ export function calendar({
 		const decade_start = Math.floor(view.year / 10) * 10;
 		return html.node`
             <div class="calendar-header">
-                <button class="btn month-year calendar-top-button" ref=${(
-			el,
-		) => (date_button = el)} onclick=${on_month_year_click}>
+                <button class="btn month-year calendar-top-button" ref=${(el) =>
+					(date_button = el)} onclick=${on_month_year_click}>
                     ${decade_start} – ${decade_start + 9}
                 </button>
                 <div class="fill" />
                 <button class="btn chibi icon calendar-top-button" data-type="manual" ref=${(
-			el,
-		) => (manual_button = el)} type="button" onclick=${() => {
-			view.level = 'manual';
-			render_popup();
-		}}>
+					el,
+				) => (manual_button = el)} type="button" onclick=${() => {
+					view.level = 'manual';
+					render_popup();
+				}}>
                     ${tl(trans.manual)}
                 </button>
                 <button class="btn chibi icon calendar-top-button" data-type="up" ref=${(
-			el,
-		) => (up_button = el)} disabled=${
-			decade_start - 10 < min_year
-		} onclick=${() => {
-			if (decade_start - 10 < min_year) return;
+					el,
+				) => (up_button = el)} disabled=${
+					decade_start - 10 < min_year
+				} onclick=${() => {
+					if (decade_start - 10 < min_year) return;
 
-			view.year -= 10;
-			render_popup();
-		}}>
+					view.year -= 10;
+					render_popup();
+				}}>
                     ${tl(trans.back)}
                 </button>
                 <button class="btn chibi icon calendar-top-button" data-type="down" ref=${(
-			el,
-		) => (down_button = el)} disabled=${
-			decade_start + 10 > max_year
-		} onclick=${() => {
-			if (decade_start + 10 > max_year) return;
+					el,
+				) => (down_button = el)} disabled=${
+					decade_start + 10 > max_year
+				} onclick=${() => {
+					if (decade_start + 10 > max_year) return;
 
-			view.year += 10;
-			render_popup();
-		}}>
+					view.year += 10;
+					render_popup();
+				}}>
                     ${tl(trans.next)}
                 </button>
             </div>
             <div class="years calendar-view">
-                ${
-			Array.from({ length: 10 }, (_, i) => decade_start + i).map(
-				(yr) => {
-					return html.node`
+                ${Array.from({ length: 10 }, (_, i) => decade_start + i).map(
+					(yr) => {
+						return html.node`
                         <button class="btn year calendar-entry" aria-selected=${
-						yr === state.year
-					} disabled=${
-						yr < min_date.getFullYear() ||
-						yr > max_date.getFullYear()
-					} onclick=${() => {
-						view.year = yr;
-						view.level = 'month';
-						render_popup();
-					}}>
+							yr === state.year
+						} disabled=${
+							yr < min_date.getFullYear() ||
+							yr > max_date.getFullYear()
+						} onclick=${() => {
+							view.year = yr;
+							view.level = 'month';
+							render_popup();
+						}}>
                             ${yr}
                         </button>
                     `;
-				},
-			)
-		}
+					},
+				)}
             </div>
         `;
 	}
@@ -504,70 +497,65 @@ export function calendar({
 
 		const elem = html.node`
             <div class="calendar-header">
-                <button class="btn month-year calendar-top-button" ref=${(
-			el,
-		) => (date_button = el)} onclick=${on_month_year_click}>
+                <button class="btn month-year calendar-top-button" ref=${(el) =>
+					(date_button = el)} onclick=${on_month_year_click}>
                     ${tl(trans.manual)}
                 </button>
                 <div class="fill" />
                 <button class="btn chibi icon calendar-top-button" data-type="manual" ref=${(
-			el,
-		) => (manual_button = el)} type="button" disabled>
+					el,
+				) => (manual_button = el)} type="button" disabled>
                     ${tl(trans.manual)}
                 </button>
                 <button class="btn chibi icon calendar-top-button" data-type="up" ref=${(
-			el,
-		) => (up_button = el)} disabled>
+					el,
+				) => (up_button = el)} disabled>
                     ${tl(trans.back)}
                 </button>
                 <button class="btn chibi icon calendar-top-button" data-type="down" ref=${(
-			el,
-		) => (down_button = el)} disabled>
+					el,
+				) => (down_button = el)} disabled>
                     ${tl(trans.next)}
                 </button>
             </div>
             <div class="manual">
                 ${(manual_date = input({
-			type: 'text',
-			value: `${state.year}-${pad2(state.month)}-${pad2(state.day)}`,
-			func: (value) => {
-				const parsed = validate_text_date(value);
+					type: 'text',
+					value: `${state.year}-${pad2(state.month)}-${pad2(state.day)}`,
+					func: (value) => {
+						const parsed = validate_text_date(value);
 
-				if (!parsed) {
-					manual_date.value = `${state.year}-${pad2(state.month)}-${
-						pad2(state.day)
-					}`;
-					return;
-				}
+						if (!parsed) {
+							manual_date.value = `${state.year}-${pad2(state.month)}-${pad2(
+								state.day,
+							)}`;
+							return;
+						}
 
-				state.year = parsed.getFullYear();
-				state.month = parsed.getMonth() + 1;
-				state.day = parsed.getDate();
-				view.level = 'day';
-				view.year = state.year;
-				view.month = state.month;
-				update_display();
-				emit();
-				render_popup();
-			},
-		}))}
+						state.year = parsed.getFullYear();
+						state.month = parsed.getMonth() + 1;
+						state.day = parsed.getDate();
+						view.level = 'day';
+						view.year = state.year;
+						view.month = state.month;
+						update_display();
+						emit();
+						render_popup();
+					},
+				}))}
                 <p>${tl(trans.enter_a_manual_date)}</p>
-                <p>${
-			tl(trans.minimum_value).replace(
-				'{v}',
-				`${min_date.getFullYear()}-${pad2(min_date.getMonth() + 1)}-${
-					pad2(min_date.getDate())
-				}`,
-			)
-		}</p>
-                <p>${
-			tl(trans.maximum_value).replace(
-				'{v}',
-				`${max_date.getFullYear()}-${pad2(max_date.getMonth() + 1)}-${
-					pad2(max_date.getDate())
-				}`,
-			)
-		}</p>
+                <p>${tl(trans.minimum_value).replace(
+					'{v}',
+					`${min_date.getFullYear()}-${pad2(min_date.getMonth() + 1)}-${pad2(
+						min_date.getDate(),
+					)}`,
+				)}</p>
+                <p>${tl(trans.maximum_value).replace(
+					'{v}',
+					`${max_date.getFullYear()}-${pad2(max_date.getMonth() + 1)}-${pad2(
+						max_date.getDate(),
+					)}`,
+				)}</p>
             </div>
         `;
 
@@ -612,9 +600,9 @@ export function calendar({
 			state.mins,
 			state.secs,
 		);
-		legacy_date.value = `${state.year}-${pad2(state.month)}-${
-			pad2(state.day)
-		}`;
+		legacy_date.value = `${state.year}-${pad2(state.month)}-${pad2(
+			state.day,
+		)}`;
 		container.dispatchEvent(new CustomEvent('change'), {
 			detail: date_object,
 		});
@@ -662,9 +650,9 @@ export function calendar({
 			update_display();
 
 			if (time_input) {
-				time_input.value = `${pad2(state.hours)}:${pad2(state.mins)}:${
-					pad2(state.secs)
-				}`;
+				time_input.value = `${pad2(state.hours)}:${pad2(state.mins)}:${pad2(
+					state.secs,
+				)}`;
 			}
 			return date_object;
 		},

@@ -15,12 +15,12 @@ input {
 .modal-body textarea,
 .bleh-modal-body textarea,
 .content-form .form-control,
-.content-form input[type="date"],
-.content-form input[type="email"],
-.content-form input[type="number"],
-.content-form input[type="password"],
-.content-form input[type="text"],
-.content-form input[type="url"],
+.content-form input[type='date'],
+.content-form input[type='email'],
+.content-form input[type='number'],
+.content-form input[type='password'],
+.content-form input[type='text'],
+.content-form input[type='url'],
 .content-form textarea {
 	--bg: var(--textarea);
 	--bg-hov: var(--textarea-hov);
@@ -30,8 +30,7 @@ input {
 	--mask-colour: color-mix(in oklch, oklch(var(--c2)), oklch(var(--c3)) 50%);
 	background-color: var(--bg) !important;
 	color: var(--col) !important;
-	padding: var(--padding,
-			var(--button-verts) var(--button-sides)) !important;
+	padding: var(--padding, var(--button-verts) var(--button-sides)) !important;
 	line-height: var(--line-height);
 	font-size: var(--font-size) !important;
 	font-weight: var(--font-weight) !important;
@@ -41,8 +40,8 @@ input {
 	border: unset !important;
 	outline: none !important;
 	height: var(--button-height);
-	transition-property: background-color, transform, box-shadow, color, border,
-		filter;
+	transition-property:
+		background-color, transform, box-shadow, color, border, filter;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
@@ -57,14 +56,14 @@ input {
 	}
 
 	&:focus-visible:not([readonly]),
-	&[aria-expanded="true"],
+	&[aria-expanded='true'],
 	&:active {
 		background-color: var(--bg-atv) !important;
 		--focus-outline: none !important;
 		--shadow: var(--focused-input-shadow) !important;
 	}
 
-	&[disabled]:not([disabled="false"]),
+	&[disabled]:not([disabled='false']),
 	&[readonly] {
 		--bg-hov: var(--bg) !important;
 		--bg-atv: var(--bg) !important;
@@ -74,7 +73,7 @@ input {
 		opacity: 0.7 !important;
 	}
 
-	&[disabled]:not([disabled="false"]),
+	&[disabled]:not([disabled='false']),
 	&::placeholder {
 		color: oklch(var(--c3)) !important;
 	}
@@ -94,7 +93,7 @@ input {
 .modal-text {
 	width: 500px !important;
 
-	&>.modern-input {
+	& > .modern-input {
 		width: 100% !important;
 		height: 140px !important;
 	}
@@ -103,7 +102,11 @@ input {
 .content-form .checkbox label,
 .content-form .form-group .form-group-controls--checkbox label,
 .content-form .form-group .form-group-controls--radio label,
-.content-form .form-group ul:not(.bulleted-list):not(.redactor-toolbar) li label,
+.content-form
+	.form-group
+	ul:not(.bulleted-list):not(.redactor-toolbar)
+	li
+	label,
 .content-form .radio label {
 	font-weight: var(--font-weight);
 	padding-left: var(--card-gap);
@@ -111,7 +114,11 @@ input {
 
 .content-form .checkbox input,
 .content-form .form-group .form-group-controls--checkbox input,
-.content-form .form-group ul:not(.bulleted-list):not(.redactor-toolbar) li input {
+.content-form
+	.form-group
+	ul:not(.bulleted-list):not(.redactor-toolbar)
+	li
+	input {
 	margin: 0 0 0 -20px !important;
 }
 
@@ -128,13 +135,15 @@ input {
 	--icon-size: 14px;
 
 	&:before {
-		content: "";
+		content: '';
 		position: absolute;
 		inset: 0;
 		border-radius: var(--input-radius);
-		background: linear-gradient(180deg,
-				transparent,
-				oklch(var(--h4) / 20%));
+		background: linear-gradient(
+			180deg,
+			transparent,
+			oklch(var(--h4) / 20%)
+		);
 		box-shadow: inset 0 0 0 1px oklch(var(--l3-c), 40%);
 		opacity: 0;
 		pointer-events: none;
@@ -161,7 +170,7 @@ input {
 		}
 	}
 
-	&[data-has-error="true"] {
+	&[data-has-error='true'] {
 		--hue-over: var(--hue-neg);
 		--sat-over: var(--sat-neg);
 		--lit-over: var(--lit-neg);
@@ -172,11 +181,13 @@ input {
 		}
 	}
 
-	&[data-type="colour"] {
+	&[data-type='colour'] {
 		--size: 14px;
 
-		&>.modern-input {
-			padding-left: calc(var(--button-sides) + var(--size) + var(--icon-gap)) !important;
+		& > .modern-input {
+			padding-left: calc(
+				var(--button-sides) + var(--size) + var(--icon-gap)
+			) !important;
 			width: 110px !important;
 			min-width: 110px !important;
 		}
@@ -194,15 +205,17 @@ input {
 		}
 	}
 
-	&[data-type="date"] {
+	&[data-type='date'] {
 		&:after {
 			--mask: var(--icon-16-calendar);
 			--icon-size: 14px;
 		}
 
-		&>.modern-input {
+		& > .modern-input {
 			cursor: pointer;
-			padding-left: calc(var(--button-sides-icon) + var(--icon-size) + var(--icon-gap)) !important;
+			padding-left: calc(
+				var(--button-sides-icon) + var(--icon-size) + var(--icon-gap)
+			) !important;
 			user-select: none;
 		}
 
@@ -210,17 +223,19 @@ input {
 			--show-icon: block;
 		}
 
-		&>.legacy-input {
+		& > .legacy-input {
 			display: none;
 		}
 	}
 
-	&[data-type="time"] {
+	&[data-type='time'] {
 		--mask: var(--icon-16-clock);
 		--icon-size: 14px;
 
-		&>.modern-input {
-			padding-left: calc(var(--button-sides-icon) + var(--icon-size) + var(--icon-gap)) !important;
+		& > .modern-input {
+			padding-left: calc(
+				var(--button-sides-icon) + var(--icon-size) + var(--icon-gap)
+			) !important;
 
 			&::-webkit-calendar-picker-indicator {
 				display: none;
@@ -231,34 +246,40 @@ input {
 			--show-icon: block;
 		}
 
-		&[data-visible="false"] {
+		&[data-visible='false'] {
 			display: none;
 		}
 	}
 
-	&[data-type="text"] {
+	&[data-type='text'] {
 		min-width: 240px;
 	}
 
-	&>.modern-input {
+	& > .modern-input {
 		width: 100% !important;
 	}
 
 	&.can-submit {
-		&>input {
-			padding-right: calc(var(--button-sides) + var(--button-height)) !important;
+		& > input {
+			padding-right: calc(
+				var(--button-sides) + var(--button-height)
+			) !important;
 		}
 	}
 
 	&.input-has-icon {
-		&>.modern-input {
-			padding-right: calc(var(--button-sides) + var(--icon-size) + var(--button-sides)) !important;
+		& > .modern-input {
+			padding-right: calc(
+				var(--button-sides) + var(--icon-size) + var(--button-sides)
+			) !important;
 		}
 	}
 
 	&.is-search {
-		&>.modern-input {
-			padding-right: calc(var(--button-sides) + calc(var(--button-height) * 2)) !important;
+		& > .modern-input {
+			padding-right: calc(
+				var(--button-sides) + calc(var(--button-height) * 2)
+			) !important;
 		}
 	}
 }
@@ -308,4 +329,8 @@ input {
 	right: var(--button-sides);
 	bottom: 0;
 	pointer-events: none;
+}
+
+.date-input {
+	--mask: var(--icon-16-calendar);
 }
