@@ -96,17 +96,41 @@ function open_changelog(changelog) {
 		sponsor_list.related.special.length > 0
 			? sponsor_list.related.special[0]
 			: 'dressupdarling';
-	const changelog_list = createRef();
+	const newsList = createRef();
 
 	const versions = Object.keys(changelog);
 
 	let focused_version = 0;
 
+	page.state.newsOpen = true;
+
 	modal({
 		id: 'news',
 		title: tl(trans.news),
-		body: <Div class='changelog-list' ref={changelog_list} />,
+		body: <Div class='changelog-list' ref={newsList} />,
+		onClose: () => {
+			page.state.newsOpen = false;
+		},
 	});
+
+	let can_go_back = false;
+	let can_go_forward = false;
+
+	function tryPrev() {
+		if (!can_go_forward) return;
+
+		focused_version++;
+		render_update();
+	}
+	function tryNext() {
+		if (!can_go_back) return;
+
+		focused_version--;
+		render_update();
+	}
+
+	page.state.newsPrev = tryPrev;
+	page.state.newsNext = tryNext;
 
 	render_update();
 
@@ -116,10 +140,10 @@ function open_changelog(changelog) {
 		const title = versions[focused_version];
 		const version = changelog[title];
 
-		const can_go_back = focused_version > 0;
-		const can_go_forward = focused_version < versions.length - 1;
+		can_go_back = focused_version > 0;
+		can_go_forward = focused_version < versions.length - 1;
 
-		changelog_list.current.replaceChildren(
+		newsList.current.replaceChildren(
 			<>
 				<Div class='news-update'>
 					<Div
@@ -147,22 +171,12 @@ function open_changelog(changelog) {
 								<NewsAction
 									type='prev'
 									disabled={!can_go_forward}
-									onClick={() => {
-										if (!can_go_forward) return;
-
-										focused_version++;
-										render_update();
-									}}
+									onClick={tryPrev}
 								/>
 								<NewsAction
 									type='next'
 									disabled={!can_go_back}
-									onClick={() => {
-										if (!can_go_back) return;
-
-										focused_version--;
-										render_update();
-									}}
+									onClick={tryNext}
 								/>
 							</Div>
 						</Div>

@@ -76,6 +76,7 @@ import { pageTitle } from './pages/load/title';
 import { detectPlatform } from './pages/load/platform';
 import { processBackground } from './pages/load/banner';
 import { onIdle } from './components/page/idle';
+import { onBodyInput } from './components/page/keyboard';
 
 export const useSettings: Settings = new Settings();
 export let useSeasons: Seasons;
@@ -204,6 +205,8 @@ function body() {
 
 	useSettings.on('branding_type', update_branding_type);
 	useSeasons.on(() => update_branding_type());
+
+	document.body.addEventListener('keydown', onBodyInput);
 }
 
 function solarium() {

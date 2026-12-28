@@ -113335,22 +113335,40 @@ var bleh = (() => {
   }
   function open_changelog(changelog) {
     const sponsor_name = sponsor_list.related.special.length > 0 ? sponsor_list.related.special[0] : "dressupdarling";
-    const changelog_list = createRef();
+    const newsList = createRef();
     const versions = Object.keys(changelog);
     let focused_version = 0;
+    page.state.newsOpen = true;
     modal({
       id: "news",
       title: tl2(trans.news),
-      body: /* @__PURE__ */ jsx(Div, { class: "changelog-list", ref: changelog_list })
+      body: /* @__PURE__ */ jsx(Div, { class: "changelog-list", ref: newsList }),
+      onClose: () => {
+        page.state.newsOpen = false;
+      }
     });
+    let can_go_back = false;
+    let can_go_forward = false;
+    function tryPrev() {
+      if (!can_go_forward) return;
+      focused_version++;
+      render_update();
+    }
+    function tryNext() {
+      if (!can_go_back) return;
+      focused_version--;
+      render_update();
+    }
+    page.state.newsPrev = tryPrev;
+    page.state.newsNext = tryNext;
     render_update();
     function render_update() {
       console.info("news", versions, changelog, focused_version);
       const title = versions[focused_version];
       const version5 = changelog[title];
-      const can_go_back = focused_version > 0;
-      const can_go_forward = focused_version < versions.length - 1;
-      changelog_list.current.replaceChildren(
+      can_go_back = focused_version > 0;
+      can_go_forward = focused_version < versions.length - 1;
+      newsList.current.replaceChildren(
         /* @__PURE__ */ jsx(Fragment, { children: /* @__PURE__ */ jsx(Div, { class: "news-update", children: /* @__PURE__ */ jsx(
           Div,
           {
@@ -113381,11 +113399,7 @@ var bleh = (() => {
                     {
                       type: "prev",
                       disabled: !can_go_forward,
-                      onClick: () => {
-                        if (!can_go_forward) return;
-                        focused_version++;
-                        render_update();
-                      }
+                      onClick: tryPrev
                     }
                   ),
                   /* @__PURE__ */ jsx(
@@ -113393,11 +113407,7 @@ var bleh = (() => {
                     {
                       type: "next",
                       disabled: !can_go_back,
-                      onClick: () => {
-                        if (!can_go_back) return;
-                        focused_version--;
-                        render_update();
-                      }
+                      onClick: tryNext
                     }
                   )
                 ] })
@@ -136667,6 +136677,19 @@ Either way, you've had one hell of a night, are you feeling alright?
     });
   }
 
+  // src/components/page/keyboard.tsx
+  function onBodyInput(e4) {
+    if (page.state.newsOpen) {
+      if (e4.code == "ArrowLeft") {
+        e4.preventDefault();
+        page.state.newsPrev();
+      } else if (e4.code == "ArrowRight") {
+        e4.preventDefault();
+        page.state.newsNext();
+      }
+    }
+  }
+
   // src/page.tsx
   var useSettings = new Settings2();
   var useSeasons;
@@ -136755,6 +136778,7 @@ Either way, you've had one hell of a night, are you feeling alright?
     document.body.appendChild(page.state.colour_preview);
     useSettings.on("branding_type", update_branding_type);
     useSeasons.on(() => update_branding_type());
+    document.body.addEventListener("keydown", onBodyInput);
   }
   function solarium() {
     document.body.appendChild(
