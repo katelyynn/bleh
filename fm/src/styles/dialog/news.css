@@ -6,13 +6,13 @@
 
 .news-update-actions {
 	display: flex;
-	gap: 2px;
+	gap: 1px;
 	box-shadow: inset 0 0 0 1px var(--separator-base);
 	border-radius: 50px;
 	overflow: hidden;
 }
 .news-update-action {
-	--button-height: 24px;
+	--button-height: 26px;
 	height: var(--button-height);
 	--radius: 0px;
 
@@ -57,7 +57,9 @@
 }
 
 .news-update-name {
-	font-size: var(--font-size-subheading) !important;
+	font-family: var(--font-head);
+	letter-spacing: var(--font-head-spacing);
+	font-size: 22px !important;
 	line-height: var(--line-height-subheading) !important;
 	color: oklch(var(--c1));
 	font-weight: var(--font-weight-medium);

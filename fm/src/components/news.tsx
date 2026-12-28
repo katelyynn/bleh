@@ -138,14 +138,9 @@ function open_changelog(changelog) {
 											'news-update-label-major',
 									]}
 								>
-									{tl(trans.news.type[version.type])}
+									{title}
 								</label>
-								<h3 class='news-update-name'>
-									<span class='news-update-version'>
-										{title}:
-									</span>{' '}
-									{version.name}
-								</h3>
+								<h3 class='news-update-name'>{version.name}</h3>
 							</Div>
 							<Div class='news-update-actions'>
 								<NewsAction

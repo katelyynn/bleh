@@ -554,6 +554,7 @@ hr {
 
 .goth {
 	font-family: var(--font-head);
+	letter-spacing: var(--font-head-spacing);
 	font-size: var(--font-size-head);
 	line-height: var(--line-height-head);
 }
