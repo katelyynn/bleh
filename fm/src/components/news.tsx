@@ -8,7 +8,7 @@ import { html, render } from 'lighterhtml';
 import { log } from '@/build/log';
 import { page, root } from '@/build/page';
 import { tl, trans } from '@/build/trans';
-import { dialog, dialog_rm } from '@/components/dialog/dialog';
+import { dialog, dialog_rm, modal } from '@/components/dialog/dialog';
 import { sponsor_list } from '@/build/sponsor';
 import { markdown } from '@/components/markdown/markdown';
 import { set_storage } from '@/build/tools';
@@ -25,6 +25,7 @@ import {
 } from '@/components/news/news.tsx';
 import { createRef } from 'jsx-dom';
 import { keys } from './settings/storage';
+import { Div } from './jsx/elements';
 
 export function news() {
 	const changelog = localStorage.getItem('bleh_changelog');
@@ -50,8 +51,7 @@ export function request_changelog(open_after = true) {
 	if (button) button.setAttribute('disabled', '');
 
 	const xhr = new XMLHttpRequest();
-	const url =
-		`https://katelyynn.github.io/bleh/fm/changelog/changelog.json?${Math.random()}`;
+	const url = `https://katelyynn.github.io/bleh/fm/changelog/changelog.json?${Math.random()}`;
 	xhr.open('GET', url, true);
 
 	xhr.onload = function () {
@@ -91,40 +91,20 @@ export function request_changelog(open_after = true) {
 }
 
 function open_changelog(changelog) {
-	const sponsor_name = sponsor_list.related.special.length > 0
-		? sponsor_list.related.special[0]
-		: 'dressupdarling';
+	const sponsor_name =
+		sponsor_list.related.special.length > 0
+			? sponsor_list.related.special[0]
+			: 'dressupdarling';
 	const changelog_list = createRef();
 
 	const versions = Object.keys(changelog);
 
 	let focused_version = 0;
 
-	const window = dialog({
-		id: 'changelog',
+	modal({
+		id: 'news',
 		title: tl(trans.news),
-		body: (
-			<NewsPieces>
-				<NewsPieceMain>
-					<NewsTitle />
-					<div class='changelog-list' ref={changelog_list} />
-				</NewsPieceMain>
-				<NewsPieceBack />
-				<NewsPieceBack2 />
-			</NewsPieces>
-		),
-		//		body: html.node`
-		//            <div class="cta first sponsor colourful margin-bottom">
-		//            <strong>${tl(trans.news_sponsor_cta)}</strong>
-		//            <a class="see-more" onclick=${() => sponsor(true)}>${
-		//		tl(trans.sponsor)
-		//	}</a>
-		//        </div>
-		//        <div class="changelog-list" ref=${(el) =>
-		//		changelog_list = el}></div>
-		//    `,
-		type: 'changelog',
-		has_overlays: false
+		body: <Div class='changelog-list' ref={changelog_list} />,
 	});
 
 	render_update();
@@ -140,48 +120,8 @@ function open_changelog(changelog) {
 
 		changelog_list.current.replaceChildren(
 			<>
-				<NewsDate version={title} />
-				<div class='news-update'>
-					<div class='news-update-head'>
-						<NewsAction
-							type='prev'
-							disabled={!can_go_forward}
-							onClick={() => {
-								if (!can_go_forward) return;
-
-								focused_version++;
-								render_update();
-							}}
-						/>
-						<div class='news-update-middle'>
-							<label
-								class={[
-									'news-update-label',
-									version.type == 'major' &&
-									'news-update-label-major',
-								]}
-							>
-								{tl(trans.news.type[version.type])}
-							</label>
-							<h3 class='news-update-name'>
-								<span class='news-update-version'>
-									{title}:
-								</span>{' '}
-								{version.name}
-							</h3>
-						</div>
-						<NewsAction
-							type='next'
-							disabled={!can_go_back}
-							onClick={() => {
-								if (!can_go_back) return;
-
-								focused_version--;
-								render_update();
-							}}
-						/>
-					</div>
-					<div
+				<Div class='news-update'>
+					<Div
 						class={[
 							'news-update-body',
 							'markdown-body',
@@ -189,13 +129,54 @@ function open_changelog(changelog) {
 						]}
 						data-changelog-type={version.type}
 					>
+						<Div class='news-update-head'>
+							<Div class='news-update-middle'>
+								<label
+									class={[
+										'news-update-label',
+										version.type == 'major' &&
+											'news-update-label-major',
+									]}
+								>
+									{tl(trans.news.type[version.type])}
+								</label>
+								<h3 class='news-update-name'>
+									<span class='news-update-version'>
+										{title}:
+									</span>{' '}
+									{version.name}
+								</h3>
+							</Div>
+							<Div class='news-update-actions'>
+								<NewsAction
+									type='prev'
+									disabled={!can_go_forward}
+									onClick={() => {
+										if (!can_go_forward) return;
+
+										focused_version++;
+										render_update();
+									}}
+								/>
+								<NewsAction
+									type='next'
+									disabled={!can_go_back}
+									onClick={() => {
+										if (!can_go_back) return;
+
+										focused_version--;
+										render_update();
+									}}
+								/>
+							</Div>
+						</Div>
 						{markdown(version.bio, {
 							allow_lists: true,
 							allow_headers: true,
 							starting_header: 5,
 						})}
-					</div>
-				</div>
+					</Div>
+				</Div>
 			</>,
 		);
 	}
