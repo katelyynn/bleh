@@ -73,6 +73,7 @@
 .chart-title {
 	color: oklch(var(--c1));
 	font-family: var(--font-head);
+	letter-spacing: var(--font-head-spacing);
 
 	font-size: 26px;
 	line-height: 24px;

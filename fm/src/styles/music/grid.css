@@ -4,7 +4,7 @@
 	grid-template-areas:
 		'. . . .'
 		'. . . .';
-	gap: 6px;
+	gap: var(--grid-item-gap, 6px);
 
 	&.obsessions-grid {
 		grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
@@ -20,6 +20,10 @@
 			) !important;
 			grid-template-areas: unset !important;
 		}
+	}
+
+	&.album-grid-items {
+		gap: var(--album-grid-gap, 6px);
 	}
 
 	/*&.compare-grid {
@@ -153,7 +157,7 @@
 	--cover-radius: var(--radius-s);
 
 	&.artist-grid-item {
-		aspect-ratio: 7 / 9;
+		aspect-ratio: 8 / 9;
 	}
 
 	&.album-grid-item {
