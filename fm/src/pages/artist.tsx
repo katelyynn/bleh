@@ -164,7 +164,7 @@ export function bleh_artists() {
 
 		//const same_page = is_same_page();
 
-		const redesigned_artist_header = (
+		const pageHeader = (
 			<PageHeader
 				type='artist'
 				avatar={
@@ -196,7 +196,7 @@ export function bleh_artists() {
 		if (avatar) register_background(avatar.getAttribute('content'));
 		else register_background(null);
 
-		append_header(redesigned_artist_header);
+		append_header(pageHeader);
 		artist_header.classList.add('legacy-header');
 	}
 

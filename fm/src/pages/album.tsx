@@ -9,7 +9,7 @@ import { log } from '@/build/log';
 import { auth, page } from '@/build/page';
 import { clean_number } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { bleh_about_artist } from '@/components/music/about_artist.js';
+import { aboutArtist } from '@/components/music/about_artist.tsx';
 import {
 	bleh_music_page_charts,
 	show_your_scrobbles,
@@ -129,7 +129,7 @@ export function bleh_albums() {
 			'.header-new-chart-position-number',
 		) as HTMLAnchorElement;
 
-		const avatar_img = avatar
+		const avatarImage = avatar
 			?.getAttribute('content')
 			?.replace('/ar0/', '/avatar300s/');
 
@@ -138,7 +138,7 @@ export function bleh_albums() {
 		) as HTMLElement;
 
 		save_hoshino_artwork(
-			avatar_img,
+			avatarImage,
 			page.name,
 			page.sister,
 			clean_number(listeners?.title),
@@ -148,12 +148,12 @@ export function bleh_albums() {
 
 		//const same_page = is_same_page();
 
-		const redesigned_album_header = (
+		const pageHeader = (
 			<PageHeader
 				type='album'
 				avatar={
 					<PageHeaderAvatar
-						url={avatar_img}
+						url={avatarImage}
 						paint={useSettings.get('hue_from_album') as boolean}
 						type='album'
 					/>
@@ -168,7 +168,7 @@ export function bleh_albums() {
 		if (avatar) register_background(avatar.getAttribute('content'));
 		else register_background(null);
 
-		append_header(redesigned_album_header);
+		append_header(pageHeader);
 		album_header.classList.add('legacy-header');
 	}
 
@@ -179,7 +179,7 @@ export function bleh_albums() {
 
 		album_missing_a_tracklist();
 
-		bleh_about_artist();
+		aboutArtist();
 
 		bleh_tags_mini();
 

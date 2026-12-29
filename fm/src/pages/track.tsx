@@ -7,7 +7,7 @@
 import { settings } from '@/build/config';
 import { log } from '@/build/log';
 import { auth, page } from '@/build/page';
-import { bleh_about_artist } from '@/components/music/about_artist.js';
+import { aboutArtist } from '@/components/music/about_artist.tsx';
 import {
 	bleh_music_page_charts,
 	show_your_scrobbles,
@@ -141,7 +141,7 @@ export function bleh_tracks() {
 
 		const page_avatar = createRef();
 
-		const redesigned_track_header = (
+		const pageHeader = (
 			<PageHeader
 				type='track'
 				avatar={<PageHeaderAvatar ref={page_avatar} />}
@@ -191,7 +191,7 @@ export function bleh_tracks() {
 			create_avatar(page_avatar, '', page.state.avatar_side_override);
 		}
 
-		append_header(redesigned_track_header);
+		append_header(pageHeader);
 		track_header.classList.add('legacy-header');
 	}
 
@@ -200,7 +200,7 @@ export function bleh_tracks() {
 
 		bleh_music_page_charts();
 
-		bleh_about_artist();
+		aboutArtist();
 
 		bleh_tags_mini();
 

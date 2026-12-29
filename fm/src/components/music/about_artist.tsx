@@ -18,7 +18,7 @@ import { Icon, icons } from '../shared/icon';
 import { Button } from '../button/button';
 import { Tooltip } from '../shared/tooltips';
 
-export function bleh_about_artist() {
+export function aboutArtist() {
 	const legacy_container = page.structure.main.querySelector('.about-artist');
 	if (!legacy_container) return;
 
@@ -26,7 +26,9 @@ export function bleh_about_artist() {
 		'.gallery-preview-image--0 img',
 	) as HTMLImageElement;
 	const listeners = legacy_container.querySelector('.about-artist-listeners');
-	const tags = legacy_container.querySelector('.about-artist-tags') as HTMLElement;
+	const tags = legacy_container.querySelector(
+		'.about-artist-tags',
+	) as HTMLElement;
 
 	const wiki = legacy_container.querySelector('.wiki-block.visible-lg');
 	if (wiki) {
@@ -49,10 +51,11 @@ export function bleh_about_artist() {
 				)}
 			</div>
 			<div class='about-artist-info'>
-				<SubText>
-					{tl(trans.about)}
-				</SubText>
-				<a class='about-artist-name' href={`${root}music/${redirect()}${sanitise(page.sister)}`}>
+				<SubText>{tl(trans.about)}</SubText>
+				<a
+					class='about-artist-name'
+					href={`${root}music/${redirect()}${sanitise(page.sister)}`}
+				>
 					<Wordmark name={page.sister} />
 				</a>
 				{listeners && (
@@ -63,27 +66,40 @@ export function bleh_about_artist() {
 				)}
 				{tags}
 				{wiki}
-				<a class='link-block-cover-link' href={`${root}music/${redirect()}${sanitise(page.sister)}`} />
+				<a
+					class='link-block-cover-link'
+					href={`${root}music/${redirect()}${sanitise(page.sister)}`}
+				/>
 			</div>
 			<div class='about-artist-actions'>
 				<Button
 					className='about-artist-action'
 					href={`${root}music/${redirect()}${sanitise(page.sister)}/+tracks`}
 					chibi
-					tooltip={tl(trans.artists_top_tracks, { a: romanise(correct_artist(page.sister)) })}
+					tooltip={tl(trans.artists_top_tracks, {
+						a: romanise(correct_artist(page.sister)),
+					})}
 					tooltipConfig={{ placement: 'bottom' }}
 				>
 					<Icon name={icons.tracks} />
-					{tl(trans.artists_top_tracks, { a: romanise(correct_artist(page.sister)) })}
+					{tl(trans.artists_top_tracks, {
+						a: romanise(correct_artist(page.sister)),
+					})}
 				</Button>
 				{auth.name && (
-					<Button className='about-artist-action' href={`${root}user/${auth.name}/library/music/${redirect()}${sanitise(page.sister)}`} chibi tooltip={tl(trans.explore_in_library)} tooltipConfig={{ placement: 'bottom' }}>
+					<Button
+						className='about-artist-action'
+						href={`${root}user/${auth.name}/library/music/${redirect()}${sanitise(page.sister)}`}
+						chibi
+						tooltip={tl(trans.explore_in_library)}
+						tooltipConfig={{ placement: 'bottom' }}
+					>
 						<Icon name={icons.library} />
 						{tl(trans.explore_in_library)}
 					</Button>
 				)}
 			</div>
-		</div>
+		</div>,
 	);
 
 	page.structure.side.appendChild(about_artist_container);

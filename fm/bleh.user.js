@@ -66510,14 +66510,16 @@ var bleh = (() => {
   }
 
   // src/components/music/about_artist.tsx
-  function bleh_about_artist() {
+  function aboutArtist() {
     const legacy_container = page.structure.main.querySelector(".about-artist");
     if (!legacy_container) return;
     const image2 = legacy_container.querySelector(
       ".gallery-preview-image--0 img"
     );
     const listeners = legacy_container.querySelector(".about-artist-listeners");
-    const tags = legacy_container.querySelector(".about-artist-tags");
+    const tags = legacy_container.querySelector(
+      ".about-artist-tags"
+    );
     const wiki = legacy_container.querySelector(".wiki-block.visible-lg");
     if (wiki) {
       wiki.classList.remove("visible-lg");
@@ -66531,14 +66533,27 @@ var bleh = (() => {
         /* @__PURE__ */ jsx("div", { class: "about-artist-avatar", children: image2 ? /* @__PURE__ */ jsx("img", { src: avatar(image2.src, "avatar300s") }) : /* @__PURE__ */ jsx("img", { class: "missing-artist" }) }),
         /* @__PURE__ */ jsx("div", { class: "about-artist-info", children: [
           /* @__PURE__ */ jsx(SubText, { children: tl2(trans.about) }),
-          /* @__PURE__ */ jsx("a", { class: "about-artist-name", href: `${root}music/${redirect()}${sanitise(page.sister)}`, children: /* @__PURE__ */ jsx(Wordmark, { name: page.sister }) }),
+          /* @__PURE__ */ jsx(
+            "a",
+            {
+              class: "about-artist-name",
+              href: `${root}music/${redirect()}${sanitise(page.sister)}`,
+              children: /* @__PURE__ */ jsx(Wordmark, { name: page.sister })
+            }
+          ),
           listeners && /* @__PURE__ */ jsx("div", { class: "about-artist-listeners", children: [
             /* @__PURE__ */ jsx(Icon, { name: icons.listeners }),
             listeners.firstChild.textContent.trim()
           ] }),
           tags,
           wiki,
-          /* @__PURE__ */ jsx("a", { class: "link-block-cover-link", href: `${root}music/${redirect()}${sanitise(page.sister)}` })
+          /* @__PURE__ */ jsx(
+            "a",
+            {
+              class: "link-block-cover-link",
+              href: `${root}music/${redirect()}${sanitise(page.sister)}`
+            }
+          )
         ] }),
         /* @__PURE__ */ jsx("div", { class: "about-artist-actions", children: [
           /* @__PURE__ */ jsx(
@@ -66547,18 +66562,32 @@ var bleh = (() => {
               className: "about-artist-action",
               href: `${root}music/${redirect()}${sanitise(page.sister)}/+tracks`,
               chibi: true,
-              tooltip: tl2(trans.artists_top_tracks, { a: romanise(correct_artist(page.sister)) }),
+              tooltip: tl2(trans.artists_top_tracks, {
+                a: romanise(correct_artist(page.sister))
+              }),
               tooltipConfig: { placement: "bottom" },
               children: [
                 /* @__PURE__ */ jsx(Icon, { name: icons.tracks }),
-                tl2(trans.artists_top_tracks, { a: romanise(correct_artist(page.sister)) })
+                tl2(trans.artists_top_tracks, {
+                  a: romanise(correct_artist(page.sister))
+                })
               ]
             }
           ),
-          auth.name && /* @__PURE__ */ jsx(Button, { className: "about-artist-action", href: `${root}user/${auth.name}/library/music/${redirect()}${sanitise(page.sister)}`, chibi: true, tooltip: tl2(trans.explore_in_library), tooltipConfig: { placement: "bottom" }, children: [
-            /* @__PURE__ */ jsx(Icon, { name: icons.library }),
-            tl2(trans.explore_in_library)
-          ] })
+          auth.name && /* @__PURE__ */ jsx(
+            Button,
+            {
+              className: "about-artist-action",
+              href: `${root}user/${auth.name}/library/music/${redirect()}${sanitise(page.sister)}`,
+              chibi: true,
+              tooltip: tl2(trans.explore_in_library),
+              tooltipConfig: { placement: "bottom" },
+              children: [
+                /* @__PURE__ */ jsx(Icon, { name: icons.library }),
+                tl2(trans.explore_in_library)
+              ]
+            }
+          )
         ] })
       ] })
     );
@@ -66636,7 +66665,7 @@ var bleh = (() => {
       }
       page.state.avatar_side_override = useSettings.get("default_avatar_action") == "expand" ? "expand" : source_album ? source_album.querySelector(".link-block-cover-link").getAttribute("href") : "";
       const page_avatar = createRef();
-      const redesigned_track_header = /* @__PURE__ */ jsx(
+      const pageHeader = /* @__PURE__ */ jsx(
         PageHeader,
         {
           type: "track",
@@ -66674,13 +66703,13 @@ var bleh = (() => {
       } else {
         create_avatar(page_avatar, "", page.state.avatar_side_override);
       }
-      append_header(redesigned_track_header);
+      append_header(pageHeader);
       track_header.classList.add("legacy-header");
     }
     if (!is_subpage) {
       show_your_scrobbles();
       bleh_music_page_charts();
-      bleh_about_artist();
+      aboutArtist();
       bleh_tags_mini();
       similar_items();
     } else {
@@ -134990,7 +135019,7 @@ Either way, you've had one hell of a night, are you feeling alright?
         ".header-new-chart-position-number"
       );
       if (on_tour) page.state.on_tour = true;
-      const redesigned_artist_header = /* @__PURE__ */ jsx(
+      const pageHeader = /* @__PURE__ */ jsx(
         PageHeader,
         {
           type: "artist",
@@ -135018,7 +135047,7 @@ Either way, you've had one hell of a night, are you feeling alright?
       }
       if (avatar4) register_background(avatar4.getAttribute("content"));
       else register_background(null);
-      append_header(redesigned_artist_header);
+      append_header(pageHeader);
       artist_header.classList.add("legacy-header");
     }
     if (!is_subpage) {
@@ -135501,25 +135530,25 @@ Either way, you've had one hell of a night, are you feeling alright?
       const position2 = album_header.querySelector(
         ".header-new-chart-position-number"
       );
-      const avatar_img = avatar4?.getAttribute("content")?.replace("/ar0/", "/avatar300s/");
+      const avatarImage = avatar4?.getAttribute("content")?.replace("/ar0/", "/avatar300s/");
       const listeners = document.body.querySelector(
         ".header-new-info-desktop .header-metadata-tnew-display > p > abbr"
       );
       save_hoshino_artwork(
-        avatar_img,
+        avatarImage,
         page.name,
         page.sister,
         clean_number(listeners?.title)
       );
       let page_avatar;
-      const redesigned_album_header = /* @__PURE__ */ jsx(
+      const pageHeader = /* @__PURE__ */ jsx(
         PageHeader,
         {
           type: "album",
           avatar: /* @__PURE__ */ jsx(
             PageHeaderAvatar,
             {
-              url: avatar_img,
+              url: avatarImage,
               paint: useSettings.get("hue_from_album"),
               type: "album"
             }
@@ -135533,14 +135562,14 @@ Either way, you've had one hell of a night, are you feeling alright?
       );
       if (avatar4) register_background(avatar4.getAttribute("content"));
       else register_background(null);
-      append_header(redesigned_album_header);
+      append_header(pageHeader);
       album_header.classList.add("legacy-header");
     }
     if (!is_subpage) {
       show_your_scrobbles();
       bleh_music_page_charts();
       album_missing_a_tracklist();
-      bleh_about_artist();
+      aboutArtist();
       bleh_tags_mini();
       similar_items();
     } else {
