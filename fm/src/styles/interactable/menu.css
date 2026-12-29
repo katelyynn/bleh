@@ -394,7 +394,6 @@ li:first-child .more-item--delete {
 	flex-direction: column;
 
 	& > .sep {
-		margin: 6px var(--button-sides);
 		width: unset !important;
 	}
 }
@@ -554,7 +553,6 @@ li:first-child .more-item--delete {
 	}
 
 	.sep {
-		margin: 6px var(--menu-item-sides);
 		width: unset;
 
 		&:first-child {
