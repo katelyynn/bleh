@@ -40,7 +40,7 @@ export const lang_info: Record<string, language> = {
 	},
 	de: {
 		name: get_language_name('de'),
-		by: ['evangelicgirl', 'myraisounds', 'dressupdarling', 'zozoloft',],
+		by: ['evangelicgirl', 'myraisounds', 'dressupdarling', 'zozoloft'],
 		last_updated: '2026-10-27',
 	},
 	es: {
@@ -4233,7 +4233,7 @@ export const trans = {
 		es: 'Un patrocinio te da ventajas geniales que son visibles para todos los usuarios de bleh',
 		pt: 'Um patrocínio oferece vantagens incríveis para o seu perfil, visíveis a todos os usuários do bleh',
 		it: 'Una sponsorizzazione ti offre fantastici vantaggi del profilo visibili a tutti gli utenti di bleh',
-		de: 'Mit einem Sponsor erhältst du besondere Profil-Extras, die Jede Person auf bleh sehen kann'
+		de: 'Mit einem Sponsor erhältst du besondere Profil-Extras, die Jede Person auf bleh sehen kann',
 	},
 	sponsor_monthly: {
 		en: 'If you sponsored monthly, you can request an extra profile badge (or two if over $6) by messaging. Other profile perks can be used by simply editing your profile.',
@@ -6596,17 +6596,35 @@ export const trans = {
 			pl: 'Dotyczy wszystkich profili, widoczne tylko dla ciebie',
 		},
 	},
+	art_shape: {
+		body: {
+			en: 'Applies to page headers and grids, only for you',
+			es: 'Se aplica en encabezados de página y en cuadrículas, solo para ti',
+			it: 'Si applica alle intestazioni delle pagine e alle griglie, solo per te',
+		},
+	},
+	artist_radius: {
+		name: {
+			en: 'Artist art shape',
+		},
+	},
 	album_radius: {
 		name: {
 			en: 'Album art shape',
 			es: 'Forma de carátula de álbum',
 			it: 'Forma della copertina dell’album',
 		},
-		body: {
-			en: 'Applies to page headers and grids, only for you',
-			es: 'Se aplica en encabezados de página y en cuadrículas, solo para ti',
-			it: 'Si applica alle intestazioni delle pagine e alle griglie, solo per te',
+	},
+	artist_size: {
+		name: {
+			en: 'Artist art size',
 		},
+		body: {
+			en: 'Choose the aspect ratio to display artist artwork',
+		},
+	},
+	wide: {
+		en: 'Wide',
 	},
 	circle: {
 		en: 'Circular',
@@ -6614,7 +6632,7 @@ export const trans = {
 		pt: 'Circular',
 		pl: 'Okrągły',
 		it: 'Circolare',
-		de: 'Kreisförmig'
+		de: 'Kreisförmig',
 	},
 	squircle: {
 		en: 'Rounded',
@@ -6622,7 +6640,7 @@ export const trans = {
 		pt: 'Arredondado',
 		pl: 'Zaokrąglony kwadrat',
 		it: 'Arrotondato',
-		de: 'Abgerundet'
+		de: 'Abgerundet',
 	},
 	square: {
 		en: 'Square',
@@ -12317,7 +12335,7 @@ export const trans = {
 		es: '{v} oyentes recientes',
 		it: '{v} ascoltatori recenti',
 		pt: '{v} ouvintes recentemente',
-		ru: '{v} слушателей за последнее время'
+		ru: '{v} слушателей за последнее время',
 	},
 	on_tour: {
 		en: 'On tour',
@@ -13027,7 +13045,7 @@ export const trans = {
 		// newspaper title
 		// i guess like the NY times?
 		en: 'The {b} Times',
-		es: 'The {b} Times', 
+		es: 'The {b} Times',
 		pt: 'O {b} Times',
 		it: 'La Gazzetta di {b}',
 		de: 'Die {b} Zeitung', // Could also just do "Times", but Zeitung sounds better imo -zozoloft
@@ -13289,9 +13307,11 @@ interface translation_leaf {
 	zh?: string;
 }
 
-export type translation = translation_leaf | {
-	[key: string]: translation;
-};
+export type translation =
+	| translation_leaf
+	| {
+			[key: string]: translation;
+	  };
 
 export function tl(
 	key: translation | string,
@@ -13326,7 +13346,7 @@ export function tl(
 	}
 
 	string = Object.values(replacements).every((v) =>
-		['string', 'number'].includes(typeof v)
+		['string', 'number'].includes(typeof v),
 	);
 
 	if (string) {

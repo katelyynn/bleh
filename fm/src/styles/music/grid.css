@@ -22,7 +22,11 @@
 		}
 	}
 
-	&.album-grid-items {
+	&.artist-grid {
+		gap: var(--artist-grid-gap, 6px);
+	}
+
+	&.album-grid {
 		gap: var(--album-grid-gap, 6px);
 	}
 
@@ -157,7 +161,8 @@
 	--cover-radius: var(--radius-s);
 
 	&.artist-grid-item {
-		aspect-ratio: 8 / 9;
+		aspect-ratio: var(--artist-size, 1 / 1);
+		--cover-radius: var(--artist-radius, var(--radius-s));
 	}
 
 	&.album-grid-item {

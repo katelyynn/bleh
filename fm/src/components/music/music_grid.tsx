@@ -105,6 +105,11 @@ function parseItem(
 	grid.classList.toggle('album-grid-item', isAlbum);
 	grid.classList.toggle('artist-grid-item', !isAlbum);
 
+	const parent = grid.parentElement;
+
+	parent.classList.toggle('album-grid', isAlbum);
+	parent.classList.toggle('artist-grid', !isAlbum);
+
 	const cover = grid.querySelector('.grid-items-cover-image');
 	const image_wrap = cover.querySelector('.grid-items-cover-image-image');
 	const large = grid.classList.contains('grid-items-item--big');

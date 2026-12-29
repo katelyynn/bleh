@@ -25,7 +25,10 @@ import { SettingsFooter } from '@/components/form/footer.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { get_token, Token } from '@/components/form/token.tsx';
 import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import { prepareForRadio, select_prepare } from '@/components/settings/select.ts';
+import {
+	prepareForRadio,
+	select_prepare,
+} from '@/components/settings/select.ts';
 import { MenuContents, MenuLabel, MenuSeparator } from '@/components/menu/menu';
 import { MenuSwitch } from '@/components/settings/provider/menu/switch';
 import { MenuRange } from '@/components/settings/provider/menu/range';
@@ -37,7 +40,9 @@ export function profile_artists() {
 
 	panel.classList.remove('section-with-settings');
 
-	const form = panel.querySelector('#artist-chart-settings') as HTMLFormElement;
+	const form = panel.querySelector(
+		'#artist-chart-settings',
+	) as HTMLFormElement;
 	const list = panel.querySelector('#artists_range')!;
 
 	const collage_btn = createRef();
@@ -82,9 +87,7 @@ export function profile_artists() {
 		form.replaceChildren(
 			<>
 				<MenuSeparator />
-				<MenuLabel>
-					{tl(trans.behaviour)}
-				</MenuLabel>
+				<MenuLabel>{tl(trans.behaviour)}</MenuLabel>
 				<Token value={page.token} />
 				<MenuRadio
 					name={tl(trans.default_timeframe)}
@@ -113,11 +116,7 @@ export function profile_artists() {
 					id={chartlist_length.name}
 					ref={chart}
 				/>
-				<Button
-					menu
-					accented
-					type='submit'
-				>
+				<Button menu accented type='submit'>
 					<SaveIcon />
 					{tl(trans.save)}
 				</Button>
@@ -139,9 +138,7 @@ export function profile_artists() {
 			<PanelHead top icon={icons.artists}>
 				{tl(trans.artists)}
 			</PanelHead>
-			<ViewButtons accompany>
-				{select_btn}
-			</ViewButtons>
+			<ViewButtons accompany>{select_btn}</ViewButtons>
 			<ViewButtons>
 				<SeeMore
 					blend
@@ -161,8 +158,7 @@ export function profile_artists() {
 							'artists_date_preset',
 						);
 
-						window.location.href =
-							`${root}bleh/minis/collage?type=artists&timeframe=date_preset=${selected}&profile=${page.name}`;
+						window.location.href = `${root}bleh/minis/collage?type=artists&timeframe=date_preset=${selected}&profile=${page.name}`;
 					}}
 				>
 					{tl(trans.collage)}
@@ -172,19 +168,19 @@ export function profile_artists() {
 					iconPlacement='left'
 					icon={icons.settings}
 					chibi
-					opens={(
+					opens={
 						<MenuContents>
-							<MenuLabel>
-								{tl(trans.visual)}
-							</MenuLabel>
+							<MenuLabel>{tl(trans.visual)}</MenuLabel>
 							<MenuSwitch bind='format_guest_features' />
 							<MenuSwitch bind='show_guest_features' />
 							<MenuSeparator />
 							<MenuSwitch bind='grid_glow' />
 							<MenuRange bind='gloss' />
+							<MenuRadio bind='artist_radius' />
+							<MenuRadio bind='artist_size' />
 							{form}
 						</MenuContents>
-					)}
+					}
 				>
 					{tl(trans.settings)}
 				</SeeMore>

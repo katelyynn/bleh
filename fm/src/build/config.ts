@@ -15,16 +15,16 @@ export interface setting_instance {
 	css?: string;
 	default: setting_value;
 	type?:
-	| 'toggle'
-	| 'checkbox'
-	| 'range'
-	| 'select'
-	| 'radio'
-	| 'list'
-	| 'tabs'
-	| 'text'
-	| 'keybind'
-	| 'other';
+		| 'toggle'
+		| 'checkbox'
+		| 'range'
+		| 'select'
+		| 'radio'
+		| 'list'
+		| 'tabs'
+		| 'text'
+		| 'keybind'
+		| 'other';
 	title?: translation;
 	body?: translation;
 	incompatible?: Record<string, setting_value>;
@@ -299,24 +299,14 @@ export const settings_store: Record<string, setting_instance> = {
 		title: trans.format_guest_features.name,
 		body: trans.format_guest_features.body,
 		require_reload: 'partial',
-		tags: [
-			'music',
-			'tracklist',
-			'title',
-			'tag',
-		],
+		tags: ['music', 'tracklist', 'title', 'tag'],
 		bubble: true,
 	},
 	show_guest_features: {
 		default: false,
 		title: trans.show_guest_features.name,
 		body: trans.show_guest_features.body,
-		tags: [
-			'music',
-			'tracklist',
-			'title',
-			'tag',
-		],
+		tags: ['music', 'tracklist', 'title', 'tag'],
 		bubble: true,
 		incompatible: { format_guest_features: false },
 	},
@@ -391,10 +381,8 @@ export const settings_store: Record<string, setting_instance> = {
 		default: true,
 		title: trans.glacier_graphs.name,
 		body: trans.glacier_graphs.body,
-		tags: [
-			'music',
-		],
-		require_reload: 'partial'
+		tags: ['music'],
+		require_reload: 'partial',
 	},
 	show_remaster_tags: {
 		default: true,
@@ -408,9 +396,7 @@ export const settings_store: Record<string, setting_instance> = {
 		title: trans.correct_titles_with_lotus.name,
 		body: trans.correct_titles_with_lotus.body,
 		require_reload: true,
-		tags: [
-			'music',
-		],
+		tags: ['music'],
 	},
 	colourful_counts: {
 		default: true,
@@ -525,11 +511,27 @@ export const settings_store: Record<string, setting_instance> = {
 		},
 		bubble: true,
 	},
-	album_radius: {
+	artist_size: {
+		default: 'wide',
+		type: 'radio',
+		title: trans.artist_size.name,
+		body: trans.artist_size.body,
+		values: {
+			wide: {
+				name: trans.wide,
+			},
+			square: {
+				name: trans.square,
+			},
+		},
+		bubble: true,
+		new_release: true,
+	},
+	artist_radius: {
 		default: 'squircle',
 		type: 'radio',
-		title: trans.album_radius.name,
-		body: trans.album_radius.body,
+		title: trans.artist_radius.name,
+		body: trans.art_shape.body,
 		values: {
 			squircle: {
 				name: trans.squircle,
@@ -539,7 +541,23 @@ export const settings_store: Record<string, setting_instance> = {
 			},
 		},
 		bubble: true,
-		new_release: true
+		new_release: true,
+	},
+	album_radius: {
+		default: 'squircle',
+		type: 'radio',
+		title: trans.album_radius.name,
+		body: trans.art_shape.body,
+		values: {
+			squircle: {
+				name: trans.squircle,
+			},
+			square: {
+				name: trans.square,
+			},
+		},
+		bubble: true,
+		new_release: true,
 	},
 	hue_from_album: {
 		default: true,
@@ -608,31 +626,19 @@ export const settings_store: Record<string, setting_instance> = {
 		default: true,
 		type: 'checkbox',
 		title: trans.own_profile,
-		tags: [
-			trans.profile,
-			trans.username.name,
-			trans.profile_banner.name,
-		],
+		tags: [trans.profile, trans.username.name, trans.profile_banner.name],
 	},
 	profile_header_others: {
 		default: true,
 		type: 'checkbox',
 		title: trans.other_profiles,
-		tags: [
-			trans.profile,
-			trans.username.name,
-			trans.profile_banner.name,
-		],
+		tags: [trans.profile, trans.username.name, trans.profile_banner.name],
 	},
 	profile_avi_background: {
 		default: false,
 		title: trans.profile_avi_background.name,
 		body: trans.profile_avi_background.body,
-		tags: [
-			trans.profile,
-			trans.username.name,
-			trans.profile_banner.name,
-		],
+		tags: [trans.profile, trans.username.name, trans.profile_banner.name],
 	},
 	font: {
 		css: 'custom_font',
@@ -664,9 +670,7 @@ export const settings_store: Record<string, setting_instance> = {
 			},
 		},
 		bubble: true,
-		tags: [
-			trans.text,
-		],
+		tags: [trans.text],
 		incompatible: { theme: 'yuzu' },
 	},
 	font_serif: {
@@ -674,9 +678,7 @@ export const settings_store: Record<string, setting_instance> = {
 		type: 'checkbox',
 		title: trans.font_serif,
 		bubble: true,
-		tags: [
-			trans.text,
-		],
+		tags: [trans.text],
 		incompatible: { theme: 'yuzu' },
 	},
 	font_weight: {
@@ -904,22 +906,13 @@ export const settings_store: Record<string, setting_instance> = {
 		title: trans.navigation_items.name,
 		body: trans.navigation_items.body,
 		predefined: true,
-		tags: [
-			trans.profile,
-			trans.username.name,
-			'menu',
-		],
+		tags: [trans.profile, trans.username.name, 'menu'],
 	},
 	navigation_language: {
 		default: true,
 		type: 'checkbox',
 		title: trans.navigation_language,
-		tags: [
-			trans.language,
-			trans.profile,
-			trans.username.name,
-			'menu',
-		],
+		tags: [trans.language, trans.profile, trans.username.name, 'menu'],
 	},
 	branding_type: {
 		default: 'bleh',
@@ -997,10 +990,7 @@ export const settings_store: Record<string, setting_instance> = {
 		type: 'select',
 		title: trans.starred_friend.name,
 		body: trans.starred_friend.body,
-		tags: [
-			trans.close_friends,
-			trans.friends_setting,
-		],
+		tags: [trans.close_friends, trans.friends_setting],
 	},
 	dismissed: {
 		default: [],
@@ -1026,7 +1016,7 @@ export const settings_store: Record<string, setting_instance> = {
 	},
 	romanise_lyrics: {
 		default: true,
-		title: trans.romanise_lyrics
+		title: trans.romanise_lyrics,
 	},
 	music_links: {
 		default: [
@@ -1178,12 +1168,12 @@ export const settings_store: Record<string, setting_instance> = {
 		default: true,
 		title: trans.artist_wordmarks.name,
 		body: trans.artist_wordmarks.body,
-		new_release: true
+		new_release: true,
 	},
 	campfire_minimise: {
 		default: false,
 		title: trans.minimise_until_open,
 		new_release: true,
-		require_reload: 'partial'
-	}
+		require_reload: 'partial',
+	},
 };
