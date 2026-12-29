@@ -54,9 +54,8 @@ export function bleh_tracks() {
 	if (auth.pro) {
 		// pro
 
-		page.structure.container = document.body.querySelector(
-			'.page-content',
-		)!;
+		page.structure.container =
+			document.body.querySelector('.page-content')!;
 	} else {
 		// not pro
 
@@ -65,6 +64,7 @@ export function bleh_tracks() {
 			page.structure.container = document.body.querySelector(
 				'.full-bleed-ad-container + .page-content:not(.visible-xs)',
 			)!;
+
 			// newer ads - 2026
 			if (!page.structure.container) {
 				page.structure.container = document.body.querySelector(
@@ -74,14 +74,12 @@ export function bleh_tracks() {
 
 			// death grips for some reason
 			if (!page.structure.container) {
-				page.structure.container = document.body.querySelector(
-					'.page-content',
-				)!;
+				page.structure.container =
+					document.body.querySelector('.page-content')!;
 			}
 		} else {
-			page.structure.container = document.body.querySelector(
-				'.page-content',
-			)!;
+			page.structure.container =
+				document.body.querySelector('.page-content')!;
 		}
 	}
 	page.structure.row = page.structure.container!.querySelector('.row')!;
@@ -97,9 +95,8 @@ export function bleh_tracks() {
 				)!;
 			}
 		} else {
-			page.structure.main = page.structure.row!.querySelector(
-				'.col-main',
-			)!;
+			page.structure.main =
+				page.structure.row!.querySelector('.col-main')!;
 		}
 		page.structure.side = page.structure.row!.querySelector(
 			'.col-sidebar:not(.track-overview-video-column)',
@@ -124,9 +121,8 @@ export function bleh_tracks() {
 			'.header-new-chart-position-number',
 		) as HTMLAnchorElement;
 
-		const source_album = page.structure.main?.querySelector(
-			'.source-album',
-		);
+		const source_album =
+			page.structure.main?.querySelector('.source-album');
 		let album_avatar;
 		if (source_album) {
 			album_avatar = source_album.querySelector('.source-album-art img');
@@ -136,8 +132,9 @@ export function bleh_tracks() {
 			useSettings.get('default_avatar_action') == 'expand'
 				? 'expand'
 				: source_album
-					? source_album.querySelector('.link-block-cover-link')!
-						.getAttribute('href')!
+					? source_album
+							.querySelector('.link-block-cover-link')!
+							.getAttribute('href')!
 					: '';
 
 		//const same_page = is_same_page();
@@ -153,9 +150,7 @@ export function bleh_tracks() {
 					{title}
 					{position}
 				</PageHeaderTitle>
-				<PageHeaderArtist type='track'>
-					{artist}
-				</PageHeaderArtist>
+				<PageHeaderArtist type='track'>{artist}</PageHeaderArtist>
 			</PageHeader>
 		);
 
@@ -164,11 +159,12 @@ export function bleh_tracks() {
 		page.state.avatar_side = page_avatar;
 
 		if (
-			page.state.oracle_temp && page.state.oracle_temp.page &&
-			(page.state.oracle_temp &&
-				page.name == page.state.oracle_temp.page.name &&
-				page.sister == page.state.oracle_temp.page.sister &&
-				page.type == page.state.oracle_temp.page.type)
+			page.state.oracle_temp &&
+			page.state.oracle_temp.page &&
+			page.state.oracle_temp &&
+			page.name == page.state.oracle_temp.page.name &&
+			page.sister == page.state.oracle_temp.page.sister &&
+			page.type == page.state.oracle_temp.page.type
 		) {
 			// skip
 		} else if (hoshino_entry && ff('ruby')) {
@@ -192,11 +188,7 @@ export function bleh_tracks() {
 				page.state.avatar_side_override,
 			);
 		} else {
-			create_avatar(
-				page_avatar,
-				'',
-				page.state.avatar_side_override,
-			);
+			create_avatar(page_avatar, '', page.state.avatar_side_override);
 		}
 
 		append_header(redesigned_track_header);
@@ -241,8 +233,9 @@ export function create_avatar(
 
 	if (
 		!src ||
-		(src.endsWith('c6f59c1e5e7240a4c0d427abd71f3dbb.jpg') ||
-			src.endsWith('c6f59c1e5e7240a4c0d427abd71f3dbb.jpg') || src == '')
+		src.endsWith('c6f59c1e5e7240a4c0d427abd71f3dbb.jpg') ||
+		src.endsWith('c6f59c1e5e7240a4c0d427abd71f3dbb.jpg') ||
+		src == ''
 	) {
 		src = '';
 		full = '';

@@ -50,8 +50,9 @@ export function bleh_albums() {
 		'.header-new--album',
 	) as HTMLElement;
 
-	page.sister =
-		album_header.querySelector('.header-new-crumb span').textContent;
+	page.sister = album_header.querySelector(
+		'.header-new-crumb span',
+	).textContent;
 	page.name = document.body
 		.querySelector('[data-page-resource-name]')
 		.getAttribute('data-page-resource-name');
@@ -75,6 +76,7 @@ export function bleh_albums() {
 			page.structure.container = document.body.querySelector(
 				'.full-bleed-ad-container + .page-content:not(.visible-xs)',
 			);
+
 			// newer ads - 2026
 			if (!page.structure.container) {
 				page.structure.container = document.body.querySelector(
@@ -84,9 +86,8 @@ export function bleh_albums() {
 
 			// death grips for some reason
 			if (!page.structure.container) {
-				page.structure.container = document.body.querySelector(
-					'.page-content',
-				);
+				page.structure.container =
+					document.body.querySelector('.page-content');
 			}
 		} else {
 			page.structure.container = document.body.querySelector(
@@ -108,7 +109,7 @@ export function bleh_albums() {
 				'.col-sidebar.hidden-xs',
 			);
 		}
-	} catch (e) {
+	} catch {
 		log('unable to find elements', 'page structure');
 	}
 
@@ -128,10 +129,9 @@ export function bleh_albums() {
 			'.header-new-chart-position-number',
 		) as HTMLAnchorElement;
 
-		const avatar_img = avatar?.getAttribute('content')?.replace(
-			'/ar0/',
-			'/avatar300s/',
-		);
+		const avatar_img = avatar
+			?.getAttribute('content')
+			?.replace('/ar0/', '/avatar300s/');
 
 		const listeners = document.body.querySelector(
 			'.header-new-info-desktop .header-metadata-tnew-display > p > abbr',
@@ -160,12 +160,8 @@ export function bleh_albums() {
 				}
 				position={position?.textContent}
 			>
-				<PageHeaderTitle>
-					{title}
-				</PageHeaderTitle>
-				<PageHeaderArtist type='album'>
-					{artist}
-				</PageHeaderArtist>
+				<PageHeaderTitle>{title}</PageHeaderTitle>
+				<PageHeaderArtist type='album'>{artist}</PageHeaderArtist>
 			</PageHeader>
 		);
 
@@ -242,16 +238,15 @@ function album_missing_a_tracklist() {
             </div>
             <div class="view-buttons blend blend-v2">
                 <button class="btn left-icon blend-v2-btn" data-type="settings" ref=${(
-			el,
-		) => (settings_btn = el)}>
+					el,
+				) => (settings_btn = el)}>
                     ${tl(trans.settings)}
                 </button>
             </div>
         `);
 	} else if (!ff('oracle') || !settings.oracle_beta) {
-		const top_overview = page.structure.main.querySelector(
-			'.music-summary',
-		);
+		const top_overview =
+			page.structure.main.querySelector('.music-summary');
 		if (!top_overview) return;
 
 		const top = html.node`
@@ -259,8 +254,8 @@ function album_missing_a_tracklist() {
                 <h3 class="text-18">${tl(trans.tracklist)}</h3>
                 <div class="view-buttons blend blend-v2">
                     <button class="btn left-icon blend-v2-btn" data-type="settings" ref=${(
-			el,
-		) => (settings_btn = el)}>
+						el,
+					) => (settings_btn = el)}>
                         ${tl(trans.settings)}
                     </button>
                 </div>
@@ -271,8 +266,9 @@ function album_missing_a_tracklist() {
             <section>
                 ${top}
                 <div class="loading-data-container">
-                    <p class="loading-data-text">${tl(trans.gathering_your_plays)
-			}</p>
+                    <p class="loading-data-text">${tl(
+						trans.gathering_your_plays,
+					)}</p>
                 </div>
             </section>
         `;
@@ -285,11 +281,13 @@ function album_missing_a_tracklist() {
 		let url = document.querySelector('.header-metadata-display a');
 		if (!url) {
 			const url_split = window.location.href.split('/');
-			const album_url = `${url_split[url_split.length - 2]}/${url_split[url_split.length - 1]
-				}`;
+			const album_url = `${url_split[url_split.length - 2]}/${
+				url_split[url_split.length - 1]
+			}`;
 			const album_as_track_url = window.location.href.replace(
 				album_url,
-				`${url_split[url_split.length - 2]}/_/${url_split[url_split.length - 1]
+				`${url_split[url_split.length - 2]}/_/${
+					url_split[url_split.length - 1]
 				}`,
 			);
 
@@ -299,11 +297,11 @@ function album_missing_a_tracklist() {
 					${top}
 					<div class="loading-data-container">
 						<p class="loading-data-text failed">
-					        ${tl(trans.failed_to_find_tracks)}
-					    </p>
+							${tl(trans.failed_to_find_tracks)}
+						</p>
 						<a class="see-more" href="${album_as_track_url}">
-					        ${tl(trans.open_album_as_track)}
-					    </a>
+							${tl(trans.open_album_as_track)}
+						</a>
 					</div>
 				`,
 			);
@@ -329,11 +327,13 @@ function album_missing_a_tracklist() {
 				);
 				if (inner_tracklist == null) {
 					const url_split = window.location.href.split('/');
-					const album_url = `${url_split[url_split.length - 2]}/${url_split[url_split.length - 1]
-						}`;
+					const album_url = `${url_split[url_split.length - 2]}/${
+						url_split[url_split.length - 1]
+					}`;
 					const album_as_track_url = window.location.href.replace(
 						album_url,
-						`${url_split[url_split.length - 2]}/_/${url_split[url_split.length - 1]
+						`${url_split[url_split.length - 2]}/_/${
+							url_split[url_split.length - 1]
 						}`,
 					);
 
@@ -343,11 +343,11 @@ function album_missing_a_tracklist() {
 							${top}
 							<div class="loading-data-container">
 								<p class="loading-data-text failed">
-							        ${tl(trans.failed_to_find_tracks)}
-							    </p>
+									${tl(trans.failed_to_find_tracks)}
+								</p>
 								<a class="see-more" href=${album_as_track_url}>
-							        ${tl(trans.open_album_as_track)}
-							    </a>
+									${tl(trans.open_album_as_track)}
+								</a>
 							</div>
 						`,
 					);
@@ -361,7 +361,7 @@ function album_missing_a_tracklist() {
 					html`
 						${top}
 						<div class="alert alert-info">
-						    ${tl(trans.sourced_from_own_plays)}
+							${tl(trans.sourced_from_own_plays)}
 						</div>
 						${inner_tracklist}
 					`,

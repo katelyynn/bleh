@@ -66577,9 +66577,7 @@ var bleh = (() => {
     page_header_title(track_header);
     const is_subpage = page.subpage != "overview";
     if (auth.pro) {
-      page.structure.container = document.body.querySelector(
-        ".page-content"
-      );
+      page.structure.container = document.body.querySelector(".page-content");
     } else {
       if (!is_subpage) {
         page.structure.container = document.body.querySelector(
@@ -66591,14 +66589,10 @@ var bleh = (() => {
           );
         }
         if (!page.structure.container) {
-          page.structure.container = document.body.querySelector(
-            ".page-content"
-          );
+          page.structure.container = document.body.querySelector(".page-content");
         }
       } else {
-        page.structure.container = document.body.querySelector(
-          ".page-content"
-        );
+        page.structure.container = document.body.querySelector(".page-content");
       }
     }
     page.structure.row = page.structure.container.querySelector(".row");
@@ -66613,9 +66607,7 @@ var bleh = (() => {
           );
         }
       } else {
-        page.structure.main = page.structure.row.querySelector(
-          ".col-main"
-        );
+        page.structure.main = page.structure.row.querySelector(".col-main");
       }
       page.structure.side = page.structure.row.querySelector(
         ".col-sidebar:not(.track-overview-video-column)"
@@ -66637,9 +66629,7 @@ var bleh = (() => {
       const position2 = track_header.querySelector(
         ".header-new-chart-position-number"
       );
-      const source_album = page.structure.main?.querySelector(
-        ".source-album"
-      );
+      const source_album = page.structure.main?.querySelector(".source-album");
       let album_avatar;
       if (source_album) {
         album_avatar = source_album.querySelector(".source-album-art img");
@@ -66662,7 +66652,7 @@ var bleh = (() => {
       );
       const hoshino_entry = hoshino_return(page.name, page.sister);
       page.state.avatar_side = page_avatar;
-      if (page.state.oracle_temp && page.state.oracle_temp.page && (page.state.oracle_temp && page.name == page.state.oracle_temp.page.name && page.sister == page.state.oracle_temp.page.sister && page.type == page.state.oracle_temp.page.type)) {
+      if (page.state.oracle_temp && page.state.oracle_temp.page && page.state.oracle_temp && page.name == page.state.oracle_temp.page.name && page.sister == page.state.oracle_temp.page.sister && page.type == page.state.oracle_temp.page.type) {
       } else if (hoshino_entry && ff("ruby")) {
         create_avatar(
           page_avatar,
@@ -66682,11 +66672,7 @@ var bleh = (() => {
           page.state.avatar_side_override
         );
       } else {
-        create_avatar(
-          page_avatar,
-          "",
-          page.state.avatar_side_override
-        );
+        create_avatar(page_avatar, "", page.state.avatar_side_override);
       }
       append_header(redesigned_track_header);
       track_header.classList.add("legacy-header");
@@ -66713,7 +66699,7 @@ var bleh = (() => {
   function create_avatar(parent, src, override = "expand") {
     log(`creating avatar for ${src} with override ${override}`, "track");
     let full = avatar(src, "ar0");
-    if (!src || (src.endsWith("c6f59c1e5e7240a4c0d427abd71f3dbb.jpg") || src.endsWith("c6f59c1e5e7240a4c0d427abd71f3dbb.jpg") || src == "")) {
+    if (!src || src.endsWith("c6f59c1e5e7240a4c0d427abd71f3dbb.jpg") || src.endsWith("c6f59c1e5e7240a4c0d427abd71f3dbb.jpg") || src == "") {
       src = "";
       full = "";
     }
@@ -134959,9 +134945,7 @@ Either way, you've had one hell of a night, are you feeling alright?
           );
         }
         if (!page.structure.container) {
-          page.structure.container = document.body.querySelector(
-            ".page-content"
-          );
+          page.structure.container = document.body.querySelector(".page-content");
         }
       } else {
         page.structure.container = document.body.querySelector(
@@ -134976,9 +134960,7 @@ Either way, you've had one hell of a night, are you feeling alright?
           ".col-main.buffer-standard"
         );
       } else {
-        page.structure.main = page.structure.row.querySelector(
-          ".col-main"
-        );
+        page.structure.main = page.structure.row.querySelector(".col-main");
       }
       if (auth.pro) {
         page.structure.side = page.structure.row.querySelector(
@@ -134989,7 +134971,7 @@ Either way, you've had one hell of a night, are you feeling alright?
           ".col-sidebar:not(.section-with-separator--col)"
         );
       }
-    } catch (e4) {
+    } catch {
       log("unable to find elements", "page structure");
     }
     checkup_page_structure(is_subpage, artist_header);
@@ -135024,9 +135006,7 @@ Either way, you've had one hell of a night, are you feeling alright?
           children: /* @__PURE__ */ jsx(PageHeaderTitle, { children: title })
         }
       );
-      title.replaceChildren(
-        /* @__PURE__ */ jsx(Wordmark, { name: page.name })
-      );
+      title.replaceChildren(/* @__PURE__ */ jsx(Wordmark, { name: page.name }));
       log("settings hue accent", "dfbdfb", "info", {
         settings: JSON.stringify(settings)
       });
@@ -135067,10 +135047,7 @@ Either way, you've had one hell of a night, are you feeling alright?
             "section-playlink",
             "hover-section-control"
           );
-          play.insertBefore(
-            /* @__PURE__ */ jsx(Icon, { name: icons.play }),
-            play.firstChild
-          );
+          play.insertBefore(/* @__PURE__ */ jsx(Icon, { name: icons.play }), play.firstChild);
         }
         top2.replaceWith(
           /* @__PURE__ */ jsx(PanelTop, { children: [
@@ -135154,7 +135131,9 @@ Either way, you've had one hell of a night, are you feeling alright?
                 artist: page.name,
                 listeners: tl2(trans.latest_album),
                 date: aux,
-                href: `${root}music/${sanitise(page.name)}/${sanitise(clean_streaming_titles(name))}`,
+                href: `${root}music/${sanitise(page.name)}/${sanitise(
+                  clean_streaming_titles(name)
+                )}`,
                 image: avatar(image2, "300x300")
               }
             ),
@@ -135193,9 +135172,7 @@ Either way, you've had one hell of a night, are you feeling alright?
       }
       if (top_tracks && top_albums) top_albums.after(top_tracks);
       const tracks_seen = /* @__PURE__ */ new Set();
-      const listeners_section = page.structure.main.querySelector(
-        ".listeners-section"
-      );
+      const listeners_section = page.structure.main.querySelector(".listeners-section");
       if (listeners_section) {
         const listeners = listeners_section.querySelectorAll(
           ".listeners-section-item"
@@ -135210,7 +135187,11 @@ Either way, you've had one hell of a night, are you feeling alright?
           if (link) {
             tracks_seen.add(link.textContent.trim().toLowerCase());
           }
-          const elem = convert_top_listener(listener, index3, "listeners-section");
+          const elem = convert_top_listener(
+            listener,
+            index3,
+            "listeners-section"
+          );
           elem.setAttribute("data-list-view", "grid");
           listeners_section.appendChild(elem);
         });
@@ -135340,15 +135321,16 @@ Either way, you've had one hell of a night, are you feeling alright?
       page.structure.main,
       html`
 			<section class="similar-panel">
-			    <h2 class="text-18">
-			        ${{
+				<h2 class="text-18">
+					${{
         html: tl2(trans.artists_similar_to_name, {
-          n: `<i>${sanitise_text(romanise(correct_artist(page.name)))}</i>`
+          n: `<i>${sanitise_text(
+            romanise(correct_artist(page.name))
+          )}</i>`
         })
       }}
-			    </h2>
-			    ${similar}
-			    ${pagination}
+				</h2>
+				${similar} ${pagination}
 			</section>
 		`
     );
@@ -135384,8 +135366,8 @@ Either way, you've had one hell of a night, are you feeling alright?
 				<h2>${tl2(trans.no_mutual_listeners)}</h2>
 				<div class="loading-data-container">
 					<div class="loading-data-text info">
-				        ${tl2(trans.no_mutual_listeners_explain)}
-				    </div>
+						${tl2(trans.no_mutual_listeners_explain)}
+					</div>
 				</div>
 			`
       );
@@ -135407,15 +135389,20 @@ Either way, you've had one hell of a night, are you feeling alright?
       render(
         friends_panel,
         html`
-				<a class="btn side-action icon-mask" data-type="profile"
-					href="${root}user/${auth.name}/library/music/${redirect()}${sanitise(
-          page.name
-        )}">
+				<a
+					class="btn side-action icon-mask"
+					data-type="profile"
+					href="${root}user/${auth.name}/library/music/${redirect()}${sanitise(page.name)}"
+				>
 					<span><span class="at">@</span>${auth.name}</span>
 				</a>
 				${useSettings.get("starred_friend") != "" ? html.node`
-            <a class="btn side-action icon-mask" data-type="profile" href="${root}user/${useSettings.get("starred_friend")}/library/music/${redirect()}${sanitise(page.name)}">
-                <span><span class="at">@</span>${useSettings.get("starred_friend")}</span>
+            <a class="btn side-action icon-mask" data-type="profile" href="${root}user/${useSettings.get(
+          "starred_friend"
+        )}/library/music/${redirect()}${sanitise(page.name)}">
+                <span><span class="at">@</span>${useSettings.get(
+          "starred_friend"
+        )}</span>
                 <span class="star-icon colourful">
                     <span class="bleh-icon" />
                 </span>
@@ -135423,16 +135410,26 @@ Either way, you've had one hell of a night, are you feeling alright?
             ` : ""}
 				${friends.map(
           (friend) => html.node`
-            <a class="btn side-action icon-mask" data-type="profile" href="${root}user/${friend}/library/music/${redirect()}${sanitise(page.name)}">
+            <a class="btn side-action icon-mask" data-type="profile" href="${root}user/${friend}/library/music/${redirect()}${sanitise(
+            page.name
+          )}">
                 <span><span class="at">@</span>${friend}</span>
             </a>
             `
         )}
-				<button class="btn side-action icon-mask" data-type="edit" onclick=${() => open_starred_friend_window()}>
-				    ${tl2(trans.edit_close_friends)}
+				<button
+					class="btn side-action icon-mask"
+					data-type="edit"
+					onclick=${() => open_starred_friend_window()}
+				>
+					${tl2(trans.edit_close_friends)}
 				</button>
-				<button class="btn side-action icon-mask" data-type="add" onclick=${() => other_listener(sanitise(page.name))}>
-				    ${tl2(trans.custom)}
+				<button
+					class="btn side-action icon-mask"
+					data-type="add"
+					onclick=${() => other_listener(sanitise(page.name))}
+				>
+					${tl2(trans.custom)}
 				</button>
 			`
       );
@@ -135444,7 +135441,9 @@ Either way, you've had one hell of a night, are you feeling alright?
     const album_header = document.body.querySelector(
       ".header-new--album"
     );
-    page.sister = album_header.querySelector(".header-new-crumb span").textContent;
+    page.sister = album_header.querySelector(
+      ".header-new-crumb span"
+    ).textContent;
     page.name = document.body.querySelector("[data-page-resource-name]").getAttribute("data-page-resource-name");
     page_header_title(album_header);
     const is_subpage = page.subpage != "overview";
@@ -135463,9 +135462,7 @@ Either way, you've had one hell of a night, are you feeling alright?
           );
         }
         if (!page.structure.container) {
-          page.structure.container = document.body.querySelector(
-            ".page-content"
-          );
+          page.structure.container = document.body.querySelector(".page-content");
         }
       } else {
         page.structure.container = document.body.querySelector(
@@ -135487,7 +135484,7 @@ Either way, you've had one hell of a night, are you feeling alright?
           ".col-sidebar.hidden-xs"
         );
       }
-    } catch (e4) {
+    } catch {
       log("unable to find elements", "page structure");
     }
     checkup_page_structure(is_subpage, album_header);
@@ -135504,10 +135501,7 @@ Either way, you've had one hell of a night, are you feeling alright?
       const position2 = album_header.querySelector(
         ".header-new-chart-position-number"
       );
-      const avatar_img = avatar4?.getAttribute("content")?.replace(
-        "/ar0/",
-        "/avatar300s/"
-      );
+      const avatar_img = avatar4?.getAttribute("content")?.replace("/ar0/", "/avatar300s/");
       const listeners = document.body.querySelector(
         ".header-new-info-desktop .header-metadata-tnew-display > p > abbr"
       );
@@ -135595,9 +135589,7 @@ Either way, you've had one hell of a night, are you feeling alright?
             </div>
         `);
     } else if (!ff("oracle") || !settings.oracle_beta) {
-      const top_overview = page.structure.main.querySelector(
-        ".music-summary"
-      );
+      const top_overview = page.structure.main.querySelector(".music-summary");
       if (!top_overview) return;
       const top2 = html.node`
             <div class="top-container">
@@ -135613,7 +135605,9 @@ Either way, you've had one hell of a night, are you feeling alright?
             <section>
                 ${top2}
                 <div class="loading-data-container">
-                    <p class="loading-data-text">${tl2(trans.gathering_your_plays)}</p>
+                    <p class="loading-data-text">${tl2(
+        trans.gathering_your_plays
+      )}</p>
                 </div>
             </section>
         `;
@@ -135632,11 +135626,11 @@ Either way, you've had one hell of a night, are you feeling alright?
 					${top2}
 					<div class="loading-data-container">
 						<p class="loading-data-text failed">
-					        ${tl2(trans.failed_to_find_tracks)}
-					    </p>
+							${tl2(trans.failed_to_find_tracks)}
+						</p>
 						<a class="see-more" href="${album_as_track_url}">
-					        ${tl2(trans.open_album_as_track)}
-					    </a>
+							${tl2(trans.open_album_as_track)}
+						</a>
 					</div>
 				`
         );
@@ -135665,11 +135659,11 @@ Either way, you've had one hell of a night, are you feeling alright?
 							${top2}
 							<div class="loading-data-container">
 								<p class="loading-data-text failed">
-							        ${tl2(trans.failed_to_find_tracks)}
-							    </p>
+									${tl2(trans.failed_to_find_tracks)}
+								</p>
 								<a class="see-more" href=${album_as_track_url}>
-							        ${tl2(trans.open_album_as_track)}
-							    </a>
+									${tl2(trans.open_album_as_track)}
+								</a>
 							</div>
 						`
           );
@@ -135681,7 +135675,7 @@ Either way, you've had one hell of a night, are you feeling alright?
           html`
 						${top2}
 						<div class="alert alert-info">
-						    ${tl2(trans.sourced_from_own_plays)}
+							${tl2(trans.sourced_from_own_plays)}
 						</div>
 						${inner_tracklist}
 					`

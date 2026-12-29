@@ -43,7 +43,10 @@ import {
 	Tooltip,
 } from '@/components/shared/tooltips.tsx';
 import { useSettings } from '@/page.tsx';
-import { artist_event_sidebar, bleh_event_artist } from '@/pages/artist/event.tsx';
+import {
+	artist_event_sidebar,
+	bleh_event_artist,
+} from '@/pages/artist/event.tsx';
 import {
 	append_header,
 	PageHeader,
@@ -95,6 +98,7 @@ export function bleh_artists() {
 			page.structure.container = document.body.querySelector(
 				'.full-bleed-ad-container + .page-content:not(.visible-xs)',
 			)!;
+
 			// newer ads - 2026
 			if (!page.structure.container) {
 				page.structure.container = document.body.querySelector(
@@ -104,9 +108,8 @@ export function bleh_artists() {
 
 			// death grips for some reason
 			if (!page.structure.container) {
-				page.structure.container = document.body.querySelector(
-					'.page-content',
-				)!;
+				page.structure.container =
+					document.body.querySelector('.page-content')!;
 			}
 		} else {
 			page.structure.container = document.body.querySelector(
@@ -122,9 +125,8 @@ export function bleh_artists() {
 				'.col-main.buffer-standard',
 			)!;
 		} else {
-			page.structure.main = page.structure.row!.querySelector(
-				'.col-main',
-			)!;
+			page.structure.main =
+				page.structure.row!.querySelector('.col-main')!;
 		}
 
 		if (auth.pro) {
@@ -136,7 +138,7 @@ export function bleh_artists() {
 				'.col-sidebar:not(.section-with-separator--col)',
 			)!;
 		}
-	} catch (e) {
+	} catch {
 		log('unable to find elements', 'page structure');
 	}
 
@@ -174,15 +176,11 @@ export function bleh_artists() {
 				combined={page.multi}
 				position={position?.textContent}
 			>
-				<PageHeaderTitle>
-					{title}
-				</PageHeaderTitle>
+				<PageHeaderTitle>{title}</PageHeaderTitle>
 			</PageHeader>
 		);
 
-		title.replaceChildren(
-			<Wordmark name={page.name} />
-		);
+		title.replaceChildren(<Wordmark name={page.name} />);
 
 		log('settings hue accent', 'dfbdfb', 'info', {
 			settings: JSON.stringify(settings),
@@ -236,10 +234,7 @@ export function bleh_artists() {
 					'section-playlink',
 					'hover-section-control',
 				);
-				play.insertBefore(
-					<Icon name={icons.play} />,
-					play.firstChild,
-				);
+				play.insertBefore(<Icon name={icons.play} />, play.firstChild);
 			}
 
 			top.replaceWith(
@@ -321,11 +316,7 @@ export function bleh_artists() {
 			const ol = albums.firstElementChild;
 			ol!.classList.add('in-carousel');
 
-			const carousel = (
-				<div class='top-albums-carousel'>
-					{albums}
-				</div>
-			);
+			const carousel = <div class='top-albums-carousel'>{albums}</div>;
 			top_albums.appendChild(carousel);
 
 			const link = albums.querySelector('.more-link-fullwidth-right');
@@ -335,14 +326,21 @@ export function bleh_artists() {
 			const new_album = list?.[0];
 
 			if (new_album) {
-				const name = new_album.querySelector(
-					'.artist-header-featured-items-item-name',
-				)?.textContent.trim() || '';
-				const aux = new_album.querySelector(
-					'.artist-header-featured-items-item-aux-text',
-				)?.textContent.trim();
-				const href = new_album.querySelector('.link-block-cover-link')
-					?.getAttribute('href') || '';
+				const name =
+					new_album
+						.querySelector(
+							'.artist-header-featured-items-item-name',
+						)
+						?.textContent.trim() || '';
+				const aux = new_album
+					.querySelector(
+						'.artist-header-featured-items-item-aux-text',
+					)
+					?.textContent.trim();
+				const href =
+					new_album
+						.querySelector('.link-block-cover-link')
+						?.getAttribute('href') || '';
 				const image = new_album.querySelector('img')!.src;
 
 				carousel.insertBefore(
@@ -351,8 +349,9 @@ export function bleh_artists() {
 						artist={page.name}
 						listeners={tl(trans.latest_album)}
 						date={aux}
-						href={`${root}music/${sanitise(page.name)}/${sanitise(clean_streaming_titles(name))
-							}`}
+						href={`${root}music/${sanitise(page.name)}/${sanitise(
+							clean_streaming_titles(name),
+						)}`}
 						image={avatar(image, '300x300')}
 					/>,
 					carousel.firstElementChild,
@@ -365,7 +364,8 @@ export function bleh_artists() {
 				// even though that data is accessible
 				existing_albums.forEach((existing) => {
 					const existing_name =
-						existing.querySelector('.artist-top-albums-item-name')
+						existing
+							.querySelector('.artist-top-albums-item-name')
 							?.textContent.trim() || '';
 					if (existing_name == name) {
 						existing.remove();
@@ -400,9 +400,8 @@ export function bleh_artists() {
 
 		const tracks_seen = new Set();
 
-		const listeners_section = page.structure.main!.querySelector(
-			'.listeners-section',
-		);
+		const listeners_section =
+			page.structure.main!.querySelector('.listeners-section');
 		if (listeners_section) {
 			const listeners = listeners_section.querySelectorAll(
 				'.listeners-section-item',
@@ -421,7 +420,11 @@ export function bleh_artists() {
 					tracks_seen.add(link.textContent.trim().toLowerCase());
 				}
 
-				const elem = convert_top_listener(listener, index, 'listeners-section');
+				const elem = convert_top_listener(
+					listener,
+					index,
+					'listeners-section',
+				);
 				elem.setAttribute('data-list-view', 'grid');
 
 				listeners_section.appendChild(elem);
@@ -431,7 +434,8 @@ export function bleh_artists() {
 		if (top_tracks) {
 			const tracks = top_tracks.querySelectorAll('.chartlist-row');
 			tracks.forEach((track) => {
-				const name = track.querySelector('.chartlist-name a')
+				const name = track
+					.querySelector('.chartlist-name a')
 					?.getAttribute('title');
 				if (!name) return;
 
@@ -528,8 +532,8 @@ function bleh_artist_tracks() {
                 </div>
                 <div class="view-buttons blend blend-v2">
                     <button class="btn left-icon blend-v2-btn" data-type="settings" ref=${(
-			el,
-		) => (settings_btn = el)}>
+						el,
+					) => (settings_btn = el)}>
                         ${tl(trans.settings)}
                     </button>
                 </div>
@@ -591,16 +595,16 @@ function bleh_artist_similar() {
 		page.structure.main!,
 		html`
 			<section class="similar-panel">
-			    <h2 class="text-18">
-			        ${{
-				html: tl(trans.artists_similar_to_name, {
-					n: `<i>${sanitise_text(romanise(correct_artist(page.name)))
-						}</i>`,
-				}),
-			}}
-			    </h2>
-			    ${similar}
-			    ${pagination}
+				<h2 class="text-18">
+					${{
+						html: tl(trans.artists_similar_to_name, {
+							n: `<i>${sanitise_text(
+								romanise(correct_artist(page.name)),
+							)}</i>`,
+						}),
+					}}
+				</h2>
+				${similar} ${pagination}
 			</section>
 		`,
 	);
@@ -634,8 +638,7 @@ function bleh_listeners() {
             <h2>${tl(trans.count_mutual_listeners).replace(
 				'{c}',
 				count.toString(),
-			)
-				}</h2>
+			)}</h2>
         `,
 			buffer.firstElementChild,
 		);
@@ -647,8 +650,8 @@ function bleh_listeners() {
 				<h2>${tl(trans.no_mutual_listeners)}</h2>
 				<div class="loading-data-container">
 					<div class="loading-data-text info">
-				        ${tl(trans.no_mutual_listeners_explain)}
-				    </div>
+						${tl(trans.no_mutual_listeners_explain)}
+					</div>
 				</div>
 			`,
 		);
@@ -670,47 +673,61 @@ function bleh_listeners() {
 	useSettings.on('starred_friend', render_friends);
 
 	function render_friends() {
-		const friends = settings.friends.filter((friend) =>
-			friend != useSettings.get('starred_friend')
+		const friends = settings.friends.filter(
+			(friend) => friend != useSettings.get('starred_friend'),
 		);
 
 		render(
 			friends_panel,
 			html`
-				<a class="btn side-action icon-mask" data-type="profile"
-					href="${root}user/${auth
-					.name}/library/music/${redirect()}${sanitise(
-						page.name,
-					)}">
+				<a
+					class="btn side-action icon-mask"
+					data-type="profile"
+					href="${root}user/${
+						auth.name
+					}/library/music/${redirect()}${sanitise(page.name)}"
+				>
 					<span><span class="at">@</span>${auth.name}</span>
 				</a>
-				${useSettings.get('starred_friend') != ''
-					? html.node`
-            <a class="btn side-action icon-mask" data-type="profile" href="${root}user/${useSettings.get('starred_friend')
-						}/library/music/${redirect()}${sanitise(page.name)}">
-                <span><span class="at">@</span>${useSettings.get('starred_friend')
-						}</span>
+				${
+					useSettings.get('starred_friend') != ''
+						? html.node`
+            <a class="btn side-action icon-mask" data-type="profile" href="${root}user/${useSettings.get(
+				'starred_friend',
+			)}/library/music/${redirect()}${sanitise(page.name)}">
+                <span><span class="at">@</span>${useSettings.get(
+					'starred_friend',
+				)}</span>
                 <span class="star-icon colourful">
                     <span class="bleh-icon" />
                 </span>
             </a>
             `
-					: ''}
-				${friends.map((friend) =>
+						: ''
+				}
+				${friends.map(
+					(friend) =>
 						html.node`
-            <a class="btn side-action icon-mask" data-type="profile" href="${root}user/${friend}/library/music/${redirect()}${sanitise(page.name)
-							}">
+            <a class="btn side-action icon-mask" data-type="profile" href="${root}user/${friend}/library/music/${redirect()}${sanitise(
+				page.name,
+			)}">
                 <span><span class="at">@</span>${friend}</span>
             </a>
-            `
-					)}
-				<button class="btn side-action icon-mask" data-type="edit" onclick=${() =>
-					open_starred_friend_window()}>
-				    ${tl(trans.edit_close_friends)}
+            `,
+				)}
+				<button
+					class="btn side-action icon-mask"
+					data-type="edit"
+					onclick=${() => open_starred_friend_window()}
+				>
+					${tl(trans.edit_close_friends)}
 				</button>
-				<button class="btn side-action icon-mask" data-type="add" onclick=${() =>
-					other_listener(sanitise(page.name))}>
-				    ${tl(trans.custom)}
+				<button
+					class="btn side-action icon-mask"
+					data-type="add"
+					onclick=${() => other_listener(sanitise(page.name))}
+				>
+					${tl(trans.custom)}
 				</button>
 			`,
 		);
