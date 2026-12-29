@@ -175,6 +175,7 @@ export function profile_artists() {
 							<MenuSwitch bind='show_guest_features' />
 							<MenuSeparator />
 							<MenuSwitch bind='grid_glow' />
+							<MenuSwitch bind='seasonal_masks' />
 							<MenuRange bind='gloss' />
 							<MenuRadio bind='artist_radius' />
 							<MenuRadio bind='artist_size' />

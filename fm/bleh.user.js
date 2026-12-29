@@ -93544,6 +93544,7 @@ var bleh = (() => {
                 /* @__PURE__ */ jsx(MenuSwitch, { bind: "show_guest_features" }),
                 /* @__PURE__ */ jsx(MenuSeparator, {}),
                 /* @__PURE__ */ jsx(MenuSwitch, { bind: "grid_glow" }),
+                /* @__PURE__ */ jsx(MenuSwitch, { bind: "seasonal_masks" }),
                 /* @__PURE__ */ jsx(MenuRange, { bind: "gloss" }),
                 /* @__PURE__ */ jsx(MenuRadio, { bind: "artist_radius" }),
                 /* @__PURE__ */ jsx(MenuRadio, { bind: "artist_size" }),
@@ -93559,620 +93560,16 @@ var bleh = (() => {
     return panel;
   }
 
-  // src/components/tab/tabbed.tsx
-  function Tabbed({
-    ref: ref2,
-    header,
-    chibi,
-    pages,
-    page: page2
-  }) {
-    const tabs = [];
-    const content2 = createRef();
-    if (!page2) page2 = Object.keys(pages)[0];
-    const elem = /* @__PURE__ */ jsx("div", { class: "tabbed", ref: ref2, children: [
-      /* @__PURE__ */ jsx("div", { class: ["tabbed-top", header != void 0 && "with-header"], children: [
-        header && /* @__PURE__ */ jsx("div", { class: "tabbed-top-header", children: header }),
-        /* @__PURE__ */ jsx("nav", { class: "tabbed-tabs", children: Object.entries(pages).map(([p4, value]) => {
-          const elem2 = /* @__PURE__ */ jsx(
-            Tab,
-            {
-              chibi,
-              icon: value.icon,
-              label: value.label,
-              id: p4,
-              onChange: () => {
-                page2 = p4;
-                update();
-              }
-            }
-          );
-          tabs.push(elem2);
-          return elem2;
-        }) })
-      ] }),
-      /* @__PURE__ */ jsx("main", { class: "tabbed-content", ref: content2 })
-    ] });
-    elem.update = update;
-    function update() {
-      if (!pages[page2]) {
-        page2 = Object.keys(pages)[0];
-        update();
-        return;
-      }
-      log(`changing page to ${page2}`, "tabbed", "info", {
-        page: pages[page2]
-      });
-      tabs.forEach((tab) => {
-        tab.active = tab.id == page2;
-      });
-      if (typeof pages[page2].content == "function") {
-        content2.current.replaceChildren(
-          pages[page2].content()
-        );
-      } else {
-        content2.current.replaceChildren(pages[page2].content);
-      }
-    }
-    update();
-    return elem;
-  }
-  function Tab({
-    label,
-    icon: icon4,
-    chibi,
-    active,
-    id,
-    onChange
-  }) {
-    const elem = /* @__PURE__ */ jsx(
-      Button,
-      {
-        className: `tabbed-tab ${chibi && "tabbed-tab-chibi"}`,
-        onClick: () => {
-          if (onChange) onChange(id);
-        },
-        children: [
-          /* @__PURE__ */ jsx(Icon, { name: icon4 }),
-          label
-        ]
-      }
-    );
-    Object.defineProperty(elem, "id", {
-      get() {
-        return id;
-      }
-    });
-    Object.defineProperty(elem, "active", {
-      get() {
-        return active;
-      },
-      set(v) {
-        active = v;
-        update();
-      }
-    });
-    function update() {
-      elem.setAttribute("aria-checked", String(active));
-    }
-    update();
-    return elem;
-  }
-
-  // src/components/settings/provider/switch.tsx
-  function SettingSwitch({
-    ref: ref2,
-    id,
-    value = false,
-    bind,
-    icon: icon4,
-    name,
-    body: body2,
-    sub,
-    onChange,
-    disabled,
-    onMouseEnter,
-    onMouseLeave,
-    new_release
-  }) {
-    if (bind) value = useSettings.get(bind);
-    const checkbox = createRef();
-    const uuid = crypto.randomUUID();
-    if (bind) {
-      useSettings.on(bind, (val, id2) => {
-        if (id2 == uuid) return;
-        set2(val, true);
-      });
-    }
-    const store = get_from_store(bind);
-    if (store) {
-      if (!icon4) icon4 = store.icon;
-      if (store.incompatible) {
-        Object.entries(store.incompatible).forEach(([key]) => {
-          useSettings.on(key, () => {
-            update();
-          });
-        });
-      }
-      if (store.new_release) new_release = store.new_release;
-    }
-    function update() {
-      disabled = false;
-      let incompatible = false;
-      let incompatible_list = {};
-      let incompatible_strings = [];
-      if (store) {
-        ({
-          incompatible,
-          list: incompatible_list,
-          list_strings: incompatible_strings
-        } = is_incompatible(
-          store
-        ));
-      }
-      if (incompatible) {
-        disabled = true;
-      }
-      if (disabled) {
-        elem.setAttribute("disabled", "true");
-      } else {
-        elem.removeAttribute("disabled");
-      }
-      elem.replaceChildren(
-        /* @__PURE__ */ jsx(Fragment, { children: [
-          useSettings.get("theme") == "yuzu" && /* @__PURE__ */ jsx(
-            Checkbox,
-            {
-              className: "setting-inner",
-              name: id,
-              checked: value,
-              ref: checkbox
-            }
-          ),
-          /* @__PURE__ */ jsx(
-            SettingLabel,
-            {
-              name,
-              body: body2,
-              sub,
-              icon: icon4,
-              store,
-              new_release
-            }
-          ),
-          useSettings.get("theme") != "yuzu" && /* @__PURE__ */ jsx(
-            Switch,
-            {
-              className: "setting-inner",
-              name: id,
-              checked: value,
-              ref: checkbox
-            }
-          ),
-          Object.keys(incompatible_list).length > 0 && /* @__PURE__ */ jsx(
-            SettingIncompatibleWith,
-            {
-              list: incompatible_list,
-              strings: incompatible_strings
-            }
-          )
-        ] })
-      );
-    }
-    const elem = /* @__PURE__ */ jsx(
-      "div",
-      {
-        class: "setting",
-        "data-type": "toggle",
-        id: `setting_${bind}`,
-        onMouseEnter,
-        onMouseLeave,
-        onClick: () => {
-          if (disabled) return;
-          set2(!value);
-        },
-        ref: ref2,
-        ...exclude
-      }
-    );
-    update();
-    useSettings.on("theme", update);
-    function set2(val, received = false) {
-      if (value == val) return;
-      value = val;
-      checkbox.current.checked = val;
-      if (bind) {
-        if (!received) useSettings.set(bind, val, uuid);
-      } else {
-        if (onChange) onChange(val);
-      }
-      if (onMouseEnter) onMouseEnter();
-    }
-    Object.defineProperty(elem, "value", {
-      get() {
-        return value;
-      }
-    });
-    elem.update = update;
-    return elem;
-  }
-
-  // src/components/settings/provider/range.tsx
-  function SettingRange({
-    ref: ref2,
-    id,
-    bind,
-    icon: icon4,
-    name,
-    body: body2,
-    showLabel = true,
-    value = 0,
-    defaultValue = 0,
-    suffix,
-    min: min3 = 0,
-    max: max3 = 1,
-    step = 0.1,
-    onChange,
-    disabled,
-    onMouseEnter,
-    onMouseLeave
-  }) {
-    if (bind) value = settings[bind];
-    const uuid = crypto.randomUUID();
-    if (bind) {
-      useSettings.on(bind, (val, id2) => {
-        if (id2 == uuid) return;
-        set2(val, true);
-        update();
-      });
-    }
-    const range = createRef();
-    const reset = createRef();
-    const store = get_from_store(bind);
-    if (store) {
-      if (!icon4) icon4 = store.icon;
-      if (store.min) min3 = store.min;
-      if (store.max) max3 = store.max;
-      if (store.step) step = store.step;
-      if (store.suffix) suffix = store.suffix;
-      if (store.default) defaultValue = store.default;
-      if (store.incompatible) {
-        Object.entries(store.incompatible).forEach(([key]) => {
-          useSettings.on(key, () => {
-            update();
-          });
-        });
-      }
-    }
-    function update() {
-      disabled = false;
-      let incompatible = false;
-      let incompatible_list = {};
-      let incompatible_strings = [];
-      if (store) {
-        ({
-          incompatible,
-          list: incompatible_list,
-          list_strings: incompatible_strings
-        } = is_incompatible(
-          store
-        ));
-      }
-      if (incompatible) {
-        disabled = true;
-      }
-      if (disabled) {
-        elem.setAttribute("disabled", "true");
-      } else {
-        elem.removeAttribute("disabled");
-      }
-      elem.replaceChildren(
-        /* @__PURE__ */ jsx(Fragment, { children: [
-          showLabel && /* @__PURE__ */ jsx(
-            SettingLabel,
-            {
-              name,
-              body: body2,
-              icon: icon4,
-              store,
-              value,
-              setValue: (val) => {
-                set2(val);
-                update();
-              },
-              defaultValue,
-              ref: reset
-            }
-          ),
-          /* @__PURE__ */ jsx(
-            Range,
-            {
-              className: "setting-inner",
-              id: bind || id,
-              value,
-              min: min3,
-              max: max3,
-              step,
-              suffix,
-              onInput: set2,
-              ref: range
-            }
-          ),
-          Object.keys(incompatible_list).length > 0 && /* @__PURE__ */ jsx(
-            SettingIncompatibleWith,
-            {
-              list: incompatible_list,
-              strings: incompatible_strings
-            }
-          )
-        ] })
-      );
-    }
-    const elem = /* @__PURE__ */ jsx(
-      "div",
-      {
-        class: "setting",
-        "data-type": "input",
-        id: `setting_${bind || id}`,
-        onMouseEnter,
-        onMouseLeave,
-        ref: ref2
-      }
-    );
-    update();
-    function set2(val, received = false) {
-      if (value == val) return;
-      value = val;
-      reset.current.value = val;
-      if (bind) {
-        if (!received) useSettings.set(bind, val, uuid);
-      } else {
-        if (onChange) onChange(val);
-      }
-      if (onMouseEnter) onMouseEnter();
-    }
-    Object.defineProperty(elem, "value", {
-      get() {
-        return value;
-      },
-      set(val) {
-        value = val;
-        update();
-      }
-    });
-    elem.update = update;
-    return elem;
-  }
-
-  // src/components/menu/floating_window.tsx
-  function FloatingWindow({
-    children
-  }) {
-    return /* @__PURE__ */ jsx(Tooltip, { theme: "window", children });
-  }
-  function FloatingWindowContents({
-    ref: ref2,
-    className: className2,
-    children
-  }) {
-    return /* @__PURE__ */ jsx("div", { class: ["window-content", className2 && className2], ref: ref2, ...exclude, children });
-  }
-
-  // src/components/form/footer.tsx
-  function SettingsFooter({
-    end: end2 = true,
-    gap,
-    children
-  }) {
-    return /* @__PURE__ */ jsx("div", { class: ["settings-footer", end2 && "end", gap && "gap"], children });
-  }
-
-  // src/components/settings/provider/radio.tsx
-  function SettingRadio({
-    ref: ref2,
-    bind,
-    standalone = false,
-    icon: icon4,
-    name,
-    body: body2,
-    value,
-    values,
-    onChange,
-    disabled,
-    onMouseEnter,
-    onMouseLeave
-  }) {
-    if (bind) value = useSettings.get(bind);
-    let buttons = [];
-    const uuid = crypto.randomUUID();
-    if (bind) {
-      useSettings.on(bind, (val, id) => {
-        if (id == uuid) return;
-        set2(val, true);
-      });
-    }
-    const reset = createRef();
-    const store = get_from_store(bind);
-    if (store) {
-      if (!icon4) icon4 = store.icon;
-      if (store.values) values = store.values;
-      if (store.incompatible) {
-        Object.entries(store.incompatible).forEach(([key]) => {
-          useSettings.on(key, () => {
-            update();
-          });
-        });
-      }
-    }
-    function update() {
-      disabled = false;
-      let incompatible = false;
-      let incompatible_list = {};
-      let incompatible_strings = [];
-      if (store) {
-        ({
-          incompatible,
-          list: incompatible_list,
-          list_strings: incompatible_strings
-        } = is_incompatible(
-          store
-        ));
-      }
-      if (incompatible) {
-        disabled = true;
-      }
-      if (disabled) {
-        elem.setAttribute("disabled", "true");
-      } else {
-        elem.removeAttribute("disabled");
-      }
-      buttons = [];
-      elem.replaceChildren(
-        /* @__PURE__ */ jsx(Fragment, { children: [
-          /* @__PURE__ */ jsx(
-            SettingLabel,
-            {
-              name,
-              body: body2,
-              icon: icon4,
-              store,
-              value,
-              setValue: (val) => {
-                set2(val);
-                update();
-              },
-              defaultValue: store?.default,
-              new_release: store?.new_release,
-              ref: reset
-            }
-          ),
-          /* @__PURE__ */ jsx("div", { class: "primary-selections", children: Object.entries(values).map(
-            ([key, val], i2) => {
-              const elem2 = /* @__PURE__ */ jsx(
-                RadioItem2,
-                {
-                  id: bind || "",
-                  value: key,
-                  name: tl2(val.name),
-                  onChange: set2
-                },
-                i2
-              );
-              buttons.push(elem2);
-              return elem2;
-            }
-          ) }),
-          Object.keys(incompatible_list).length > 0 && /* @__PURE__ */ jsx(
-            SettingIncompatibleWith,
-            {
-              list: incompatible_list,
-              strings: incompatible_strings
-            }
-          )
-        ] })
-      );
-      buttons.forEach((elem2) => {
-        elem2.checked = elem2.value == value;
-      });
-    }
-    const elem = /* @__PURE__ */ jsx(
-      "div",
-      {
-        class: ["setting", standalone && "standalone"],
-        "data-type": "options",
-        id: `setting_${bind}`,
-        onMouseEnter,
-        onMouseLeave,
-        ref: ref2
-      }
-    );
-    update();
-    function set2(val, received = false) {
-      if (value == val) return;
-      value = val;
-      reset.current.value = val;
-      if (bind) {
-        if (!received) useSettings.set(bind, val, uuid);
-      } else {
-        if (onChange) onChange(val);
-      }
-      buttons.forEach((elem2) => {
-        elem2.checked = elem2.value == val;
-      });
-      if (onMouseEnter) onMouseEnter();
-    }
-    Object.defineProperty(elem, "value", {
-      get() {
-        return value;
-      },
-      set(val) {
-        set2(val);
-      }
-    });
-    elem.update = update;
-    return elem;
-  }
-  function RadioItem2({
-    id,
-    value,
-    name,
-    checked,
-    onChange
-  }) {
-    const radio2 = createRef();
-    function update() {
-      radio2.current.checked = checked;
-    }
-    const wrap = /* @__PURE__ */ jsx(
-      "div",
-      {
-        class: ["setting", "standalone"],
-        "data-type": "radio",
-        onClick: () => {
-          onChange(value);
-        },
-        children: [
-          /* @__PURE__ */ jsx(
-            Radio,
-            {
-              name: id,
-              value,
-              ref: radio2,
-              className: "setting-inner",
-              interact: false
-            }
-          ),
-          /* @__PURE__ */ jsx(SettingLabel, { name })
-        ]
-      }
-    );
-    update();
-    Object.defineProperty(wrap, "checked", {
-      get() {
-        return checked;
-      },
-      set(val) {
-        checked = val;
-        update();
-      }
-    });
-    Object.defineProperty(wrap, "value", {
-      get() {
-        return value;
-      }
-    });
-    return wrap;
-  }
-
   // src/pages/profile/albums.tsx
   function profile_albums() {
     const panel = page.structure.main.querySelector("#top-albums");
     if (!panel) return;
     panel.classList.remove("section-with-settings");
-    const form = panel.querySelector("#albums-chart-settings");
+    const form = panel.querySelector(
+      "#albums-chart-settings"
+    );
     const list = panel.querySelector("#albums_range");
     const collage_btn = createRef();
-    const settings_btn = createRef();
     const select_btn = panel.querySelector(
       ".dropdown-menu-clickable-button"
     );
@@ -94185,64 +93582,6 @@ var bleh = (() => {
     }
     const head = panel.querySelector(":scope > h2");
     head?.remove();
-    panel.insertBefore(
-      /* @__PURE__ */ jsx(PanelTop, { children: [
-        /* @__PURE__ */ jsx(PanelHead, { top: true, icon: icons.albums, children: tl2(trans.albums) }),
-        /* @__PURE__ */ jsx(ViewButtons, { accompany: true, children: select_btn }),
-        /* @__PURE__ */ jsx(ViewButtons, { children: [
-          /* @__PURE__ */ jsx(
-            SeeMore,
-            {
-              blend: true,
-              iconPlacement: "left",
-              icon: icons.collage,
-              ref: collage_btn,
-              onClick: () => {
-                const btn = list.querySelector(
-                  ".dropdown-menu-clickable-item--selected"
-                );
-                if (!btn) return;
-                const link = new URL(
-                  "https://www.last.fm" + btn.getAttribute("href")
-                );
-                const selected = link.searchParams.get(
-                  "albums_date_preset"
-                );
-                window.location.href = `${root}bleh/minis/collage?type=albums&timeframe=date_preset=${selected}&profile=${page.name}`;
-              },
-              children: tl2(trans.collage)
-            }
-          ),
-          /* @__PURE__ */ jsx(
-            SeeMore,
-            {
-              blend: true,
-              iconPlacement: "left",
-              icon: icons.settings,
-              ref: settings_btn,
-              children: tl2(trans.settings)
-            }
-          )
-        ] })
-      ] }),
-      panel.firstElementChild
-    );
-    let pages = {
-      visual: {
-        icon: icons.visual,
-        label: tl2(trans.visual),
-        content: () => /* @__PURE__ */ jsx(Fragment, { children: [
-          /* @__PURE__ */ jsx(SettingGroup, { minWidth: true, children: [
-            /* @__PURE__ */ jsx(SettingSwitch, { bind: "format_guest_features" }),
-            /* @__PURE__ */ jsx(SettingSwitch, { bind: "grid_glow" }),
-            /* @__PURE__ */ jsx(SettingSwitch, { bind: "seasonal_masks" }),
-            /* @__PURE__ */ jsx(SettingRange, { bind: "gloss" }),
-            /* @__PURE__ */ jsx(SettingRadio, { bind: "album_radius" })
-          ] }),
-          /* @__PURE__ */ jsx(CardTip, { minWidth: true, children: tl2(trans.bleh_settings_notice) })
-        ] })
-      }
-    };
     if (form) {
       let update = function(v) {
         grid.current.setAttribute("data-hidden", String(v != "grid"));
@@ -94268,75 +93607,107 @@ var bleh = (() => {
       form.classList = "";
       form.replaceChildren(
         /* @__PURE__ */ jsx(Fragment, { children: [
+          /* @__PURE__ */ jsx(MenuSeparator, {}),
+          /* @__PURE__ */ jsx(MenuLabel, { children: tl2(trans.behaviour) }),
           /* @__PURE__ */ jsx(Token, { value: page.token }),
-          /* @__PURE__ */ jsx(SettingGroup, { minWidth: true, children: [
-            /* @__PURE__ */ jsx(
-              SettingSelect,
-              {
-                name: tl2(trans.default_timeframe),
-                values: select_prepare(timeframe),
-                value: timeframe.value,
-                id: timeframe.name
-              }
-            ),
-            /* @__PURE__ */ jsx(
-              SettingSelect,
-              {
-                name: tl2(trans.chart_style),
-                values: select_prepare(style2),
-                value: style2.value,
-                id: style2.name,
-                onChange: update
-              }
-            ),
-            /* @__PURE__ */ jsx(
-              SettingSelect,
-              {
-                name: tl2(trans.chart_size),
-                values: select_prepare(grid_length),
-                value: grid_length.value,
-                id: grid_length.name,
-                ref: grid
-              }
-            ),
-            /* @__PURE__ */ jsx(
-              SettingSelect,
-              {
-                name: tl2(trans.chart_size),
-                values: select_prepare(chartlist_length),
-                value: chartlist_length.value,
-                id: chartlist_length.name,
-                ref: chart
-              }
-            )
-          ] }),
-          /* @__PURE__ */ jsx(SettingsFooter, { gap: true, children: /* @__PURE__ */ jsx(
-            Button,
+          /* @__PURE__ */ jsx(
+            MenuRadio,
             {
-              primary: true,
-              type: "submit",
-              children: [
-                /* @__PURE__ */ jsx(SaveIcon, {}),
-                tl2(trans.save)
-              ]
+              name: tl2(trans.default_timeframe),
+              values: prepareForRadio(timeframe),
+              value: timeframe.value,
+              id: timeframe.name
             }
-          ) })
+          ),
+          /* @__PURE__ */ jsx(
+            MenuRadio,
+            {
+              name: tl2(trans.chart_style),
+              values: prepareForRadio(style2),
+              value: style2.value,
+              id: style2.name,
+              onChange: update
+            }
+          ),
+          /* @__PURE__ */ jsx(
+            MenuRadio,
+            {
+              name: tl2(trans.chart_size),
+              values: prepareForRadio(grid_length),
+              value: grid_length.value,
+              id: grid_length.name,
+              ref: grid
+            }
+          ),
+          /* @__PURE__ */ jsx(
+            MenuRadio,
+            {
+              name: tl2(trans.chart_size),
+              values: prepareForRadio(chartlist_length),
+              value: chartlist_length.value,
+              id: chartlist_length.name,
+              ref: chart
+            }
+          ),
+          /* @__PURE__ */ jsx(Button, { menu: true, accented: true, type: "submit", children: [
+            /* @__PURE__ */ jsx(SaveIcon, {}),
+            tl2(trans.save)
+          ] })
         ] })
       );
-      pages = {
-        behaviour: {
-          icon: icons.global,
-          label: tl2(trans.behaviour),
-          content: form
-        },
-        ...pages
-      };
       form.remove();
       update(style2.value);
     }
-    menu_tooltip(
-      settings_btn.current,
-      /* @__PURE__ */ jsx(FloatingWindow, { children: /* @__PURE__ */ jsx(FloatingWindowContents, { children: /* @__PURE__ */ jsx(Tabbed, { pages }) }) })
+    panel.insertBefore(
+      /* @__PURE__ */ jsx(PanelTop, { children: [
+        /* @__PURE__ */ jsx(PanelHead, { top: true, icon: icons.albums, children: tl2(trans.albums) }),
+        /* @__PURE__ */ jsx(ViewButtons, { accompany: true, children: select_btn }),
+        /* @__PURE__ */ jsx(ViewButtons, { children: [
+          /* @__PURE__ */ jsx(
+            SeeMore,
+            {
+              blend: true,
+              iconPlacement: "left",
+              icon: icons.collage,
+              ref: collage_btn,
+              onClick: () => {
+                const btn = list.querySelector(
+                  ".dropdown-menu-clickable-item--selected"
+                );
+                if (!btn) return;
+                const link = new URL(
+                  "https://www.last.fm" + btn.getAttribute("href")
+                );
+                const selected = link.searchParams.get("albums_date_preset");
+                window.location.href = `${root}bleh/minis/collage?type=albums&timeframe=date_preset=${selected}&profile=${page.name}`;
+              },
+              children: tl2(trans.collage)
+            }
+          ),
+          /* @__PURE__ */ jsx(
+            SeeMore,
+            {
+              blend: true,
+              iconPlacement: "left",
+              icon: icons.settings,
+              chibi: true,
+              opens: /* @__PURE__ */ jsx(MenuContents, { children: [
+                /* @__PURE__ */ jsx(MenuLabel, { children: tl2(trans.visual) }),
+                /* @__PURE__ */ jsx(MenuSwitch, { bind: "format_guest_features" }),
+                /* @__PURE__ */ jsx(MenuSwitch, { bind: "show_guest_features" }),
+                /* @__PURE__ */ jsx(MenuSeparator, {}),
+                /* @__PURE__ */ jsx(MenuSwitch, { bind: "grid_glow" }),
+                /* @__PURE__ */ jsx(MenuSwitch, { bind: "seasonal_masks" }),
+                /* @__PURE__ */ jsx(MenuRange, { bind: "gloss" }),
+                /* @__PURE__ */ jsx(MenuRadio, { bind: "album_radius" }),
+                form
+              ] }),
+              children: tl2(trans.settings)
+            }
+          )
+        ] })
+      ] }),
+      panel.firstElementChild
     );
     return panel;
   }
@@ -97863,6 +97234,120 @@ var bleh = (() => {
     return elem;
   }
 
+  // src/components/menu/floating_window.tsx
+  function FloatingWindow({
+    children
+  }) {
+    return /* @__PURE__ */ jsx(Tooltip, { theme: "window", children });
+  }
+  function FloatingWindowContents({
+    ref: ref2,
+    className: className2,
+    children
+  }) {
+    return /* @__PURE__ */ jsx("div", { class: ["window-content", className2 && className2], ref: ref2, ...exclude, children });
+  }
+
+  // src/components/tab/tabbed.tsx
+  function Tabbed({
+    ref: ref2,
+    header,
+    chibi,
+    pages,
+    page: page2
+  }) {
+    const tabs = [];
+    const content2 = createRef();
+    if (!page2) page2 = Object.keys(pages)[0];
+    const elem = /* @__PURE__ */ jsx("div", { class: "tabbed", ref: ref2, children: [
+      /* @__PURE__ */ jsx("div", { class: ["tabbed-top", header != void 0 && "with-header"], children: [
+        header && /* @__PURE__ */ jsx("div", { class: "tabbed-top-header", children: header }),
+        /* @__PURE__ */ jsx("nav", { class: "tabbed-tabs", children: Object.entries(pages).map(([p4, value]) => {
+          const elem2 = /* @__PURE__ */ jsx(
+            Tab,
+            {
+              chibi,
+              icon: value.icon,
+              label: value.label,
+              id: p4,
+              onChange: () => {
+                page2 = p4;
+                update();
+              }
+            }
+          );
+          tabs.push(elem2);
+          return elem2;
+        }) })
+      ] }),
+      /* @__PURE__ */ jsx("main", { class: "tabbed-content", ref: content2 })
+    ] });
+    elem.update = update;
+    function update() {
+      if (!pages[page2]) {
+        page2 = Object.keys(pages)[0];
+        update();
+        return;
+      }
+      log(`changing page to ${page2}`, "tabbed", "info", {
+        page: pages[page2]
+      });
+      tabs.forEach((tab) => {
+        tab.active = tab.id == page2;
+      });
+      if (typeof pages[page2].content == "function") {
+        content2.current.replaceChildren(
+          pages[page2].content()
+        );
+      } else {
+        content2.current.replaceChildren(pages[page2].content);
+      }
+    }
+    update();
+    return elem;
+  }
+  function Tab({
+    label,
+    icon: icon4,
+    chibi,
+    active,
+    id,
+    onChange
+  }) {
+    const elem = /* @__PURE__ */ jsx(
+      Button,
+      {
+        className: `tabbed-tab ${chibi && "tabbed-tab-chibi"}`,
+        onClick: () => {
+          if (onChange) onChange(id);
+        },
+        children: [
+          /* @__PURE__ */ jsx(Icon, { name: icon4 }),
+          label
+        ]
+      }
+    );
+    Object.defineProperty(elem, "id", {
+      get() {
+        return id;
+      }
+    });
+    Object.defineProperty(elem, "active", {
+      get() {
+        return active;
+      },
+      set(v) {
+        active = v;
+        update();
+      }
+    });
+    function update() {
+      elem.setAttribute("aria-checked", String(active));
+    }
+    update();
+    return elem;
+  }
+
   // src/components/date/timeframe.tsx
   function HybridTimeframePicker({
     ref: ref2,
@@ -98462,6 +97947,153 @@ var bleh = (() => {
     update();
     useSettings.on("friends", update);
     return elem;
+  }
+
+  // src/components/settings/provider/switch.tsx
+  function SettingSwitch({
+    ref: ref2,
+    id,
+    value = false,
+    bind,
+    icon: icon4,
+    name,
+    body: body2,
+    sub,
+    onChange,
+    disabled,
+    onMouseEnter,
+    onMouseLeave,
+    new_release
+  }) {
+    if (bind) value = useSettings.get(bind);
+    const checkbox = createRef();
+    const uuid = crypto.randomUUID();
+    if (bind) {
+      useSettings.on(bind, (val, id2) => {
+        if (id2 == uuid) return;
+        set2(val, true);
+      });
+    }
+    const store = get_from_store(bind);
+    if (store) {
+      if (!icon4) icon4 = store.icon;
+      if (store.incompatible) {
+        Object.entries(store.incompatible).forEach(([key]) => {
+          useSettings.on(key, () => {
+            update();
+          });
+        });
+      }
+      if (store.new_release) new_release = store.new_release;
+    }
+    function update() {
+      disabled = false;
+      let incompatible = false;
+      let incompatible_list = {};
+      let incompatible_strings = [];
+      if (store) {
+        ({
+          incompatible,
+          list: incompatible_list,
+          list_strings: incompatible_strings
+        } = is_incompatible(
+          store
+        ));
+      }
+      if (incompatible) {
+        disabled = true;
+      }
+      if (disabled) {
+        elem.setAttribute("disabled", "true");
+      } else {
+        elem.removeAttribute("disabled");
+      }
+      elem.replaceChildren(
+        /* @__PURE__ */ jsx(Fragment, { children: [
+          useSettings.get("theme") == "yuzu" && /* @__PURE__ */ jsx(
+            Checkbox,
+            {
+              className: "setting-inner",
+              name: id,
+              checked: value,
+              ref: checkbox
+            }
+          ),
+          /* @__PURE__ */ jsx(
+            SettingLabel,
+            {
+              name,
+              body: body2,
+              sub,
+              icon: icon4,
+              store,
+              new_release
+            }
+          ),
+          useSettings.get("theme") != "yuzu" && /* @__PURE__ */ jsx(
+            Switch,
+            {
+              className: "setting-inner",
+              name: id,
+              checked: value,
+              ref: checkbox
+            }
+          ),
+          Object.keys(incompatible_list).length > 0 && /* @__PURE__ */ jsx(
+            SettingIncompatibleWith,
+            {
+              list: incompatible_list,
+              strings: incompatible_strings
+            }
+          )
+        ] })
+      );
+    }
+    const elem = /* @__PURE__ */ jsx(
+      "div",
+      {
+        class: "setting",
+        "data-type": "toggle",
+        id: `setting_${bind}`,
+        onMouseEnter,
+        onMouseLeave,
+        onClick: () => {
+          if (disabled) return;
+          set2(!value);
+        },
+        ref: ref2,
+        ...exclude
+      }
+    );
+    update();
+    useSettings.on("theme", update);
+    function set2(val, received = false) {
+      if (value == val) return;
+      value = val;
+      checkbox.current.checked = val;
+      if (bind) {
+        if (!received) useSettings.set(bind, val, uuid);
+      } else {
+        if (onChange) onChange(val);
+      }
+      if (onMouseEnter) onMouseEnter();
+    }
+    Object.defineProperty(elem, "value", {
+      get() {
+        return value;
+      }
+    });
+    elem.update = update;
+    return elem;
+  }
+
+  // src/components/form/footer.tsx
+  function SettingsFooter({
+    end: end2 = true,
+    gap,
+    children
+  }) {
+    return /* @__PURE__ */ jsx("div", { class: ["settings-footer", end2 && "end", gap && "gap"], children });
   }
 
   // src/components/minis/compare.tsx
@@ -118300,6 +117932,153 @@ var bleh = (() => {
     ) });
   }
 
+  // src/components/settings/provider/range.tsx
+  function SettingRange({
+    ref: ref2,
+    id,
+    bind,
+    icon: icon4,
+    name,
+    body: body2,
+    showLabel = true,
+    value = 0,
+    defaultValue = 0,
+    suffix,
+    min: min3 = 0,
+    max: max3 = 1,
+    step = 0.1,
+    onChange,
+    disabled,
+    onMouseEnter,
+    onMouseLeave
+  }) {
+    if (bind) value = settings[bind];
+    const uuid = crypto.randomUUID();
+    if (bind) {
+      useSettings.on(bind, (val, id2) => {
+        if (id2 == uuid) return;
+        set2(val, true);
+        update();
+      });
+    }
+    const range = createRef();
+    const reset = createRef();
+    const store = get_from_store(bind);
+    if (store) {
+      if (!icon4) icon4 = store.icon;
+      if (store.min) min3 = store.min;
+      if (store.max) max3 = store.max;
+      if (store.step) step = store.step;
+      if (store.suffix) suffix = store.suffix;
+      if (store.default) defaultValue = store.default;
+      if (store.incompatible) {
+        Object.entries(store.incompatible).forEach(([key]) => {
+          useSettings.on(key, () => {
+            update();
+          });
+        });
+      }
+    }
+    function update() {
+      disabled = false;
+      let incompatible = false;
+      let incompatible_list = {};
+      let incompatible_strings = [];
+      if (store) {
+        ({
+          incompatible,
+          list: incompatible_list,
+          list_strings: incompatible_strings
+        } = is_incompatible(
+          store
+        ));
+      }
+      if (incompatible) {
+        disabled = true;
+      }
+      if (disabled) {
+        elem.setAttribute("disabled", "true");
+      } else {
+        elem.removeAttribute("disabled");
+      }
+      elem.replaceChildren(
+        /* @__PURE__ */ jsx(Fragment, { children: [
+          showLabel && /* @__PURE__ */ jsx(
+            SettingLabel,
+            {
+              name,
+              body: body2,
+              icon: icon4,
+              store,
+              value,
+              setValue: (val) => {
+                set2(val);
+                update();
+              },
+              defaultValue,
+              ref: reset
+            }
+          ),
+          /* @__PURE__ */ jsx(
+            Range,
+            {
+              className: "setting-inner",
+              id: bind || id,
+              value,
+              min: min3,
+              max: max3,
+              step,
+              suffix,
+              onInput: set2,
+              ref: range
+            }
+          ),
+          Object.keys(incompatible_list).length > 0 && /* @__PURE__ */ jsx(
+            SettingIncompatibleWith,
+            {
+              list: incompatible_list,
+              strings: incompatible_strings
+            }
+          )
+        ] })
+      );
+    }
+    const elem = /* @__PURE__ */ jsx(
+      "div",
+      {
+        class: "setting",
+        "data-type": "input",
+        id: `setting_${bind || id}`,
+        onMouseEnter,
+        onMouseLeave,
+        ref: ref2
+      }
+    );
+    update();
+    function set2(val, received = false) {
+      if (value == val) return;
+      value = val;
+      reset.current.value = val;
+      if (bind) {
+        if (!received) useSettings.set(bind, val, uuid);
+      } else {
+        if (onChange) onChange(val);
+      }
+      if (onMouseEnter) onMouseEnter();
+    }
+    Object.defineProperty(elem, "value", {
+      get() {
+        return value;
+      },
+      set(val) {
+        value = val;
+        update();
+      }
+    });
+    elem.update = update;
+    return elem;
+  }
+
   // src/components/settings/provider/colour.tsx
   var import_color_namer = __toESM(require_color_namer(), 1);
 
@@ -119135,6 +118914,203 @@ var bleh = (() => {
   }
   function SettingOptionsSeparator() {
     return /* @__PURE__ */ jsx("div", { class: "primary-selection-sep" });
+  }
+
+  // src/components/settings/provider/radio.tsx
+  function SettingRadio({
+    ref: ref2,
+    bind,
+    standalone = false,
+    icon: icon4,
+    name,
+    body: body2,
+    value,
+    values,
+    onChange,
+    disabled,
+    onMouseEnter,
+    onMouseLeave
+  }) {
+    if (bind) value = useSettings.get(bind);
+    let buttons = [];
+    const uuid = crypto.randomUUID();
+    if (bind) {
+      useSettings.on(bind, (val, id) => {
+        if (id == uuid) return;
+        set2(val, true);
+      });
+    }
+    const reset = createRef();
+    const store = get_from_store(bind);
+    if (store) {
+      if (!icon4) icon4 = store.icon;
+      if (store.values) values = store.values;
+      if (store.incompatible) {
+        Object.entries(store.incompatible).forEach(([key]) => {
+          useSettings.on(key, () => {
+            update();
+          });
+        });
+      }
+    }
+    function update() {
+      disabled = false;
+      let incompatible = false;
+      let incompatible_list = {};
+      let incompatible_strings = [];
+      if (store) {
+        ({
+          incompatible,
+          list: incompatible_list,
+          list_strings: incompatible_strings
+        } = is_incompatible(
+          store
+        ));
+      }
+      if (incompatible) {
+        disabled = true;
+      }
+      if (disabled) {
+        elem.setAttribute("disabled", "true");
+      } else {
+        elem.removeAttribute("disabled");
+      }
+      buttons = [];
+      elem.replaceChildren(
+        /* @__PURE__ */ jsx(Fragment, { children: [
+          /* @__PURE__ */ jsx(
+            SettingLabel,
+            {
+              name,
+              body: body2,
+              icon: icon4,
+              store,
+              value,
+              setValue: (val) => {
+                set2(val);
+                update();
+              },
+              defaultValue: store?.default,
+              new_release: store?.new_release,
+              ref: reset
+            }
+          ),
+          /* @__PURE__ */ jsx("div", { class: "primary-selections", children: Object.entries(values).map(
+            ([key, val], i2) => {
+              const elem2 = /* @__PURE__ */ jsx(
+                RadioItem2,
+                {
+                  id: bind || "",
+                  value: key,
+                  name: tl2(val.name),
+                  onChange: set2
+                },
+                i2
+              );
+              buttons.push(elem2);
+              return elem2;
+            }
+          ) }),
+          Object.keys(incompatible_list).length > 0 && /* @__PURE__ */ jsx(
+            SettingIncompatibleWith,
+            {
+              list: incompatible_list,
+              strings: incompatible_strings
+            }
+          )
+        ] })
+      );
+      buttons.forEach((elem2) => {
+        elem2.checked = elem2.value == value;
+      });
+    }
+    const elem = /* @__PURE__ */ jsx(
+      "div",
+      {
+        class: ["setting", standalone && "standalone"],
+        "data-type": "options",
+        id: `setting_${bind}`,
+        onMouseEnter,
+        onMouseLeave,
+        ref: ref2
+      }
+    );
+    update();
+    function set2(val, received = false) {
+      if (value == val) return;
+      value = val;
+      reset.current.value = val;
+      if (bind) {
+        if (!received) useSettings.set(bind, val, uuid);
+      } else {
+        if (onChange) onChange(val);
+      }
+      buttons.forEach((elem2) => {
+        elem2.checked = elem2.value == val;
+      });
+      if (onMouseEnter) onMouseEnter();
+    }
+    Object.defineProperty(elem, "value", {
+      get() {
+        return value;
+      },
+      set(val) {
+        set2(val);
+      }
+    });
+    elem.update = update;
+    return elem;
+  }
+  function RadioItem2({
+    id,
+    value,
+    name,
+    checked,
+    onChange
+  }) {
+    const radio2 = createRef();
+    function update() {
+      radio2.current.checked = checked;
+    }
+    const wrap = /* @__PURE__ */ jsx(
+      "div",
+      {
+        class: ["setting", "standalone"],
+        "data-type": "radio",
+        onClick: () => {
+          onChange(value);
+        },
+        children: [
+          /* @__PURE__ */ jsx(
+            Radio,
+            {
+              name: id,
+              value,
+              ref: radio2,
+              className: "setting-inner",
+              interact: false
+            }
+          ),
+          /* @__PURE__ */ jsx(SettingLabel, { name })
+        ]
+      }
+    );
+    update();
+    Object.defineProperty(wrap, "checked", {
+      get() {
+        return checked;
+      },
+      set(val) {
+        checked = val;
+        update();
+      }
+    });
+    Object.defineProperty(wrap, "value", {
+      get() {
+        return value;
+      }
+    });
+    return wrap;
   }
 
   // src/pages/bleh_settings/visual.tsx
