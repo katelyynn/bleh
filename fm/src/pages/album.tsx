@@ -75,6 +75,12 @@ export function bleh_albums() {
 			page.structure.container = document.body.querySelector(
 				'.full-bleed-ad-container + .page-content:not(.visible-xs)',
 			);
+			// newer ads - 2026
+			if (!page.structure.container) {
+				page.structure.container = document.body.querySelector(
+					'#skin_left + .page-content:not(.visible-xs)',
+				)!;
+			}
 
 			// death grips for some reason
 			if (!page.structure.container) {
