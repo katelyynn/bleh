@@ -207,6 +207,8 @@
 		transition-property: transform, translate, scale, opacity;
 		transition-duration: var(--trans);
 		transition-timing-function: var(--trans-function-ani);
+
+		z-index: 5;
 	}
 
 	/* 3 rows of text */
