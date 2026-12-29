@@ -197,11 +197,13 @@ body {
 	&[data-bleh--artist_radius='square'] {
 		--artist-radius: 0px;
 		--artist-grid-gap: 0px;
+		--artist-grid-inset: none;
 	}
 
 	&[data-bleh--album_radius='square'] {
 		--album-radius: 0px;
 		--album-grid-gap: 0px;
+		--album-grid-inset: none;
 	}
 
 	--blank: url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7);

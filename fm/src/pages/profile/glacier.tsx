@@ -29,7 +29,10 @@ import { Chart } from '@/main';
 import { load_profile_cache_externally } from '@/pages/profile/profile';
 import { convert_to_select } from '@/components/select/select.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
-import { ProfileSummaryBlock, ProfileSummaryBlocks } from '@/components/summary/block';
+import {
+	ProfileSummaryBlock,
+	ProfileSummaryBlocks,
+} from '@/components/summary/block';
 import { PanelHead, PanelHeadExtra } from '@/components/text/head';
 import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more';
 import { menu_tooltip } from '@/components/shared/tooltips';
@@ -43,6 +46,7 @@ import { PageToolbar } from '@/components/page/toolbar';
 import { isWrappedEligible } from './wrapped';
 import { exclude } from '@/types/generic';
 import { Div } from '@/components/jsx/elements';
+import { Section } from '@/components/jsx/page';
 
 export function bleh_user_library() {
 	// date sidebar into its own panel
@@ -86,21 +90,40 @@ export function bleh_user_library() {
 
 	if (page.name == auth.name) {
 		tabs.appendChild(
-			<li class={['navlist-item', 'secondary-nav-item', 'secondary-nav-item--velocity']}>
-				<a class='secondary-nav-item-link' href={`${root}labs/artist-velocity`} target='_blank'>
+			<li
+				class={[
+					'navlist-item',
+					'secondary-nav-item',
+					'secondary-nav-item--velocity',
+				]}
+			>
+				<a
+					class='secondary-nav-item-link'
+					href={`${root}labs/artist-velocity`}
+					target='_blank'
+				>
 					{tl(trans.velocity)}
 					<Icon name={icons.external} />
 				</a>
-			</li>
+			</li>,
 		);
 	} else {
 		tabs.appendChild(
-			<li class={['navlist-item', 'secondary-nav-item', 'secondary-nav-item--compare']}>
-				<a class='secondary-nav-item-link' href={`${root}bleh/minis/compare?profile=${page.name}`}>
+			<li
+				class={[
+					'navlist-item',
+					'secondary-nav-item',
+					'secondary-nav-item--compare',
+				]}
+			>
+				<a
+					class='secondary-nav-item-link'
+					href={`${root}bleh/minis/compare?profile=${page.name}`}
+				>
 					{tl(trans.compare)}
 					<Icon name={icons.external} />
 				</a>
-			</li>
+			</li>,
 		);
 	}
 
@@ -116,9 +139,7 @@ export function bleh_user_library() {
 			</PageToolbar>
 		);
 
-		nav.classList.add(
-			'redesigned-navigation',
-		);
+		nav.classList.add('redesigned-navigation');
 
 		if (ff('header_refresh')) {
 			nav.classList.add('header-refresh');
@@ -138,19 +159,17 @@ export function bleh_user_library() {
 		page.structure.glacier.selector.after(html.node`
             <div class="view-buttons chart-view-selector view-buttons-middle">
                 ${setting({
-			id: 'chart_view',
-			standalone: true,
-			func: bleh_glacier_date_graph_generate,
-		})
-			}
+					id: 'chart_view',
+					standalone: true,
+					func: bleh_glacier_date_graph_generate,
+				})}
             </div>
             <div class="view-buttons chart-axis-selector view-buttons-middle">
                 ${setting({
-				id: 'chart_bar_axis',
-				standalone: true,
-				func: bleh_glacier_date_graph_generate,
-			})
-			}
+					id: 'chart_bar_axis',
+					standalone: true,
+					func: bleh_glacier_date_graph_generate,
+				})}
             </div>
         `);
 	}
@@ -169,9 +188,7 @@ export function bleh_user_library() {
 			':scope > .pagination',
 		) as HTMLElement;
 		page.structure.main!.appendChild(
-			<section class='pagination-panel'>
-				{pagination}
-			</section>
+			<section class='pagination-panel'>{pagination}</section>,
 		);
 
 		page.state.glacier.insights = {
@@ -250,14 +267,20 @@ function bleh_glacier_library_date() {
 	);
 	if (old_date_btn) old_date_btn.remove();
 
-	const date = button.querySelector('.date-range-picker-button-inner')?.textContent.trim();
+	const date = button
+		.querySelector('.date-range-picker-button-inner')
+		?.textContent.trim();
 	const wrapped = isWrappedEligible();
 
 	const date_btn = (
 		<Button className='date-range-picker-button'>
 			{date == String(wrapped) ? (
-				<strong class='wrapped-year' {...exclude}>{date}</strong>
-			) : date}
+				<strong class='wrapped-year' {...exclude}>
+					{date}
+				</strong>
+			) : (
+				date
+			)}
 		</Button>
 	);
 	date_picker.appendChild(date_btn);
@@ -297,7 +320,8 @@ function bleh_glacier_library_date() {
 		);
 
 		years.forEach((year, index) => {
-			const selected = page.requested.from == `${year}-01-01` &&
+			const selected =
+				page.requested.from == `${year}-01-01` &&
 				(page.requested.to == `${year}-12-31` ||
 					page.requested.rangetype == 'year');
 			const target = index % 2;
@@ -305,10 +329,13 @@ function bleh_glacier_library_date() {
 			const wrapped = isWrappedEligible();
 
 			picker_presets[target].appendChild(
-				<li class={[
-					'date-range-picker-preset',
-					selected && 'date-range-picker-preset--selected'
-				]} {...exclude}>
+				<li
+					class={[
+						'date-range-picker-preset',
+						selected && 'date-range-picker-preset--selected',
+					]}
+					{...exclude}
+				>
 					<Button
 						className='date-picker-preset-item'
 						href={`${window.location.href.replace(window.location.search, '')}?from=${year}-01-01&rangetype=year`}
@@ -317,10 +344,14 @@ function bleh_glacier_library_date() {
 						}}
 					>
 						{year == wrapped ? (
-							<strong class='wrapped-year' {...exclude}>{year}</strong>
-						) : year}
+							<strong class='wrapped-year' {...exclude}>
+								{year}
+							</strong>
+						) : (
+							year
+						)}
 					</Button>
-				</li>
+				</li>,
 			);
 		});
 	});
@@ -369,13 +400,12 @@ function bleh_glacier_library_date() {
 		html.node`
         <div class="input-group library-date-group">
             ${input({
-			type: 'date',
-			value: from_input.value,
-			name: from_input.name,
-			min: '2000-01-01',
-			show_time: false,
-		})
-			}
+				type: 'date',
+				value: from_input.value,
+				name: from_input.name,
+				min: '2000-01-01',
+				show_time: false,
+			})}
             <div class="bleh-icon" style="--icon: var(--icon-16-arrow-right)" />
             ${input({
 				type: 'date',
@@ -383,8 +413,7 @@ function bleh_glacier_library_date() {
 				name: to_input.name,
 				min: '2000-01-01',
 				show_time: false,
-			})
-			}
+			})}
         </div>
     `,
 		form.firstChild,
@@ -397,10 +426,7 @@ function bleh_glacier_library_date() {
 	if (cancel) {
 		cancel.classList.remove('btn-cancel');
 		cancel.classList.add('see-more', 'left-icon');
-		cancel.insertBefore(
-			<Icon name={icons.x} />,
-			cancel.firstChild,
-		);
+		cancel.insertBefore(<Icon name={icons.x} />, cancel.firstChild);
 	}
 }
 
@@ -419,9 +445,8 @@ export function bleh_glacier_library() {
 function bleh_glacier_library_table() {
 	if (!ff('glacier_library')) return;
 
-	const table = page.structure.glacier.date_panel.querySelector(
-		'.highcharts-root',
-	);
+	const table =
+		page.structure.glacier.date_panel.querySelector('.highcharts-root');
 
 	if (table == null) return;
 
@@ -458,9 +483,13 @@ function bleh_glacier_library_top(static_page = false) {
 
 	let legacy_top_header;
 	if (!static_page) {
-		legacy_top_header = page.structure.main!.querySelector('.library-top') as HTMLElement;
+		legacy_top_header = page.structure.main!.querySelector(
+			'.library-top',
+		) as HTMLElement;
 	} else {
-		legacy_top_header = page.structure.main!.querySelector('.metadata-list') as HTMLElement;
+		legacy_top_header = page.structure.main!.querySelector(
+			'.metadata-list',
+		) as HTMLElement;
 	}
 
 	if (!legacy_top_header) return;
@@ -482,8 +511,8 @@ function bleh_glacier_library_top(static_page = false) {
 	const metadata = legacy_top_header.querySelectorAll('.metadata-item');
 
 	let first_run = false;
-	let glacier_top = page.structure.glacier.top;
-	if (!glacier_top || !page.structure.main!.contains(glacier_top)) {
+	let glacierTop = page.structure.glacier.top;
+	if (!glacierTop || !page.structure.main!.contains(glacierTop)) {
 		first_run = true;
 	}
 
@@ -501,14 +530,12 @@ function bleh_glacier_library_top(static_page = false) {
 
 		const more = createRef();
 
-		glacier_top = (
-			<section class='glacier-library-top' {...exclude}>
+		glacierTop = (
+			<Section class='glacier-library-top'>
 				<PanelTop>
 					<PanelHead icon={icons.library} top>
 						{tl(trans.library)}
-						<PanelHeadExtra>
-							{text}
-						</PanelHeadExtra>
+						<PanelHeadExtra>{text}</PanelHeadExtra>
 					</PanelHead>
 					<ViewButtons>
 						<SeeMore
@@ -521,8 +548,8 @@ function bleh_glacier_library_top(static_page = false) {
 						</SeeMore>
 					</ViewButtons>
 				</PanelTop>
-				<div class='glacier-components' {...exclude} />
-			</section>
+				<Div class='glacier-components' />
+			</Section>
 		);
 
 		menu_tooltip(
@@ -536,12 +563,20 @@ function bleh_glacier_library_top(static_page = false) {
 						<MenuCheckbox bind='show_guest_features' />
 					</>
 				)}
-				{(type.startsWith('artist') || type.startsWith('album') && auth.pro) && (
+				{(type.startsWith('artist') ||
+					(type.startsWith('album') && auth.pro)) && (
 					<MenuCheckbox bind='grid_glow' />
 				)}
-				{(type.startsWith('track') || type.startsWith('album') || type == 'overview') && (
+				{type.startsWith('artist') && auth.pro && (
 					<>
-						<MenuSeparator />
+						<MenuRadio bind='artist_radius' />
+						<MenuRadio bind='artist_size' />
+					</>
+				)}
+				{(type.startsWith('track') ||
+					type.startsWith('album') ||
+					type == 'overview') && (
+					<>
 						<MenuRadio bind='album_radius' />
 					</>
 				)}
@@ -554,18 +589,18 @@ function bleh_glacier_library_top(static_page = false) {
 				)}
 				<MenuSeparator />
 				<MenuCheckbox bind='glacier_library_graphs' />
-			</MenuContents>
+			</MenuContents>,
 		);
 	}
 
-	const glacier_top_components = glacier_top.querySelector('.glacier-components')!;
+	const glacierTopComponents = glacierTop.querySelector(
+		'.glacier-components',
+	)!;
 
 	// meta
 	let glacier_meta;
 	if (first_run) {
-		glacier_meta = (
-			<div class='glacier-library-metadata' {...exclude} />
-		);
+		glacier_meta = <Div class='glacier-library-metadata' />;
 	} else {
 		glacier_meta = page.structure.glacier.top.querySelector(
 			'.glacier-library-metadata',
@@ -595,7 +630,12 @@ function bleh_glacier_library_top(static_page = false) {
 			}
 
 			metaV2.appendChild(
-				<ProfileSummaryBlock counter large type={type} value={clean_number(value)} />
+				<ProfileSummaryBlock
+					counter
+					large
+					type={type}
+					value={clean_number(value)}
+				/>,
 			);
 		} else {
 			// search results
@@ -612,67 +652,62 @@ function bleh_glacier_library_top(static_page = false) {
 	            </div>
 	        `);
 		}
-
 	});
 
-	if (first_run) glacier_top_components.appendChild(glacier_meta);
+	if (first_run) glacierTopComponents.appendChild(glacier_meta);
 
 	if (!first_run) return;
 
 	// buttons
 	const top_wrap = page.structure.main!.querySelector('.library-top-wrap')!;
 
-	const view_buttons = (
-		<div class='glacier-library-buttons' {...exclude} />
-	);
+	const glacierButtons = <Div class='glacier-library-buttons' />;
 
 	if (!static_page && page.subpage != 'library_tracks') {
-		const format_button = (
-			<Button onClick={() => {
-				const format = page.structure.main!.querySelector(
-					'.library-view-button',
-				) as HTMLButtonElement;
-				if (!format) return;
+		const formatButton = (
+			<Button
+				onClick={() => {
+					const format = page.structure.main!.querySelector(
+						'.library-view-button',
+					) as HTMLButtonElement;
+					if (!format) return;
 
-				format.click();
+					format.click();
 
-				const href = format.getAttribute('href');
+					const href = format.getAttribute('href');
 
-				if (href && href.endsWith('reset')) {
-					format_button.setAttribute('data-glacier-view', 'list');
-					format_button.replaceChildren(
-						<IconLabel icon={icons.list}>
-							{tl(trans.list)}
-						</IconLabel>
-					);
-				} else {
-					format_button.setAttribute('data-glacier-view', 'grid');
-					format_button.replaceChildren(
-						<IconLabel icon={icons.grid}>
-							{tl(trans.grid)}
-						</IconLabel>
-					);
-				}
-			}} />
+					if (href && href.endsWith('reset')) {
+						formatButton.setAttribute('data-glacier-view', 'list');
+						formatButton.replaceChildren(
+							<IconLabel icon={icons.list}>
+								{tl(trans.list)}
+							</IconLabel>,
+						);
+					} else {
+						formatButton.setAttribute('data-glacier-view', 'grid');
+						formatButton.replaceChildren(
+							<IconLabel icon={icons.grid}>
+								{tl(trans.grid)}
+							</IconLabel>,
+						);
+					}
+				}}
+			/>
 		);
 
 		if (top_wrap.getAttribute('data-current-format') == 'grid') {
-			format_button.setAttribute('data-glacier-view', 'grid');
-			format_button.replaceChildren(
-				<IconLabel icon={icons.grid}>
-					{tl(trans.grid)}
-				</IconLabel>
+			formatButton.setAttribute('data-glacier-view', 'grid');
+			formatButton.replaceChildren(
+				<IconLabel icon={icons.grid}>{tl(trans.grid)}</IconLabel>,
 			);
 		} else {
-			format_button.setAttribute('data-glacier-view', 'list');
-			format_button.replaceChildren(
-				<IconLabel icon={icons.list}>
-					{tl(trans.list)}
-				</IconLabel>
+			formatButton.setAttribute('data-glacier-view', 'list');
+			formatButton.replaceChildren(
+				<IconLabel icon={icons.list}>{tl(trans.list)}</IconLabel>,
 			);
 		}
 
-		view_buttons.appendChild(format_button);
+		glacierButtons.appendChild(formatButton);
 	}
 
 	const sort = legacy_top_header.querySelector('.library-sort');
@@ -682,25 +717,22 @@ function bleh_glacier_library_top(static_page = false) {
 			sort_button = sort.querySelector('.dropdown-menu-clickable-button');
 
 			if (sort_button) {
-				sort_button.classList.add(
-					'btn',
-					'glacier-library-button',
-				);
+				sort_button.classList.add('btn', 'glacier-library-button');
 				const sort_menu = sort.querySelector(
 					'.dropdown-menu-clickable',
 				)!;
 
-				view_buttons.appendChild(sort_button);
-				view_buttons.appendChild(sort_menu);
+				glacierButtons.appendChild(sort_button);
+				glacierButtons.appendChild(sort_menu);
 			}
 		}
 	}
 
-	glacier_top_components.appendChild(view_buttons);
+	glacierTopComponents.appendChild(glacierButtons);
 
-	page.structure.glacier.top = glacier_top;
+	page.structure.glacier.top = glacierTop;
 	page.structure.main!.insertBefore(
-		glacier_top,
+		glacierTop,
 		page.structure.main!.firstElementChild,
 	);
 }
@@ -792,9 +824,8 @@ function bleh_glacier_date_graph(static_page = false, own_table = null) {
 		return;
 	}
 
-	const scrobble_chart_wrap = page.structure.row!.querySelector(
-		'.scrobble-table',
-	);
+	const scrobble_chart_wrap =
+		page.structure.row!.querySelector('.scrobble-table');
 
 	if (!scrobble_chart_wrap) return;
 
@@ -885,7 +916,8 @@ export function bleh_glacier_insights(insights = null) {
 
 		for (const item in insights) {
 			log(
-				`checking insights status of item ${item} - display of ${insights[item].display
+				`checking insights status of item ${item} - display of ${
+					insights[item].display
 				}`,
 				'glacier library',
 				'log',
@@ -897,7 +929,7 @@ export function bleh_glacier_insights(insights = null) {
 			if (
 				insights[item].display &&
 				JSON.stringify(insights[item]) !=
-				JSON.stringify(page.state.glacier.insights[item])
+					JSON.stringify(page.state.glacier.insights[item])
 			) {
 				log(
 					`confirmed insights status of item ${item} - is different`,
@@ -946,12 +978,7 @@ function bleh_glacier_insights_generate(type, item) {
 
 	// converts to plural
 	render(scrobble_insights_panel, html``);
-	render(
-		scrobble_insights_panel,
-		html`
-			<h2>${tl(trans[`${type}s`])}</h2>
-		`,
-	);
+	render(scrobble_insights_panel, html` <h2>${tl(trans[`${type}s`])}</h2> `);
 
 	const scrobble_canvas_container = document.createElement('div');
 	scrobble_canvas_container.classList.add(
@@ -1025,103 +1052,83 @@ function bleh_glacier_insights_generate(type, item) {
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'360',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'340',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'320',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'300',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'280',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'270',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'255',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'235',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'220',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'208',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'200',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'180',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'160',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'140',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'120',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'100',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'80',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'60',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'40',
-							)
-							})`,
+							)})`,
 							`hsl(${page.state.chart_colours.link_h_col.replace(
 								page.state.chart_colours.hue,
 								'20',
-							)
-							})`,
+							)})`,
 						],
 						borderColor: page.state.chart_colours.bg_col,
 						pointRadius: 0,
@@ -1213,11 +1220,16 @@ export function bleh_glacier_date_graph_generate() {
 	prep_chart_colours();
 
 	let new_run = false;
-	let scrobble_canvas_container = page.structure.glacier.date_panel
-		.querySelector('.scrobble-canvas-container');
+	let scrobble_canvas_container =
+		page.structure.glacier.date_panel.querySelector(
+			'.scrobble-canvas-container',
+		);
 	if (scrobble_canvas_container == null) {
 		scrobble_canvas_container = (
-			<div class={['scrobble-canvas-container', 'icon-mask']} {...exclude} />
+			<div
+				class={['scrobble-canvas-container', 'icon-mask']}
+				{...exclude}
+			/>
 		);
 		new_run = true;
 	} else {
@@ -1299,9 +1311,10 @@ export function bleh_glacier_date_graph_generate() {
 					},
 				],
 			},
-			options: settings.chart_bar_axis == 'horizontal'
-				? page.state.chart_library_bar_options
-				: page.state.chart_library_bar_v_options,
+			options:
+				settings.chart_bar_axis == 'horizontal'
+					? page.state.chart_library_bar_options
+					: page.state.chart_library_bar_v_options,
 		});
 	}
 
@@ -1326,7 +1339,9 @@ function bleh_glacier_library_focused() {
 		},
 	};
 
-	const legacy_header = page.structure.main!.querySelector('.library-header') as HTMLElement;
+	const legacy_header = page.structure.main!.querySelector(
+		'.library-header',
+	) as HTMLElement;
 
 	let type;
 	if (page.subpage.startsWith('library_artist')) type = 'artist';
@@ -1343,9 +1358,13 @@ function bleh_glacier_library_focused() {
 		text = tl(trans.track);
 	}
 
-	let header_title_elem = legacy_header.querySelector('.library-header-crumb')!; // subpage
+	let header_title_elem = legacy_header.querySelector(
+		'.library-header-crumb',
+	)!; // subpage
 	if (!header_title_elem) {
-		header_title_elem = legacy_header.querySelector('.library-header-title')!; // main
+		header_title_elem = legacy_header.querySelector(
+			'.library-header-title',
+		)!; // main
 	}
 
 	const duration = header_title_elem.querySelector(
@@ -1358,15 +1377,19 @@ function bleh_glacier_library_focused() {
 	const artist_elem = legacy_header.querySelector('.text-colour-link');
 	const artist = artist_elem?.textContent.trim();
 
-	const image = legacy_header.querySelector('.library-header-image img') as HTMLImageElement;
+	const image = legacy_header.querySelector(
+		'.library-header-image img',
+	) as HTMLImageElement;
 
 	let link = `${root}music/${redirect()}${sanitise(header_title)}`;
 	if (type == 'album') {
-		link = `${root}music/${redirect()}${sanitise(artist)}/${sanitise(header_title)
-			}`;
+		link = `${root}music/${redirect()}${sanitise(artist)}/${sanitise(
+			header_title,
+		)}`;
 	} else if (type == 'track') {
-		link = `${root}music/${redirect()}${sanitise(artist)}/_/${sanitise(header_title)
-			}`;
+		link = `${root}music/${redirect()}${sanitise(artist)}/_/${sanitise(
+			header_title,
+		)}`;
 	}
 
 	const header = document.createElement('section');
@@ -1384,9 +1407,7 @@ function bleh_glacier_library_focused() {
 			<PanelTop>
 				<PanelHead icon={icons.library} top>
 					{tl(trans.library)}
-					<PanelHeadExtra>
-						{text}
-					</PanelHeadExtra>
+					<PanelHeadExtra>{text}</PanelHeadExtra>
 				</PanelHead>
 				<ViewButtons>
 					<SeeMore
@@ -1400,20 +1421,31 @@ function bleh_glacier_library_focused() {
 				</ViewButtons>
 			</PanelTop>
 			<div class='glacier-overview' {...exclude}>
-				<div class={['glacier-overview-avatar', 'cover-art']} {...exclude}>
+				<div
+					class={['glacier-overview-avatar', 'cover-art']}
+					{...exclude}
+				>
 					{image}
 				</div>
 				<div class='glacier-overview-body' {...exclude}>
 					<a class='glacier-overview-title' href={link} {...exclude}>
-						{type == 'artist' ? correct_artist(header_title) : correct_item_by_artist(header_title, artist)}
+						{type == 'artist'
+							? correct_artist(header_title)
+							: correct_item_by_artist(header_title, artist)}
 					</a>
 					{type != 'artist' && (
-						<a class='glacier-overview-artist' href={`${root}user/${page.name}/library/music/${redirect()}${sanitise(artist)}${current_suffix}`} {...exclude}>
+						<a
+							class='glacier-overview-artist'
+							href={`${root}user/${page.name}/library/music/${redirect()}${sanitise(artist)}${current_suffix}`}
+							{...exclude}
+						>
 							{correct_artist(artist)}
 						</a>
 					)}
 					{duration && (
-						<span class='glacier-overview-duration' {...exclude}>{duration.textContent}</span>
+						<span class='glacier-overview-duration' {...exclude}>
+							{duration.textContent}
+						</span>
 					)}
 				</div>
 			</div>
@@ -1432,19 +1464,15 @@ function bleh_glacier_library_focused() {
 			<MenuRadio bind='count_bar_style' />
 			<MenuSeparator />
 			<MenuCheckbox bind='glacier_library_graphs' />
-		</MenuContents>
+		</MenuContents>,
 	);
 
 	header.appendChild(metadata);
 
-	const components = (
-		<Div class='glacier-components' />
-	);
+	const components = <Div class='glacier-components' />;
 	header.appendChild(components);
 
-	const view_buttons = (
-		<Div class='glacier-library-buttons' />
-	);
+	const glacierButtons = <Div class='glacier-library-buttons' />;
 
 	const cta = legacy_header.querySelector('.library-header-ctas');
 
@@ -1459,9 +1487,8 @@ function bleh_glacier_library_focused() {
 		if (state == 'loved') state = 0;
 		else state = 1;
 
-		const love_form_items = love_form.querySelectorAll(
-			':scope > div > div',
-		);
+		const love_form_items =
+			love_form.querySelectorAll(':scope > div > div');
 		love_form_items.forEach((item, index) => {
 			if (state != index) item.classList.add('hide');
 
@@ -1484,11 +1511,7 @@ function bleh_glacier_library_focused() {
 
 			if (!button) return;
 
-			button.classList.add(
-				'btn',
-				'icon',
-				'glacier-library-button',
-			);
+			button.classList.add('btn', 'icon', 'glacier-library-button');
 
 			const tooltips = wrapper.querySelectorAll(
 				'.user-library-controls-tooltip',
@@ -1497,7 +1520,7 @@ function bleh_glacier_library_focused() {
 				tooltip.remove();
 			});
 
-			view_buttons.appendChild(wrapper);
+			glacierButtons.appendChild(wrapper);
 
 			const action = button.getAttribute('data-analytics-action');
 			if (action) {
@@ -1513,13 +1536,22 @@ function bleh_glacier_library_focused() {
 			}
 		});
 
-		const loved = view_buttons.querySelector('button[data-analytics-action="UnloveTrack"]');
+		const loved = glacierButtons.querySelector(
+			'button[data-analytics-action="UnloveTrack"]',
+		);
 		if (loved) {
-			loved.classList.add('btn', 'icon', 'glacier-library-button', 'primary');
+			loved.classList.add(
+				'btn',
+				'icon',
+				'glacier-library-button',
+				'primary',
+			);
 			loved.textContent = tl(trans.loved) as string;
 		}
 
-		const unloved = view_buttons.querySelector('button[data-analytics-action="LoveTrack"]');
+		const unloved = glacierButtons.querySelector(
+			'button[data-analytics-action="LoveTrack"]',
+		);
 		if (unloved) {
 			unloved.classList.add('btn', 'icon', 'glacier-library-button');
 			unloved.textContent = tl(trans.love) as string;
@@ -1527,22 +1559,21 @@ function bleh_glacier_library_focused() {
 	}
 
 	if (page.subpage == 'library_artist_overview' && auth.pro) {
-		view_buttons.insertBefore(
-			<Button href={`${root}user/${page.name}/library/tracks/search?query=${sanitise(correct_artist(header_title))}`}>
+		glacierButtons.insertBefore(
+			<Button
+				href={`${root}user/${page.name}/library/tracks/search?query=${sanitise(correct_artist(header_title))}`}
+			>
 				<Icon name={icons.search} />
 				{tl(trans.search)}
 			</Button>,
-			view_buttons.firstChild
+			glacierButtons.firstChild,
 		);
 	}
 
-	const lower_wrap = (
-		<ProfileSummaryBlocks large />
-	);
+	const lower_wrap = <ProfileSummaryBlocks large />;
 
-	const legacy_meta_wrap = page.structure.main!.querySelector(
-		'.metadata-list',
-	);
+	const legacy_meta_wrap =
+		page.structure.main!.querySelector('.metadata-list');
 	if (legacy_meta_wrap) {
 		const metadatas = legacy_meta_wrap.querySelectorAll(
 			'.metadata-item:not(.library-header-ctas__wrapper)',
@@ -1558,14 +1589,21 @@ function bleh_glacier_library_focused() {
 			}
 
 			lower_wrap.appendChild(
-				<ProfileSummaryBlock large counter type={type} value={clean_number(meta.querySelector('.metadata-display')!.textContent)} />
+				<ProfileSummaryBlock
+					large
+					counter
+					type={type}
+					value={clean_number(
+						meta.querySelector('.metadata-display')!.textContent,
+					)}
+				/>,
 			);
 		});
 
 		components.appendChild(lower_wrap);
 	}
 
-	components.appendChild(view_buttons);
+	components.appendChild(glacierButtons);
 
 	page.structure.main!.insertBefore(
 		header,
@@ -1611,7 +1649,8 @@ function bleh_glacier_library_focused() {
 
 export function bleh_glacier_library_bulk_edit() {
 	// quick check to see if bulk edit is present
-	const library_header = page.structure.main!.querySelector('.library-header');
+	const library_header =
+		page.structure.main!.querySelector('.library-header');
 	if (!library_header) return;
 
 	const bulk_edit = library_header.querySelector(
@@ -1620,18 +1659,18 @@ export function bleh_glacier_library_bulk_edit() {
 	if (!bulk_edit) return;
 
 	// move to new area
-	const view_buttons = page.structure.main!.querySelector(
+	const glacierButtons = page.structure.main!.querySelector(
 		'.glacier-library-buttons',
 	);
-	if (!view_buttons) return;
+	if (!glacierButtons) return;
 
-	const pre_existing_bulk = view_buttons.querySelector('.bulk-edit-button');
+	const pre_existing_bulk = glacierButtons.querySelector('.bulk-edit-button');
 	if (pre_existing_bulk) return;
 
-	const edit_form = view_buttons.querySelector(
+	const edit_form = glacierButtons.querySelector(
 		':scope > .library-header-edit-form',
 	);
-	const delete_button = view_buttons.querySelector(':scope > .delete-icon');
+	const delete_button = glacierButtons.querySelector(':scope > .delete-icon');
 	if (!delete_button) return;
 
 	bulk_edit.classList.add(
@@ -1642,6 +1681,6 @@ export function bleh_glacier_library_bulk_edit() {
 	);
 	bulk_edit.textContent = tl(trans.bulk_edit) as string;
 
-	if (!edit_form) view_buttons.insertBefore(bulk_edit, delete_button);
-	else view_buttons.insertBefore(bulk_edit, edit_form);
+	if (!edit_form) glacierButtons.insertBefore(bulk_edit, delete_button);
+	else glacierButtons.insertBefore(bulk_edit, edit_form);
 }

@@ -25,6 +25,7 @@ import { useSettings } from '@/page.tsx';
 import { Wordmark } from './wordmark';
 import { SmartArtist, SmartTitle } from './smart_title';
 import { exclude } from '@/types/generic';
+import { Span } from '../jsx/elements';
 
 export function music_grids(search = page.structure.main, useColour = true) {
 	if (!search) return;
@@ -332,20 +333,19 @@ function parseItem(
 			);
 
 			artist_elem.replaceWith(
-				<span
+				<Span
 					class={[
 						'grid-items-item-aux-block',
 						'grid-item-text',
 						'grid-item-artist-no-link',
 						'smart-artist',
 					]}
-					{...exclude}
 				>
 					<SmartArtist
 						artist={formatted.song_artist}
 						guests={formatted.song_guests}
 					/>
-				</span>,
+				</Span>,
 			);
 
 			insights.album.labels.push(formatted.corrected_title);

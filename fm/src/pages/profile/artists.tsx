@@ -171,9 +171,6 @@ export function profile_artists() {
 					opens={
 						<MenuContents>
 							<MenuLabel>{tl(trans.visual)}</MenuLabel>
-							<MenuSwitch bind='format_guest_features' />
-							<MenuSwitch bind='show_guest_features' />
-							<MenuSeparator />
 							<MenuSwitch bind='grid_glow' />
 							<MenuSwitch bind='seasonal_masks' />
 							<MenuRange bind='gloss' />

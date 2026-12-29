@@ -159,14 +159,17 @@
 	will-change: transform;
 
 	--cover-radius: var(--radius-s);
+	--cover-inset: block;
 
 	&.artist-grid-item {
 		aspect-ratio: var(--artist-size, 1 / 1);
 		--cover-radius: var(--artist-radius, var(--radius-s));
+		--cover-inset: var(--avatar-grid-inset, block);
 	}
 
 	&.album-grid-item {
 		--cover-radius: var(--album-radius, var(--radius-s));
+		--cover-inset: var(--album-grid-inset, block);
 	}
 
 	--extra-trans: 0%;
@@ -255,7 +258,7 @@
 	&:before {
 		content: '';
 		position: absolute;
-		display: block;
+		display: var(--cover-inset);
 		inset: 0;
 		box-shadow: var(--grid-inset);
 		border-radius: inherit;
