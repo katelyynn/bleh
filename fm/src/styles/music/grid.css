@@ -222,7 +222,7 @@
 	}*/
 
 	&.generic-cover {
-		--grid-colour-shadow-override: 0 10px 30px oklch(var(--b2) / 25%);
+		--grid-colour-shadow-override: 0 0 transparent;
 	}
 
 	--shadow: rgba(0, 0, 0, 0);

@@ -119,13 +119,15 @@ function parseItem(
 		image.src = image.src.replace('/avatar300s/', '/500x500/');
 	}
 
+	// colourful even if no colour is selected
+	// as it colours the tags neutral
+	grid.classList.add('colourful');
+
 	if (
 		image &&
 		!image_wrap.classList.contains('grid-items-cover-default') &&
 		useColour
 	) {
-		grid.classList.add('colourful');
-
 		const gridColour = <div class='grid-item-colour-bg' {...exclude} />;
 		image_wrap.appendChild(gridColour);
 

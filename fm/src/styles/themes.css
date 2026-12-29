@@ -410,7 +410,7 @@ u,
 
 	--grid-colour-shadow: var(
 		--grid-colour-shadow-override,
-		0 12px 12px oklch(var(--h4) / var(--grid-colour-shadow-opacity))
+		0 6px 8px oklch(var(--k4) / var(--grid-colour-shadow-opacity))
 	);
 
 	--opposite-text: var(--b6);
