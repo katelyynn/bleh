@@ -13,14 +13,14 @@ import {
 } from '@/build/config';
 import { log } from '@/build/log';
 import { page, reload_pending } from '@/build/page';
-import { tl, trans } from '@/build/trans.ts';
-import { load_chart_colours } from '@/components/music/chart';
-import { notify } from '@/components/dialog/notify';
-import { load_skus } from '@/pages/bleh_settings/bleh_settings.tsx';
-import { compile_settings, save_setting } from '@/components/settings/settings';
-import { useSettings } from '@/page.tsx';
 import { dark_themes, light_themes } from '@/build/theme.ts';
+import { tl, trans } from '@/build/trans.ts';
+import { notify } from '@/components/dialog/notify';
+import { load_chart_colours } from '@/components/music/chart';
+import { compile_settings, save_setting } from '@/components/settings/settings';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { useSettings } from '@/page.tsx';
+import { load_skus } from '@/pages/bleh_settings/bleh_settings.tsx';
 
 function parse_bleh_version(version: string) {
 	return parseFloat(version.substring(0, 7));
@@ -41,11 +41,12 @@ export function load_settings() {
 		if (['hue', 'sat', 'lit'].includes(setting)) {
 			document.body.classList.toggle(
 				'increase-btn-contrast',
-				useSettings.get('lit') as number <= 0.3,
+				(useSettings.get('lit') as number) <= 0.3,
 			);
 
 			if (
-				useSettings.isDefault('hue') && useSettings.isDefault('sat') &&
+				useSettings.isDefault('hue') &&
+				useSettings.isDefault('sat') &&
 				useSettings.isDefault('lit')
 			) {
 				document.body.classList.remove('increase-btn-contrast');
@@ -252,7 +253,11 @@ export class Settings {
 			if (local[key] != undefined) {
 				let val = local[key];
 
-				if (!isNaN(Number(val)) && typeof val != 'boolean' && typeof val != 'object') {
+				if (
+					!isNaN(Number(val)) &&
+					typeof val != 'boolean' &&
+					typeof val != 'object'
+				) {
 					val = Number(val);
 				}
 
@@ -303,7 +308,7 @@ export class Settings {
 	public append(key: string, value: setting_value) {
 		if (!Array.isArray(this.get(key))) return;
 
-		this.set(key, [...this.get(key) as setting_value[], value]);
+		this.set(key, [...(this.get(key) as setting_value[]), value]);
 	}
 
 	// members can subscribe to setting changes
@@ -365,16 +370,6 @@ export function update_colour_swatches() {
 	} else if (seasonal) seasonal.setAttribute('aria-checked', 'true');
 }
 
-unsafeWindow._reset_inbuilt_item = function (item) {
-	reset_inbuilt_item(item);
-};
-unsafeWindow._update_inbuilt_params = function (params = {}) {
-	update_inbuilt_params(params);
-};
-unsafeWindow._update_inbuilt_item = function (item, value) {
-	update_inbuilt_item(item, value);
-};
-
 export function update_inbuilt_item(
 	item,
 	value,
@@ -391,17 +386,19 @@ export function update_inbuilt_item(
 
 	if (inbuilt_settings[item].type == 'toggle') {
 		if (modify) {
-			value = document
-				.getElementById(`toggle-${item}`)
-				.getAttribute('aria-checked') === 'true';
+			value =
+				document
+					.getElementById(`toggle-${item}`)
+					.getAttribute('aria-checked') === 'true';
 			log(`updated (inbuilt) ${item} to ${!value}`, 'settings');
 		}
 
 		//console.info(value, inbuilt_settings[item].values[0], value == inbuilt_settings[item].values[0], modify);
 
 		if (value == inbuilt_settings[item].values[0] && modify) {
-			element.querySelector(`#inbuilt-companion-checkbox-${item}`)
-				.checked = false;
+			element.querySelector(
+				`#inbuilt-companion-checkbox-${item}`,
+			).checked = false;
 			element
 				.querySelector(`#toggle-${item}`)
 				.setAttribute('aria-checked', false);
@@ -410,8 +407,9 @@ export function update_inbuilt_item(
 				inbuilt_settings[item].values[1],
 			);
 		} else if (modify) {
-			element.querySelector(`#inbuilt-companion-checkbox-${item}`)
-				.checked = true;
+			element.querySelector(
+				`#inbuilt-companion-checkbox-${item}`,
+			).checked = true;
 			element
 				.querySelector(`#toggle-${item}`)
 				.setAttribute('aria-checked', true);
@@ -431,16 +429,18 @@ export function update_inbuilt_item(
 			);
 			if (value == true) {
 				console.warn(item, value, 'TRUE');
-				element.querySelector(`#inbuilt-companion-checkbox-${item}`)
-					.checked = true;
+				element.querySelector(
+					`#inbuilt-companion-checkbox-${item}`,
+				).checked = true;
 				element
 					.querySelector(`#toggle-${item}`)
 					.setAttribute('aria-checked', true);
 				document.body.setAttribute(`data-bleh--inbuilt-${item}`, true);
 			} else if (value == false) {
 				console.warn(item, value, 'FALSE');
-				element.querySelector(`#inbuilt-companion-checkbox-${item}`)
-					.checked = false;
+				element.querySelector(
+					`#inbuilt-companion-checkbox-${item}`,
+				).checked = false;
 				element
 					.querySelector(`#toggle-${item}`)
 					.setAttribute('aria-checked', false);

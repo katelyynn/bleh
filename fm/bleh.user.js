@@ -50002,57 +50002,6 @@ var bleh = (() => {
   var settings = {
     version: ""
   };
-  var inbuilt_settings = {
-    recent_artwork: {
-      css: "recent_artwork",
-      unit: "",
-      value: true,
-      values: [true, false],
-      type: "toggle"
-    },
-    recent_realtime: {
-      css: "recent_realtime",
-      unit: "",
-      value: true,
-      values: [true, false],
-      type: "toggle"
-    },
-    recent_listening: {
-      css: "recent_listening",
-      unit: "",
-      value: true,
-      values: [true, false],
-      type: "toggle"
-    },
-    disable_shoutbox: {
-      css: "disable_shoutbox",
-      unit: "",
-      value: true,
-      values: [true, false],
-      type: "toggle"
-    },
-    edit_all: {
-      css: "edit_all",
-      unit: "",
-      value: true,
-      values: [true, false],
-      type: "toggle"
-    },
-    create_automatic_edit_rule: {
-      css: "create_automatic_edit_rule",
-      unit: "",
-      value: true,
-      values: [true, false],
-      type: "toggle"
-    },
-    marketing_emails: {
-      css: "marketing_emails",
-      unit: "",
-      value: true,
-      values: [true, false],
-      type: "toggle"
-    }
-  };
   var other_setting_types = ["list"];
   var settings_store = {
     theme: {
@@ -83640,12 +83589,6 @@ var bleh = (() => {
   }
 
   // src/components/settings/select.ts
-  unsafeWindow._update_inbuilt_select = function(id, value) {
-    update_inbuilt_select(id, value);
-  };
-  function update_inbuilt_select(id, value) {
-    document.body.setAttribute(`data-bleh--inbuilt-${id}`, value);
-  }
   function select({
     values,
     initial = "",
@@ -83808,38 +83751,6 @@ var bleh = (() => {
       text: val.name
     }));
   }
-  unsafeWindow._set_custom_select_value = function(select_id, value) {
-    const select2 = document.getElementById(select_id);
-    select2.value = value;
-    console.info(select2, `#select-${select_id}`);
-    update_custom_select(
-      document.getElementById(`select-${select_id}`)._tippy.popper,
-      value,
-      select_id
-    );
-    document.body.setAttribute(`data-bleh--inbuilt-${select_id}`, value);
-  };
-  function update_custom_select(element = document.body, value = "", select_id = "") {
-    const btns = element.querySelectorAll(".dropdown-menu-clickable-item");
-    btns.forEach((btn) => {
-      if (btn.getAttribute("data-value") != value) {
-        btn.classList.remove("active");
-      } else {
-        btn.classList.add("active");
-        const sel_button = document.body.querySelector(
-          `#select-${select_id}`
-        );
-        console.log(sel_button);
-        if (!sel_button) return;
-        sel_button.textContent = btn.textContent;
-      }
-    });
-  }
-  unsafeWindow._update_inbuilt_selection = function(id, index3) {
-    const select2 = document.getElementById(id);
-    select2.selectedIndex = index3;
-    update_inbuilt_select(id, select2.value);
-  };
 
   // src/components/settings/provider/starred_friend.tsx
   function StarredFriend() {
@@ -103059,7 +102970,7 @@ var bleh = (() => {
       );
     }
   }
-  unsafeWindow._update_local_changelog_cache = (json) => {
+  unsafeWindow.updateNews = (json) => {
     set_storage(keys3.news, JSON.stringify(json));
   };
 
@@ -115051,62 +114962,6 @@ var bleh = (() => {
       this.listeners.get(key).push(callback2);
     }
   };
-  unsafeWindow._reset_inbuilt_item = function(item) {
-    reset_inbuilt_item(item);
-  };
-  unsafeWindow._update_inbuilt_params = function(params = {}) {
-    update_inbuilt_params(params);
-  };
-  unsafeWindow._update_inbuilt_item = function(item, value) {
-    update_inbuilt_item(item, value);
-  };
-  function update_inbuilt_item(item, value, modify = true, element = document.body) {
-    console.warn("update item", item, value, "modify", modify);
-    const test_if_valid = element.querySelector(`#toggle-${item}`);
-    console.warn(test_if_valid, `toggle-${item}`);
-    if (test_if_valid == void 0) return;
-    if (inbuilt_settings[item].type == "toggle") {
-      if (modify) {
-        value = document.getElementById(`toggle-${item}`).getAttribute("aria-checked") === "true";
-        log(`updated (inbuilt) ${item} to ${!value}`, "settings");
-      }
-      if (value == inbuilt_settings[item].values[0] && modify) {
-        element.querySelector(`#inbuilt-companion-checkbox-${item}`).checked = false;
-        element.querySelector(`#toggle-${item}`).setAttribute("aria-checked", false);
-        document.body.setAttribute(
-          `data-bleh--inbuilt-${item}`,
-          inbuilt_settings[item].values[1]
-        );
-      } else if (modify) {
-        element.querySelector(`#inbuilt-companion-checkbox-${item}`).checked = true;
-        element.querySelector(`#toggle-${item}`).setAttribute("aria-checked", true);
-        document.body.setAttribute(
-          `data-bleh--inbuilt-${item}`,
-          inbuilt_settings[item].values[0]
-        );
-      } else {
-        console.warn(
-          item,
-          value,
-          value == true,
-          value == false,
-          typeof value,
-          "boolean"
-        );
-        if (value == true) {
-          console.warn(item, value, "TRUE");
-          element.querySelector(`#inbuilt-companion-checkbox-${item}`).checked = true;
-          element.querySelector(`#toggle-${item}`).setAttribute("aria-checked", true);
-          document.body.setAttribute(`data-bleh--inbuilt-${item}`, true);
-        } else if (value == false) {
-          console.warn(item, value, "FALSE");
-          element.querySelector(`#inbuilt-companion-checkbox-${item}`).checked = false;
-          element.querySelector(`#toggle-${item}`).setAttribute("aria-checked", false);
-          document.body.setAttribute(`data-bleh--inbuilt-${item}`, false);
-        }
-      }
-    }
-  }
 
   // src/components/settings/settings.tsx
   function setting({

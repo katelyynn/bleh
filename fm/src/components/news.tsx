@@ -189,6 +189,12 @@ function open_changelog(changelog) {
 	}
 }
 
-unsafeWindow._update_local_changelog_cache = (json: object) => {
+declare global {
+	interface Window {
+		updateNews: (json: string) => void;
+	}
+}
+
+unsafeWindow.updateNews = (json: string) => {
 	set_storage(keys.news, JSON.stringify(json));
 };
