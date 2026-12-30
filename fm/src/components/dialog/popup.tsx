@@ -13,21 +13,29 @@ import {
 	flip,
 	inline,
 	offset as offsetMiddleware,
+	Placement,
 	shift as shiftMiddleware,
 } from '@floating-ui/dom';
+import { Div } from '../jsx/elements';
 import { onIdle } from '../page/idle';
 import { notify } from './notify';
 
-type popup_queue = {
+interface Popup {
 	key: string;
 	host: HTMLElement;
-	prefer?: string;
+	prefer?: Placement;
 	visible?: boolean;
-}[];
+}
 
-export let popup_queue: popup_queue = [];
+type PopupQueue = Popup[];
 
-export function queue_popup(key: string, host: HTMLElement, prefer = 'top') {
+export let popup_queue: PopupQueue = [];
+
+export function queue_popup(
+	key: string,
+	host: HTMLElement,
+	prefer: Placement = 'top',
+) {
 	if (!host || !host.isConnected) {
 		log(
 			`skipped adding ${key} as the host is not accessible (probably intentional)`,
@@ -50,7 +58,9 @@ export function queue_popup(key: string, host: HTMLElement, prefer = 'top') {
 
 	popup_queue.push({ key, host, prefer });
 
-	check_queue();
+	onIdle(() => {
+		check_queue();
+	});
 }
 
 export function clear_popup_queue() {
@@ -63,12 +73,10 @@ function check_queue() {
 
 	if (first.visible) return;
 
-	onIdle(() => {
-		popup(first);
-	});
+	popup(first);
 }
 
-function popup(instance) {
+function popup(instance: Popup) {
 	const key = instance.key;
 	const host = instance.host;
 	const prefer = instance.prefer;
@@ -102,12 +110,12 @@ function popup(instance) {
 
 	const elem = (
 		<Tooltip theme='popup'>
-			<div class='popup-content'>
+			<Div class='popup-content'>
 				<small class='popup-sub'>{tl(trans.tip)}</small>
 				<strong class='popup-title'>{title}</strong>
 				<p class='popup-body'>{body}</p>
-			</div>
-			<div class='popup-action'>
+			</Div>
+			<Div class='popup-action'>
 				<SeeMore
 					onClick={() => {
 						popup_queue = popup_queue.filter((i) => i.key != key);
@@ -119,7 +127,7 @@ function popup(instance) {
 				>
 					{tl(trans.got_it)}
 				</SeeMore>
-			</div>
+			</Div>
 		</Tooltip>
 	);
 

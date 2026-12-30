@@ -62919,7 +62919,9 @@ var bleh = (() => {
       return;
     }
     popup_queue.push({ key, host, prefer });
-    check_queue();
+    onIdle(() => {
+      check_queue();
+    });
   }
   function clear_popup_queue() {
     popup_queue = [];
@@ -62928,9 +62930,7 @@ var bleh = (() => {
     const first = popup_queue[0];
     if (!first) return;
     if (first.visible) return;
-    onIdle(() => {
-      popup(first);
-    });
+    popup(first);
   }
   function popup(instance) {
     const key = instance.key;
@@ -62958,12 +62958,12 @@ var bleh = (() => {
     log(`registered for ${key}`, "popup", "info", { title, body: body2, key, host });
     instance.visible = true;
     const elem = /* @__PURE__ */ jsx(Tooltip, { theme: "popup", children: [
-      /* @__PURE__ */ jsx("div", { class: "popup-content", children: [
+      /* @__PURE__ */ jsx(Div, { class: "popup-content", children: [
         /* @__PURE__ */ jsx("small", { class: "popup-sub", children: tl2(trans.tip) }),
         /* @__PURE__ */ jsx("strong", { class: "popup-title", children: title }),
         /* @__PURE__ */ jsx("p", { class: "popup-body", children: body2 })
       ] }),
-      /* @__PURE__ */ jsx("div", { class: "popup-action", children: /* @__PURE__ */ jsx(
+      /* @__PURE__ */ jsx(Div, { class: "popup-action", children: /* @__PURE__ */ jsx(
         SeeMore,
         {
           onClick: () => {
