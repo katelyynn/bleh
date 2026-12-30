@@ -17244,11 +17244,11 @@ var bleh = (() => {
             top: box.top + (pageYOffset - (documentElement.clientTop || 0))
           };
         }
-        var location = WINDOW.location;
+        var location2 = WINDOW.location;
         var REGEXP_ORIGINS = /^(\w+:)\/\/([^:/?#]*):?(\d*)/i;
         function isCrossOriginURL(url) {
           var parts = url.match(REGEXP_ORIGINS);
-          return parts !== null && (parts[1] !== location.protocol || parts[2] !== location.hostname || parts[3] !== location.port);
+          return parts !== null && (parts[1] !== location2.protocol || parts[2] !== location2.hostname || parts[3] !== location2.port);
         }
         function addTimestamp(url) {
           var hashIndex = url.indexOf("#");
@@ -59771,7 +59771,6 @@ var bleh = (() => {
     icon: icon2,
     host,
     name,
-    onMove,
     onRemove,
     canRemove = true
   }) {
@@ -84932,7 +84931,7 @@ var bleh = (() => {
       offset: [0, 0],
       appendTo: document.body,
       onCreate(instance) {
-        instance.popper.addEventListener("click", (event3) => {
+        instance.popper.addEventListener("click", () => {
           instance.hide();
         });
       }
@@ -103050,7 +103049,7 @@ var bleh = (() => {
     set_storage(keys3.news, JSON.stringify(json));
   };
 
-  // src/components/settings/dynamic_theming.js
+  // src/components/settings/dynamic_theming.ts
   function dynamic_theming() {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     page.state.media = media;
@@ -114403,7 +114402,7 @@ var bleh = (() => {
           }
         ),
         /* @__PURE__ */ jsx(SideActions, { children: [
-          /* @__PURE__ */ jsx(SideAction, { onClick: import_settings7, children: [
+          /* @__PURE__ */ jsx(SideAction, { onClick: import_settings6, children: [
             /* @__PURE__ */ jsx(Icon, { name: icons.import }),
             tl2(trans.import_settings)
           ] }),
@@ -114720,7 +114719,7 @@ var bleh = (() => {
       document.body.setAttribute(`data-ff--${flag2}`, current_state);
     }
   }
-  function import_settings7() {
+  function import_settings6() {
     const text4 = createRef();
     const failed = createRef();
     modal({
@@ -123219,7 +123218,7 @@ var bleh = (() => {
       )
     );
   }
-  function show_numbers_on_side(header_type) {
+  function show_numbers_on_side() {
     const metadata = document.body.querySelectorAll(
       ".header-metadata-tnew-item"
     );
@@ -125651,7 +125650,7 @@ var bleh = (() => {
           suggestedMax: 10
         }
       },
-      onClick: (e4, active, chart) => {
+      onClick: (e4, active) => {
         bleh_glacier_library_open_index(active[0].index);
       }
     };
@@ -125721,7 +125720,7 @@ var bleh = (() => {
           min: 0
         }
       },
-      onClick: (e4, active, chart) => {
+      onClick: (e4, active) => {
         bleh_glacier_library_open_index(active[0].index);
       }
     };
@@ -125779,7 +125778,7 @@ var bleh = (() => {
           caretSize: 0
         }
       },
-      onClick: (e4, active, chart) => {
+      onClick: (e4, active) => {
         bleh_glacier_library_open_index(active[0].index);
       }
     };
@@ -125801,7 +125800,7 @@ var bleh = (() => {
           caretSize: 0
         }
       },
-      onClick: (e4, active, chart) => {
+      onClick: (e4, active) => {
         bleh_glacier_library_open_index(active[0].index);
       }
     };
@@ -127715,6 +127714,96 @@ var bleh = (() => {
         page.state.newsNext();
       }
     }
+  }
+
+  // src/components/page/preload/cache.ts
+  function getPreloadCache(url, cache2) {
+    const entry = cache2.get(url);
+    if (!entry) return null;
+    if (Date.now() - entry.time > 3e4) {
+      cache2.delete(url);
+      return null;
+    }
+    cache2.delete(url);
+    cache2.set(url, entry);
+    return entry;
+  }
+  function addPreloadCache(url, html3, headers, cache2) {
+    cache2.set(url, {
+      html: html3,
+      headers,
+      time: Date.now()
+    });
+    while (cache2.size > 20) {
+      const oldest = cache2.keys().next().value;
+      cache2.delete(oldest);
+    }
+  }
+
+  // src/components/page/preload/url.ts
+  function createPreloadURL(href) {
+    const url = new URL(href, window.location.href);
+    if (url.origin != location.origin) return null;
+    url.hash = "";
+    url.searchParams.set("_pjax", "#content");
+    return url.href;
+  }
+
+  // src/components/page/preload/preload.ts
+  function linkPreloader() {
+    const $ = window.jQuery;
+    const MAX = 20;
+    const cache2 = /* @__PURE__ */ new Map();
+    const pending = /* @__PURE__ */ new Map();
+    function preload(href) {
+      const url = createPreloadURL(href);
+      if (!url) return;
+      if (getPreloadCache(url, cache2)) return;
+      if (pending.has(url)) return;
+      log("prefetching", "preload", "info", { url });
+      const promise = fetch(url, {
+        method: "GET",
+        credentials: "same-origin",
+        headers: {
+          "X-PJAX": "true",
+          "X-PJAX-CONTAINER": "#content",
+          "X-Requested-With": "XMLHttpRequest",
+          Accept: "text/html, */*; q=0.01"
+        }
+      }).then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const type = res.headers.get("content-type") || "";
+        if (!type.includes("text/html")) {
+          throw new Error(`expected text/html not.. ${type}`);
+        }
+        const html3 = await res.text();
+        const headers = {
+          type,
+          pjaxVersion: res.headers.get("X-PJAX-Version")
+        };
+        addPreloadCache(url, html3, headers, cache2);
+        log("finished", "preload", "info", {
+          url,
+          html: html3,
+          headers,
+          cache: cache2
+        });
+      }).catch((e4) => {
+        log(e4, "preload", "error");
+        throw e4;
+      }).finally(() => {
+        pending.delete(url);
+      });
+      pending.set(url, { promise });
+    }
+    $("#content").on("mouseenter.bleh", "a[href]", () => {
+      if (this.target && this.target != "self") return;
+      if (this.hasAttribute("download")) return;
+      if (this.origin != location.origin) return;
+      preload(this.href);
+    });
   }
 
   // src/components/page/see_more.tsx
@@ -138116,6 +138205,7 @@ Either way, you've had one hell of a night, are you feeling alright?
         );
       });
       remove_lastfm_styles();
+      linkPreloader();
     });
     load_dialogs();
     register_rabbit();

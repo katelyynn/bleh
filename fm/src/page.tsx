@@ -64,6 +64,7 @@ import florence from '@tealmiku/florence';
 import { hideAll } from 'tippy.js';
 import { onIdle } from './components/page/idle';
 import { onBodyInput } from './components/page/keyboard';
+import { linkPreloader } from './components/page/preload/preload';
 import { see_more } from './components/page/see_more';
 import { notify_if_new_update } from './components/page/update';
 import { register_auth } from './components/profile/auth';
@@ -181,6 +182,8 @@ function body() {
 		});
 
 		remove_lastfm_styles();
+
+		linkPreloader();
 	});
 
 	// messaging
