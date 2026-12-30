@@ -311,6 +311,7 @@
 			var(--overlay-shadow)
 		) !important;
 		border-radius: var(--item-big-radius) !important;
+		border: 1px solid var(--card-border-base) !important;
 
 		backdrop-filter: var(--solarium);
 		-webkit-backdrop-filter: var(--solarium);
