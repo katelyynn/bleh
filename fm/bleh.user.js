@@ -127697,7 +127697,7 @@ var bleh = (() => {
     $(document.body).on("mouseenter.bleh", "a[href]", (event3) => {
       const link = event3.currentTarget;
       if (link.target && link.target != "_self") return;
-      if (link.hasAttribute("download") || link.hasAttribute("data-no-preload"))
+      if (link.hasAttribute("download") || link.hasAttribute("data-no-preload") || link.hasAttribute("data-partial-href"))
         return;
       if (link.origin != location.origin) return;
       const timer = setTimeout(() => {

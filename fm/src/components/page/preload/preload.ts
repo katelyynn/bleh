@@ -115,7 +115,8 @@ export function linkPreloader() {
 
 		if (
 			link.hasAttribute('download') ||
-			link.hasAttribute('data-no-preload')
+			link.hasAttribute('data-no-preload') ||
+			link.hasAttribute('data-partial-href')
 		)
 			return;
 
