@@ -6,13 +6,26 @@
 
 import { log } from '@/build/log';
 import { useSettings } from '@/page';
-import { addPreloadCache, getPreloadCache } from './cache';
+import { addPreloadCache, getPreloadCache, PreloadCache } from './cache';
 import { createPreloadHeaders } from './headers';
 import { createPreloadURL } from './url';
 
+interface PendingPreload {
+	promise: Promise<void>;
+	controller: AbortController;
+}
+
+declare global {
+	interface Window {
+		jQuery: JQueryStatic;
+	}
+
+	const unsafeWindow: Window;
+}
+
 // jquery is so strange
 export function linkPreloader() {
-	const $ = unsafeWindow.jQuery; // last.fms very own
+	const $ = unsafeWindow.jQuery as JQueryStatic; // last.fms very own
 
 	if (!$) {
 		log('missing jQuery', 'preload', 'error');
@@ -24,11 +37,8 @@ export function linkPreloader() {
 		return;
 	}
 
-	const cache = new Map();
-	const pending = new Map<
-		string,
-		{ promise: Promise<void>; controller: AbortController }
-	>();
+	const cache: PreloadCache = new Map();
+	const pending = new Map<string, PendingPreload>();
 	const hovers = new WeakMap<HTMLAnchorElement, NodeJS.Timeout>();
 
 	function preload(href: string) {
@@ -83,20 +93,21 @@ export function linkPreloader() {
 				});
 			})
 			.catch((e) => {
-				if (e.name == 'AbortError') return;
+				if (e instanceof Error && e.name == 'AbortError') return;
 
 				log(e, 'preload', 'error');
 
 				throw e;
 			})
 			.finally(() => {
+				if (pending.get(url)?.controller != controller) return;
+
 				pending.delete(url);
 			});
 
 		pending.set(url, { promise, controller });
 	}
 
-	// TODO: type with jquery nonsense
 	$(document.body).on('mouseenter.bleh', 'a[href]', (event) => {
 		const link = event.currentTarget as HTMLAnchorElement;
 
@@ -117,6 +128,7 @@ export function linkPreloader() {
 
 		hovers.set(link, timer);
 	});
+
 	$(document.body).on('mouseleave.bleh', 'a[href]', (event) => {
 		const link = event.currentTarget as HTMLAnchorElement;
 		const timer = hovers.get(link);
@@ -143,26 +155,13 @@ export function linkPreloader() {
 			log('hit cache', 'preload');
 
 			return {
-				send: (headers, complete) => {
-					if (cached) {
-						complete(
-							200,
-							'success',
-							{ text: cached.html },
-							createPreloadHeaders(cached.headers),
-						);
-
-						return;
-					}
-
-					processing.promise.then(({ html, headers }) => {
-						complete(
-							200,
-							'success',
-							{ text: html },
-							createPreloadHeaders(headers),
-						);
-					});
+				send: (_, complete) => {
+					complete(
+						200,
+						'success',
+						{ text: cached.html },
+						createPreloadHeaders(cached.headers),
+					);
 				},
 				abort: () => {},
 			};

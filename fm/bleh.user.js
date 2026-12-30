@@ -127830,10 +127830,11 @@ var bleh = (() => {
           cache: cache2
         });
       }).catch((e4) => {
-        if (e4.name == "AbortError") return;
+        if (e4 instanceof Error && e4.name == "AbortError") return;
         log(e4, "preload", "error");
         throw e4;
       }).finally(() => {
+        if (pending.get(url)?.controller != controller) return;
         pending.delete(url);
       });
       pending.set(url, { promise, controller });
@@ -127868,24 +127869,13 @@ var bleh = (() => {
       if (cached) {
         log("hit cache", "preload");
         return {
-          send: (headers, complete) => {
-            if (cached) {
-              complete(
-                200,
-                "success",
-                { text: cached.html },
-                createPreloadHeaders(cached.headers)
-              );
-              return;
-            }
-            processing.promise.then(({ html: html3, headers: headers2 }) => {
-              complete(
-                200,
-                "success",
-                { text: html3 },
-                createPreloadHeaders(headers2)
-              );
-            });
+          send: (_, complete) => {
+            complete(
+              200,
+              "success",
+              { text: cached.html },
+              createPreloadHeaders(cached.headers)
+            );
           },
           abort: () => {
           }
