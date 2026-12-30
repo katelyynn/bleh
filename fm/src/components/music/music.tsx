@@ -49,6 +49,10 @@ export function show_your_scrobbles() {
 	// it has been switched off for now
 
 	//const page_is_blocked = !page.structure.main.querySelector('#shoutbox');
+	//
+	// NOTE: this check has been replaced with page.restricted
+
+	const page_is_blocked = page.restricted;
 
 	let col_main = page.structure.container!.querySelector(
 		'.top-overview-panel',
@@ -76,8 +80,6 @@ export function show_your_scrobbles() {
 		// now redirect later code
 		col_main = new_panel;
 	}
-
-	const page_is_blocked = page.restricted;
 
 	const summary = page.structure.main!.querySelector(
 		'.music-summary',
@@ -350,7 +352,7 @@ export function show_your_scrobbles() {
 	Array.from(header_actions.children).forEach((form) => {
 		let item = form;
 
-		if (form.nodeName != 'BUTTON') {
+		if (form.nodeName != 'BUTTON' && form.nodeName != 'A') {
 			item = form.querySelector('a, button')!;
 			if (!item) return;
 		}

@@ -124118,6 +124118,7 @@ var bleh = (() => {
   // src/components/music/music.tsx
   function show_your_scrobbles() {
     show_numbers_on_side(page.type);
+    const page_is_blocked = page.restricted;
     let col_main = page.structure.container.querySelector(
       ".top-overview-panel"
     );
@@ -124137,7 +124138,6 @@ var bleh = (() => {
       console.info(col_main, new_panel);
       col_main = new_panel;
     }
-    const page_is_blocked = page.restricted;
     const summary = page.structure.main.querySelector(
       ".music-summary"
     );
@@ -124361,7 +124361,7 @@ var bleh = (() => {
     );
     Array.from(header_actions.children).forEach((form) => {
       let item = form;
-      if (form.nodeName != "BUTTON") {
+      if (form.nodeName != "BUTTON" && form.nodeName != "A") {
         item = form.querySelector("a, button");
         if (!item) return;
       }
