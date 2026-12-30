@@ -4,20 +4,19 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { season } from '@/components/seasonal.ts';
 import { log } from '@/build/log.ts';
-import { DateTime } from 'luxon';
-import { keys } from '@/components/settings/storage.ts';
-import { useSettings } from '@/page.tsx';
-import { set_storage } from '@/build/tools.ts';
-import { load_chart_colours } from '@/components/music/chart.ts';
-import { notify } from '@/components/dialog/notify.tsx';
-import { tl, trans } from '@/build/trans.ts';
 import { page } from '@/build/page.ts';
-import { CSSProperties } from 'jsx-dom';
-import { icons } from '@/components/shared/icon.tsx';
-import { SnowfallCanvas } from '../components/seasonal/index';
+import { set_storage } from '@/build/tools.ts';
+import { tl, trans } from '@/build/trans.ts';
+import { notify } from '@/components/dialog/notify.tsx';
+import { load_chart_colours } from '@/components/music/chart.ts';
 import { onIdle } from '@/components/page/idle';
+import { season } from '@/components/seasonal.ts';
+import { keys } from '@/components/settings/storage.ts';
+import { icons } from '@/components/shared/icon.tsx';
+import { useSettings } from '@/page.tsx';
+import { DateTime } from 'luxon';
+import { SnowfallCanvas } from '../components/seasonal/index';
 
 export const seasonal_timer = {
 	state: undefined,

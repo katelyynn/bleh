@@ -36,7 +36,7 @@ export function Range({
 	step = 0.1,
 	onInput,
 	onChange,
-	menu
+	menu,
 }: RangeProps) {
 	const range = createRef();
 
@@ -47,8 +47,15 @@ export function Range({
 	const working_max = max - min;
 
 	const wrap = (
-		<div class={['range', className && className, menu && 'menu-range']} ref={ref}>
-			<div class={['track', 'colourful', menu && 'menu-track']} data-id={id} ref={track}>
+		<div
+			class={['range', className && className, menu && 'menu-range']}
+			ref={ref}
+		>
+			<div
+				class={['track', 'colourful', menu && 'menu-track']}
+				data-id={id}
+				ref={track}
+			>
 				<div class='fill' />
 				<div class='nub' />
 			</div>

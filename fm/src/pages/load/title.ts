@@ -1,8 +1,11 @@
-import { auth, page } from "@/build/page";
-import { lang, tl, trans } from "@/build/trans";
-import { correct_artist, correct_item_by_artist } from "@/components/music/lotus";
-import { version } from "@/main";
-import { html, render } from "lighterhtml";
+import { auth, page } from '@/build/page';
+import { lang, tl, trans } from '@/build/trans';
+import {
+	correct_artist,
+	correct_item_by_artist,
+} from '@/components/music/lotus';
+import { version } from '@/main';
+import { html, render } from 'lighterhtml';
 
 export function pageTitle() {
 	let template = tl(trans.page_templates.type);
@@ -13,8 +16,10 @@ export function pageTitle() {
 				page.type == 'events' ||
 				page.type == 'tag') &&
 			page.subpage != 'home' &&
-			!(page.subpage.startsWith('playlists_') &&
-				page.subpage.endsWith('_overview'))
+			!(
+				page.subpage.startsWith('playlists_') &&
+				page.subpage.endsWith('_overview')
+			)
 		) {
 			template = tl(trans.page_templates.name_type);
 		} else if (page.type == 'album' || page.type == 'track') {
@@ -129,19 +134,26 @@ function page_indicator() {
 		page.structure.indicator,
 		html`
 			<div class="page-indicator-elem bleh">
-				<strong class="page-indicator-sub page-indicator-head">ver</strong>
+				<strong class="page-indicator-sub page-indicator-head"
+					>ver</strong
+				>
 				<span class="page-indicator-sub">${version.brand}</span>
 				<span class="page-indicator-sub">${version.build}</span>
 				<span class="page-indicator-sub">${version.sku}</span>
 			</div>
 			<div class="page-indicator-elem page">
-				<strong class="page-indicator-sub page-indicator-head">auth</strong>
+				<strong class="page-indicator-sub page-indicator-head"
+					>auth</strong
+				>
 				<span class="page-indicator-sub">${auth.name}</span>
 				<span class="page-indicator-sub">${lang}</span>
 			</div>
 			<div class="page-indicator-elem page">
-				<strong class="page-indicator-sub page-indicator-head"
-					onclick=${() => console.info(page)}>page</strong>
+				<strong
+					class="page-indicator-sub page-indicator-head"
+					onclick=${() => console.info(page)}
+					>page</strong
+				>
 				<span class="page-indicator-sub">${page.type}</span>
 				<span class="page-indicator-sub">${page.subpage}</span>
 			</div>

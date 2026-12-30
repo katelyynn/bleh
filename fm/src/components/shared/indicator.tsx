@@ -5,22 +5,16 @@
  */
 
 import { tl, trans } from '@/build/trans';
-import { Icon, icons } from './icon';
 import { Div } from '../jsx/elements';
+import { Icon, icons } from './icon';
 
 export function BetaIndicator() {
-	return (
-		<label class={['new-badge', 'beta']}>
-			{tl(trans.beta)}
-		</label>
-	);
+	return <label class={['new-badge', 'beta']}>{tl(trans.beta)}</label>;
 }
 
 export function NewIndicator() {
 	return (
-		<label class={['new-badge', 'new', 'colourful']}>
-			{tl(trans.new)}
-		</label>
+		<label class={['new-badge', 'new', 'colourful']}>{tl(trans.new)}</label>
 	);
 }
 

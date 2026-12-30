@@ -24,9 +24,7 @@ export function bleh_event_profile() {
 	if (link) {
 		upcoming_link!.replaceWith(
 			<div class='event-list-below'>
-				<SeeMore href={link.href}>
-					{link.textContent.trim()}
-				</SeeMore>
+				<SeeMore href={link.href}>{link.textContent.trim()}</SeeMore>
 			</div>,
 		);
 	}
@@ -50,10 +48,9 @@ export function bleh_event_profile() {
 
 			const badge = item.querySelector('.attendance-badge');
 			const badge_class = badge
-				? badge.classList[1].replace('attendance-badge--', '').replace(
-					'attending',
-					'going',
-				)
+				? badge.classList[1]
+						.replace('attendance-badge--', '')
+						.replace('attending', 'going')
 				: undefined;
 
 			const count = item.querySelector(
@@ -76,7 +73,7 @@ export function bleh_event_profile() {
 				venue: venue?.textContent.trim() || '',
 				city: city?.textContent.trim() || '',
 				country: country?.textContent.trim() || '',
-				attendance: badge_class as attendance || undefined,
+				attendance: (badge_class as attendance) || undefined,
 				attendance_text: badge?.textContent.trim(),
 				attendance_count: count?.textContent.trim(),
 				avatars: Array.from(avatars),
@@ -109,13 +106,13 @@ export function bleh_event_profile() {
 }
 
 export function profile_event_list() {
-	const panel = page.structure.side!.querySelector('.user-events-sidebar') as HTMLElement;
+	const panel = page.structure.side!.querySelector(
+		'.user-events-sidebar',
+	) as HTMLElement;
 	if (!panel) return;
 
 	const head = panel.querySelector('h2')!;
 	head.replaceWith(
-		<PanelHead icon={icons.events}>
-			{tl(trans.events)}
-		</PanelHead>
+		<PanelHead icon={icons.events}>{tl(trans.events)}</PanelHead>,
 	);
 }

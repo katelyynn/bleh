@@ -1,5 +1,5 @@
-import { ReactNode } from "jsx-dom";
-import { Icon, icons } from "../shared/icon";
+import { ReactNode } from 'jsx-dom';
+import { Icon, icons } from '../shared/icon';
 
 type WaitType = string | boolean | number | Element;
 
@@ -9,9 +9,9 @@ interface WaitProps {
 }
 
 export function wait(
-	value: () => WaitType | undefined | null
+	value: () => WaitType | undefined | null,
 ): Promise<WaitType> {
-	return new Promise(resolve => {
+	return new Promise((resolve) => {
 		const check = () => {
 			const result = value();
 
@@ -27,25 +27,27 @@ export function wait(
 	});
 }
 
-export function Wait({
-	for: value,
-	children
-}: WaitProps) {
+export function Wait({ for: value, children }: WaitProps) {
 	if (value() != undefined && value() != null) {
 		return children();
 	}
 
-	const elem = (
-		<Icon name={icons.spinner} />
-	);
+	const elem = <Icon name={icons.spinner} />;
 
 	const check = () => {
 		if (value() != undefined && value() != null) {
-			console.error('attempting to replace', elem, 'with', children(), 'value is', value());
+			console.error(
+				'attempting to replace',
+				elem,
+				'with',
+				children(),
+				'value is',
+				value(),
+			);
 			clearInterval(interval);
 			elem.replaceWith(children() as Element);
 		}
-	}
+	};
 
 	const interval = setInterval(check, 50);
 

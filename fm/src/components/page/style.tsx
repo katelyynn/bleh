@@ -4,24 +4,23 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
-import { settings } from '@/build/config';
 import { log } from '@/build/log';
+import { page, root } from '@/build/page';
+import { download_with_progress, set_storage } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { chart_reflow } from '@/components/music/chart';
 import { dialog, dialog_rm } from '@/components/dialog/dialog';
+import { chart_reflow } from '@/components/music/chart';
+import { update_branding_type } from '@/components/page/navigation.tsx';
 import { invoke_reload } from '@/config';
 import { version } from '@/main';
-import { download_with_progress, set_storage } from '@/build/tools';
-import cropper_css from 'cropperjs/dist/cropper.min.css' with { type: 'text' };
+import { useSettings } from '@/page.tsx';
 import css from '@/styles/index.css' with { type: 'text' };
-import { page, root } from '@/build/page';
+import cropper_css from 'cropperjs/dist/cropper.min.css' with { type: 'text' };
+import { html } from 'lighterhtml';
+import { DateTime } from 'luxon';
+import { ff } from '../settings/sku';
 import { keys } from '../settings/storage';
 import { reset_update_status } from './update';
-import { ff } from '../settings/sku';
-import { useSettings } from '@/page.tsx';
-import { update_branding_type } from '@/components/page/navigation.tsx';
-import { DateTime } from 'luxon';
 
 export function append_style() {
 	document.documentElement.classList.add('florence-supports-loading');
@@ -31,20 +30,17 @@ export function append_style() {
 
 	// style is neither fetched nor applied in these interfaces
 	if (
-		(split[0] == 'labs' && split[length] != 'labs') || (
-			split[0] == 'api' && (!split[length].includes('account') && !split[length].includes('auth'))
-		)
+		(split[0] == 'labs' && split[length] != 'labs') ||
+		(split[0] == 'api' &&
+			!split[length].includes('account') &&
+			!split[length].includes('auth'))
 	) {
 		log('disabled loading for special interface', 'style');
 		page.disabled = true;
 		return;
 	}
 
-	document.documentElement.appendChild(
-		<style>
-			{cropper_css}
-		</style>,
-	);
+	document.documentElement.appendChild(<style>{cropper_css}</style>);
 
 	if (useSettings.get('dev')) return;
 
@@ -83,10 +79,10 @@ export function update_comparison(current: string, latest: string) {
 // TODO: refactor
 export function update_check(force = false, btn, func) {
 	if (!force) {
-		const last_checked = localStorage.getItem('bleh_update_checked') ||
-			null;
-		const next_check = localStorage.getItem('bleh_update_next_check') ||
-			null;
+		const last_checked =
+			localStorage.getItem('bleh_update_checked') || null;
+		const next_check =
+			localStorage.getItem('bleh_update_next_check') || null;
 		const current_time = new Date();
 
 		if (last_checked && next_check && new Date(next_check) > current_time) {
@@ -122,12 +118,17 @@ export function update_check(force = false, btn, func) {
 
 				// if the user hasnt logged in for ages
 				if (update_required) {
-					const last_checked = localStorage.getItem(keys.update_checked_date);
+					const last_checked = localStorage.getItem(
+						keys.update_checked_date,
+					);
 
 					if (last_checked) {
 						const date = DateTime.fromISO(last_checked);
 
-						if (date.isValid && DateTime.now() >= date.plus({ months: 1 })) {
+						if (
+							date.isValid &&
+							DateTime.now() >= date.plus({ months: 1 })
+						) {
 							prompt_for_update();
 						}
 					}
@@ -176,13 +177,13 @@ export function prompt_for_update() {
                 <div class="form">
                     <div class="form-group proceed">
                         <button class="btn primary icon" data-type="update" onclick=${() =>
-				start_update()}>${tl(trans.update_now)}</button>
+							start_update()}>${tl(trans.update_now)}</button>
                     </div>
                 </div>
                 <div class="form">
                     <div class="form-group deny">
                         <button class="btn icon" data-type="ignore" onclick=${() =>
-				ignore_update()}>${tl(trans.ignore_for_now)}</button>
+							ignore_update()}>${tl(trans.ignore_for_now)}</button>
                     </div>
                 </div>
             </div>
@@ -201,9 +202,7 @@ function ignore_update() {
 
 // TODO: update dialog, design uncertain
 export function start_update() {
-	open(
-		`https://bleh.yuzu.pet/download?${Math.random()}`,
-	);
+	open(`https://bleh.yuzu.pet/download?${Math.random()}`);
 
 	dialog({
 		id: 'bleh_update',
@@ -216,7 +215,7 @@ export function start_update() {
                 <div class="form">
                     <div class="form-group proceed">
                         <button class="btn primary icon" data-type="finish" onclick=${() =>
-				finish_update()}>${tl(trans.finish)}</button>
+							finish_update()}>${tl(trans.finish)}</button>
                     </div>
                 </div>
             </div>
@@ -254,7 +253,9 @@ export function remove_lastfm_styles() {
 
 		const seenNames = new Set<string>();
 
-		const styles = document.head.querySelectorAll('link[rel="stylesheet"]') as NodeListOf<HTMLLinkElement>;
+		const styles = document.head.querySelectorAll(
+			'link[rel="stylesheet"]',
+		) as NodeListOf<HTMLLinkElement>;
 		styles.forEach((style) => {
 			const name = style.getAttribute('data-stylesheet-name');
 			if (!name) return; // assume its not last.fm-provided
@@ -266,7 +267,11 @@ export function remove_lastfm_styles() {
 				return;
 			}
 
-			log('removed duplicate style entry', 'style', 'log', { name, href, style });
+			log('removed duplicate style entry', 'style', 'log', {
+				name,
+				href,
+				style,
+			});
 			style.remove();
 		});
 

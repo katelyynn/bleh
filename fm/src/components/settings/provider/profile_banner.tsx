@@ -4,17 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { useSettings } from '@/page.tsx';
-import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import { select_prepare_list } from '@/components/settings/select.ts';
 import { tl, trans } from '@/build/trans.ts';
-import { icons } from '@/components/shared/icon.tsx';
-import { SettingInput } from '@/components/settings/provider/input.tsx';
-import { SettingLabel } from '@/components/settings/provider/main.tsx';
 import { Input } from '@/components/input/input.tsx';
-import { createRef } from 'jsx-dom';
-import { expand_avatar } from '@/components/shared/avatar.tsx';
 import { proxy_image } from '@/components/markdown/proxy';
+import { SettingLabel } from '@/components/settings/provider/main.tsx';
+import { expand_avatar } from '@/components/shared/avatar.tsx';
+import { icons } from '@/components/shared/icon.tsx';
+import { createRef } from 'jsx-dom';
 
 interface ProfileBannerProps {
 	ref?: ReturnType<typeof createRef<ProfileBannerElement>>;
@@ -27,11 +23,7 @@ type ProfileBannerElement = HTMLDivElement & {
 	value: string;
 };
 
-export function ProfileBanner({
-	ref,
-	markdown,
-	onChange,
-}: ProfileBannerProps) {
+export function ProfileBanner({ ref, markdown, onChange }: ProfileBannerProps) {
 	const banner_regex = /\[banner=([^\]]+)\]/;
 
 	let value = '';

@@ -4,18 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
+import { Button } from '@/components/button/button';
+import { Checkbox } from '@/components/settings/clickables/checkbox.tsx';
+import { Switch } from '@/components/settings/clickables/switch.tsx';
 import {
 	get_from_store,
 	is_incompatible,
-	SettingIncompatibleWith,
 	SettingLabel,
 } from '@/components/settings/provider/main.tsx';
-import { Switch } from '@/components/settings/clickables/switch.tsx';
-import { SettingIcon } from '@/components/settings/provider/icon.tsx';
 import { useSettings } from '@/page.tsx';
-import { Checkbox } from '@/components/settings/clickables/checkbox.tsx';
-import { Button } from '@/components/button/button';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface MenuSwitchProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -94,9 +92,7 @@ export function MenuSwitch({
 				incompatible,
 				list: incompatible_list,
 				list_strings: incompatible_strings,
-			} = is_incompatible(
-				store,
-			));
+			} = is_incompatible(store));
 		}
 
 		if (incompatible) {

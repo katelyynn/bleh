@@ -5,67 +5,21 @@
  */
 
 import { settings } from '@/build/config';
-import { auth, discord, page, root } from '@/build/page';
-import { lang, lang_info, lastfm_languages, tl, trans } from '@/build/trans';
-import { create_badge, load_badges } from '@/components/shared/badge';
-import { version } from '@/main';
-import { ff } from '@/components/settings/sku';
-import { html, render } from 'lighterhtml';
-import { news } from '@/components/news';
-import { useSeasons, useSettings } from '@/page.tsx';
-import { setting } from '@/components/settings/settings';
-import { prompt_for_update } from '@/components/page/style';
 import { log } from '@/build/log.ts';
-import {
-	correct_artist,
-	correct_item_by_artist,
-	name_includes,
-	smart_artists,
-	smart_title,
-} from '@/components/music/lotus';
-import { bleh_notification_list } from '@/components/inbox/notifications';
-import tippy from 'tippy.js';
-import {
-	load_profile_cache_externally,
-	open_starred_friend_window,
-} from '@/pages/profile/profile';
-import { is_sponsor, sponsor } from '@/components/sponsor';
-import { GenericLinkMenu, register_menu } from '@/components/menu';
-import {
-	bool,
-	copy,
-	get_language_name,
-	romanise,
-	sanitise,
-} from '@/build/tools';
-import { submit_scrobble } from '@/components/music/scrobble';
-import { DateTime } from 'luxon';
-import { input } from '@/components/settings/input';
-import { bleh_message_list } from '@/components/inbox/messages';
-import { queue_popup } from '@/components/dialog/popup';
-import { Icon, icon, icons } from '../shared/icon';
-import { avatar } from '../shared/avatar';
-import { convert_lang_to_country, Flag } from '../shared/flag';
-import { keys } from '../settings/storage';
-import { notify } from '../dialog/notify';
-import { new_indicator, NewIndicator } from '../shared/indicator';
-import { createRef, CSSProperties, ReactElement, RefObject } from 'jsx-dom';
-import { toggle_theme } from '@/config.tsx';
+import { auth, discord, page, root } from '@/build/page';
 import { dark_themes, getThemes, light_themes, theme } from '@/build/theme.ts';
+import { bool, copy, get_language_name, sanitise } from '@/build/tools';
+import { lang, lang_info, lastfm_languages, tl, trans } from '@/build/trans';
 import {
 	Button,
 	ButtonCombo,
 	ButtonComboSeparator,
 	ButtonInnerContent,
 } from '@/components/button/button.tsx';
-import {
-	context_menu_tooltip,
-	hover_tooltip,
-	menu_tooltip,
-	Tooltip,
-	TOOLTIP_DELAY,
-	TooltipInstance,
-} from '@/components/shared/tooltips.tsx';
+import { queue_popup } from '@/components/dialog/popup';
+import { bleh_message_list } from '@/components/inbox/messages';
+import { bleh_notification_list } from '@/components/inbox/notifications';
+import { GenericLinkMenu } from '@/components/menu';
 import {
 	MenuContents,
 	MenuLabel,
@@ -76,17 +30,49 @@ import {
 	NavWindowContents,
 	NavWindowHeader,
 } from '@/components/menu/nav_window.tsx';
+import { submit_scrobble } from '@/components/music/scrobble';
+import { news } from '@/components/news';
+import { prompt_for_update } from '@/components/page/style';
+import { input } from '@/components/settings/input';
+import { setting } from '@/components/settings/settings';
+import { ff } from '@/components/settings/sku';
+import { create_badge, load_badges } from '@/components/shared/badge';
+import {
+	context_menu_tooltip,
+	hover_tooltip,
+	menu_tooltip,
+	Tooltip,
+	TOOLTIP_DELAY,
+	TooltipInstance,
+} from '@/components/shared/tooltips.tsx';
+import { is_sponsor, sponsor } from '@/components/sponsor';
 import { Tabbed } from '@/components/tab/tabbed.tsx';
 import { PanelHead } from '@/components/text/head.tsx';
-import { MenuRadio } from '../settings/provider/menu/radio';
-import { page_search } from './search';
-import { TextFlip } from '../text/text_flip';
-import { InboxButton } from '../button/inbox';
-import { LoadingData } from '../loading/loading';
-import { Track, Tracklist } from '../track/track';
-import { redirect } from '../music/music';
-import { Div, Span } from '../jsx/elements';
+import { toggle_theme } from '@/config.tsx';
+import { version } from '@/main';
+import { useSeasons, useSettings } from '@/page.tsx';
+import {
+	load_profile_cache_externally,
+	open_starred_friend_window,
+} from '@/pages/profile/profile';
 import { exclude } from '@/types/generic';
+import { createRef, CSSProperties, ReactElement, RefObject } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
+import tippy from 'tippy.js';
+import { InboxButton } from '../button/inbox';
+import { notify } from '../dialog/notify';
+import { Div, Span } from '../jsx/elements';
+import { LoadingData } from '../loading/loading';
+import { redirect } from '../music/music';
+import { MenuRadio } from '../settings/provider/menu/radio';
+import { keys } from '../settings/storage';
+import { avatar } from '../shared/avatar';
+import { convert_lang_to_country, Flag } from '../shared/flag';
+import { Icon, icon, icons } from '../shared/icon';
+import { NewIndicator } from '../shared/indicator';
+import { TextFlip } from '../text/text_flip';
+import { Track, Tracklist } from '../track/track';
+import { page_search } from './search';
 
 export function update_branding_type(state = useSettings.get('branding_type')) {
 	const season = useSeasons.get().current?.id || '';

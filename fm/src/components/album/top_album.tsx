@@ -60,9 +60,11 @@ export function TopAlbum({
 				)}
 				<div class='media-item'>
 					<span class={['artist-top-albums-item-image', 'cover-art']}>
-						{image
-							? <img src={image} alt={name} loading='lazy' />
-							: <img class='missing-album' />}
+						{image ? (
+							<img src={image} alt={name} loading='lazy' />
+						) : (
+							<img class='missing-album' />
+						)}
 					</span>
 				</div>
 				<a

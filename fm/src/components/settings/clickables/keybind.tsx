@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
 import { page } from '@/build/page.ts';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 import tippy from 'tippy.js';
 
 interface KeybindProps {
@@ -161,11 +161,7 @@ interface KeybindListProps {
 	children: ReactNode;
 }
 
-export function KeybindList({
-	ref,
-	text,
-	children,
-}: KeybindListProps) {
+export function KeybindList({ ref, text, children }: KeybindListProps) {
 	return (
 		<div class={['key-bind-list', text && 'in-text']} ref={ref}>
 			{children}

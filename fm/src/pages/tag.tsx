@@ -8,21 +8,14 @@ import { log } from '@/build/log';
 import { gendered_pattern, page } from '@/build/page';
 import { desanitise } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { checkup_page_structure } from '@/components/page/structure';
-import { register_background, update_page, useSettings } from '../page';
-import {
-	bleh_wiki,
-	bleh_wiki_editor,
-	bleh_wiki_history,
-} from '@/pages/music/wiki';
+import { SideActions } from '@/components/button/side.tsx';
 import { page_header_title } from '@/components/music/header';
+import { header_colour } from '@/components/page/colour.ts';
+import { append_header, PageHeader } from '@/components/page/header.tsx';
+import { checkup_page_structure } from '@/components/page/structure';
+import { avatar } from '@/components/shared/avatar.ts';
 import { Icon, icons } from '@/components/shared/icon';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
-import { SideActions } from '@/components/button/side.tsx';
-import { append_header, PageHeader } from '@/components/page/header.tsx';
-import { SubText } from '@/components/text/sub.tsx';
-import { createRef, ReactNode } from 'jsx-dom';
-import { PanelTop } from '@/components/text/see_more.tsx';
 import {
 	ProfileSummary,
 	ProfileSummaryAside,
@@ -30,8 +23,15 @@ import {
 	ProfileSummaryMain,
 	ProfileSummarySeparator,
 } from '@/components/summary/summary.tsx';
-import { avatar } from '@/components/shared/avatar.ts';
-import { header_colour } from '@/components/page/colour.ts';
+import { PanelTop } from '@/components/text/see_more.tsx';
+import { SubText } from '@/components/text/sub.tsx';
+import {
+	bleh_wiki,
+	bleh_wiki_editor,
+	bleh_wiki_history,
+} from '@/pages/music/wiki';
+import { createRef, ReactNode } from 'jsx-dom';
+import { register_background, update_page, useSettings } from '../page';
 
 export function bleh_tags() {
 	const tag_header = document.body.querySelector(

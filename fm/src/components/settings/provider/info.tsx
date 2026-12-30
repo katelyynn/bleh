@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
 import { SettingLabel } from '@/components/settings/provider/main.tsx';
 import { exclude } from '@/types/generic';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface SettingInfoProps {
 	ref?: ReturnType<typeof createRef<SettingInfoElement>>;
@@ -41,11 +41,7 @@ export function SettingInfo({
 
 	function update() {
 		elem.setAttribute('data-hidden', String(hidden));
-		info.current.replaceChildren(
-			<>
-				{children}
-			</>,
-		);
+		info.current.replaceChildren(<>{children}</>);
 	}
 
 	update();

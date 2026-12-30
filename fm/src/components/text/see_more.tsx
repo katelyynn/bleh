@@ -4,10 +4,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactNode } from 'jsx-dom';
-import type { ClassNames, createRef, ReactElement } from 'jsx-dom';
-import { exclude, WithChildren } from '@/types/generic.tsx';
-import { useSettings } from '@/page.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import {
 	hover_tooltip,
@@ -16,6 +12,10 @@ import {
 	TOOLTIP_DELAY,
 	TooltipInstance,
 } from '@/components/shared/tooltips.tsx';
+import { useSettings } from '@/page.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
+import type { ClassNames, createRef, ReactElement } from 'jsx-dom';
+import { ReactNode } from 'jsx-dom';
 
 interface SeeMoreRowProps {
 	spaceBetween?: boolean;

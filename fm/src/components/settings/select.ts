@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Hole, html, render } from 'lighterhtml';
-import { tl, trans } from '@/build/trans';
-import tippy from 'tippy.js';
 import { setting_value } from '@/build/config';
+import { tl, trans } from '@/build/trans';
 import { SelectOption } from '@/components/select/select.tsx';
+import { Hole, html, render } from 'lighterhtml';
+import tippy from 'tippy.js';
 import { RadioOption } from './provider/menu/radio';
 
 unsafeWindow._update_inbuilt_select = function (id: string, value: string) {
@@ -68,26 +68,24 @@ export function select({
 
 	const container = html.node`
         <div class="select-wrap custom-selector">
-            <select ref=${(
-		el: HTMLSelectElement,
-	) => (select = el)} name=${name}>
+            <select ref=${(el: HTMLSelectElement) =>
+				(select = el)} name=${name}>
                 ${values.map((value) => {
-		if (value.value == null) return html.node``;
+					if (value.value == null) return html.node``;
 
-		return html.node`
-                        <option value=${value.value} selected=${value.value == initial
-			}>${value.text}</option>
+					return html.node`
+                        <option value=${value.value} selected=${
+							value.value == initial
+						}>${value.text}</option>
                     `;
-	})
-		}
+				})}
             </select>
-            <button class="btn select-button ${blend ? 'link-select blend-v2-btn' : ''
-		} ${in_settings
-			? 'select-in-settings'
-			: ''
-		}" data-hide=${hide} type="button" ref=${(
-			el: HTMLButtonElement,
-		) => (button = el)} />
+            <button class="btn select-button ${
+				blend ? 'link-select blend-v2-btn' : ''
+			} ${
+				in_settings ? 'select-in-settings' : ''
+			}" data-hide=${hide} type="button" ref=${(el: HTMLButtonElement) =>
+				(button = el)} />
         </div>
     `;
 
@@ -170,39 +168,39 @@ export function select({
 		setTimeout(() => {
 			menu.setContent(html.node`
                 ${values.map((value) => {
-				if (value.value == null) {
-					if (value.action) {
-						return html.node`
+					if (value.value == null) {
+						if (value.action) {
+							return html.node`
                                 <button class="btn dropdown-menu-clickable-item icon-mask" data-type=${value.type} onclick=${() => {
-								menu.hide();
-								value.action!();
-							}}>
+									menu.hide();
+									value.action!();
+								}}>
                                     ${value.text}
                                 </button>
                             `;
-					}
+						}
 
-					if (value.text == 'sep') {
-						return html.node`
+						if (value.text == 'sep') {
+							return html.node`
                                 <div class="sep" />
                             `;
-					}
+						}
 
-					return html.node`
+						return html.node`
                             <div class="select-header">
                                 ${value.text}
                             </div>
                         `;
-				}
+					}
 
-				return html.node`
-                        <button class="btn dropdown-menu-clickable-item select-item" aria-checked=${selected == value.value
-					} onclick=${() => set_select(value.value)}>
+					return html.node`
+                        <button class="btn dropdown-menu-clickable-item select-item" aria-checked=${
+							selected == value.value
+						} onclick=${() => set_select(value.value)}>
                             ${value.text}
                         </button>
                     `;
-			})
-				}
+				})}
             `);
 		}, 300);
 	}
@@ -213,7 +211,7 @@ export function prepareForRadio(element: HTMLSelectElement) {
 
 	element.querySelectorAll('option').forEach((option: HTMLOptionElement) => {
 		values[option.value] = {
-			name: option.textContent
+			name: option.textContent,
 		};
 	});
 
@@ -315,10 +313,7 @@ unsafeWindow._set_custom_select_value = function (
 		value,
 		select_id,
 	);
-	document.body.setAttribute(
-		`data-bleh--inbuilt-${select_id}`,
-		value,
-	);
+	document.body.setAttribute(`data-bleh--inbuilt-${select_id}`, value);
 };
 function update_custom_select(
 	element = document.body,

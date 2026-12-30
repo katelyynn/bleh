@@ -5,34 +5,19 @@
  */
 
 import { page, root } from '@/build/page.ts';
-import { createRef } from 'jsx-dom';
-import { convert_to_select } from '@/components/select/select.tsx';
-import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { icons, SaveIcon } from '@/components/shared/icon.tsx';
 import { tl, trans } from '@/build/trans.ts';
-import { Tabbed, TabbedPage } from '@/components/tab/tabbed.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { SettingRange } from '@/components/settings/provider/range.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
-import { menu_tooltip } from '@/components/shared/tooltips.tsx';
-import {
-	FloatingWindow,
-	FloatingWindowContents,
-} from '@/components/menu/floating_window.tsx';
-import { SettingsFooter } from '@/components/form/footer.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { get_token, Token } from '@/components/form/token.tsx';
-import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import {
-	prepareForRadio,
-	select_prepare,
-} from '@/components/settings/select.ts';
 import { MenuContents, MenuLabel, MenuSeparator } from '@/components/menu/menu';
-import { MenuSwitch } from '@/components/settings/provider/menu/switch';
-import { MenuRange } from '@/components/settings/provider/menu/range';
+import { convert_to_select } from '@/components/select/select.tsx';
 import { MenuRadio } from '@/components/settings/provider/menu/radio';
+import { MenuRange } from '@/components/settings/provider/menu/range';
+import { MenuSwitch } from '@/components/settings/provider/menu/switch';
+import { prepareForRadio } from '@/components/settings/select.ts';
+import { icons, SaveIcon } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
+import { createRef } from 'jsx-dom';
 
 export function profile_artists() {
 	const panel = page.structure.main!.querySelector('#top-artists');

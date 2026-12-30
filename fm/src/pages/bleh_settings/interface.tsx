@@ -4,31 +4,31 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { dialog, modal } from '@/components/dialog/dialog.tsx';
-import { lang, tl, trans } from '@/build/trans.ts';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingKeybind } from '@/components/settings/provider/keybind.tsx';
 import { auth, page, root } from '@/build/page.ts';
-import { avatar } from '@/components/shared/avatar.tsx';
-import { useSettings } from '@/page.tsx';
-import { createRef, ReactNode } from 'jsx-dom';
-import { WithChildren } from '@/types/generic.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { icons } from '@/components/shared/icon.tsx';
-import { SettingRadio } from '@/components/settings/provider/radio.tsx';
+import { lang, tl, trans } from '@/build/trans.ts';
+import { modal } from '@/components/dialog/dialog.tsx';
+import { markdown } from '@/components/markdown/markdown.tsx';
 import { parse_scrobbles_as_rank } from '@/components/music/colourful_counts.js';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingAction } from '@/components/settings/provider/action.tsx';
+import { SettingKeybind } from '@/components/settings/provider/keybind.tsx';
 import { SettingList } from '@/components/settings/provider/list.tsx';
+import { SettingRadio } from '@/components/settings/provider/radio.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
+import { avatar } from '@/components/shared/avatar.tsx';
+import { icons } from '@/components/shared/icon.tsx';
+import { ShoutAction } from '@/components/shout/action.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { SeeMore } from '@/components/text/see_more.tsx';
+import { CardTip } from '@/components/text/tip.tsx';
+import { count_bar } from '@/components/track/bar.tsx';
+import { useSettings } from '@/page.tsx';
 import {
 	page_loading,
 	render_setting_page,
 } from '@/pages/bleh_settings/bleh_settings.tsx';
-import { markdown } from '@/components/markdown/markdown.tsx';
-import { SettingAction } from '@/components/settings/provider/action.tsx';
-import { SeeMore } from '@/components/text/see_more.tsx';
-import { count_bar } from '@/components/track/bar.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
-import { ShoutAction } from '@/components/shout/action.tsx';
+import { WithChildren } from '@/types/generic.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 export function interface_page() {
 	if (!page.state.music_links) {
@@ -105,7 +105,8 @@ export function interface_page() {
 	}
 
 	function render_bar_preview() {
-		const colourful = useSettings.get('colourful_counts') as boolean &&
+		const colourful =
+			(useSettings.get('colourful_counts') as boolean) &&
 			useSettings.get('theme') != 'nier';
 		const v2 = useSettings.get('count_bar_style') == 'minimal';
 
@@ -142,9 +143,7 @@ export function interface_page() {
 	page.structure.main!.replaceChildren(
 		<>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.album}>
-					{tl(trans.overview)}
-				</PanelHead>
+				<PanelHead icon={icons.album}>{tl(trans.overview)}</PanelHead>
 				<SettingGroup>
 					<SettingList
 						bind='music_links'
@@ -157,9 +156,7 @@ export function interface_page() {
 				</SettingGroup>
 			</section>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.tracks}>
-					{tl(trans.tracks)}
-				</PanelHead>
+				<PanelHead icon={icons.tracks}>{tl(trans.tracks)}</PanelHead>
 				<div class='inner-preview pad' ref={track_preview} />
 				<SettingGroup>
 					<SettingRadio bind='track_layout' />
@@ -179,9 +176,7 @@ export function interface_page() {
 				</CardTip>
 			</section>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.play}>
-					{tl(trans.scrobbles)}
-				</PanelHead>
+				<PanelHead icon={icons.play}>{tl(trans.scrobbles)}</PanelHead>
 				<div class='inner-preview pad' ref={bar_preview} />
 				<SettingGroup>
 					<SettingSwitch bind='colourful_counts' />
@@ -190,18 +185,14 @@ export function interface_page() {
 				</SettingGroup>
 			</section>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.tag}>
-					{tl(trans.tags)}
-				</PanelHead>
+				<PanelHead icon={icons.tag}>{tl(trans.tags)}</PanelHead>
 				<div class='inner-preview pad' ref={tag_preview} />
 				<SettingGroup>
 					<SettingSwitch bind='gendered_tags' />
 				</SettingGroup>
 			</section>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.shoutbox}>
-					{tl(trans.shouts)}
-				</PanelHead>
+				<PanelHead icon={icons.shoutbox}>{tl(trans.shouts)}</PanelHead>
 				<div class='inner-preview pad' ref={shout_preview} />
 				<SettingGroup>
 					<SettingSwitch bind='shout_markdown' />
@@ -242,9 +233,7 @@ export function interface_page() {
 	render_shout_preview();
 }
 
-function TagPreview({
-	children,
-}: WithChildren) {
+function TagPreview({ children }: WithChildren) {
 	return (
 		<li class='tag'>
 			<a class='btn tag-item'>{children}</a>
@@ -270,11 +259,9 @@ export function TrackPreview({
 	let show_album_text = false;
 
 	if (playing) {
-		show_album_text = expand_tracks != 'never' &&
-			track_layout == 'column';
+		show_album_text = expand_tracks != 'never' && track_layout == 'column';
 	} else {
-		show_album_text = expand_tracks == 'always' &&
-			track_layout == 'column';
+		show_album_text = expand_tracks == 'always' && track_layout == 'column';
 	}
 
 	return (
@@ -323,11 +310,7 @@ interface BarPreviewProps {
 	colourful?: boolean;
 }
 
-function BarPreview({
-	value,
-	max,
-	colourful,
-}: BarPreviewProps) {
+function BarPreview({ value, max, colourful }: BarPreviewProps) {
 	const slug = createRef();
 	const val = createRef();
 
@@ -388,11 +371,7 @@ interface ShoutPreviewProps {
 	children: ReactNode;
 }
 
-function ShoutPreview({
-	image,
-	name,
-	children,
-}: ShoutPreviewProps) {
+function ShoutPreview({ image, name, children }: ShoutPreviewProps) {
 	const use_md = useSettings.get('shout_markdown');
 	const shout = createRef();
 
@@ -401,9 +380,7 @@ function ShoutPreview({
 			<div class='shout-top'>
 				<div class='shout-basics'>
 					<h3 class='shout-user'>
-						<a href={`${root}user/${name}`}>
-							{name}
-						</a>
+						<a href={`${root}user/${name}`}>{name}</a>
 					</h3>
 				</div>
 			</div>

@@ -29,9 +29,11 @@ export function TrackMenuPreview({
 		<div class='track-preview'>
 			<div class='track-preview-image'>
 				<div class='inner-image'>
-					{image
-						? <img src={image} alt={name} />
-						: <img class='missing-track' />}
+					{image ? (
+						<img src={image} alt={name} />
+					) : (
+						<img class='missing-track' />
+					)}
 				</div>
 			</div>
 			<div class='track-preview-info'>
@@ -42,7 +44,7 @@ export function TrackMenuPreview({
 					{artist}
 				</p>
 				{tags && <SongTags tags={tags} />}
-				{(type == 'track' && album) && (
+				{type == 'track' && album && (
 					<p class={['track-preview-text', 'track-preview-album']}>
 						{album}
 					</p>

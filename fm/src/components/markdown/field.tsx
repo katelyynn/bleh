@@ -4,27 +4,20 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { tl, trans } from '@/build/trans.ts';
+import { Button } from '@/components/button/button.tsx';
+import { dialog, dialog_rm, modal } from '@/components/dialog/dialog.tsx';
+import { queue_popup } from '@/components/dialog/popup.tsx';
+import { FormInner, GenericLabel } from '@/components/form/form.tsx';
+import { Input } from '@/components/input/input.tsx';
+import { proxy_image } from '@/components/markdown/proxy.tsx';
+import { input } from '@/components/settings/input.ts';
+import { Icon, icons, SaveIcon } from '@/components/shared/icon.tsx';
+import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { useSettings } from '@/page.tsx';
 import { markdown_options } from '@/types/markdown.ts';
 import { createRef, ReactNode } from 'jsx-dom';
-import { Button } from '@/components/button/button.tsx';
-import { Icon, icons, SaveIcon } from '@/components/shared/icon.tsx';
-import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
-import { tl, trans } from '@/build/trans.ts';
-import {
-	dialog,
-	dialog_rm,
-	FooterFill,
-	modal,
-	ModalFooter,
-} from '@/components/dialog/dialog.tsx';
-import { input } from '@/components/settings/input.ts';
 import { html } from 'lighterhtml';
-import { FormInner, GenericLabel } from '@/components/form/form.tsx';
-import { SeeMore } from '@/components/text/see_more.tsx';
-import { Input } from '@/components/input/input.tsx';
-import { proxy_image } from '@/components/markdown/proxy.tsx';
-import { queue_popup } from '@/components/dialog/popup.tsx';
 import { CardTip } from '../text/tip';
 
 interface MarkdownFieldProps {
@@ -117,26 +110,28 @@ export function MarkdownField({
 							title: tl(trans.create_link),
 							body: html.node`
                                 <div class="new-scrobble-form">
-                                    <p class="generic-label">${tl(trans.link)
-								}</p>
-                                    ${link = input({
-									type: 'text',
-									placeholder: tl(trans.example, {
-										v: 'https://katelyn.moe',
-									}),
-									func: () => {
-										submit_link();
-									},
-									focus: true,
-								})}
-                                    <p class="generic-label">${tl(trans.text)
-								}</p>
-                                    ${alt = input({
-									type: 'text',
-									func: () => {
-										submit_link();
-									},
-								})}
+                                    <p class="generic-label">${tl(
+										trans.link,
+									)}</p>
+                                    ${(link = input({
+										type: 'text',
+										placeholder: tl(trans.example, {
+											v: 'https://katelyn.moe',
+										}),
+										func: () => {
+											submit_link();
+										},
+										focus: true,
+									}))}
+                                    <p class="generic-label">${tl(
+										trans.text,
+									)}</p>
+                                    ${(alt = input({
+										type: 'text',
+										func: () => {
+											submit_link();
+										},
+									}))}
                                 </div>
                                 <div class="modal-footer">
                                 <button class="see-more cancel left-icon" onclick=${() => {
@@ -220,18 +215,18 @@ export function MarkdownField({
 											{tl(trans.link)}
 										</GenericLabel>
 										<Input
-											placeholder={tl(trans.example, {
-												v: 'https://link.to/an_image_here',
-											}) as string}
+											placeholder={
+												tl(trans.example, {
+													v: 'https://link.to/an_image_here',
+												}) as string
+											}
 											onChange={(v) => {
-												preview.current.style
-													.setProperty(
-														'background-image',
-														`url(${proxy_image(
-															v as string,
-														)
-														})`,
-													);
+												preview.current.style.setProperty(
+													'background-image',
+													`url(${proxy_image(
+														v as string,
+													)})`,
+												);
 											}}
 											onSubmit={submit_link}
 											ref={link}
@@ -292,7 +287,7 @@ export function MarkdownField({
 				name: tl(trans.links),
 				start: '[links]',
 				end: '[/links]',
-				hide: !options.allow_socials
+				hide: !options.allow_socials,
 			},
 			{
 				icon: icons.statuscafe,
@@ -315,7 +310,9 @@ export function MarkdownField({
 											ref={user}
 										/>
 									</FormInner>
-									<CardTip minWidth>{tl(trans.status_cafe.body)}</CardTip>
+									<CardTip minWidth>
+										{tl(trans.status_cafe.body)}
+									</CardTip>
 								</>
 							),
 							close: 'cancel',
@@ -440,8 +437,7 @@ export function MarkdownField({
 															elem.setSelectionRange(
 																sel_start,
 																sel_start +
-																replacement
-																	.length,
+																	replacement.length,
 															);
 
 															update();
@@ -462,8 +458,8 @@ export function MarkdownField({
 													item.start != null &&
 													item.end != null
 												) {
-													const selected = new_val
-														.slice(
+													const selected =
+														new_val.slice(
 															sel_start,
 															sel_end,
 														);
@@ -477,7 +473,8 @@ export function MarkdownField({
 															item.end,
 														)
 													) {
-														const replace_end = -1 *
+														const replace_end =
+															-1 *
 															item.end.length;
 
 														if (replace_end != 0) {
@@ -495,14 +492,15 @@ export function MarkdownField({
 																);
 														}
 													} else {
-														replacement =
-															`${item.start}${selected}${item.end}`;
+														replacement = `${item.start}${selected}${item.end}`;
 													}
 
-													elem.value = new_val.slice(
-														0,
-														sel_start,
-													) + replacement +
+													elem.value =
+														new_val.slice(
+															0,
+															sel_start,
+														) +
+														replacement +
 														new_val.slice(sel_end);
 													val = elem.value;
 
@@ -510,7 +508,7 @@ export function MarkdownField({
 													elem.setSelectionRange(
 														sel_start,
 														sel_start +
-														replacement.length,
+															replacement.length,
 													);
 
 													update();
@@ -537,7 +535,7 @@ export function MarkdownField({
 						return (
 							<>
 								{group_elem}
-								{(index < action_list.length - 1) && (
+								{index < action_list.length - 1 && (
 									<div class='group-sep' />
 								)}
 							</>
@@ -633,11 +631,15 @@ export function MarkdownField({
 				/\[([a-z]+)=([^\]]+)\]/gi,
 				(match: string, tag: string, val: string) => {
 					if (
-						!['status', 'name', 'font', 'accent', 'banner']
-							.includes(
-								tag,
-							)
-					) return match;
+						![
+							'status',
+							'name',
+							'font',
+							'accent',
+							'banner',
+						].includes(tag)
+					)
+						return match;
 
 					if (!options.allow_hue && tag == 'accent') return match;
 
@@ -646,14 +648,18 @@ export function MarkdownField({
 					if (tag == 'accent') {
 						const split = val.split(',');
 						if (
-							split.length == 3 && parseFloat(split[0]) >= 0 &&
+							split.length == 3 &&
+							parseFloat(split[0]) >= 0 &&
 							parseFloat(split[1]) >= 0 &&
 							parseFloat(split[2]) >= 0
 						) {
-							return `<span class="md-tag">[${tag}=<span class="md-val md-accent colourful" style="--hue-over: ${parseFloat(split[0])
-								}; --sat-over: ${parseFloat(split[1])
-								}; --lit-over: ${parseFloat(split[2])
-								}">${val}</span>]</span>`;
+							return `<span class="md-tag">[${tag}=<span class="md-val md-accent colourful" style="--hue-over: ${parseFloat(
+								split[0],
+							)}; --sat-over: ${parseFloat(
+								split[1],
+							)}; --lit-over: ${parseFloat(
+								split[2],
+							)}">${val}</span>]</span>`;
 						} else {
 							return match;
 						}
@@ -700,7 +706,8 @@ export function MarkdownField({
 
 			item.end ??= item.start;
 
-			let is_selected = selected.startsWith(item.start!) &&
+			let is_selected =
+				selected.startsWith(item.start!) &&
 				selected.endsWith(item.end!) &&
 				selected.length >= item.start!.length + item.end!.length;
 
@@ -774,7 +781,9 @@ function MarkdownAction({
 				<Icon name={icons[type]} />
 			) : icon ? (
 				<Icon name={icon} />
-			) : ''}
+			) : (
+				''
+			)}
 			{name}
 		</Button>
 	) as MarkdownActionElement;
@@ -795,10 +804,7 @@ function MarkdownAction({
 		button.setAttribute('aria-checked', String(active));
 	}
 
-	hover_tooltip(
-		button,
-		<Tooltip>{name}</Tooltip>,
-	);
+	hover_tooltip(button, <Tooltip>{name}</Tooltip>);
 
 	return button;
 }

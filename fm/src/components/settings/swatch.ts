@@ -6,8 +6,8 @@
 
 import { page } from '@/build/page';
 import { tl, trans, translation } from '@/build/trans';
-import { html } from 'lighterhtml';
 import { formatHex } from 'culori';
+import { html } from 'lighterhtml';
 
 export interface colour {
 	type?: colour_type;
@@ -19,12 +19,7 @@ export interface colour {
 }
 
 export type colour_type =
-	| 'default'
-	| 'avatar'
-	| 'season'
-	| 'colour'
-	| 'customise'
-	| 'placeholder';
+	'default' | 'avatar' | 'season' | 'colour' | 'customise' | 'placeholder';
 
 export interface colour_set {
 	hue: number;

@@ -4,14 +4,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
-import tippy from 'tippy.js';
-import { tl, trans, translation_fallback } from '@/build/trans';
-import { notify } from './notify';
 import { log } from '@/build/log';
-import { useSettings } from '@/page.tsx';
+import { tl, trans, translation_fallback } from '@/build/trans';
 import { Tooltip, TooltipInstance } from '@/components/shared/tooltips.tsx';
 import { SeeMore } from '@/components/text/see_more.tsx';
+import { useSettings } from '@/page.tsx';
 import {
 	flip,
 	inline,
@@ -19,6 +16,7 @@ import {
 	shift as shiftMiddleware,
 } from '@floating-ui/dom';
 import { onIdle } from '../page/idle';
+import { notify } from './notify';
 
 type popup_queue = {
 	key: string;

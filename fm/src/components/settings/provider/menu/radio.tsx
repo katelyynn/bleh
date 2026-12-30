@@ -4,20 +4,20 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
+import { tl, translation } from '@/build/trans.ts';
+import { Button } from '@/components/button/button';
+import { MenuContents, MenuLabel } from '@/components/menu/menu';
+import { Radio } from '@/components/settings/clickables/radio.tsx';
 import {
 	get_from_store,
 	is_incompatible,
 	SettingLabel,
 } from '@/components/settings/provider/main.tsx';
-import { tl, translation } from '@/build/trans.ts';
-import { useSettings } from '@/page.tsx';
-import { Radio } from '@/components/settings/clickables/radio.tsx';
-import { MenuContents, MenuLabel } from '@/components/menu/menu';
-import { Button } from '@/components/button/button';
-import { menu_tooltip } from '@/components/shared/tooltips';
 import { Icon, icons } from '@/components/shared/icon';
+import { menu_tooltip } from '@/components/shared/tooltips';
+import { useSettings } from '@/page.tsx';
 import { exclude } from '@/types/generic';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface MenuRadioProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;

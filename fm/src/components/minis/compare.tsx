@@ -4,45 +4,35 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
 import { log } from '@/build/log';
 import { auth, page, root } from '@/build/page';
 import { clean_number, sanitise } from '@/build/tools';
 import { lang, tl, trans } from '@/build/trans';
-import { music_grids } from '@/components/music/music_grid';
-import { notify, notify_rm } from '@/components/dialog/notify';
-import { select } from '@/components/settings/select';
-import { patch_titles } from '@/components/music/track';
-import { render_user } from '@/pages/home/minis.js';
-import { settings } from '@/build/config';
-import { redirect } from '@/components/music/music';
-import tippy from 'tippy.js';
-import { ff } from '@/components/settings/sku';
-import { setting } from '@/components/settings/settings';
-import { avatar } from '../shared/avatar';
-import { useSettings } from '@/page.tsx';
-import { createRef } from 'jsx-dom';
-import { CompareBody, CompareHeader } from '@/components/minis/main.tsx';
-import {
-	CompareSelection,
-	CompareUser,
-	CompareUsers,
-} from '@/components/minis/user.tsx';
-import { Icon, icons, SaveIcon } from '@/components/shared/icon.tsx';
-import { Select } from '@/components/select/select.tsx';
-import { IconLabel } from '@/components/text/text.tsx';
-import { HybridTimeframePicker } from '@/components/date/timeframe.tsx';
 import { Button } from '@/components/button/button.tsx';
+import { HybridTimeframePicker } from '@/components/date/timeframe.tsx';
+import { notify, notify_rm } from '@/components/dialog/notify';
+import { SettingsFooter } from '@/components/form/footer.tsx';
+import { LoadingData } from '@/components/loading/loading.tsx';
 import { Placeholder } from '@/components/loading/placeholder.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
+import { CompareBody } from '@/components/minis/main.tsx';
+import { CompareUser, CompareUsers } from '@/components/minis/user.tsx';
+import { redirect } from '@/components/music/music';
+import { music_grids } from '@/components/music/music_grid';
+import { patch_titles } from '@/components/music/track';
+import { header_colour } from '@/components/page/colour.ts';
+import { Select } from '@/components/select/select.tsx';
+import { NoFriendsAlert, UserSelect } from '@/components/select/user.tsx';
 import { SettingGroup } from '@/components/settings/group.tsx';
 import { SettingStub } from '@/components/settings/provider/stub.tsx';
-import { NoFriendsAlert, UserSelect } from '@/components/select/user.tsx';
 import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { LoadingData } from '@/components/loading/loading.tsx';
-import { SettingsFooter } from '@/components/form/footer.tsx';
-import { header_colour } from '@/components/page/colour.ts';
-import { Alert } from '../text/alert';
+import { ff } from '@/components/settings/sku';
+import { Icon, icons, SaveIcon } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { IconLabel } from '@/components/text/text.tsx';
+import { useSettings } from '@/page.tsx';
+import { createRef } from 'jsx-dom';
+import { html } from 'lighterhtml';
+import { avatar } from '../shared/avatar';
 
 export function compare({ host, sidebar } = {}) {
 	if (!host || !sidebar) return;
@@ -64,12 +54,13 @@ export function compare({ host, sidebar } = {}) {
 	const previous_year = current_year - 1;
 
 	const default_type = page.requested.type || 'albums';
-	const default_timeframe = page.requested.timeframe ||
-		'date_preset=LAST_90_DAYS';
+	const default_timeframe =
+		page.requested.timeframe || 'date_preset=LAST_90_DAYS';
 
 	const user = createRef();
 
-	const candidate = useSettings.get('starred_friend') as string ||
+	const candidate =
+		(useSettings.get('starred_friend') as string) ||
 		(useSettings.get('friends') as string[])[0];
 
 	if (!page.requested.profile && candidate) {
@@ -91,17 +82,12 @@ export function compare({ host, sidebar } = {}) {
 
 	sidebar.replaceChildren(
 		<>
-			<PanelHead icon={icons.settings}>
-				{tl(trans.settings)}
-			</PanelHead>
+			<PanelHead icon={icons.settings}>{tl(trans.settings)}</PanelHead>
 			<div class='inner-preview'>
 				<CompareUsers ref={user}>
 					<CompareUser name={auth.name!} avatarOnly />
 					<Icon />
-					<CompareUser
-						name={page.name || ''}
-						replacePage
-					/>
+					<CompareUser name={page.name || ''} replacePage />
 				</CompareUsers>
 			</div>
 			<NoFriendsAlert />
@@ -285,12 +271,12 @@ export function compare({ host, sidebar } = {}) {
 		fetch(
 			`${root}user/${user}/library/${type.current.value}?format=list&${timeframe.current.value}&page=${current_page}&ajax=1`,
 		)
-			.then(function(response) {
+			.then(function (response) {
 				console.log('returned', response, response.text);
 
 				return response.text();
 			})
-			.then(function(dom) {
+			.then(function (dom) {
 				const doc = new DOMParser().parseFromString(dom, 'text/html');
 				console.log('DOC', doc);
 
@@ -308,15 +294,17 @@ export function compare({ host, sidebar } = {}) {
 							item.avatar = item.avatar.getAttribute('src');
 						}
 
-						item.name = track.querySelector('.chartlist-name a')
+						item.name = track
+							.querySelector('.chartlist-name a')
 							.textContent.trim();
 						if (type.current.value != 'artists') {
-							item.sister = track.querySelector(
-								'.chartlist-artist a',
-							).textContent.trim();
+							item.sister = track
+								.querySelector('.chartlist-artist a')
+								.textContent.trim();
 						}
 						item.plays = clean_number(
-							track.querySelector('.chartlist-count-bar-slug')
+							track
+								.querySelector('.chartlist-count-bar-slug')
 								.getAttribute('data-stat-value'),
 						);
 
@@ -440,8 +428,9 @@ export function compare({ host, sidebar } = {}) {
 				if (type.current.value == 'artists') {
 					template = sanitise(data.name);
 				} else {
-					template = `${sanitise(data.sister)}/${sanitise(data.name)
-						}`;
+					template = `${sanitise(data.sister)}/${sanitise(
+						data.name,
+					)}`;
 				}
 
 				grid.appendChild(
@@ -461,7 +450,8 @@ export function compare({ host, sidebar } = {}) {
 									) ||
 										data.avatar.endsWith(
 											'/2a96cbd8b46e442fc41c2b86b821562f.jpg',
-										)) && 'grid-items-cover-default',
+										)) &&
+										'grid-items-cover-default',
 								]}
 							>
 								<img
@@ -495,14 +485,12 @@ export function compare({ host, sidebar } = {}) {
 									you={{
 										avatar: auth.avatar!,
 										plays: data.plays.you,
-										link:
-											`${root}user/${auth.name}/library/music/${redirect()}${template}?${timeframe.current.value}`,
+										link: `${root}user/${auth.name}/library/music/${redirect()}${template}?${timeframe.current.value}`,
 									}}
 									other={{
 										avatar: page.avatar!,
 										plays: data.plays.other,
-										link:
-											`${root}user/${page.name}/library/music/${redirect()}${template}?${timeframe.current.value}`,
+										link: `${root}user/${page.name}/library/music/${redirect()}${template}?${timeframe.current.value}`,
 									}}
 									shared={data.plays.shared}
 								/>
@@ -537,8 +525,9 @@ export function compare({ host, sidebar } = {}) {
 			});
 
 			page.state.compare.shared.forEach((data, index) => {
-				const template = `${sanitise(data.sister)}/_/${sanitise(data.name)
-					}`;
+				const template = `${sanitise(data.sister)}/_/${sanitise(
+					data.name,
+				)}`;
 
 				tbody.appendChild(html.node`
                     <tr class="chartlist-row chartlist-row--with-artist compare-item">
@@ -561,24 +550,28 @@ export function compare({ host, sidebar } = {}) {
                         <td class="chartlist-bar with-multiple">
                             <span class="chartlist-count-bar">
                                 <a class="chartlist-count-bar-link" href="${root}user/${auth.name}/library/music/${redirect()}${template}?${timeframe.current.value}" target="_blank">
-                                    <span class="chartlist-count-bar-slug" data-max-stat-value="${max}" data-stat-value="${data.plays.you}" style="width: ${(data.plays.you / max) * 100
-					}%;"></span>
+                                    <span class="chartlist-count-bar-slug" data-max-stat-value="${max}" data-stat-value="${data.plays.you}" style="width: ${
+										(data.plays.you / max) * 100
+									}%;"></span>
                                     <span class="chartlist-count-bar-value">${data.plays.you}</span>
                                 </a>
                                 <span class="avatar">
-                                    <img src="${auth.avatar}" alt="${tl(trans.your_avatar)
-					}">
+                                    <img src="${auth.avatar}" alt="${tl(
+										trans.your_avatar,
+									)}">
                                 </span>
                             </span>
                             <span class="chartlist-count-bar">
                                 <a class="chartlist-count-bar-link" href="${root}user/${page.name}/library/music/${redirect()}${template}?${timeframe.current.value}" target="_blank">
-                                    <span class="chartlist-count-bar-slug" data-max-stat-value="${max}" data-stat-value="${data.plays.other}" style="width: ${(data.plays.other / max) * 100
-					}%;"></span>
+                                    <span class="chartlist-count-bar-slug" data-max-stat-value="${max}" data-stat-value="${data.plays.other}" style="width: ${
+										(data.plays.other / max) * 100
+									}%;"></span>
                                     <span class="chartlist-count-bar-value">${data.plays.other}</span>
                                 </a>
                                 <span class="avatar">
-                                    <img src="${page.avatar}" alt="${tl(trans.avatar_for_user).replace('{u}', page.name)
-					}">
+                                    <img src="${page.avatar}" alt="${tl(
+										trans.avatar_for_user,
+									).replace('{u}', page.name)}">
                                 </span>
                             </span>
                         </td>
@@ -599,11 +592,7 @@ interface ComparisonBarsProps {
 	shared: number;
 }
 
-export function ComparisonBars({
-	you,
-	other,
-	shared,
-}: ComparisonBarsProps) {
+export function ComparisonBars({ you, other, shared }: ComparisonBarsProps) {
 	return (
 		<div class='comparison-bar'>
 			<div
@@ -644,12 +633,7 @@ interface ComparisonBarProps {
 	link: string;
 }
 
-function ComparisonBar({
-	image,
-	plays,
-	flip,
-	link,
-}: ComparisonBarProps) {
+function ComparisonBar({ image, plays, flip, link }: ComparisonBarProps) {
 	const value = createRef();
 
 	const elem = (
@@ -676,12 +660,9 @@ function ComparisonBar({
 	);
 
 	header_colour(
-		<img src={avatar(image, 'avatar300s')} /> as HTMLImageElement,
+		(<img src={avatar(image, 'avatar300s')} />) as HTMLImageElement,
 		false,
-		[
-			elem,
-			value.current,
-		],
+		[elem, value.current],
 	);
 
 	return elem;

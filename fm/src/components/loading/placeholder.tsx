@@ -11,10 +11,7 @@ interface PlaceholderProps {
 	children: ReactNode;
 }
 
-export function Placeholder({
-	face,
-	children,
-}: PlaceholderProps) {
+export function Placeholder({ face, children }: PlaceholderProps) {
 	return (
 		<div class='placeholder-block'>
 			<div class='placeholder-head'>{face}</div>

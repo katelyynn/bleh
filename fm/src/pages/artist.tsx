@@ -6,9 +6,16 @@
 
 import { settings } from '@/build/config';
 import { log } from '@/build/log';
+import { clean_streaming_titles } from '@/build/music.ts';
 import { auth, page, root } from '@/build/page';
 import { romanise, sanitise, sanitise_text } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
+import { TopAlbum } from '@/components/album/top_album.tsx';
+import {
+	FloatingWindow,
+	FloatingWindowContents,
+} from '@/components/menu/floating_window.tsx';
+import { artist_title, PageHeaderAvatar } from '@/components/music/header';
 import {
 	correct_artist,
 	correct_generic_combo_no_artist,
@@ -21,54 +28,47 @@ import {
 	show_your_scrobbles,
 	similar_items,
 } from '@/components/music/music';
-import { checkup_page_structure } from '@/components/page/structure';
-import { register_background, update_page } from '@/page';
-import { ff } from '@/components/settings/sku';
-import { bleh_gallery_list, bleh_gallery_upload } from '@/pages/music/gallery';
-import { bleh_tags_mini } from '@/pages/tag';
-import {
-	bleh_wiki,
-	bleh_wiki_editor,
-	bleh_wiki_history,
-} from '@/pages/music/wiki';
-import { html, render } from 'lighterhtml';
-import { other_listener } from '@/components/profile/profile_shortcut';
-import { setting } from '@/components/settings/settings';
-import { open_starred_friend_window } from '@/pages/profile/profile';
-import { artist_title, PageHeaderAvatar } from '@/components/music/header';
-import { decideOracleLoad, oracle_process } from '@/components/music/oracle';
-import {
-	hover_tooltip,
-	menu_tooltip,
-	Tooltip,
-} from '@/components/shared/tooltips.tsx';
-import { useSettings } from '@/page.tsx';
-import {
-	artist_event_sidebar,
-	bleh_event_artist,
-} from '@/pages/artist/event.tsx';
+import { decideOracleLoad } from '@/components/music/oracle';
+import { TrackStar } from '@/components/music/track.tsx';
+import { Wordmark } from '@/components/music/wordmark';
 import {
 	append_header,
 	PageHeader,
 	PageHeaderTitle,
 } from '@/components/page/header.tsx';
-import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
-import { createRef } from 'jsx-dom';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { TopAlbum } from '@/components/album/top_album.tsx';
-import { avatar } from '@/components/shared/avatar.tsx';
-import { clean_streaming_titles } from '@/build/music.ts';
-import { TrackStar } from '@/components/music/track.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import {
-	FloatingWindow,
-	FloatingWindowContents,
-} from '@/components/menu/floating_window.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { SettingRadio } from '@/components/settings/provider/radio.tsx';
+import { checkup_page_structure } from '@/components/page/structure';
+import { other_listener } from '@/components/profile/profile_shortcut';
 import { convert_to_select } from '@/components/select/select.tsx';
-import { Wordmark } from '@/components/music/wordmark';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingRadio } from '@/components/settings/provider/radio.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
+import { setting } from '@/components/settings/settings';
+import { ff } from '@/components/settings/sku';
+import { avatar } from '@/components/shared/avatar.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import {
+	hover_tooltip,
+	menu_tooltip,
+	Tooltip,
+} from '@/components/shared/tooltips.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
+import { register_background, update_page } from '@/page';
+import { useSettings } from '@/page.tsx';
+import {
+	artist_event_sidebar,
+	bleh_event_artist,
+} from '@/pages/artist/event.tsx';
+import { bleh_gallery_list, bleh_gallery_upload } from '@/pages/music/gallery';
+import {
+	bleh_wiki,
+	bleh_wiki_editor,
+	bleh_wiki_history,
+} from '@/pages/music/wiki';
+import { open_starred_friend_window } from '@/pages/profile/profile';
+import { bleh_tags_mini } from '@/pages/tag';
+import { createRef } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
 import { artist_photos_sidebar } from './artist/photos';
 
 export function bleh_artists() {

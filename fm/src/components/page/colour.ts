@@ -5,10 +5,10 @@
  */
 
 import { log } from '@/build/log';
-import { chart_reflow } from '../music/chart';
-import { clamp_lit, clamp_sat, rgb_to_hsl } from '@/build/tools';
 import { page } from '@/build/page';
+import { clamp_lit, clamp_sat, rgb_to_hsl } from '@/build/tools';
 import { fac } from '@/main';
+import { chart_reflow } from '../music/chart';
 
 export async function header_colour(
 	source: HTMLImageElement,
@@ -48,14 +48,20 @@ export async function header_colour(
 		apply(hue, sat, lit);
 
 		log(
-			`sourced rgb of (${colour[0]}, ${colour[1]}, ${colour[2]
+			`sourced rgb of (${colour[0]}, ${colour[1]}, ${
+				colour[2]
 			}), hsl of (${hsl.h}, ${hsl.s}, ${hsl.l}) - using final value of (${hue}, ${sat}, ${lit})`,
 			'accent',
 		);
 
 		return { hue, sat, lit };
 	} catch (e) {
-		log('error calculating colour', 'accent', 'error', { e, source, apply_to_page, apply_to_elem });
+		log('error calculating colour', 'accent', 'error', {
+			e,
+			source,
+			apply_to_page,
+			apply_to_elem,
+		});
 		return { hue: 0, sat: 0, lit: 0 };
 	}
 

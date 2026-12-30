@@ -4,51 +4,39 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { render_activity_list } from '@/components/shared/activity';
 import { log } from '@/build/log';
 import { auth, page, root, urls } from '@/build/page';
 import { tl, trans } from '@/build/trans';
-import {
-	checkup_nav,
-	checkup_page_structure,
-} from '@/components/page/structure';
-import {
-	is_same_page,
-	is_url,
-	register_background,
-	update_page,
-	useSettings,
-} from '@/page';
-import { bleh_charts } from '@/pages/home/chart';
-import { bleh_native_settings } from '@/pages/lastfm_settings/lastfm_settings';
-import { html, render } from 'lighterhtml';
-import { ff } from '@/components/settings/sku';
-import { load_profile_cache_externally } from '@/pages/profile/profile';
-import { settings } from '@/build/config';
-import { avatar } from '@/components/shared/avatar';
-import {
-	page_header_avatar,
-	PageHeaderAvatar,
-} from '@/components/music/header';
-import { campfire } from './home/campfire';
-import { bleh_suggested } from './home/suggested';
-import { header_colour } from '@/components/page/colour';
-import { beta_indicator, new_indicator } from '@/components/shared/indicator';
-import { version } from '@/main';
+import { PageHeaderAvatar } from '@/components/music/header';
 import {
 	append_header,
 	PageHeader,
 	PageHeaderTitle,
 } from '@/components/page/header.tsx';
+import {
+	checkup_nav,
+	checkup_page_structure,
+} from '@/components/page/structure';
+import { ff } from '@/components/settings/sku';
+import { render_activity_list } from '@/components/shared/activity';
+import { avatar } from '@/components/shared/avatar';
+import { beta_indicator, new_indicator } from '@/components/shared/indicator';
+import { version } from '@/main';
+import { is_url, register_background, update_page, useSettings } from '@/page';
+import { bleh_charts } from '@/pages/home/chart';
+import { bleh_native_settings } from '@/pages/lastfm_settings/lastfm_settings';
+import { load_profile_cache_externally } from '@/pages/profile/profile';
+import { html, render } from 'lighterhtml';
+import { campfire } from './home/campfire';
+import { bleh_suggested } from './home/suggested';
 
 export async function bleh_home() {
 	page.structure.container = document.body.querySelector('.page-content')!;
 	try {
 		page.structure.row = page.structure.container!.querySelector('.row')!;
 		page.structure.main = page.structure.row!.querySelector('.col-main')!;
-		page.structure.side = page.structure.row!.querySelector(
-			'.col-sidebar',
-		)!;
+		page.structure.side =
+			page.structure.row!.querySelector('.col-sidebar')!;
 	} catch {
 		log('unable to find elements', 'page structure');
 	}
@@ -106,12 +94,8 @@ export async function bleh_home() {
 				type='home'
 				avatar={<PageHeaderAvatar url={auth.avatar!} />}
 			>
-				<div class='greeting'>
-					{tl(trans[`good_${time}_user`])}
-				</div>
-				<PageHeaderTitle>
-					{profile_name}
-				</PageHeaderTitle>
+				<div class='greeting'>{tl(trans[`good_${time}_user`])}</div>
+				<PageHeaderTitle>{profile_name}</PageHeaderTitle>
 			</PageHeader>
 		);
 
@@ -129,79 +113,87 @@ export async function bleh_home() {
 	if (auth.name) {
 		nav = html.node`
             <nav class="navlist secondary-nav navlist--more redesigned-navigation ${
-			ff('header_refresh') ? 'header-refresh' : ''
-		}">
+				ff('header_refresh') ? 'header-refresh' : ''
+			}">
                 <ul class="navlist-items">
                     <li class="navlist-item secondary-nav-item secondary-nav-item--home">
                         <a href="${root}music" class="secondary-nav-item-link ${
-			(page.subpage == 'music' || page.type == 'events')
-				? 'secondary-nav-item-link--active'
-				: ''
-		}">
+							page.subpage == 'music' || page.type == 'events'
+								? 'secondary-nav-item-link--active'
+								: ''
+						}">
                             ${tl(trans.home)}
                             ${beta_indicator()}
                         </a>
                     </li>
                     <li class="navlist-item secondary-nav-item secondary-nav-item--recommendations">
                         <a href="${root}music/+recommended" class="secondary-nav-item-link ${
-			(page.type == 'recommended')
-				? 'secondary-nav-item-link--active'
-				: ''
-		}">
+							page.type == 'recommended'
+								? 'secondary-nav-item-link--active'
+								: ''
+						}">
                             ${tl(trans.recommendations)}
                         </a>
                     </li>
                     <li class="navlist-item secondary-nav-item secondary-nav-item--releases">
                         <a href="${root}music/+releases/out-now" class="secondary-nav-item-link ${
-			(page.type == 'releases') ? 'secondary-nav-item-link--active' : ''
-		}">
+							page.type == 'releases'
+								? 'secondary-nav-item-link--active'
+								: ''
+						}">
                             ${tl(trans.releases)}
                         </a>
                     </li>
                     <li class="navlist-item secondary-nav-item secondary-nav-item--bookmarks">
                         <a href="${root}music/+bookmarks" class="secondary-nav-item-link ${
-			(page.type == 'bookmarks') ? 'secondary-nav-item-link--active' : ''
-		}">
+							page.type == 'bookmarks'
+								? 'secondary-nav-item-link--active'
+								: ''
+						}">
                             ${tl(trans.bookmarks)}
                         </a>
                     </li>
                     <li class="navlist-item secondary-nav-item secondary-nav-item--charts">
                         <a href="${root}charts" class="secondary-nav-item-link ${
-			(page.type == 'charts') ? 'secondary-nav-item-link--active' : ''
-		}">
+							page.type == 'charts'
+								? 'secondary-nav-item-link--active'
+								: ''
+						}">
                             ${tl(trans.charts)}
                             ${ff('aihara') ? new_indicator() : ''}
                         </a>
                     </li>
                     ${
-			ff('minis')
-				? html.node`
+						ff('minis')
+							? html.node`
                     <li class="navlist-item secondary-nav-item secondary-nav-item--minis">
                         <a href="${root}bleh/minis" data-type="mini" class="secondary-nav-item-link ${
-					(page.type == 'minis')
-						? 'secondary-nav-item-link--active'
-						: ''
-				}">
+							page.type == 'minis'
+								? 'secondary-nav-item-link--active'
+								: ''
+						}">
                             ${tl(trans.minis)}
                         </a>
                     </li>
                     `
-				: ''
-		}
+							: ''
+					}
                     <li class="fill"></li>
                     <li class="navlist-item secondary-nav-item secondary-nav-item--bleh">
                         <a href="${root}bleh" class="secondary-nav-item-link ${
-			(page.type == 'bleh_settings')
-				? 'secondary-nav-item-link--active'
-				: ''
-		}">
+							page.type == 'bleh_settings'
+								? 'secondary-nav-item-link--active'
+								: ''
+						}">
                             ${version.brand}
                         </a>
                     </li>
                     <li class="navlist-item secondary-nav-item secondary-nav-item--settings">
                         <a href="${root}settings" class="secondary-nav-item-link ${
-			(page.type == 'settings') ? 'secondary-nav-item-link--active' : ''
-		}">
+							page.type == 'settings'
+								? 'secondary-nav-item-link--active'
+								: ''
+						}">
                             ${tl(trans.settings)}
                         </a>
                     </li>
@@ -211,32 +203,34 @@ export async function bleh_home() {
 	} else {
 		nav = html.node`
             <nav class="navlist secondary-nav navlist--more redesigned-navigation ${
-			ff('header_refresh') ? 'header-refresh' : ''
-		}">
+				ff('header_refresh') ? 'header-refresh' : ''
+			}">
                 <ul class="navlist-items">
                     <li class="navlist-item secondary-nav-item secondary-nav-item--home">
                         <a href="${root}music" class="secondary-nav-item-link ${
-			(page.subpage == 'music' || page.type == 'events')
-				? 'secondary-nav-item-link--active'
-				: ''
-		}">
+							page.subpage == 'music' || page.type == 'events'
+								? 'secondary-nav-item-link--active'
+								: ''
+						}">
                             ${tl(trans.home)}
                         </a>
                     </li>
                     <li class="navlist-item secondary-nav-item secondary-nav-item--charts">
                         <a href="${root}charts" class="secondary-nav-item-link ${
-			(page.type == 'charts') ? 'secondary-nav-item-link--active' : ''
-		}">
+							page.type == 'charts'
+								? 'secondary-nav-item-link--active'
+								: ''
+						}">
                             ${tl(trans.charts)}
                         </a>
                     </li>
                     <li class="fill"></li>
                     <li class="navlist-item secondary-nav-item secondary-nav-item--bleh">
                         <a href="${root}bleh" class="secondary-nav-item-link ${
-			(page.type == 'bleh_settings')
-				? 'secondary-nav-item-link--active'
-				: ''
-		}">
+							page.type == 'bleh_settings'
+								? 'secondary-nav-item-link--active'
+								: ''
+						}">
                             ${tl(trans.settings)}
                         </a>
                     </li>
@@ -247,10 +241,7 @@ export async function bleh_home() {
 
 	page.structure.nav = nav;
 	if (ff('header_refresh')) {
-		page.structure.container!.insertBefore(
-			nav,
-			page.structure.row!,
-		);
+		page.structure.container!.insertBefore(nav, page.structure.row!);
 	} else {
 		welcome.after(nav);
 	}
@@ -304,8 +295,8 @@ export async function bleh_home() {
 			const toolbar = html.node`
                 <div class="toolbar">
                     <nav class="navlist secondary-nav navlist--more redesigned-navigation ${
-				ff('header_refresh') ? 'header-refresh' : ''
-			}">
+						ff('header_refresh') ? 'header-refresh' : ''
+					}">
                         <ul class="navlist-items">
                             <li class="navlist-item secondary-nav-item">
                                 <a href="${root}user/${auth.name}" data-type="mention" class="secondary-nav-item-link">
@@ -339,29 +330,29 @@ export async function bleh_home() {
 				html.node`
                 <div class="content override">
                     <div class="col-main" ref=${(el) =>
-					page.structure.main = el}>
+						(page.structure.main = el)}>
                         <section>
                             <h2>${tl(trans.recent_tracks)}</h2>
                             <div class="recent-listening-container" ref=${(
-					el,
-				) => track_list = el}>
+								el,
+							) => (track_list = el)}>
                                 <div class="loading-data-container">
-                                    <p class="loading-data-text">${
-					tl(trans.finding_your_tracks)
-				}</p>
+                                    <p class="loading-data-text">${tl(
+										trans.finding_your_tracks,
+									)}</p>
                                 </div>
                             </div>
                         </section>
                     </div>
                     <div class="col-sidebar" ref=${(el) =>
-					page.structure.side = el}>
+						(page.structure.side = el)}>
                         <section>
                             <h2>${tl(trans.activity)}</h2>
                             ${render_activity_list()}
                             <div class="more-link">
-                                <a href="${root}bleh/profile?setting=activities">${
-					tl(trans.activity_settings)
-				}</a>
+                                <a href="${root}bleh/profile?setting=activities">${tl(
+									trans.activity_settings,
+								)}</a>
                             </div>
                         </section>
                     </div>
@@ -442,18 +433,21 @@ export function load_recent_tracks(name: string) {
 							item.avatar = item.avatar.src;
 						}
 
-						item.name = track.querySelector('.chartlist-name a')
+						item.name = track
+							.querySelector('.chartlist-name a')
 							.textContent.trim();
-						item.sister = track.querySelector('.chartlist-artist a')
+						item.sister = track
+							.querySelector('.chartlist-artist a')
 							.textContent.trim();
 
 						item.time = Number(
 							track.getAttribute('data-timestamp'),
 						);
 
-						item.live = track.querySelector(
-							'.chartlist-timestamp > .chartlist-now-scrobbling',
-						) != null;
+						item.live =
+							track.querySelector(
+								'.chartlist-timestamp > .chartlist-now-scrobbling',
+							) != null;
 
 						tracks.push(item);
 					});

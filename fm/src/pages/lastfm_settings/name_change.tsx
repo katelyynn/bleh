@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { get_token } from '@/components/form/token.tsx';
 import { page } from '@/build/page.ts';
-import { PanelHead } from '@/components/text/head.tsx';
+import { get_token } from '@/components/form/token.tsx';
 import { icons } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
 
 export function bleh_name_change() {
 	const token = get_token(page.structure.row!);

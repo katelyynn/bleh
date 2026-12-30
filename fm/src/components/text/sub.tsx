@@ -13,13 +13,12 @@ interface SubTextProps {
 	children: ReactNode;
 }
 
-export function SubText({
-	className,
-	spaceBelow,
-	children,
-}: SubTextProps) {
+export function SubText({ className, spaceBelow, children }: SubTextProps) {
 	return (
-		<label class={['sub-text', className, spaceBelow && 'space-below']} {...exclude}>
+		<label
+			class={['sub-text', className, spaceBelow && 'space-below']}
+			{...exclude}
+		>
 			{children}
 		</label>
 	);

@@ -4,22 +4,19 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { Button } from '@/components/button/button.tsx';
 import { tl, trans } from '@/build/trans.ts';
-import tippy from 'tippy.js';
+import { Button } from '@/components/button/button.tsx';
 import { Input } from '@/components/input/input.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import { createRef, ReactNode } from 'jsx-dom';
+import tippy from 'tippy.js';
 
 interface ListProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
 	children: ReactNode;
 }
 
-export function List({
-	ref,
-	children,
-}: ListProps) {
+export function List({ ref, children }: ListProps) {
 	return (
 		<div class={['setting-lists']} ref={ref}>
 			{children}
@@ -82,12 +79,7 @@ interface ListCandidateProps {
 	onAdd?: () => void;
 }
 
-export function ListCandidate({
-	icon,
-	host,
-	name,
-	onAdd,
-}: ListCandidateProps) {
+export function ListCandidate({ icon, host, name, onAdd }: ListCandidateProps) {
 	const elem = (
 		<div class={['setting-list-item']}>
 			<div class='setting-list-item-info'>
@@ -117,9 +109,7 @@ interface ListAddProps {
 	onAdd?: (value: string) => void;
 }
 
-export function ListAdd({
-	onAdd,
-}: ListAddProps) {
+export function ListAdd({ onAdd }: ListAddProps) {
 	const elem = (
 		<button type='button' class={['btn', 'setting-list-item', 'current']}>
 			<div class='setting-list-item-info'>

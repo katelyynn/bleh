@@ -4,22 +4,30 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactElement, ReactNode } from 'jsx-dom';
+import { page, root } from '@/build/page.ts';
 import { tl, trans } from '@/build/trans.ts';
+import { PageHeaderDisc } from '@/components/music/header.tsx';
+import { ff } from '@/components/settings/sku.ts';
+import { Icon } from '@/components/shared/icon.tsx';
 import { SubText } from '@/components/text/sub.tsx';
 import { InfoTip } from '@/components/text/tip.tsx';
-import { exclude, WithChildren } from '@/types/generic.tsx';
-import { PageHeaderDisc } from '@/components/music/header.tsx';
-import { Icon } from '@/components/shared/icon.tsx';
 import { useSettings } from '@/page.tsx';
-import { ff } from '@/components/settings/sku.ts';
-import { page, root } from '@/build/page.ts';
-import { hover_tooltip, Tooltip } from '../shared/tooltips';
+import { exclude } from '@/types/generic.tsx';
+import { ReactElement, ReactNode } from 'jsx-dom';
 import { Div, Span } from '../jsx/elements';
 
 interface PageHeaderProps {
 	icon?: string;
-	type: 'artist' | 'album' | 'track' | 'profile' | 'search' | 'tag' | 'home' | 'event' | 'obsession';
+	type:
+		| 'artist'
+		| 'album'
+		| 'track'
+		| 'profile'
+		| 'search'
+		| 'tag'
+		| 'home'
+		| 'event'
+		| 'obsession';
 	combined?: boolean;
 	name?: ReactNode;
 	avatar?: ReactNode;
@@ -50,7 +58,12 @@ export function PageHeader({
 
 	const elem = (
 		<section
-			class={['page-header', `for-${type}`, refresh && 'header-refresh', lacrimosa && 'lacrimosa']}
+			class={[
+				'page-header',
+				`for-${type}`,
+				refresh && 'header-refresh',
+				lacrimosa && 'lacrimosa',
+			]}
 			{...exclude}
 		>
 			{avatar && (
@@ -62,9 +75,7 @@ export function PageHeader({
 				>
 					{avatar}
 					{['album', 'track'].includes(type) && <PageHeaderDisc />}
-					{position && (
-						<PageHeaderPosition text={position} />
-					)}
+					{position && <PageHeaderPosition text={position} />}
 				</Div>
 			)}
 			{icon && <PageHeaderIcon name={icon} />}
@@ -76,46 +87,42 @@ export function PageHeader({
 				]}
 			>
 				<Div class={['main-info', refresh && 'header-refresh']}>
-					{type != 'home'
-						? !combined
-							? (
-								<SubText
-									className={`header-label ${refresh && 'header-refresh'
-										}`}
-								>
-									{label}
-								</SubText>
-							)
-							: (
-								<SubText
-									className={`header-label ${refresh && 'header-refresh'
-										}`}
-								>
-									{tl(trans.artists)}
-									<InfoTip>
-										{tl(trans.artists_tooltip)}
-									</InfoTip>
-								</SubText>
-							)
-						: ''}
-					{generic
-						? (
-							<>
-								{children}
-							</>
-						)
-						: (
-							<h1
-								class={[
-									'page-header-title',
-									'generic-page-title',
-									refresh && 'header-refresh',
-								]}
-								{...exclude}
+					{type != 'home' ? (
+						!combined ? (
+							<SubText
+								className={`header-label ${
+									refresh && 'header-refresh'
+								}`}
 							>
-								{name}
-							</h1>
-						)}
+								{label}
+							</SubText>
+						) : (
+							<SubText
+								className={`header-label ${
+									refresh && 'header-refresh'
+								}`}
+							>
+								{tl(trans.artists)}
+								<InfoTip>{tl(trans.artists_tooltip)}</InfoTip>
+							</SubText>
+						)
+					) : (
+						''
+					)}
+					{generic ? (
+						<>{children}</>
+					) : (
+						<h1
+							class={[
+								'page-header-title',
+								'generic-page-title',
+								refresh && 'header-refresh',
+							]}
+							{...exclude}
+						>
+							{name}
+						</h1>
+					)}
 				</Div>
 				{extra}
 			</Div>
@@ -172,10 +179,7 @@ interface PageHeaderTitleProps {
 	children: ReactNode;
 }
 
-export function PageHeaderTitle({
-	combined,
-	children,
-}: PageHeaderTitleProps) {
+export function PageHeaderTitle({ combined, children }: PageHeaderTitleProps) {
 	const refresh = ff('header_refresh');
 
 	const elem = (
@@ -201,18 +205,14 @@ interface PageHeaderPositionProps {
 	text: string;
 }
 
-export function PageHeaderPosition({
-	text
-}: PageHeaderPositionProps) {
+export function PageHeaderPosition({ text }: PageHeaderPositionProps) {
 	const val = text.trim().replace('#', '');
 
 	const elem = (
 		<a class='chart-position' href={`${root}charts`} {...exclude}>
-			<Span class='chart-position-hash'>
-				#
-			</Span>
+			<Span class='chart-position-hash'>#</Span>
 			<Span class='chart-position-number'>
-				{val.split('').map(num => (
+				{val.split('').map((num) => (
 					<PositionNumber number={Number(num)} />
 				))}
 			</Span>
@@ -231,14 +231,15 @@ interface PositionNumberProps {
 	number: number;
 }
 
-export function PositionNumber({
-	number
-}: PositionNumberProps) {
+export function PositionNumber({ number }: PositionNumberProps) {
 	return (
-		<Span class={['position-number', 'colourful']} data-number={String(number)}>
+		<Span
+			class={['position-number', 'colourful']}
+			data-number={String(number)}
+		>
 			{number}
 		</Span>
-	)
+	);
 }
 
 interface PageHeaderArtistProps {
@@ -279,9 +280,7 @@ interface PageHeaderIconProps {
 	name: string;
 }
 
-function PageHeaderIcon({
-	name,
-}: PageHeaderIconProps) {
+function PageHeaderIcon({ name }: PageHeaderIconProps) {
 	return (
 		<Div class='page-header-icon'>
 			<Icon name={name} />

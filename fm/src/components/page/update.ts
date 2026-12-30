@@ -4,14 +4,14 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { set_storage } from '@/build/tools';
-import { keys } from '../settings/storage';
-import { register_activity } from '../shared/activity';
-import { version } from '@/main';
 import { root } from '@/build/page';
+import { set_storage } from '@/build/tools';
+import { tl, trans } from '@/build/trans';
+import { version } from '@/main';
 import { notify } from '../dialog/notify';
 import { request_changelog } from '../news';
-import { tl, trans } from '@/build/trans';
+import { keys } from '../settings/storage';
+import { register_activity } from '../shared/activity';
 import { icons } from '../shared/icon';
 
 export function reset_update_status() {
@@ -20,8 +20,8 @@ export function reset_update_status() {
 }
 
 export function notify_if_new_update() {
-	const last_version_used = localStorage.getItem(keys.last_version_used) ||
-		'';
+	const last_version_used =
+		localStorage.getItem(keys.last_version_used) || '';
 
 	// enter first-time setup
 	if (last_version_used == '') {

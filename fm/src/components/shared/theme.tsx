@@ -1,5 +1,5 @@
-import { useSettings } from "@/page";
-import { BlehElement } from "@/types/generic";
+import { useSettings } from '@/page';
+import { BlehElement } from '@/types/generic';
 
 export function colourful(elem: BlehElement) {
 	function update() {

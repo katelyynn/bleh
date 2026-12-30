@@ -10,8 +10,8 @@ import {
 	bleh_glacier_insights,
 	bleh_glacier_library_open_index,
 } from '@/pages/profile/glacier.tsx';
-import { bleh_music_chart_render } from './summary.js';
 import { bleh_profile_chart_render } from '../profile/summary.js';
+import { bleh_music_chart_render } from './summary.js';
 
 export function chart_reflow() {
 	if (!document.body) return;

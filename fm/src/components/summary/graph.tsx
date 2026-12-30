@@ -4,19 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { CSSProperties } from 'jsx-dom';
-import { exclude, WithChildren } from '@/types/generic.tsx';
 import { useSettings } from '@/page.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
+import { CSSProperties } from 'jsx-dom';
 import { Div } from '../jsx/elements';
 
-export function GraphBlocks({
-	children,
-}: WithChildren) {
-	const elem = (
-		<Div class='graph-blocks'>
-			{children}
-		</Div>
-	);
+export function GraphBlocks({ children }: WithChildren) {
+	const elem = <Div class='graph-blocks'>{children}</Div>;
 
 	function update() {
 		elem.setAttribute('data-theme', useSettings.get('theme') as string);
@@ -37,10 +31,7 @@ export type GraphBlockElement = HTMLAnchorElement & {
 	level: number;
 };
 
-export function GraphBlock({
-	index,
-	level = -1,
-}: GraphBlockProps) {
+export function GraphBlock({ index, level = -1 }: GraphBlockProps) {
 	const elem = (
 		<a
 			class={['graph-block']}

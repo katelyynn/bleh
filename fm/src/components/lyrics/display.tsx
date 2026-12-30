@@ -1,12 +1,12 @@
-import { page } from "@/build/page";
-import { LyricsSnippet, LyricsSnippetPlaceholder } from "./lyrics";
-import { getLyrics, LrcLibResponse } from "./retrieve";
-import { log } from "@/build/log";
-import { createRef, ReactElement } from "jsx-dom";
-import { PanelHead } from "../text/head";
-import { Icon, icons } from "../shared/icon";
-import { tl, trans } from "@/build/trans";
-import { lazy } from "@/build/tools";
+import { log } from '@/build/log';
+import { page } from '@/build/page';
+import { lazy } from '@/build/tools';
+import { tl, trans } from '@/build/trans';
+import { createRef, ReactElement } from 'jsx-dom';
+import { Icon, icons } from '../shared/icon';
+import { PanelHead } from '../text/head';
+import { LyricsSnippet, LyricsSnippetPlaceholder } from './lyrics';
+import { getLyrics, LrcLibResponse } from './retrieve';
 
 export async function showLyrics() {
 	const saved = page.state.lyrics;
@@ -14,9 +14,7 @@ export async function showLyrics() {
 	const inner = createRef();
 	const panel = (
 		<section class='page-lyrics'>
-			<PanelHead icon={icons.lyrics}>
-				{tl(trans.lyrics)}
-			</PanelHead>
+			<PanelHead icon={icons.lyrics}>{tl(trans.lyrics)}</PanelHead>
 			<LyricsSnippetPlaceholder ref={inner} />
 		</section>
 	);
@@ -39,8 +37,8 @@ export async function showLyrics() {
 			page.state.lyrics = {
 				name: page.name,
 				sister: page.sister,
-				res
-			}
+				res,
+			};
 		} catch (e) {
 			log('failed', 'lyrics', 'error');
 			console.error(e);
@@ -50,8 +48,8 @@ export async function showLyrics() {
 			page.state.lyrics = {
 				name: page.name,
 				sister: page.sister,
-				res: undefined
-			}
+				res: undefined,
+			};
 		}
 	});
 }
@@ -64,7 +62,7 @@ function finishLyrics(panel: ReactElement, res: LrcLibResponse | undefined) {
 			<LyricsSnippetPlaceholder>
 				<Icon name={icons.x} />
 				{tl(trans.no_lyrics)}
-			</LyricsSnippetPlaceholder>
+			</LyricsSnippetPlaceholder>,
 		);
 		return;
 	}
@@ -74,12 +72,10 @@ function finishLyrics(panel: ReactElement, res: LrcLibResponse | undefined) {
 			<LyricsSnippetPlaceholder>
 				<Icon name={icons.track} />
 				{tl(trans.lyrics_instrumental)}
-			</LyricsSnippetPlaceholder>
+			</LyricsSnippetPlaceholder>,
 		);
 		return;
 	}
 
-	panel.replaceWith(
-		<LyricsSnippet lyrics={res.plainLyrics} id={res.id} />
-	);
+	panel.replaceWith(<LyricsSnippet lyrics={res.plainLyrics} id={res.id} />);
 }

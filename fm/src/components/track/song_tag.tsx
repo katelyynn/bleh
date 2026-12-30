@@ -18,12 +18,12 @@ interface SongTagsProps {
 	tags: song_tag[];
 }
 
-export function SongTags({
-	tags,
-}: SongTagsProps) {
+export function SongTags({ tags }: SongTagsProps) {
 	return (
 		<div class='track-preview-tags' {...exclude}>
-			{tags.map((tag) => <SongTag tag={tag} />)}
+			{tags.map((tag) => (
+				<SongTag tag={tag} />
+			))}
 		</div>
 	);
 }
@@ -34,21 +34,23 @@ interface SongTagProps {
 	grid?: boolean;
 }
 
-export function SongTag({
-	tag,
-	features,
-	grid,
-}: SongTagProps) {
+export function SongTag({ tag, features, grid }: SongTagProps) {
 	const elem = (
-		<div class={['feat', grid && 'in-grid']} data-tag-type={tag.type} data-tag-group={tag.group} {...exclude}>
+		<div
+			class={['feat', grid && 'in-grid']}
+			data-tag-type={tag.type}
+			data-tag-group={tag.group}
+			{...exclude}
+		>
 			{romanise(tag.text)}
 		</div>
 	);
 
 	function update() {
-		const show_features = features != null
-			? features
-			: useSettings.get('show_guest_features') as boolean;
+		const show_features =
+			features != null
+				? features
+				: (useSettings.get('show_guest_features') as boolean);
 		const show_remaster = useSettings.get('show_remaster_tags') as boolean;
 
 		if (tag.group == 'guests') {

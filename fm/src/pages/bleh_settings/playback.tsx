@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { album_track_corrections, artist_corrections } from '@/build/music.ts';
 import {
 	oracle_albums,
 	oracle_artists,
@@ -12,23 +13,22 @@ import {
 	root,
 } from '@/build/page';
 import { tl, trans } from '@/build/trans';
+import { lotus, lotus_modal } from '@/components/music/lotus.tsx';
+import { manage_oracle_data, oracle_data } from '@/components/music/oracle.tsx';
 import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingAction } from '@/components/settings/provider/action.tsx';
+import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
+import { SettingInfo } from '@/components/settings/provider/info.tsx';
+import { SettingOptions } from '@/components/settings/provider/options.tsx';
+import { SettingSelect } from '@/components/settings/provider/select.tsx';
 import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
 import { icons } from '@/components/shared/icon.tsx';
-import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { SettingOptions } from '@/components/settings/provider/options.tsx';
-import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
 import { BetaIndicator } from '@/components/shared/indicator.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
-import { album_track_corrections, artist_corrections } from '@/build/music.ts';
-import { SettingInfo } from '@/components/settings/provider/info.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
 import { SeeMore } from '@/components/text/see_more.tsx';
-import { lotus, lotus_modal } from '@/components/music/lotus.tsx';
-import { SettingAction } from '@/components/settings/provider/action.tsx';
-import { createRef } from 'jsx-dom';
+import { CardTip } from '@/components/text/tip.tsx';
 import { useSettings } from '@/page.tsx';
-import { manage_oracle_data, oracle_data } from '@/components/music/oracle.tsx';
+import { createRef } from 'jsx-dom';
 
 export function playback() {
 	let total_artists = 0;
@@ -48,8 +48,7 @@ export function playback() {
 	if (artist_corrections.version == album_track_corrections.version) {
 		lotus_version_text = artist_corrections.version;
 	} else {
-		lotus_version_text =
-			`${artist_corrections.version}, ${album_track_corrections.version}`;
+		lotus_version_text = `${artist_corrections.version}, ${album_track_corrections.version}`;
 	}
 
 	const header_preview = createRef();
@@ -70,10 +69,11 @@ export function playback() {
 							data-kate-processed='true'
 						>
 							<div class='title'>
-								THE END{!format &&
+								THE END
+								{!format &&
 									' (feat. will.i.am & Jessica Pratt)'}
 							</div>
-							{(format && show_artist_tag) && (
+							{format && show_artist_tag && (
 								<div class='feat' data-tag-group='guests'>
 									feat. will.i.am & Jessica Pratt
 								</div>
@@ -82,15 +82,11 @@ export function playback() {
 					</div>
 					<h2 class='page-header-artist artist-for-track'>
 						<span itemProp='byArtist' style={{ display: 'flex' }}>
-							<a class='header-new-crumb'>
-								A$AP Rocky
-							</a>
+							<a class='header-new-crumb'>A$AP Rocky</a>
 							{', '}
 							{format && (
 								<>
-									<a class='header-new-crumb'>
-										will.i.am
-									</a>
+									<a class='header-new-crumb'>will.i.am</a>
 									{', '}
 									<a class='header-new-crumb'>
 										Jessica Pratt
@@ -145,9 +141,7 @@ export function playback() {
 								c2: total_album_tracks,
 							})}
 						</p>
-						<SeeMore
-							onClick={() => lotus_modal()}
-						>
+						<SeeMore onClick={() => lotus_modal()}>
 							{tl(trans.view_all)}
 						</SeeMore>
 					</SettingInfo>
@@ -172,10 +166,7 @@ export function playback() {
 						name={tl(trans.legacy_redirects.name)}
 						body={tl(trans.legacy_redirects.body)}
 					>
-						<SeeMore
-							href={`${root}settings/website`}
-							external
-						>
+						<SeeMore href={`${root}settings/website`} external>
 							{tl(trans.change_now)}
 						</SeeMore>
 					</SettingAction>
@@ -213,8 +204,7 @@ export function playback() {
 					/>
 					<SettingInfo name={tl(trans.current_version)}>
 						<p>
-							{oracle_artists.version}, {oracle_albums.version},
-							{' '}
+							{oracle_artists.version}, {oracle_albums.version},{' '}
 							{oracle_tracks.version}
 						</p>
 						<SeeMore
@@ -226,9 +216,7 @@ export function playback() {
 						</SeeMore>
 					</SettingInfo>
 					<SettingAction name={tl(trans.manage_data)}>
-						<SeeMore
-							onClick={() => manage_oracle_data()}
-						>
+						<SeeMore onClick={() => manage_oracle_data()}>
 							{tl(trans.view_all)}
 						</SeeMore>
 					</SettingAction>

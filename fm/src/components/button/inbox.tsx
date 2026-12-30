@@ -1,6 +1,6 @@
-import { root } from "@/build/page";
-import { Button } from "./button";
-import { Icon, icons } from "../shared/icon";
+import { root } from '@/build/page';
+import { Icon, icons } from '../shared/icon';
+import { Button } from './button';
 
 interface InboxButtonProps {
 	notifications: number;
@@ -10,19 +10,18 @@ interface InboxButtonProps {
 type InboxButtonElement = HTMLButtonElement & {
 	notifications: number;
 	messages: number;
-}
+};
 
-export function InboxButton({
-	notifications,
-	messages
-}: InboxButtonProps) {
+export function InboxButton({ notifications, messages }: InboxButtonProps) {
 	const button = (
-		<Button className='masthead-nav-control' href={`${root}inbox/notifications`} />
+		<Button
+			className='masthead-nav-control'
+			href={`${root}inbox/notifications`}
+		/>
 	) as InboxButtonElement;
 
 	button.addEventListener('click', (e) => {
-		const cmd = e.getModifierState('Control') ||
-			e.getModifierState('Meta');
+		const cmd = e.getModifierState('Control') || e.getModifierState('Meta');
 		const new_tab = e.button === 1 || cmd;
 
 		// only allow clicking link if new tab action
@@ -34,7 +33,10 @@ export function InboxButton({
 			<>
 				<span class='inbox-button-side' data-count={notifications}>
 					<Icon name={icons.notifications} />
-					<span class='inbox-button-counter' data-count={notifications}>
+					<span
+						class='inbox-button-counter'
+						data-count={notifications}
+					>
 						{notifications}
 					</span>
 				</span>
@@ -45,7 +47,7 @@ export function InboxButton({
 						{messages}
 					</span>
 				</span>
-			</>
+			</>,
 		);
 	}
 

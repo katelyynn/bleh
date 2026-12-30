@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef } from 'jsx-dom';
 import { useSettings } from '@/page.tsx';
+import { createRef } from 'jsx-dom';
 
 interface CollageGridPreviewProps {
 	ref?: ReturnType<typeof createRef<CollageGridPreviewElement>>;
@@ -18,11 +18,7 @@ type CollageGridPreviewElement = HTMLDivElement & {
 	col: number;
 };
 
-export function CollageGridPreview({
-	ref,
-	row,
-	col,
-}: CollageGridPreviewProps) {
+export function CollageGridPreview({ ref, row, col }: CollageGridPreviewProps) {
 	let grid_title = useSettings.get('collage_title') as boolean;
 	let grid_gap = useSettings.get('collage_grid_gap') as boolean;
 	let style = useSettings.get('collage_style') as string;
@@ -41,10 +37,7 @@ export function CollageGridPreview({
 	});
 
 	const elem = (
-		<div
-			class='collage-grid-preview'
-			ref={ref}
-		/>
+		<div class='collage-grid-preview' ref={ref} />
 	) as CollageGridPreviewElement;
 
 	function update() {
@@ -64,7 +57,7 @@ export function CollageGridPreview({
 				<div
 					class={[
 						'collage-grid-preview-inner',
-						(grid_gap && style != 'stack') && 'with-gap',
+						grid_gap && style != 'stack' && 'with-gap',
 						style == 'stack' && 'with-stack',
 					]}
 				>

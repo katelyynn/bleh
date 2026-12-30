@@ -4,12 +4,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { song_tag, SongTag } from '@/components/track/song_tag.tsx';
-import { useSettings } from '@/page.tsx';
-import { romanise, sanitise } from '@/build/tools.ts';
 import { page, root } from '@/build/page.ts';
-import { redirect } from './music';
+import { romanise, sanitise } from '@/build/tools.ts';
+import { song_tag, SongTag } from '@/components/track/song_tag.tsx';
 import { exclude } from '@/types/generic';
+import { redirect } from './music';
 
 interface SmartTitleProps {
 	title: string;
@@ -31,7 +30,9 @@ export function SmartTitle({
 			<span class='title' {...exclude}>
 				<FancyTitle title={romanise(title.trim())} header={header} />
 			</span>
-			{tags.map((tag) => <SongTag tag={tag} features={features} grid={grid} />)}
+			{tags.map((tag) => (
+				<SongTag tag={tag} features={features} grid={grid} />
+			))}
 		</>
 	);
 }
@@ -41,16 +42,18 @@ interface FancyTitleProps {
 	header?: boolean;
 }
 
-export function FancyTitle({
-	title,
-	header,
-}: FancyTitleProps) {
-	const dollar = page.name == 'WOR$T GIRL IN AMERICA' &&
-		page.sister == 'Slayyyter';
-	const brat = page.name.toLowerCase().startsWith('brat') &&
+export function FancyTitle({ title, header }: FancyTitleProps) {
+	const dollar =
+		page.name == 'WOR$T GIRL IN AMERICA' && page.sister == 'Slayyyter';
+	const brat =
+		page.name.toLowerCase().startsWith('brat') &&
 		page.sister.toLowerCase() == 'charli xcx';
 
-	const elem = <span class='fancy-title' {...exclude}>{title}</span>;
+	const elem = (
+		<span class='fancy-title' {...exclude}>
+			{title}
+		</span>
+	);
 
 	if (dollar) {
 		elem.innerHTML = elem.innerHTML.replace(
@@ -61,7 +64,9 @@ export function FancyTitle({
 
 	if (brat && header) {
 		elem.replaceChildren(
-			<span class='brat' {...exclude}>{title}</span>,
+			<span class='brat' {...exclude}>
+				{title}
+			</span>,
 		);
 	}
 
@@ -74,21 +79,17 @@ interface SmartArtistProps {
 	className?: string;
 }
 
-export function SmartArtist({
-	artist,
-	guests,
-	className
-}: SmartArtistProps) {
+export function SmartArtist({ artist, guests, className }: SmartArtistProps) {
 	return (
 		<>
 			<Artist name={artist} className={className} />
-			{guests.map(guest => (
+			{guests.map((guest) => (
 				<>
 					, <Artist name={guest} className={className} />
 				</>
 			))}
 		</>
-	)
+	);
 }
 
 interface ArtistProps {
@@ -96,13 +97,14 @@ interface ArtistProps {
 	className?: string;
 }
 
-function Artist({
-	name,
-	className
-}: ArtistProps) {
+function Artist({ name, className }: ArtistProps) {
 	return (
-		<a className={className} href={`${root}music/${redirect()}${sanitise(name)}`} {...exclude}>
+		<a
+			className={className}
+			href={`${root}music/${redirect()}${sanitise(name)}`}
+			{...exclude}
+		>
 			{romanise(name)}
 		</a>
-	)
+	);
 }

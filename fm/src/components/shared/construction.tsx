@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Icon, icons } from './icon';
 import { tl, trans } from '@/build/trans';
+import { Icon, icons } from './icon';
 
 export function UnderConstruction() {
 	return (

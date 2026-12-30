@@ -5,15 +5,14 @@
  */
 
 import { auth, page } from '@/build/page.ts';
-import { createRef } from 'jsx-dom';
-import { MessageContent, MessageSender } from '@/pages/inbox/message.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { tl, trans } from '@/build/trans.ts';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingInput } from '@/components/settings/provider/input.tsx';
-import { Button } from '@/components/button/button.tsx';
 import { sponsor_list } from '@/build/sponsor.ts';
+import { tl, trans } from '@/build/trans.ts';
+import { Button } from '@/components/button/button.tsx';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { MessageContent, MessageSender } from '@/pages/inbox/message.tsx';
+import { createRef } from 'jsx-dom';
 
 export function inbox_compose() {
 	const inbox = page.structure.container!.querySelector(

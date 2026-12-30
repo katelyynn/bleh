@@ -1,6 +1,5 @@
-import { page } from "@/build/page";
-import { download_with_progress, sanitise } from "@/build/tools";
-import { name_includes } from "../music/lotus";
+import { download_with_progress, sanitise } from '@/build/tools';
+import { name_includes } from '../music/lotus';
 
 export interface LrcLibResponse {
 	id: number;
@@ -16,7 +15,10 @@ export interface LrcLibResponse {
 	lyricsfile: string;
 }
 
-export async function getLyrics(name: string, artist: string): Promise<LrcLibResponse> {
+export async function getLyrics(
+	name: string,
+	artist: string,
+): Promise<LrcLibResponse> {
 	// remove tags
 	const formatted = name_includes(name, artist);
 

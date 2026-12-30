@@ -4,31 +4,29 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { log } from '@/build/log';
+import { auth, page, root } from '@/build/page';
+import { clean_number } from '@/build/tools';
+import { tl, trans } from '@/build/trans';
+import { PageHeader } from '@/components/page/header';
+import {
+	checkup_page_structure,
+	convert_to_toolbar,
+} from '@/components/page/structure';
 import {
 	avatar,
 	patch_avatar,
 	style_name_from_badge,
 } from '@/components/shared/avatar';
-import { log } from '@/build/log';
-import { auth, page, root } from '@/build/page';
-import { clean_number } from '@/build/tools';
-import { tl, trans } from '@/build/trans';
-import {
-	checkup_page_structure,
-	convert_to_toolbar,
-} from '@/components/page/structure';
-import { register_background, update_page } from '../page';
-import { bleh_home } from '@/pages/home';
-import { html, render } from 'lighterhtml';
-import { DateTime } from 'luxon';
 import { icons } from '@/components/shared/icon';
-import { settings } from '@/build/config';
-import { setting } from '@/components/settings/settings';
-import { PageHeader } from '@/components/page/header';
 import { page_with_users } from '@/components/shared/users';
-import { SubText } from '@/components/text/sub';
-import { SocialLink } from '@/components/text/social_link';
 import { PanelHead } from '@/components/text/head';
+import { SocialLink } from '@/components/text/social_link';
+import { SubText } from '@/components/text/sub';
+import { bleh_home } from '@/pages/home';
+import { html } from 'lighterhtml';
+import { DateTime } from 'luxon';
+import { register_background, update_page } from '../page';
 
 export function bleh_events() {
 	if (page.subpage == 'overview') {
@@ -43,7 +41,8 @@ export function bleh_events() {
 	if (auth.pro) {
 		// pro
 
-		page.structure.container = document.body.querySelector('.page-content')!;
+		page.structure.container =
+			document.body.querySelector('.page-content')!;
 	} else {
 		// not pro
 
@@ -52,9 +51,8 @@ export function bleh_events() {
 				'.page-content:not(header + .page-content)',
 			)!;
 		} else {
-			page.structure.container = document.body.querySelector(
-				'.page-content',
-			)!;
+			page.structure.container =
+				document.body.querySelector('.page-content')!;
 		}
 	}
 	page.structure.row = page.structure.container.querySelector('.row')!;
@@ -78,22 +76,25 @@ export function bleh_events() {
 	}
 
 	page.name = event_header.querySelector('.header-title')!.textContent.trim();
-	page.sister = event_header.querySelector('.header-title')!.textContent
-		.trim();
+	page.sister = event_header
+		.querySelector('.header-title')!
+		.textContent.trim();
 
 	//const same_page = is_same_page();
 
-	const redesigned_event_header = <PageHeader icon={icons.events} type='event' name={page.name} />;
+	const redesigned_event_header = (
+		<PageHeader icon={icons.events} type='event' name={page.name} />
+	);
 
 	const background = document.body.querySelector(
 		'.header-background--has-image',
 	) as HTMLElement;
 	if (background) {
 		register_background(
-			background.style.getPropertyValue('background-image').replace(
-				'url("',
-				'',
-			).replace('")', ''),
+			background.style
+				.getPropertyValue('background-image')
+				.replace('url("', '')
+				.replace('")', ''),
 		);
 	} else {
 		register_background(null);
@@ -110,7 +111,9 @@ export function bleh_events() {
 		header_meta.classList.add('profile-header-metadata-legacy');
 
 		// acquire info
-		const metadata = header_meta.querySelectorAll('.header-metadata-display');
+		const metadata = header_meta.querySelectorAll(
+			'.header-metadata-display',
+		);
 
 		let going = 0;
 		let maybe = 0;
@@ -167,8 +170,8 @@ export function bleh_events() {
 		let maps;
 
 		details.forEach((detail) => {
-			const type = detail.classList?.[0]?.replace('event-detail-', '') ||
-				'';
+			const type =
+				detail.classList?.[0]?.replace('event-detail-', '') || '';
 
 			if (type == 'address') {
 				address = {
@@ -185,8 +188,9 @@ export function bleh_events() {
 						?.textContent,
 				};
 			} else if (type == 'tel') {
-				tel =
-					detail.querySelector('[itemprop="telephone"]').textContent;
+				tel = detail.querySelector(
+					'[itemprop="telephone"]',
+				).textContent;
 			} else if (type == 'web') {
 				web = detail.querySelector('a').href;
 			} else {
@@ -194,8 +198,8 @@ export function bleh_events() {
 			}
 		});
 
-		const added_by = main_panel.querySelector('.event-metadata a')
-			?.textContent;
+		const added_by =
+			main_panel.querySelector('.event-metadata a')?.textContent;
 
 		const date_object = DateTime.fromISO(date.getAttribute('content'));
 
@@ -213,10 +217,25 @@ export function bleh_events() {
 							<dt class='catalogue-metadata-heading'>
 								{tl(trans.located)}
 							</dt>
-							<dd class={['catalogue-metadata-description', 'address']}>
+							<dd
+								class={[
+									'catalogue-metadata-description',
+									'address',
+								]}
+							>
 								<strong>{address.head}</strong>
-								<p>{address.street ? `${address.street}${tl(trans.comma)}` : ''}{address.locality}</p>
-								<p>{address.postal ? `${address.postal}${tl(trans.comma)}` : ''}{address.country}</p>
+								<p>
+									{address.street
+										? `${address.street}${tl(trans.comma)}`
+										: ''}
+									{address.locality}
+								</p>
+								<p>
+									{address.postal
+										? `${address.postal}${tl(trans.comma)}`
+										: ''}
+									{address.country}
+								</p>
 							</dd>
 						</div>
 						<div class={['metadata-group']}>
@@ -224,10 +243,12 @@ export function bleh_events() {
 								{tl(trans.date)}
 							</dt>
 							<dd class={['catalogue-metadata-description']}>
-								<strong>{date_object.toLocaleString(DateTime.DATE_FULL)}</strong>
-								{hour && (
-									<p>{hour.textContent}</p>
-								)}
+								<strong>
+									{date_object.toLocaleString(
+										DateTime.DATE_FULL,
+									)}
+								</strong>
+								{hour && <p>{hour.textContent}</p>}
 							</dd>
 						</div>
 						{tel && (
@@ -269,10 +290,10 @@ export function bleh_events() {
 			page.structure.side.appendChild(html.node`
                 <section>
                     <p class="card-tip">${{
-					html: tl(trans.added_by, {
-						u: `<a class="mention" href="${root}user/${added_by}">@${added_by}</a>`,
-					}),
-				}}</p>
+						html: tl(trans.added_by, {
+							u: `<a class="mention" href="${root}user/${added_by}">@${added_by}</a>`,
+						}),
+					}}</p>
                 </section>
             `);
 		}
@@ -288,14 +309,13 @@ export function bleh_events() {
 		}
 
 		// move poster
-		const poster = main_panel.querySelector('.event-poster-preview') as HTMLImageElement;
+		const poster = main_panel.querySelector(
+			'.event-poster-preview',
+		) as HTMLImageElement;
 		if (poster) {
 			const src = poster.getAttribute('src');
 
-			poster.setAttribute(
-				'src',
-				avatar(src, 'ar0')
-			);
+			poster.setAttribute('src', avatar(src, 'ar0'));
 
 			side_actions.after(
 				<section class='poster-panel'>
@@ -304,9 +324,13 @@ export function bleh_events() {
 					</PanelHead>
 					<div class='event-poster-inner'>
 						{poster}
-						<a class='link-block-cover-link' href={avatar(src, 'ar0')} target='_blank' />
+						<a
+							class='link-block-cover-link'
+							href={avatar(src, 'ar0')}
+							target='_blank'
+						/>
 					</div>
-				</section>
+				</section>,
 			);
 		}
 
@@ -367,8 +391,9 @@ function bleh_events_manage() {
 	}
 
 	const content_top = document.body.querySelector('.content-top');
-	const header_text =
-		content_top.querySelector('.content-top-header').textContent;
+	const header_text = content_top.querySelector(
+		'.content-top-header',
+	).textContent;
 
 	checkup_page_structure(false, content_top);
 	log('status is', 'page', 'info', page);
@@ -413,8 +438,9 @@ function bleh_events_edit() {
 	nav.insertBefore(
 		html.node`
         <li class="navlist-item secondary-nav-item secondary-nav-item--back">
-            <a class="secondary-nav-item-link" href="${back.getAttribute('href')
-			}">
+            <a class="secondary-nav-item-link" href="${back.getAttribute(
+				'href',
+			)}">
                 ${tl(trans.back)}
             </a>
         </li>

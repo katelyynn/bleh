@@ -5,29 +5,28 @@
  */
 
 import { auth, page, root } from '@/build/page';
-import { redirect } from '../music/music';
 import { copy, sanitise } from '@/build/tools';
-import { LoadingData } from '../loading/loading';
 import { tl, trans } from '@/build/trans';
-import { MenuContents } from '../menu/menu';
 import { Button } from '../button/button';
-import { Icon, icons } from '../shared/icon';
-import { SubText } from '../text/sub';
-import { SeeMore } from '../text/see_more';
+import { LoadingData } from '../loading/loading';
+import { MenuContents } from '../menu/menu';
+import { redirect } from '../music/music';
 import { avatar } from '../shared/avatar';
+import { Icon, icons } from '../shared/icon';
+import { SeeMore } from '../text/see_more';
+import { SubText } from '../text/sub';
 
 export function taste_artist(artist: string) {
-	return `<a class="taste-artist" href="${root}music/${redirect()}${sanitise(artist)
-		}">${artist}</a>`;
+	return `<a class="taste-artist" href="${root}music/${redirect()}${sanitise(
+		artist,
+	)}">${artist}</a>`;
 }
 
 interface TasteArtistProps {
 	artist: string;
 }
 
-export function TasteArtist({
-	artist,
-}: TasteArtistProps) {
+export function TasteArtist({ artist }: TasteArtistProps) {
 	return (
 		<a
 			class='taste-artist'
@@ -38,10 +37,11 @@ export function TasteArtist({
 	);
 }
 
-export type profileTaste = 'super' | 'very_high' | 'high' | 'medium' | 'low' | 'very_low' | '';
+export type profileTaste =
+	'super' | 'very_high' | 'high' | 'medium' | 'low' | 'very_low' | '';
 
 interface ProfileTasteProps {
-	tier: profileTaste,
+	tier: profileTaste;
 	formal: string;
 	percentage: string;
 	artists: string[];
@@ -53,7 +53,7 @@ export function ProfileTaste({
 	formal,
 	percentage,
 	artists,
-	valentine
+	valentine,
 }: ProfileTasteProps) {
 	if (tier == '') {
 		return (
@@ -67,8 +67,9 @@ export function ProfileTaste({
 		<MenuContents>
 			<Button
 				menu
-				href={`${root}user/${auth.name}/library/music/${redirect()}${sanitise(artists[0])
-					}`}
+				href={`${root}user/${auth.name}/library/music/${redirect()}${sanitise(
+					artists[0],
+				)}`}
 			>
 				<Icon name={icons.user} />
 				{artists[0]}
@@ -76,8 +77,9 @@ export function ProfileTaste({
 			</Button>
 			<Button
 				menu
-				href={`${root}user/${page.name}/library/music/${redirect()}${sanitise(artists[0])
-					}`}
+				href={`${root}user/${page.name}/library/music/${redirect()}${sanitise(
+					artists[0],
+				)}`}
 			>
 				<Icon name={icons.users} />
 				{artists[0]}
@@ -87,8 +89,9 @@ export function ProfileTaste({
 				<>
 					<Button
 						menu
-						href={`${root}user/${auth.name}/library/music/${redirect()}${sanitise(artists[1])
-							}`}
+						href={`${root}user/${auth.name}/library/music/${redirect()}${sanitise(
+							artists[1],
+						)}`}
 					>
 						<Icon name={icons.user} />
 						{artists[1]}
@@ -96,8 +99,9 @@ export function ProfileTaste({
 					</Button>
 					<Button
 						menu
-						href={`${root}user/${page.name}/library/music/${redirect()}${sanitise(artists[1])
-							}`}
+						href={`${root}user/${page.name}/library/music/${redirect()}${sanitise(
+							artists[1],
+						)}`}
 					>
 						<Icon name={icons.users} />
 						{artists[1]}
@@ -109,8 +113,9 @@ export function ProfileTaste({
 				<>
 					<Button
 						menu
-						href={`${root}user/${auth.name}/library/music/${redirect()}${sanitise(artists[2])
-							}`}
+						href={`${root}user/${auth.name}/library/music/${redirect()}${sanitise(
+							artists[2],
+						)}`}
 					>
 						<Icon name={icons.user} />
 						{artists[2]}
@@ -118,8 +123,9 @@ export function ProfileTaste({
 					</Button>
 					<Button
 						menu
-						href={`${root}user/${page.name}/library/music/${redirect()}${sanitise(artists[2])
-							}`}
+						href={`${root}user/${page.name}/library/music/${redirect()}${sanitise(
+							artists[2],
+						)}`}
 					>
 						<Icon name={icons.users} />
 						{artists[2]}
@@ -131,11 +137,13 @@ export function ProfileTaste({
 			<Button
 				menu
 				onClick={() => {
-					copy(tl(trans.generic_lastfm_compatibility_message, {
-						u: page.name,
-						r: formal,
-						a: artists.join(tl(trans.comma) as string),
-					}));
+					copy(
+						tl(trans.generic_lastfm_compatibility_message, {
+							u: page.name,
+							r: formal,
+							a: artists.join(tl(trans.comma) as string),
+						}),
+					);
 				}}
 			>
 				<Icon name={icons.copy} />
@@ -155,17 +163,15 @@ export function ProfileTaste({
 				<div class={['profile-taste-top-badges']}>
 					<div class='profile-taste-top-icon'>
 						<Icon />
-						{(!['super', 'very_low'].includes(tier) && (
+						{!['super', 'very_low'].includes(tier) && (
 							<Icon className='profile-taste-top-icon-back' />
-						))}
+						)}
 					</div>
 					<div class='profile-taste-top-badge-percent'>
 						{percentage.slice(0, -1)}
 						<span class='percent-marker'>%</span>
 					</div>
-					<div class='profile-taste-top-badge-formal'>
-						{formal}
-					</div>
+					<div class='profile-taste-top-badge-formal'>{formal}</div>
 				</div>
 				<div class={['profile-taste-top-bar']}>
 					<div
@@ -179,17 +185,29 @@ export function ProfileTaste({
 					<>
 						<div class='profile-taste-valentine-top'>
 							<div class={['profile-taste-avatar', 'avatar']}>
-								<img src={avatar(auth.avatar!, 'avatar170s')} alt={auth.name!} />
+								<img
+									src={avatar(auth.avatar!, 'avatar170s')}
+									alt={auth.name!}
+								/>
 							</div>
 							<div class='profile-taste-heart'>
 								<Icon />
 							</div>
 							<div class={['profile-taste-avatar', 'avatar']}>
-								<img src={avatar(page.avatar, 'avatar170s')} alt={page.name} />
+								<img
+									src={avatar(page.avatar, 'avatar170s')}
+									alt={page.name}
+								/>
 							</div>
 						</div>
 						<div class='profile-taste-valentine'>
-							{tl(trans.valentine_header, { u: <i class='profile-taste-valentine-subtle'>{page.name}</i> })}
+							{tl(trans.valentine_header, {
+								u: (
+									<i class='profile-taste-valentine-subtle'>
+										{page.name}
+									</i>
+								),
+							})}
 						</div>
 					</>
 				)}
@@ -198,24 +216,18 @@ export function ProfileTaste({
 						artists: (
 							<>
 								{artists[0] && (
-									<TasteArtist
-										artist={artists[0]}
-									/>
+									<TasteArtist artist={artists[0]} />
 								)}
 								{artists[1] && (
 									<>
 										{tl(trans.comma)}
-										<TasteArtist
-											artist={artists[1]}
-										/>
+										<TasteArtist artist={artists[1]} />
 									</>
 								)}
 								{artists[2] && (
 									<>
 										{tl(trans.and)}
-										<TasteArtist
-											artist={artists[2]}
-										/>
+										<TasteArtist artist={artists[2]} />
 									</>
 								)}
 							</>

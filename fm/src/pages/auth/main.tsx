@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { page } from '@/build/page.ts';
 import { log } from '@/build/log.ts';
+import { page } from '@/build/page.ts';
 import { checkup_page_structure } from '@/components/page/structure.tsx';
 import { register_background, update_page } from '@/page.tsx';
 import { ReactNode } from 'jsx-dom';
@@ -15,9 +15,8 @@ export function auth_page() {
 	try {
 		page.structure.row = page.structure.container!.querySelector('.row')!;
 		page.structure.main = page.structure.row!.querySelector('.col-main')!;
-		page.structure.side = page.structure.row!.querySelector(
-			'.col-sidebar',
-		)!;
+		page.structure.side =
+			page.structure.row!.querySelector('.col-sidebar')!;
 	} catch {
 		log('unable to find elements', 'page structure');
 	}
@@ -37,9 +36,7 @@ export function auth_page() {
 	if (content && !content.classList.contains('content')) {
 		content.classList.remove('col-sm-4', 'col-sm-offset-4');
 		page.structure.main!.appendChild(
-			<section class='auth-related'>
-				{content as ReactNode}
-			</section>,
+			<section class='auth-related'>{content as ReactNode}</section>,
 		);
 
 		const head = content.querySelector('h1');

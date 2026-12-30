@@ -4,8 +4,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
-import { settings } from '@/build/config';
 import { log } from '@/build/log.ts';
 import { auth, page, root } from '@/build/page';
 import {
@@ -14,47 +12,46 @@ import {
 	romanise,
 	sanitise,
 } from '@/build/tools';
-import { bleh_glacier_insights } from '@/pages/profile/glacier.tsx';
+import { tl, trans } from '@/build/trans';
+import {
+	Button,
+	ButtonCombo,
+	ButtonComboSeparator,
+} from '@/components/button/button.tsx';
+import { notify } from '@/components/dialog/notify';
+import { queue_popup } from '@/components/dialog/popup.tsx';
+import { Token } from '@/components/form/token.tsx';
+import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
 import { patch_artist_ranks_in_list_view } from '@/components/music/colourful_counts';
 import {
 	correct_artist,
 	correct_item_by_artist,
 	name_includes,
-	smart_artists,
 } from '@/components/music/lotus';
-import { tl, trans } from '@/build/trans';
-import { notify } from '@/components/dialog/notify';
 import { redirect } from '@/components/music/music';
-import { hoshino } from '@/components/music/hoshino';
+import { non_pro_edit } from '@/components/music/non_pro_edit.tsx';
 import { submit_scrobble } from '@/components/music/scrobble';
-import { header_colour } from '../page/colour';
-import { symbol } from '@/main';
-import { useSettings } from '@/page.tsx';
-import { count_bar } from '@/components/track/bar.tsx';
+import { SmartArtist, SmartTitle } from '@/components/music/smart_title.tsx';
+import { ff } from '@/components/settings/sku.ts';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import {
 	context_menu_tooltip,
 	hover_tooltip,
 	menu_tooltip,
 	Tooltip,
 } from '@/components/shared/tooltips.tsx';
-import {
-	Button,
-	ButtonCombo,
-	ButtonComboSeparator,
-} from '@/components/button/button.tsx';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
+import { count_bar } from '@/components/track/bar.tsx';
 import { TrackMenuPreview } from '@/components/track/preview.tsx';
 import { GenericUsername } from '@/components/user/name.tsx';
-import { Token } from '@/components/form/token.tsx';
-import { createRef, ReactElement } from 'jsx-dom';
-import { SmartArtist, SmartTitle } from '@/components/music/smart_title.tsx';
-import { ff } from '@/components/settings/sku.ts';
-import { non_pro_edit } from '@/components/music/non_pro_edit.tsx';
-import { queue_popup } from '@/components/dialog/popup.tsx';
-import { lyricsFromMenu } from '../lyrics/lyrics';
+import { symbol } from '@/main';
+import { useSettings } from '@/page.tsx';
+import { bleh_glacier_insights } from '@/pages/profile/glacier.tsx';
 import { exclude } from '@/types/generic';
+import { createRef, ReactElement } from 'jsx-dom';
+import { html } from 'lighterhtml';
 import { Div } from '../jsx/elements';
+import { lyricsFromMenu } from '../lyrics/lyrics';
+import { header_colour } from '../page/colour';
 import { onIdle } from '../page/idle';
 
 export type TrackElement = HTMLElement & {

@@ -15,47 +15,44 @@ import {
 	translate,
 } from '@/build/tools';
 import { lang, tl, trans } from '@/build/trans';
+import { Button } from '@/components/button/button.tsx';
 import { notify } from '@/components/dialog/notify';
+import { MarkdownField } from '@/components/markdown/field.tsx';
+import { markdown, markdown_preview } from '@/components/markdown/markdown';
+import { MenuContents } from '@/components/menu/menu.tsx';
 import {
 	correct_artist,
 	correct_item_by_artist,
 } from '@/components/music/lotus';
+import { convert_to_select } from '@/components/select/select.tsx';
+import {
+	Keybind,
+	KeybindList,
+} from '@/components/settings/clickables/keybind.tsx';
+import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox.tsx';
 import {
 	avatar,
 	patch_avatar,
 	style_name_from_badge,
 } from '@/components/shared/avatar';
-import {
-	markdown,
-	markdown_preview,
-} from '@/components/markdown/markdown';
-import { ff } from '../settings/sku';
-import { keys } from '../settings/storage';
-import { createRef } from 'jsx-dom';
-import { DateTime } from 'luxon';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import {
 	hover_tooltip,
 	menu_tooltip,
 	Tooltip,
 } from '@/components/shared/tooltips.tsx';
-import { SponsorUsername } from '@/components/user/name.tsx';
-import { Button } from '@/components/button/button.tsx';
-import { Icon, icons } from '@/components/shared/icon.tsx';
 import { TranslatedHeader } from '@/components/shared/translate.tsx';
-import {
-	Keybind,
-	KeybindList,
-} from '@/components/settings/clickables/keybind.tsx';
-import { MarkdownField } from '@/components/markdown/field.tsx';
-import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { MenuContents } from '@/components/menu/menu.tsx';
-import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox.tsx';
-import { convert_to_select } from '@/components/select/select.tsx';
 import { ShoutAction } from '@/components/shout/action.tsx';
-import { exclude } from '@/types/generic';
-import { Div } from '../jsx/elements';
+import { PanelHead } from '@/components/text/head.tsx';
+import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
+import { SponsorUsername } from '@/components/user/name.tsx';
 import { useSettings } from '@/page';
+import { exclude } from '@/types/generic';
+import { createRef } from 'jsx-dom';
+import { DateTime } from 'luxon';
+import { Div } from '../jsx/elements';
+import { ff } from '../settings/sku';
+import { keys } from '../settings/storage';
 
 type ShoutElement = HTMLDivElement & {
 	translated: boolean;
@@ -158,7 +155,9 @@ export function patch_shouts() {
 				).toRelative();
 			}
 
-			const action_list = shout.querySelector('.shout-actions') as HTMLElement;
+			const action_list = shout.querySelector(
+				'.shout-actions',
+			) as HTMLElement;
 
 			const actions = action_list.querySelectorAll(
 				'.shout-actions .shout-action',
@@ -166,10 +165,7 @@ export function patch_shouts() {
 			actions.forEach((action) => {
 				const buttons = action.querySelectorAll('button, a');
 				buttons.forEach((button) => {
-					button.classList.add(
-						'shout-action-button',
-						'see-more',
-					);
+					button.classList.add('shout-action-button', 'see-more');
 
 					if (button.classList.contains('vote-button')) {
 						button.classList.add('left-icon');
@@ -178,9 +174,7 @@ export function patch_shouts() {
 							button.firstChild,
 						);
 					} else if (button.classList.contains('shout-reply')) {
-						button.appendChild(
-							<Icon name={icons.external} />,
-						);
+						button.appendChild(<Icon name={icons.external} />);
 					}
 				});
 			});
@@ -195,17 +189,11 @@ export function patch_shouts() {
 				</Div>
 			);
 
-			shout.insertBefore(
-				top,
-				shout.firstChild,
-			);
+			shout.insertBefore(top, shout.firstChild);
 
 			const more_button = shout.querySelector('.shout-more-actions');
 			if (more_button) {
-				more_button.classList?.add(
-					'see-more',
-					'shout-action-button',
-				);
+				more_button.classList?.add('see-more', 'shout-action-button');
 				more_button.insertBefore(
 					<Icon name={icons.settings} />,
 					more_button.firstChild,
@@ -388,16 +376,17 @@ export function patch_shouts() {
 			} else {
 				placeholder = tl(trans.shoutbox_placeholder, {
 					u: auth.name,
-					v: page.type == 'artist'
-						? romanise(correct_artist(page.name))
-						: ['album', 'track'].includes(page.type)
-							? romanise(
-								correct_item_by_artist(
-									page.name,
-									page.sister,
-								),
-							)
-							: page.name,
+					v:
+						page.type == 'artist'
+							? romanise(correct_artist(page.name))
+							: ['album', 'track'].includes(page.type)
+								? romanise(
+										correct_item_by_artist(
+											page.name,
+											page.sister,
+										),
+									)
+								: page.name,
 				});
 			}
 		}
@@ -440,10 +429,7 @@ export function patch_shouts() {
 						{tl(trans.preview)}
 					</div>
 				)}
-				<div
-					class='tip characters colourful'
-					ref={chars}
-				>
+				<div class='tip characters colourful' ref={chars}>
 					{tl(trans.value_characters_max, {
 						v: `${legacy_textarea.value.length}/1000`,
 					})}
@@ -580,9 +566,7 @@ export function shout_header(shout_controls?: HTMLDivElement) {
 					{tl(trans.shouts)}
 				</PanelHead>
 				{select_btn && (
-					<ViewButtons accompany>
-						{shout_controls}
-					</ViewButtons>
+					<ViewButtons accompany>{shout_controls}</ViewButtons>
 				)}
 				<ViewButtons>
 					<SeeMore
@@ -708,17 +692,14 @@ export function join_the_conversation(blocked: boolean) {
 		search = search.replace('shoutbox-sort=', 'sort=');
 	}
 
-	const url =
-		`${window.location.pathname}/+${partial}shoutbox${window.location.search}`;
+	const url = `${window.location.pathname}/+${partial}shoutbox${window.location.search}`;
 
 	const shoutbox = (
 		<section
 			class='shoutbox-preview lazy-shoutbox shoutbox--with-header'
 			id='shoutbox'
 		>
-			<PanelHead icon={icons.shoutbox}>
-				{tl(trans.shouts)}
-			</PanelHead>
+			<PanelHead icon={icons.shoutbox}>{tl(trans.shouts)}</PanelHead>
 			<div class='loading-data-container'>
 				<div class='loading-data-text'>
 					{tl(trans.loading_conversations)}
@@ -766,9 +747,7 @@ export function join_the_conversation(blocked: boolean) {
 		console.error(e);
 		shoutbox.replaceChildren(
 			<>
-				<PanelHead icon={icons.shoutbox}>
-					{tl(trans.shouts)}
-				</PanelHead>
+				<PanelHead icon={icons.shoutbox}>{tl(trans.shouts)}</PanelHead>
 				<div class='loading-data-container'>
 					<div class='alert alert-error'>
 						{e && e instanceof Error

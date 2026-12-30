@@ -4,8 +4,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { page, root } from '@/build/page';
-import { tl, trans } from '@/build/trans';
 import { DateTime } from 'luxon';
 
 export interface season {

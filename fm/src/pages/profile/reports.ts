@@ -12,9 +12,7 @@ import { version } from '@/main';
 import { html } from 'lighterhtml';
 
 export function profile_reports() {
-	page.structure.content_top!.classList.add(
-		'listening-report-navlist',
-	);
+	page.structure.content_top!.classList.add('listening-report-navlist');
 	page.structure.row!.classList.add('listening-report');
 
 	convert_to_toolbar();
@@ -24,21 +22,16 @@ export function profile_reports() {
 	);
 	if (report_box_container) {
 		// v3+ (2023)
-		document.body.setAttribute(
-			'data-bleh--theme',
-			'oled',
-		);
-		document.body.setAttribute(
-			'data-bleh--theme_type',
-			'dark',
-		);
+		document.body.setAttribute('data-bleh--theme', 'oled');
+		document.body.setAttribute('data-bleh--theme_type', 'dark');
 
 		page.structure.row!.after(report_box_container);
 
 		// 2025
 		const share_row = document.body.querySelector('.share-button-row');
 		if (share_row) {
-			const title = document.body.querySelector('.report-headline-title')
+			const title = document.body
+				.querySelector('.report-headline-title')
 				.textContent.trim();
 
 			const split = window.location.pathname.split('/');
@@ -51,7 +44,8 @@ export function profile_reports() {
 			items.forEach((item) => {
 				// id is null in the case of 'no albums'
 				// being a widget
-				const id = item.querySelector('.listening-report-top-item')
+				const id = item
+					.querySelector('.listening-report-top-item')
 					.getAttribute('id');
 				if (!id) return;
 
@@ -74,9 +68,8 @@ export function profile_reports() {
 			});
 		}
 	} else {
-		const dashboard = page.structure.container!.querySelector(
-			'.user-dashboard',
-		);
+		const dashboard =
+			page.structure.container!.querySelector('.user-dashboard');
 		if (dashboard) {
 			// v2
 			dialog({

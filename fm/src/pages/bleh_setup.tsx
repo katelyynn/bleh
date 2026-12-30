@@ -6,8 +6,28 @@
 
 import { log } from '@/build/log';
 import { auth, discord, page, root } from '@/build/page';
+import { sponsor_list } from '@/build/sponsor';
 import { tl, trans } from '@/build/trans';
+import { Button } from '@/components/button/button.tsx';
+import { FooterFill } from '@/components/dialog/dialog';
 import { checkup_page_structure } from '@/components/page/structure';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
+import { SettingColour } from '@/components/settings/provider/colour.tsx';
+import { SettingInput } from '@/components/settings/provider/input.tsx';
+import {
+	SettingOptions,
+	SettingOptionsSeparator,
+} from '@/components/settings/provider/options.tsx';
+import { SettingRadio } from '@/components/settings/provider/radio.tsx';
+import { SettingRange } from '@/components/settings/provider/range.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
+import { SettingTheme } from '@/components/settings/provider/theme.tsx';
+import { colour_type } from '@/components/settings/swatch.ts';
+import { avatar } from '@/components/shared/avatar';
+import { Icon, icons, SaveIcon } from '@/components/shared/icon.tsx';
+import { sponsor } from '@/components/sponsor';
+import { SeeMore } from '@/components/text/see_more.tsx';
 import { version } from '@/main';
 import {
 	register_background,
@@ -15,28 +35,8 @@ import {
 	useSeasons,
 	useSettings,
 } from '@/page';
-import { sponsor } from '@/components/sponsor';
-import { FooterFill } from '@/components/dialog/dialog';
-import { avatar } from '@/components/shared/avatar';
-import { sponsor_list } from '@/build/sponsor';
-import { createRef, ReactNode } from 'jsx-dom';
-import { SeeMore } from '@/components/text/see_more.tsx';
-import { Icon, icons, SaveIcon } from '@/components/shared/icon.tsx';
-import { Button } from '@/components/button/button.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { SettingTheme } from '@/components/settings/provider/theme.tsx';
-import { SettingRange } from '@/components/settings/provider/range.tsx';
-import {
-	SettingOptions,
-	SettingOptionsSeparator,
-} from '@/components/settings/provider/options.tsx';
-import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
-import { SettingRadio } from '@/components/settings/provider/radio.tsx';
-import { SettingInput } from '@/components/settings/provider/input.tsx';
-import { SettingColour } from '@/components/settings/provider/colour.tsx';
-import { colour_type } from '@/components/settings/swatch.ts';
 import { TrackPreview } from '@/pages/bleh_settings/interface.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface SetupPage {
 	id: string;
@@ -112,10 +112,10 @@ export function bleh_setup() {
 						data-kate-processed='true'
 					>
 						<div class='title'>
-							THE END{!format &&
-								' (feat. will.i.am & Jessica Pratt)'}
+							THE END
+							{!format && ' (feat. will.i.am & Jessica Pratt)'}
 						</div>
-						{(format && show_artist_tag) && (
+						{format && show_artist_tag && (
 							<div class='feat' data-tag-group='guests'>
 								feat. will.i.am & Jessica Pratt
 							</div>
@@ -124,19 +124,13 @@ export function bleh_setup() {
 				</div>
 				<h2 class='page-header-artist artist-for-track'>
 					<span itemProp='byArtist' style={{ display: 'flex' }}>
-						<a class='header-new-crumb'>
-							A$AP Rocky
-						</a>
+						<a class='header-new-crumb'>A$AP Rocky</a>
 						{', '}
 						{format && (
 							<>
-								<a class='header-new-crumb'>
-									will.i.am
-								</a>
+								<a class='header-new-crumb'>will.i.am</a>
 								{', '}
-								<a class='header-new-crumb'>
-									Jessica Pratt
-								</a>
+								<a class='header-new-crumb'>Jessica Pratt</a>
 							</>
 						)}
 					</span>
@@ -324,8 +318,8 @@ export function bleh_setup() {
 			id: 'end',
 			content: () => {
 				// stalled til now so its downloaded
-				const katelyn = sponsor_list.related.special[0] ||
-					'dressupdarling';
+				const katelyn =
+					sponsor_list.related.special[0] || 'dressupdarling';
 
 				return (
 					<>
@@ -434,9 +428,7 @@ export function bleh_setup() {
 							),
 						})}
 					</h1>
-					<h2 class='setup-head-sub'>
-						{tl(trans.bleh_setup_guide)}
-					</h2>
+					<h2 class='setup-head-sub'>{tl(trans.bleh_setup_guide)}</h2>
 				</div>
 			</div>
 			<div class='setup-content' ref={content} />
@@ -461,43 +453,39 @@ export function bleh_setup() {
 
 			footer.current.replaceChildren(
 				<>
-					{current_page == 0
-						? (
-							<SeeMore
-								iconPlacement='left'
-								icon={icons.x}
-								href={`${root}user/${auth.name}`}
-							>
-								{tl(trans.skip)}
-							</SeeMore>
-						)
-						: (
-							<SeeMore
-								iconPlacement='left'
-								icon={icons.chevronLeft}
-								onClick={go_back}
-							>
-								{tl(trans.back)}
-							</SeeMore>
-						)}
+					{current_page == 0 ? (
+						<SeeMore
+							iconPlacement='left'
+							icon={icons.x}
+							href={`${root}user/${auth.name}`}
+						>
+							{tl(trans.skip)}
+						</SeeMore>
+					) : (
+						<SeeMore
+							iconPlacement='left'
+							icon={icons.chevronLeft}
+							onClick={go_back}
+						>
+							{tl(trans.back)}
+						</SeeMore>
+					)}
 					<FooterFill />
-					{current_page == pages.length - 1
-						? (
-							<Button primary onClick={go_next}>
-								<SaveIcon />
-								{tl(trans.finish)}
-								<Icon name={icons.chevronRight} indicator />
-							</Button>
-						)
-						: (
-							<Button primary onClick={go_next}>
-								{tl(trans.next)}
-								<div class={['new-badge', 'count-badge']}>
-									{current_page}/{pages.length - 1}
-								</div>
-								<Icon name={icons.chevronRight} indicator />
-							</Button>
-						)}
+					{current_page == pages.length - 1 ? (
+						<Button primary onClick={go_next}>
+							<SaveIcon />
+							{tl(trans.finish)}
+							<Icon name={icons.chevronRight} indicator />
+						</Button>
+					) : (
+						<Button primary onClick={go_next}>
+							{tl(trans.next)}
+							<div class={['new-badge', 'count-badge']}>
+								{current_page}/{pages.length - 1}
+							</div>
+							<Icon name={icons.chevronRight} indicator />
+						</Button>
+					)}
 				</>,
 			);
 		}, transition_time);

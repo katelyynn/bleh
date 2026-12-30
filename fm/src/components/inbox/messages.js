@@ -5,10 +5,10 @@
  */
 
 import { auth, page } from '@/build/page';
-import { html, render } from 'lighterhtml';
 import { tl, trans } from '@/build/trans';
-import { patch_avatar } from '@/components/shared/avatar';
 import { toggle } from '@/components/settings/toggle';
+import { patch_avatar } from '@/components/shared/avatar';
+import { html, render } from 'lighterhtml';
 import { icon, icons } from '../shared/icon';
 
 export function bleh_message_list(
@@ -43,13 +43,16 @@ export function bleh_message_list(
 
 		const id = message.querySelector('input').value;
 
-		const author = message.querySelector('.inbox-message-sender-name')
+		const author = message
+			.querySelector('.inbox-message-sender-name')
 			.textContent.trim();
 		const time = message.querySelector('.inbox-message-timestamp');
 
-		const subject = message.querySelector('.inbox-message-subject > span')
+		const subject = message
+			.querySelector('.inbox-message-subject > span')
 			.textContent.trim();
-		const content = message.querySelector('.inbox-message-message > span')
+		const content = message
+			.querySelector('.inbox-message-message > span')
 			.textContent.trim();
 
 		let valentine = false;
@@ -60,7 +63,7 @@ export function bleh_message_list(
 			for (const translation in trans.valentine) {
 				if (
 					subject ==
-						trans.valentine[translation].replace('{u}', auth.name)
+					trans.valentine[translation].replace('{u}', auth.name)
 				) {
 					valentine = true;
 					break;
@@ -77,10 +80,11 @@ export function bleh_message_list(
 		render(
 			message,
 			html`
-				${!mini
-					? html.node`
+				${
+					!mini
+						? html.node`
                 <div class="message-checkbox">
-                    ${checkbox = toggle({
+                    ${(checkbox = toggle({
 						type: 'checkbox',
 						name: 'message_id',
 						id,
@@ -102,48 +106,44 @@ export function bleh_message_list(
 								delete_btn.setAttribute('disabled', 'true');
 							}
 						},
-					})}
+					}))}
                 </div>
             `
-					: ''}
+						: ''
+				}
 				<div class="notification-avatar">${avatar}</div>
 				${icon({ name: !valentine ? icons.message : icons.valentine })}
 				<div class="notification-content not-main">
-				    ${sent_to
-					? html.node`
+					${
+						sent_to
+							? html.node`
                     <div class="notification-context">
                         <span class="notification-type">
                             ${tl(trans.you_sent_to)}
                         </span>
                     </div>
                 `
-					: ''}
-				    <div class="notification-title">
-				        ${author}
-				    </div>
-				    ${!sent_to
-					? html.node`
+							: ''
+					}
+					<div class="notification-title">${author}</div>
+					${
+						!sent_to
+							? html.node`
                     <div class="notification-context">
                         <span class="notification-type">
                             ${tl(trans.sent_to_you)}
                         </span>
                     </div>
                 `
-					: ''}
+							: ''
+					}
 				</div>
 				<div class="message-content">
-					<div class="message-subject">
-				        ${subject}
-				    </div>
-					<div class="message-summary">
-				        ${content}
-				    </div>
+					<div class="message-subject">${subject}</div>
+					<div class="message-summary">${content}</div>
 				</div>
 				<div class="notification-time">${time}</div>
-				<a
-					class="link-block-cover-link"
-					href=${href}
-				/>
+				<a class="link-block-cover-link" href=${href} />
 			`,
 		);
 

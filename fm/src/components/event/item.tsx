@@ -4,16 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { correct_artist } from '@/components/music/lotus.tsx';
-import { copy, romanise, sanitise } from '@/build/tools.ts';
-import { Button } from '@/components/button/button.tsx';
-import { tl, trans } from '@/build/trans.ts';
 import { root } from '@/build/page.ts';
-import { DateTime } from 'luxon';
-import { ReactElement, ReactNode } from 'jsx-dom';
-import { WithChildren } from '@/types/generic.tsx';
+import { copy, romanise, sanitise } from '@/build/tools.ts';
+import { tl, trans } from '@/build/trans.ts';
+import { Button } from '@/components/button/button.tsx';
+import { correct_artist } from '@/components/music/lotus.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import { WithChildren } from '@/types/generic.tsx';
+import { ReactElement, ReactNode } from 'jsx-dom';
+import { DateTime } from 'luxon';
 
 export type attendance = 'going' | 'maybe';
 
@@ -81,8 +81,10 @@ export function EventItem({
 									) as HTMLImageElement;
 									if (!avatar || !inner) return;
 
-									const title = inner.getAttribute('title') ||
-										inner.getAttribute('alt') || '';
+									const title =
+										inner.getAttribute('title') ||
+										inner.getAttribute('alt') ||
+										'';
 
 									inner.removeAttribute('title');
 
@@ -116,7 +118,9 @@ export function EventItem({
 			</div>
 			<div class={['event-item-middle']}>
 				<h1 class='event-item-title'>
-					<a class='event-item-title-link' href={href}>{title}</a>
+					<a class='event-item-title-link' href={href}>
+						{title}
+					</a>
 				</h1>
 				{artists && (
 					<h2 class='event-item-artists'>
@@ -147,9 +151,7 @@ export function EventItem({
 					</p>
 				</div>
 				<div class='event-item-buttons'>
-					<Button
-						onClick={() => copy(`https://www.last.fm${href}`)}
-					>
+					<Button onClick={() => copy(`https://www.last.fm${href}`)}>
 						<Icon name={icons.link} />
 						{tl(trans.copy)}
 					</Button>
@@ -160,15 +162,15 @@ export function EventItem({
 						className={`event-${attendance}`}
 					>
 						<Icon
-							name={attendance
-								? icons[attendance]
-								: icons.calendar}
+							name={
+								attendance ? icons[attendance] : icons.calendar
+							}
 						/>
 						{attendance == 'going'
 							? tl(trans.going)
 							: attendance == 'maybe'
-							? tl(trans.interested)
-							: tl(trans.view)}
+								? tl(trans.interested)
+								: tl(trans.view)}
 					</Button>
 				</div>
 			</div>
@@ -176,12 +178,6 @@ export function EventItem({
 	);
 }
 
-export function EventList({
-	children,
-}: WithChildren) {
-	return (
-		<div class='event-item-list'>
-			{children}
-		</div>
-	);
+export function EventList({ children }: WithChildren) {
+	return <div class='event-item-list'>{children}</div>;
 }

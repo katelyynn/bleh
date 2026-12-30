@@ -6,14 +6,14 @@
 
 import { log } from '@/build/log';
 import { page, root } from '@/build/page';
+import { tl, trans } from '@/build/trans';
 import { chart_reflow } from '@/components/music/chart';
 import { ff } from '@/components/settings/sku';
-import { html, render } from 'lighterhtml';
-import { tl, trans } from '@/build/trans';
-import { PageToolbar } from './toolbar';
 import { exclude } from '@/types/generic';
+import { html, render } from 'lighterhtml';
 import { SideActions } from '../button/side';
 import { Div } from '../jsx/elements';
+import { PageToolbar } from './toolbar';
 
 export function basic_page_structure() {
 	page.structure.container = document.body.querySelector('.page-content')!;
@@ -108,10 +108,18 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 	page.structure.row.setAttribute('data-ifrita', String(ff('ifrita')));
 
 	page.structure.row.appendChild(
-		<div class='tab-line-helper' data-lacrimosa={ff('lacrimosa')} data-roxy={ff('roxy')} />,
+		<div
+			class='tab-line-helper'
+			data-lacrimosa={ff('lacrimosa')}
+			data-roxy={ff('roxy')}
+		/>,
 	);
 	page.structure.row.appendChild(
-		<div class='seasonal-decoration-top' data-lacrimosa={ff('lacrimosa')} data-roxy={ff('roxy')} />,
+		<div
+			class='seasonal-decoration-top'
+			data-lacrimosa={ff('lacrimosa')}
+			data-roxy={ff('roxy')}
+		/>,
 	);
 
 	if (!page.structure.main || !document.body.contains(page.structure.main)) {
@@ -151,17 +159,41 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 
 	if (ff('short')) {
 		page.structure.content = (
-			<main class='content' data-lacrimosa={String(ff('lacrimosa'))} data-roxy={ff('roxy')} data-ifrita={ff('ifrita')} {...exclude}>
-				<Div class='content-main' data-roxy={ff('roxy')} data-ifrita={ff('ifrita')}>
+			<main
+				class='content'
+				data-lacrimosa={String(ff('lacrimosa'))}
+				data-roxy={ff('roxy')}
+				data-ifrita={ff('ifrita')}
+				{...exclude}
+			>
+				<Div
+					class='content-main'
+					data-roxy={ff('roxy')}
+					data-ifrita={ff('ifrita')}
+				>
 					{page.structure.main}
 					{ff('roxy') && (
-						<Div class={['seasonal-overlay', 'seasonal-overlay-main']} />
+						<Div
+							class={[
+								'seasonal-overlay',
+								'seasonal-overlay-main',
+							]}
+						/>
 					)}
 				</Div>
-				<Div class='content-side' data-roxy={ff('roxy')} data-ifrita={ff('ifrita')}>
+				<Div
+					class='content-side'
+					data-roxy={ff('roxy')}
+					data-ifrita={ff('ifrita')}
+				>
 					{page.structure.side}
 					{ff('roxy') && (
-						<Div class={['seasonal-overlay', 'seasonal-overlay-side']} />
+						<Div
+							class={[
+								'seasonal-overlay',
+								'seasonal-overlay-side',
+							]}
+						/>
 					)}
 				</Div>
 			</main>
@@ -183,9 +215,7 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 		let navlist = header.querySelector('.navlist');
 
 		if (navlist) {
-			navlist.classList.add(
-				'redesigned-navigation',
-			);
+			navlist.classList.add('redesigned-navigation');
 
 			if (ff('header_refresh')) {
 				navlist.classList.add('header-refresh');
@@ -274,16 +304,14 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 
 					try {
 						page.structure.main.removeChild(subpage_title);
-					} catch (e) { }
+					} catch (e) {}
 				}
 
 				// is there another navlist?
 				navlist = page.structure.main.querySelector('.navlist');
 
 				if (navlist) {
-					navlist.classList.add(
-						'redesigned-navigation',
-					);
+					navlist.classList.add('redesigned-navigation');
 
 					if (ff('header_refresh')) {
 						navlist.classList.add('header-refresh');
@@ -315,11 +343,7 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 				}
 
 				if (btn_add) {
-					const side_actions = (
-						<SideActions>
-							{btn_add}
-						</SideActions>
-					);
+					const side_actions = <SideActions>{btn_add}</SideActions>;
 
 					btn_add.classList = 'btn side-action icon-mask';
 					btn_add.setAttribute('data-type', 'add');
@@ -344,11 +368,7 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 				) as HTMLAnchorElement;
 
 				if (radio) {
-					const side_actions = (
-						<SideActions>
-							{radio}
-						</SideActions>
-					);
+					const side_actions = <SideActions>{radio}</SideActions>;
 
 					radio.classList =
 						'btn stationlink js-playlink-station radio-button side-action icon-mask';
@@ -403,19 +423,14 @@ export function checkup_nav() {
 		page.structure.nav.setAttribute('data-assigned', 'true');
 	}
 
-	const navlists = page.structure.container.querySelectorAll(
-		':scope > .navlist',
-	);
+	const navlists =
+		page.structure.container.querySelectorAll(':scope > .navlist');
 	navlists.forEach((nav, index) => {
 		console.info(index);
 		if (index < 1) return;
 
 		if (ff('mualani')) {
-			const toolbar = (
-				<PageToolbar>
-					{nav as HTMLElement}
-				</PageToolbar>
-			);
+			const toolbar = <PageToolbar>{nav as HTMLElement}</PageToolbar>;
 
 			page.structure.row.insertBefore(toolbar, page.structure.content);
 			page.structure.toolbar = toolbar;
@@ -429,19 +444,13 @@ export function convert_to_toolbar() {
 	const nav = page.structure.content_top.querySelector('.navlist');
 	if (!nav) return;
 
-	nav.classList.add(
-		'redesigned-navigation',
-	);
+	nav.classList.add('redesigned-navigation');
 
 	if (ff('header_refresh')) {
 		nav.classList.add('header-refresh');
 	}
 
-	page.structure.toolbar = (
-		<PageToolbar>
-			{nav as HTMLElement}
-		</PageToolbar>
-	);
+	page.structure.toolbar = <PageToolbar>{nav as HTMLElement}</PageToolbar>;
 
 	page.structure.row.insertBefore(
 		page.structure.toolbar,
@@ -467,13 +476,11 @@ function single_column() {
 			'playlists_playlists',
 			'listeners_overview',
 			'auth',
-		].includes(page.subpage) || [
-			'charts',
-			'inbox',
-			'releases',
-			'recommended',
-			'bookmarks',
-		].includes(page.type) || page.subpage.startsWith('event_attendance_')
+		].includes(page.subpage) ||
+		['charts', 'inbox', 'releases', 'recommended', 'bookmarks'].includes(
+			page.type,
+		) ||
+		page.subpage.startsWith('event_attendance_')
 	) {
 		page.structure.content!.classList.add('single-column');
 	}

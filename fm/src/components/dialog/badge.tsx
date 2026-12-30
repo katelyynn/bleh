@@ -4,14 +4,14 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { badge } from '@/types/badge';
-import { dialog } from './dialog';
 import { tl, trans } from '@/build/trans';
-import { avatar } from '../shared/avatar';
-import { sponsor } from '../sponsor';
-import '@zachleat/hypercard';
 import { load_profile_cache_externally } from '@/pages/profile/profile';
+import { badge } from '@/types/badge';
+import '@zachleat/hypercard';
+import { avatar } from '../shared/avatar';
 import { get_amount_of_badge } from '../shared/badge';
+import { sponsor } from '../sponsor';
+import { dialog } from './dialog';
 
 export async function present_badge(badge: badge) {
 	let head;
@@ -31,22 +31,25 @@ export async function present_badge(badge: badge) {
 
 	const window = (
 		<>
-			{badge.type == 'reserved'
-				? (
-					<div className='present-badge-type-indicator'>
-						{tl(trans.badges.reserved.reason)}
-					</div>
-				)
-				: ''}
+			{badge.type == 'reserved' ? (
+				<div className='present-badge-type-indicator'>
+					{tl(trans.badges.reserved.reason)}
+				</div>
+			) : (
+				''
+			)}
 			<hyper-card className='present-badge-hyper-card'>
 				<div className='present-badge-window'>
 					<div className='present-badge-corner corner-left' />
 					<div className='present-badge-corner corner-right' />
 					<div
 						className='present-badge-avatar-back'
-						ref={(el) => bg_avatar = el}
+						ref={(el) => (bg_avatar = el)}
 					/>
-					<div className='present-badge-head' ref={(el) => head = el}>
+					<div
+						className='present-badge-head'
+						ref={(el) => (head = el)}
+					>
 						<div className='present-badge-avatar avatar'>
 							<img className='missing-avatar' />
 						</div>
@@ -69,51 +72,49 @@ export async function present_badge(badge: badge) {
 						<p className='present-badge-reason'>{badge.reason}</p>
 						<p className='present-badge-type'>{type}</p>
 					</div>
-					{count > 0
-						? (
-							<div className='present-badge-bottom'>
-								<p className='present-badge-count'>
-									{count == 1
-										? tl(trans.badge_only_user, {
+					{count > 0 ? (
+						<div className='present-badge-bottom'>
+							<p className='present-badge-count'>
+								{count == 1
+									? tl(trans.badge_only_user, {
 											u: badge.user,
 										})
-										: tl(trans.badge_multiple_users, {
+									: tl(trans.badge_multiple_users, {
 											u: badge.user,
 											c: count,
 										})}
-								</p>
-							</div>
-						)
-						: ''}
+							</p>
+						</div>
+					) : (
+						''
+					)}
 				</div>
 			</hyper-card>
-			{badge.type == 'sponsor'
-				? (
-					<div className='present-badge-actions'>
-						<button
-							type='button'
-							className='btn primary icon sponsor colourful'
-							data-type='sponsor'
-							onClick={() => sponsor()}
-						>
-							{tl(trans.sponsor)}
-						</button>
-					</div>
-				)
-				: badge.type == 'translation'
-				? (
-					<div className='present-badge-actions'>
-						<a
-							className='btn primary icon translate colourful'
-							data-type='translate'
-							href='https://github.com/katelyynn/bleh/wiki/Translations'
-							target='_blank'
-						>
-							{tl(trans.translate)}
-						</a>
-					</div>
-				)
-				: ''}
+			{badge.type == 'sponsor' ? (
+				<div className='present-badge-actions'>
+					<button
+						type='button'
+						className='btn primary icon sponsor colourful'
+						data-type='sponsor'
+						onClick={() => sponsor()}
+					>
+						{tl(trans.sponsor)}
+					</button>
+				</div>
+			) : badge.type == 'translation' ? (
+				<div className='present-badge-actions'>
+					<a
+						className='btn primary icon translate colourful'
+						data-type='translate'
+						href='https://github.com/katelyynn/bleh/wiki/Translations'
+						target='_blank'
+					>
+						{tl(trans.translate)}
+					</a>
+				</div>
+			) : (
+				''
+			)}
 		</>
 	);
 

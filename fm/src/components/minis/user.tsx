@@ -4,16 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { WithChildren } from '@/types/generic.tsx';
-import { load_profile_cache_externally } from '@/pages/profile/profile.tsx';
-import { profile_cache } from '@/types/profile.ts';
 import { auth, page } from '@/build/page.ts';
+import { load_profile_cache_externally } from '@/pages/profile/profile.tsx';
+import { WithChildren } from '@/types/generic.tsx';
+import { profile_cache } from '@/types/profile.ts';
 import { createRef } from 'jsx-dom';
 
-export function CompareUsers({
-	ref,
-	children,
-}: WithChildren) {
+export function CompareUsers({ ref, children }: WithChildren) {
 	return (
 		<div
 			class='compare-users'
@@ -24,10 +21,7 @@ export function CompareUsers({
 	);
 }
 
-export function CompareSelection({
-	ref,
-	children,
-}: WithChildren) {
+export function CompareSelection({ ref, children }: WithChildren) {
 	return (
 		<div
 			class='compare-selection'

@@ -1,41 +1,48 @@
-import { useSettings } from "@/page";
-import { createRef, ReactElement, ReactNode } from "jsx-dom";
-import { correct_artist, correct_item_by_artist, name_includes } from "../music/lotus";
-import { SmartArtist, SmartTitle } from "../music/smart_title";
-import { auth, root } from "@/build/page";
-import { redirect } from "../music/music";
-import { romanise, sanitise } from "@/build/tools";
-import { symbol } from "@/main";
-import { context_menu_tooltip, hover_tooltip, menu_tooltip, Tooltip } from "../shared/tooltips";
-import { TrackMenuPreview } from "./preview";
-import { tl, trans } from "@/build/trans";
-import { Button } from "../button/button";
-import { Icon, icons } from "../shared/icon";
-import { MenuContents } from "../menu/menu";
-import { TrackElement, TrackMenu } from "../music/track";
-import { exclude } from "@/types/generic";
-import { Div } from "../jsx/elements";
+import { auth, root } from '@/build/page';
+import { romanise, sanitise } from '@/build/tools';
+import { tl, trans } from '@/build/trans';
+import { symbol } from '@/main';
+import { useSettings } from '@/page';
+import { exclude } from '@/types/generic';
+import { createRef, ReactElement, ReactNode } from 'jsx-dom';
+import { Button } from '../button/button';
+import { Div } from '../jsx/elements';
+import { MenuContents } from '../menu/menu';
+import {
+	correct_artist,
+	correct_item_by_artist,
+	name_includes,
+} from '../music/lotus';
+import { redirect } from '../music/music';
+import { SmartArtist, SmartTitle } from '../music/smart_title';
+import { TrackElement, TrackMenu } from '../music/track';
+import { Icon, icons } from '../shared/icon';
+import {
+	context_menu_tooltip,
+	hover_tooltip,
+	menu_tooltip,
+	Tooltip,
+} from '../shared/tooltips';
+import { TrackMenuPreview } from './preview';
 
 interface TracklistProps {
 	art?: boolean;
 	children?: ReactNode;
 }
 
-export function Tracklist({
-	art = true,
-	children
-}: TracklistProps) {
+export function Tracklist({ art = true, children }: TracklistProps) {
 	return (
-		<table class={[
-			'chartlist',
-			'chartlist--with-artist',
-			art && 'chartlist--with-image'
-		]} {...exclude}>
-			<tbody {...exclude}>
-				{children}
-			</tbody>
+		<table
+			class={[
+				'chartlist',
+				'chartlist--with-artist',
+				art && 'chartlist--with-image',
+			]}
+			{...exclude}
+		>
+			<tbody {...exclude}>{children}</tbody>
 		</table>
-	)
+	);
 }
 
 interface TrackProps {
@@ -57,7 +64,7 @@ export function Track({
 	url,
 	active,
 	margin = true,
-	requestClose
+	requestClose,
 }: TrackProps) {
 	const trackName = createRef();
 	const artists = createRef();
@@ -67,11 +74,17 @@ export function Track({
 	const albumLink = createRef();
 
 	const elem = (
-		<tr class={[
-			'chartlist-row',
-			active && 'chartlist-row--now-scrobbling',
-			!margin && 'no-side-margin'
-		]} data-show-album-text={String(album && active)} data-album-name-location='column' data-has-bar='false' {...exclude}>
+		<tr
+			class={[
+				'chartlist-row',
+				active && 'chartlist-row--now-scrobbling',
+				!margin && 'no-side-margin',
+			]}
+			data-show-album-text={String(album && active)}
+			data-album-name-location='column'
+			data-has-bar='false'
+			{...exclude}
+		>
 			<td class='chartlist-image' {...exclude}>
 				<a href={url} class='cover-art' ref={coverArt} {...exclude}>
 					{art ? (
@@ -81,20 +94,34 @@ export function Track({
 					)}
 				</a>
 			</td>
-			<Div class='track-info' data-track-layout='column' data-album-name-location='column'>
+			<Div
+				class='track-info'
+				data-track-layout='column'
+				data-album-name-location='column'
+			>
 				<td class='chartlist-name' {...exclude}>
 					<a href={url} ref={trackName} data-name={name} {...exclude}>
 						{romanise(correct_item_by_artist(name, artist))}
 					</a>
 				</td>
 				<td class='chartlist-artist' ref={artists} {...exclude}>
-					<a href={`${root}music/${redirect()}${sanitise(artist)}`} {...exclude}>
+					<a
+						href={`${root}music/${redirect()}${sanitise(artist)}`}
+						{...exclude}
+					>
 						{romanise(correct_artist(artist))}
 					</a>
 				</td>
 				{album && (
-					<td class={['chartlist-album', 'custom-album-text']} {...exclude}>
-						<a href={`${root}music/${redirect()}${sanitise(artist)}/${sanitise(album)}`} ref={albumLink} {...exclude}>
+					<td
+						class={['chartlist-album', 'custom-album-text']}
+						{...exclude}
+					>
+						<a
+							href={`${root}music/${redirect()}${sanitise(artist)}/${sanitise(album)}`}
+							ref={albumLink}
+							{...exclude}
+						>
 							{romanise(correct_item_by_artist(album, artist))}
 						</a>
 					</td>
@@ -125,18 +152,23 @@ export function Track({
 		const formatted = name_includes(name, artist);
 
 		trackName.current.replaceChildren(
-			<SmartTitle title={formatted.song_title} tags={formatted.song_tags} />
+			<SmartTitle
+				title={formatted.song_title}
+				tags={formatted.song_tags}
+			/>,
 		);
 		artists.current.replaceChildren(
-			<SmartArtist artist={formatted.song_artist} guests={formatted.song_guests} />
+			<SmartArtist
+				artist={formatted.song_artist}
+				guests={formatted.song_guests}
+			/>,
 		);
 
 		preview = (
 			<TrackMenuPreview
 				image={art}
 				name={formatted.song_title}
-				artist={artists.current.querySelector('a')
-					?.textContent}
+				artist={artists.current.querySelector('a')?.textContent}
 				tags={formatted.song_tags}
 				album={album}
 			/>
@@ -168,14 +200,8 @@ export function Track({
 		</MenuContents>
 	);
 
-	const menu = menu_tooltip(
-		more.current,
-		menu_contents,
-	);
-	const ctx_menu = context_menu_tooltip(
-		elem,
-		menu_contents,
-	);
+	const menu = menu_tooltip(more.current, menu_contents);
+	const ctx_menu = context_menu_tooltip(elem, menu_contents);
 
 	function close_menus() {
 		if (menu.is_mounted) menu.hide();
@@ -187,7 +213,9 @@ export function Track({
 	if (art && album) {
 		hover_tooltip(
 			coverArt.current,
-			<Tooltip>{romanise(correct_item_by_artist(album, artist))}</Tooltip>
+			<Tooltip>
+				{romanise(correct_item_by_artist(album, artist))}
+			</Tooltip>,
 		);
 	}
 

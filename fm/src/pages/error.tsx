@@ -6,12 +6,11 @@
 
 import { auth, page, root } from '@/build/page';
 import { tl, trans } from '@/build/trans';
-import { html, render } from 'lighterhtml';
-import { SettingsFooter } from '@/components/form/footer.tsx';
-import { SeeMore } from '@/components/text/see_more.tsx';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { FooterFill, ModalFooter } from '@/components/dialog/dialog.tsx';
 import { Button } from '@/components/button/button.tsx';
+import { FooterFill, ModalFooter } from '@/components/dialog/dialog.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { SeeMore } from '@/components/text/see_more.tsx';
+import { html, render } from 'lighterhtml';
 
 export function bleh_error() {
 	page.state.error = false;

@@ -4,7 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { log } from '@/build/log.ts';
 import {
+	arrow,
 	autoUpdate,
 	computePosition,
 	type ComputePositionConfig,
@@ -14,8 +16,6 @@ import {
 	shift as shiftMiddleware,
 } from '@floating-ui/dom';
 import { HTMLAttributes, ReactElement } from 'jsx-dom';
-import { log } from '@/build/log.ts';
-import { arrow } from '@floating-ui/dom';
 import { onIdle } from '../page/idle';
 
 type AnimationPreset =

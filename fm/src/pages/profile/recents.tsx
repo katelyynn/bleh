@@ -5,40 +5,25 @@
  */
 
 import { auth, page, root } from '@/build/page.ts';
-import { ff } from '@/components/settings/sku.ts';
-import { createRef } from 'jsx-dom';
-import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { icons, SaveIcon } from '@/components/shared/icon.tsx';
 import { tl, trans } from '@/build/trans.ts';
+import { Button } from '@/components/button/button.tsx';
+import { status } from '@/components/dialog/status.js';
+import { get_token, Token } from '@/components/form/token.tsx';
+import { MenuContents, MenuLabel, MenuSeparator } from '@/components/menu/menu';
+import { submit_scrobble } from '@/components/music/scrobble.tsx';
 import {
 	get_profile_streak,
 	ProfileStreak,
 } from '@/components/profile/streak.tsx';
-import { submit_scrobble } from '@/components/music/scrobble.tsx';
-import {
-	hover_tooltip,
-	menu_tooltip,
-	Tooltip,
-} from '@/components/shared/tooltips.tsx';
-import {
-	FloatingWindow,
-	FloatingWindowContents,
-} from '@/components/menu/floating_window.tsx';
-import { Tabbed, TabbedPage } from '@/components/tab/tabbed.tsx';
-import { SettingsFooter } from '@/components/form/footer.tsx';
-import { Button } from '@/components/button/button.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import { prepareForRadio, select_prepare } from '@/components/settings/select.ts';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { get_token, Token } from '@/components/form/token.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
-import { status } from '@/components/dialog/status.js';
-import { SettingRadio } from '@/components/settings/provider/radio';
-import { MenuSwitch } from '@/components/settings/provider/menu/switch';
 import { MenuRadio } from '@/components/settings/provider/menu/radio';
-import { MenuContents, MenuLabel, MenuSeparator } from '@/components/menu/menu';
+import { MenuSwitch } from '@/components/settings/provider/menu/switch';
+import { prepareForRadio } from '@/components/settings/select.ts';
+import { ff } from '@/components/settings/sku.ts';
+import { icons, SaveIcon } from '@/components/shared/icon.tsx';
+import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
+import { createRef } from 'jsx-dom';
 
 export function profile_recents() {
 	const panel = page.structure.main!.querySelector('#recent-tracks-section');
@@ -47,14 +32,17 @@ export function profile_recents() {
 	const more_link = panel.nextElementSibling;
 	if (more_link) panel.appendChild(more_link);
 
-	const form = panel.querySelector('#recent-tracks-settings') as HTMLFormElement;
+	const form = panel.querySelector(
+		'#recent-tracks-settings',
+	) as HTMLFormElement;
 
 	const can_scrobble = ff('submit_scrobble') && page.name == auth.name;
 
 	const head = panel.querySelector(':scope > h2');
 	if (head) head.remove();
 
-	const can_api = localStorage.getItem('bleh_auth') &&
+	const can_api =
+		localStorage.getItem('bleh_auth') &&
 		localStorage.getItem('bleh_auth_valid') === 'true';
 
 	const submit_btn = createRef();
@@ -82,9 +70,7 @@ export function profile_recents() {
 		form.replaceChildren(
 			<>
 				<MenuSeparator />
-				<MenuLabel>
-					{tl(trans.behaviour)}
-				</MenuLabel>
+				<MenuLabel>{tl(trans.behaviour)}</MenuLabel>
 				<Token value={page.token} />
 				<MenuRadio
 					name={tl(trans.amount_to_display)}
@@ -103,11 +89,7 @@ export function profile_recents() {
 					value={realtime.checked}
 					id={realtime.name}
 				/>
-				<Button
-					menu
-					accented
-					type='submit'
-				>
+				<Button menu accented type='submit'>
 					<SaveIcon />
 					{tl(trans.save)}
 				</Button>
@@ -177,11 +159,9 @@ export function profile_recents() {
 					iconPlacement='left'
 					icon={icons.settings}
 					chibi
-					opens={(
+					opens={
 						<MenuContents>
-							<MenuLabel>
-								{tl(trans.visual)}
-							</MenuLabel>
+							<MenuLabel>{tl(trans.visual)}</MenuLabel>
 							<MenuSwitch bind='format_guest_features' />
 							<MenuSwitch bind='show_guest_features' />
 							<MenuRadio bind='album_radius' />
@@ -191,7 +171,7 @@ export function profile_recents() {
 							<MenuRadio bind='track_album_name_location' />
 							{form}
 						</MenuContents>
-					)}
+					}
 				>
 					{tl(trans.settings)}
 				</SeeMore>

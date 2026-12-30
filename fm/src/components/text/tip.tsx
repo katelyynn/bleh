@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
-import { exclude, WithChildren } from '@/types/generic.tsx';
-import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface CardTipProps {
 	ref?: ReturnType<typeof createRef<HTMLLabelElement>>;
@@ -42,19 +42,14 @@ export function CardTip({
 	);
 }
 
-export function InfoTip({
-	children,
-}: WithChildren) {
+export function InfoTip({ children }: WithChildren) {
 	const elem = (
 		<div class='info-tip' {...exclude}>
 			<Icon name={icons.info} />
 		</div>
 	);
 
-	hover_tooltip(
-		elem,
-		<Tooltip>{children}</Tooltip>,
-	);
+	hover_tooltip(elem, <Tooltip>{children}</Tooltip>);
 
 	return elem;
 }

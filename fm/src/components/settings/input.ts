@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
-import { tl, trans } from '@/build/trans';
 import { log } from '@/build/log.ts';
-import tippy from 'tippy.js';
-import { calendar } from '@/components/dialog/calendar';
 import { auth } from '@/build/page';
+import { tl, trans } from '@/build/trans';
+import { calendar } from '@/components/dialog/calendar';
+import { html } from 'lighterhtml';
+import tippy from 'tippy.js';
 import { icon as icon_elem } from '../shared/icon';
 
 interface input {
@@ -91,34 +91,37 @@ export function input({
 	let colour_block: HTMLElement;
 
 	const container = html.node`
-        <div class="content-form input-container ${type == 'textarea' ? 'textarea' : ''
+        <div class="content-form input-container ${
+			type == 'textarea' ? 'textarea' : ''
 		} ${icon ? 'input-has-icon' : ''}" data-type=${type} data-has-error="false">
-            ${type == 'colour'
-			? html.node`<span class="colour-block" ref=${(
-				el,
-			) => (colour_block = el)} />`
-			: ''
-		}
-            ${type == 'textarea'
-			? html.node`
+            ${
+				type == 'colour'
+					? html.node`<span class="colour-block" ref=${(el) =>
+							(colour_block = el)} />`
+					: ''
+			}
+            ${
+				type == 'textarea'
+					? html.node`
                 <textarea class="modern-input" name=${name} disabled=${disabled} autofocus=${focus} value=${value} placeholder=${placeholder} min=${min} max=${max} maxlength=${maxlength} cols=${cols} rows=${rows} required=${required} ref=${(
-				el,
-			) => (input_box = el)} />
+					el,
+				) => (input_box = el)} />
             `
-			: html.node`
+					: html.node`
                 <input class="modern-input" name=${name} disabled=${disabled} autofocus=${focus} type=${type} value=${value} placeholder=${placeholder} min=${min} max=${max} maxlength=${maxlength} required=${required} ref=${(
-				el,
-			) => (input_box = el)} />
+					el,
+				) => (input_box = el)} />
             `
-		}
-            ${icon
-			? html.node`
+			}
+            ${
+				icon
+					? html.node`
                 <div class="input-icons">
                     ${icon_elem({ name: icon })}
                 </div>
             `
-			: ''
-		}
+					: ''
+			}
         </div>
     ` as input_element;
 

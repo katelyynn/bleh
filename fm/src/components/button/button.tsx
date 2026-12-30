@@ -4,9 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ClassNames, createRef, ReactElement, ReactNode } from 'jsx-dom';
-import { Icon, icons } from '@/components/shared/icon.tsx';
 import { tl, trans } from '@/build/trans.ts';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import {
 	hover_tooltip,
 	menu_tooltip,
@@ -15,40 +14,44 @@ import {
 	TooltipInstance,
 } from '@/components/shared/tooltips.tsx';
 import { exclude, WithChildren } from '@/types/generic';
-import { ScreenSize, hideScreenSizeClasses, showScreenSizeClasses, shrinkScreenSizeClasses } from '../responsive/responsive';
+import { ClassNames, createRef, ReactElement, ReactNode } from 'jsx-dom';
 import { Span } from '../jsx/elements';
+import {
+	hideScreenSizeClasses,
+	ScreenSize,
+	showScreenSizeClasses,
+	shrinkScreenSizeClasses,
+} from '../responsive/responsive';
 
-type ButtonProps =
-	& {
-		ref?: ReturnType<typeof createRef>;
-		type?: 'button' | 'submit';
-		chibi?: boolean;
-		primary?: boolean;
-		colourful?: boolean;
-		accented?: boolean;
-		disabled?: boolean;
-		loading?: boolean;
-		menu?: boolean;
-		outline?: boolean;
-		subtle?: boolean;
-		href?: string;
-		external?: boolean;
-		onClick?: () => void;
-		className?: string;
-		children?: ReactNode;
-		tooltip?: ReactNode;
-		tooltipConfig?: TooltipConfig;
-		opens?: ReactElement;
-		notSelect?: boolean;
-		onUpdate?: () => void;
-		hideBelow?: ScreenSize,
-		shrinkBelow?: ScreenSize,
-		showAbove?: ScreenSize
-	}
-	& Omit<
-		JSX.IntrinsicElements['button'],
-		'type' | 'disabled' | 'onClick' | 'class' | 'children' | 'ref'
-	>;
+type ButtonProps = {
+	ref?: ReturnType<typeof createRef>;
+	type?: 'button' | 'submit';
+	chibi?: boolean;
+	primary?: boolean;
+	colourful?: boolean;
+	accented?: boolean;
+	disabled?: boolean;
+	loading?: boolean;
+	menu?: boolean;
+	outline?: boolean;
+	subtle?: boolean;
+	href?: string;
+	external?: boolean;
+	onClick?: () => void;
+	className?: string;
+	children?: ReactNode;
+	tooltip?: ReactNode;
+	tooltipConfig?: TooltipConfig;
+	opens?: ReactElement;
+	notSelect?: boolean;
+	onUpdate?: () => void;
+	hideBelow?: ScreenSize;
+	shrinkBelow?: ScreenSize;
+	showAbove?: ScreenSize;
+} & Omit<
+	JSX.IntrinsicElements['button'],
+	'type' | 'disabled' | 'onClick' | 'class' | 'children' | 'ref'
+>;
 
 type ButtonElement = HTMLButtonElement & {
 	disabled: boolean;
@@ -98,8 +101,8 @@ export function Button({
 		outline && 'outline-btn',
 		subtle && 'subtle',
 		menu && 'dropdown-menu-clickable-item v2',
-		(menu && accented) && 'accented-menu-item',
-		(opens != null && !notSelect) && 'select-button',
+		menu && accented && 'accented-menu-item',
+		opens != null && !notSelect && 'select-button',
 		hideBelow && hideScreenSizeClasses[hideBelow],
 		shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
 		showAbove && showScreenSizeClasses[showAbove],
@@ -137,21 +140,14 @@ export function Button({
 	}
 
 	if (opens) {
-		instance = menu_tooltip(
-			elem,
-			opens
-		);
+		instance = menu_tooltip(elem, opens);
 	}
 
 	if (tooltip) {
-		tip = hover_tooltip(
-			elem,
-			<Tooltip>{tooltip}</Tooltip>,
-			{
-				...tooltipConfig,
-				menu: opens ? instance! : undefined
-			}
-		);
+		tip = hover_tooltip(elem, <Tooltip>{tooltip}</Tooltip>, {
+			...tooltipConfig,
+			menu: opens ? instance! : undefined,
+		});
 
 		tip.onHide = () => {
 			if (instance?.is_mounted) return;
@@ -194,11 +190,7 @@ export function Button({
 			);
 			elem.setAttribute('data-loading', 'true');
 		} else {
-			elem.replaceChildren(
-				<>
-					{children}
-				</>,
-			);
+			elem.replaceChildren(<>{children}</>);
 			elem.removeAttribute('data-loading');
 			if (onUpdate) onUpdate();
 		}
@@ -244,30 +236,27 @@ export function ButtonInnerContent({
 	...props
 }: WithChildren<'span'>) {
 	return (
-		<Span class={[
-			'button-inner-content',
-			hideBelow && hideScreenSizeClasses[hideBelow],
-			shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
-			showAbove && showScreenSizeClasses[showAbove],
-			className
-		]} {...props}>
+		<Span
+			class={[
+				'button-inner-content',
+				hideBelow && hideScreenSizeClasses[hideBelow],
+				shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
+				showAbove && showScreenSizeClasses[showAbove],
+				className,
+			]}
+			{...props}
+		>
 			{children}
 		</Span>
-	)
+	);
 }
 
 interface ButtonComboProps {
 	children: ReactNode;
 }
 
-export function ButtonCombo({
-	children,
-}: ButtonComboProps) {
-	return (
-		<div class='button-combo'>
-			{children}
-		</div>
-	);
+export function ButtonCombo({ children }: ButtonComboProps) {
+	return <div class='button-combo'>{children}</div>;
 }
 
 export function ButtonComboSeparator() {
@@ -279,13 +268,6 @@ interface ButtonGroupProps {
 	children?: ReactNode;
 }
 
-export function ButtonGroup({
-	extra,
-	children,
-}: ButtonGroupProps) {
-	return (
-		<div class={['button-group', extra && 'extra']}>
-			{children}
-		</div>
-	);
+export function ButtonGroup({ extra, children }: ButtonGroupProps) {
+	return <div class={['button-group', extra && 'extra']}>{children}</div>;
 }

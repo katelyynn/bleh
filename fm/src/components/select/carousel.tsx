@@ -4,16 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
-import { Button } from '@/components/button/button.tsx';
-import { Icon, icons } from '@/components/shared/icon.tsx';
 import { tl, trans } from '@/build/trans.ts';
-import { menu_tooltip } from '@/components/shared/tooltips.tsx';
+import { Button } from '@/components/button/button.tsx';
 import {
 	FloatingWindow,
 	FloatingWindowContents,
 } from '@/components/menu/floating_window.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { menu_tooltip } from '@/components/shared/tooltips.tsx';
 import { exclude } from '@/types/generic';
+import { createRef, ReactNode } from 'jsx-dom';
 
 export interface CarouselItem {
 	value: string;

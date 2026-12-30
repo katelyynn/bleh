@@ -4,36 +4,24 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { settings } from '@/build/config';
-import { api_key, page, root } from '@/build/page';
+import { api_key, page } from '@/build/page';
+import { romanise } from '@/build/tools';
 import { lang, tl, trans } from '@/build/trans';
+import { Div } from '@/components/jsx/elements';
+import { Section } from '@/components/jsx/page';
 import {
 	correct_artist,
 	correct_item_by_artist,
 } from '@/components/music/lotus';
-import { html, render } from 'lighterhtml';
-import tippy from 'tippy.js';
-import { DateTime } from 'luxon';
-import { setting } from '@/components/settings/settings';
-import { bind_link_block } from '@/components/shared/link_block';
-import { ff } from '@/components/settings/sku';
-import { beta_indicator, new_indicator } from '@/components/shared/indicator';
+import { header_colour } from '@/components/page/colour';
+import { convertToSeeMore } from '@/components/page/see_more';
 import { select } from '@/components/settings/select';
 import { flag } from '@/components/shared/flag';
-import { header_colour } from '@/components/page/colour';
-import { chart_top_tracks, chart_track } from '@/types/chart';
-import { error } from '@/types/api';
-import { romanise } from '@/build/tools';
-import { PageHeaderPosition } from '@/components/page/header';
-import { createRef } from 'jsx-dom';
-import { SeeMore, ViewButtons } from '@/components/text/see_more';
 import { Icon, icons } from '@/components/shared/icon';
-import { MenuContents } from '@/components/menu/menu';
-import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox';
-import { useSettings } from '@/page';
-import { Section } from '@/components/jsx/page';
-import { Div } from '@/components/jsx/elements';
-import { convertToSeeMore } from '@/components/page/see_more';
+import { beta_indicator } from '@/components/shared/indicator';
+import { error } from '@/types/api';
+import { chart_top_tracks, chart_track } from '@/types/chart';
+import { html, render } from 'lighterhtml';
 
 export function bleh_charts() {
 	if (page.subpage == 'overview') {

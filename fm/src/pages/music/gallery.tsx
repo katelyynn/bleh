@@ -4,24 +4,24 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { expand_avatar } from '@/components/shared/avatar';
 import { log } from '@/build/log';
 import { page, root } from '@/build/page';
+import { set_storage } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { register_menu } from '@/components/menu';
-import { ff } from '@/components/settings/sku';
-import { html, render } from 'lighterhtml';
 import { share } from '@/components/dialog/share';
-import tippy from 'tippy.js';
+import { Div } from '@/components/jsx/elements';
+import { register_menu } from '@/components/menu';
 import {
 	correct_artist,
 	correct_item_by_artist,
 } from '@/components/music/lotus';
-import { set_storage } from '@/build/tools';
 import { PageToolbar } from '@/components/page/toolbar';
+import { ff } from '@/components/settings/sku';
+import { expand_avatar } from '@/components/shared/avatar';
 import { Breadcrumb } from '@/components/text/breadcrumb';
 import { SubText } from '@/components/text/sub';
-import { Div } from '@/components/jsx/elements';
+import { html, render } from 'lighterhtml';
+import tippy from 'tippy.js';
 
 export function bleh_gallery() {
 	if (page.subpage != 'image') return;
@@ -43,7 +43,8 @@ export function bleh_gallery() {
 	let gallery_section;
 	let first = false;
 	try {
-		gallery_section = page.structure.main!.querySelector('.gallery-section');
+		gallery_section =
+			page.structure.main!.querySelector('.gallery-section');
 		if (gallery_section) {
 			first = true;
 
@@ -55,17 +56,14 @@ export function bleh_gallery() {
 			} else page.structure.nav!.after(gallery_section);
 
 			// move image details to main column
-			image_details = (
-				<section class='image-details' />
-			);
+			image_details = <section class='image-details' />;
 		} else {
 			image_details = page.structure.main.querySelector('.image-details');
 			image_details.innerHTML = '';
 		}
 	} catch (e) {
-		gallery_section = page.structure.container.querySelector(
-			'.gallery-section',
-		);
+		gallery_section =
+			page.structure.container.querySelector('.gallery-section');
 
 		image_details = page.structure.main.querySelector('.image-details');
 		image_details.innerHTML = '';
@@ -87,22 +85,24 @@ export function bleh_gallery() {
 	const breadcrumb_root = breadcrumbs.querySelector('a');
 	const breadcrumb_name = breadcrumbs.querySelector('.subpage-title');
 
-	image_details.insertBefore((
+	image_details.insertBefore(
 		<Div class='image-title-container'>
 			<SubText>
-				<Breadcrumb items={[
-					{
-						href: breadcrumb_root.getAttribute('href'),
-						children: tl(trans.photos)
-					}
-				]} current={breadcrumb_name.textContent.trim()} />
+				<Breadcrumb
+					items={[
+						{
+							href: breadcrumb_root.getAttribute('href'),
+							children: tl(trans.photos),
+						},
+					]}
+					current={breadcrumb_name.textContent.trim()}
+				/>
 				{image_date}
 			</SubText>
-			<Div class='title-layer'>
-				{image_title}
-			</Div>
-		</Div>
-	), image_sidebar);
+			<Div class='title-layer'>{image_title}</Div>
+		</Div>,
+		image_sidebar,
+	);
 
 	breadcrumbs.style.setProperty('display', 'none');
 
@@ -174,23 +174,26 @@ export function bleh_gallery() {
 	);
 
 	const number = positive + negative;
-	const is_negative = (positive - negative) < 0;
+	const is_negative = positive - negative < 0;
 
-	const upvote_percent = Math.round(positive / number * 100);
-	const downvote_percent = Math.round(negative / number * 100);
+	const upvote_percent = Math.round((positive / number) * 100);
+	const downvote_percent = Math.round((negative / number) * 100);
 
 	const vote_bar = html.node`
         <div class="vote-bar">
-            <div class="vote-bar-fill colourful upvoted ${!is_negative ? 'primary-bar' : ''
-		}" style="width: ${upvote_percent}%" />
-            <div class="vote-bar-fill colourful downvoted ${is_negative ? 'primary-bar' : ''
-		}" style="width: ${downvote_percent}%" />
+            <div class="vote-bar-fill colourful upvoted ${
+				!is_negative ? 'primary-bar' : ''
+			}" style="width: ${upvote_percent}%" />
+            <div class="vote-bar-fill colourful downvoted ${
+				is_negative ? 'primary-bar' : ''
+			}" style="width: ${downvote_percent}%" />
         </div>
     `;
 	vote_button_container.appendChild(vote_bar);
 
 	vote_bar.after(html.node`
-        <label class="vote-bar-number colourful ${is_negative ? 'downvoted' : 'upvoted'
+        <label class="vote-bar-number colourful ${
+			is_negative ? 'downvoted' : 'upvoted'
 		}">${is_negative ? '' : '+'}${positive - negative}</label>
     `);
 
@@ -335,7 +338,7 @@ function gallery_arrows() {
 		next,
 		html`
 			<button class="btn gallery-pagination icon-r" data-type="next">
-			    ${tl(trans.next)}
+				${tl(trans.next)}
 			</button>
 		`,
 	);
@@ -343,7 +346,7 @@ function gallery_arrows() {
 		prev,
 		html`
 			<button class="btn gallery-pagination icon" data-type="prev">
-			    ${tl(trans.prev)}
+				${tl(trans.prev)}
 			</button>
 		`,
 	);
@@ -376,9 +379,8 @@ export function bleh_gallery_upload() {
                 <div class="gallery-image-container">
                     <div class="gallery-slides">
                         <div class="gallery-image gallery-slide image-preview active-slide">
-                            <img class="image-preview-hook" ref=${(
-				el,
-			) => (page.state.image_preview = el)} />
+                            <img class="image-preview-hook" ref=${(el) =>
+								(page.state.image_preview = el)} />
                         </div>
                     </div>
                 </div>
@@ -443,8 +445,9 @@ export function bleh_gallery_upload() {
         <section class="gallery-upload-panel bleh--panel">
             <h4>${tl(trans.image_details)}</h4>
             ${alert}
-            <form method="post" action=${form.getAttribute('action')} enctype=${form.getAttribute('enctype')
-		}>
+            <form method="post" action=${form.getAttribute('action')} enctype=${form.getAttribute(
+				'enctype',
+			)}>
                 ${token}
                 <div class="hidden-file-input">
                     ${file_input}
@@ -484,22 +487,19 @@ export function bleh_gallery_upload() {
 	page.structure.row.insertBefore(
 		html.node`
         <section class="gallery-section gallery--initialised">
-            <div class="dropzone" ref=${(
-			el,
-		) => (dropzone = el)} onclick=${() => {
-			file_input.click();
-		}}>
+            <div class="dropzone" ref=${(el) =>
+				(dropzone = el)} onclick=${() => {
+				file_input.click();
+			}}>
                 <div class="dropzone-message">${tl(trans.dropzone)}</div>
                 <div class="card-tip">${formats.textContent}</div>
             </div>
-            <div class="gallery-image-container" ref=${(
-			el,
-		) => (container = el)}>
+            <div class="gallery-image-container" ref=${(el) =>
+				(container = el)}>
                 <div class="gallery-slides">
                     <div class="gallery-image gallery-slide image-preview active-slide">
-                        <img class="image-preview-hook" ref=${(
-			el,
-		) => (page.state.image_preview = el)} />
+                        <img class="image-preview-hook" ref=${(el) =>
+							(page.state.image_preview = el)} />
                     </div>
                 </div>
             </div>
@@ -581,12 +581,12 @@ export function bleh_gallery_upload_check() {
                 <div class="setting" data-type="info">
                     <div class="heading">
                         <h5>${{
-						html: artwork_finder.querySelector('label').innerHTML,
-					}}</h5>
+							html: artwork_finder.querySelector('label')
+								.innerHTML,
+						}}</h5>
                     </div>
-                    <div class="info artwork-finder-info" ref=${(
-						el,
-					) => (info = el)} />
+                    <div class="info artwork-finder-info" ref=${(el) =>
+						(info = el)} />
                 </div>
             `,
 				group.firstElementChild,
@@ -650,15 +650,41 @@ function patch_gallery_image_listing() {
 	// TODO: re-make in a much better system, will fix active state too
 	const nav = (
 		<PageToolbar>
-			<nav class={['navlist', 'secondary-nav', 'navlist--more', 'redesigned-navigation', ff('header-refresh') && 'header-refresh']}>
+			<nav
+				class={[
+					'navlist',
+					'secondary-nav',
+					'navlist--more',
+					'redesigned-navigation',
+					ff('header-refresh') && 'header-refresh',
+				]}
+			>
 				<ul class='navlist-items'>
-					<li class={['navlist-item', 'secondary-nav-item', 'secondary-nav-item--gallery-overview']}>
-						<a class='secondary-nav-item-link' onClick={() => gallery_tab('all')}>
+					<li
+						class={[
+							'navlist-item',
+							'secondary-nav-item',
+							'secondary-nav-item--gallery-overview',
+						]}
+					>
+						<a
+							class='secondary-nav-item-link'
+							onClick={() => gallery_tab('all')}
+						>
 							{tl(trans.photos)}
 						</a>
 					</li>
-					<li class={['navlist-item', 'secondary-nav-item', 'secondary-nav-item--gallery-bookmarks']}>
-						<a class='secondary-nav-item-link' onClick={() => gallery_tab('saved')}>
+					<li
+						class={[
+							'navlist-item',
+							'secondary-nav-item',
+							'secondary-nav-item--gallery-bookmarks',
+						]}
+					>
+						<a
+							class='secondary-nav-item-link'
+							onClick={() => gallery_tab('saved')}
+						>
 							{tl(trans.saved)}
 						</a>
 					</li>
@@ -673,9 +699,8 @@ function patch_gallery_image_listing() {
 	let bookmarks_panel;
 	page.structure.main.after(html.node`
         <div class="col-main bleh--bookmarks not-a-panel">
-            <section class="bookmarks-panel" ref=${(
-		el,
-	) => (bookmarks_panel = el)}>
+            <section class="bookmarks-panel" ref=${(el) =>
+				(bookmarks_panel = el)}>
                 <ul class="image-list" data-kate-processed="true"></ul>
             </section>
         </div>
@@ -728,9 +753,8 @@ function patch_gallery_image_listing() {
 		});
 
 		// mark images as bookmarked
-		const image_list = page.structure.main.querySelectorAll(
-			'.image-list-item',
-		);
+		const image_list =
+			page.structure.main.querySelectorAll('.image-list-item');
 		image_list.forEach((image_list_item) => {
 			const image_id_split = image_list_item
 				.getAttribute('href')
@@ -748,8 +772,8 @@ function patch_gallery_image_listing() {
 			html`
 				<div class="loading-data-container">
 					<div class="loading-data-text failed">
-				        ${tl(trans.no_images_saved)}
-				    </div>
+						${tl(trans.no_images_saved)}
+					</div>
 				</div>
 			`,
 		);
@@ -793,7 +817,8 @@ function patch_gallery_focused_image(
 
 	// append a bookmark button
 	const save_btn = html.node`
-        <button class="btn bleh--gallery-bookmark-image-btn icon gallery-btn ${image_is_bookmarked ? 'primary' : ''
+        <button class="btn bleh--gallery-bookmark-image-btn icon gallery-btn ${
+			image_is_bookmarked ? 'primary' : ''
 		}" onclick=${() => update_image_bookmark(save_btn, focused_image_id)}>
             ${tl(trans.save)}
         </button>

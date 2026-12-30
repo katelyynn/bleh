@@ -4,16 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { tl, trans } from '@/build/trans.ts';
-import { icons, SaveIcon } from '@/components/shared/icon.tsx';
-import { SettingLabel } from '@/components/settings/provider/main.tsx';
-import { Input } from '@/components/input/input.tsx';
-import { createRef, ReactNode } from 'jsx-dom';
-import { dialog_rm, modal } from '@/components/dialog/dialog.tsx';
 import { auth, page } from '@/build/page.ts';
+import { tl, trans } from '@/build/trans.ts';
+import { dialog_rm, modal } from '@/components/dialog/dialog.tsx';
+import { Input } from '@/components/input/input.tsx';
 import { Carousel, CarouselItem } from '@/components/select/carousel.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
+import { SettingLabel } from '@/components/settings/provider/main.tsx';
+import { icons, SaveIcon } from '@/components/shared/icon.tsx';
 import { NewIndicator } from '@/components/shared/indicator.tsx';
+import { CardTip } from '@/components/text/tip.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface ProfileNameProps {
 	disabled?: boolean;
@@ -303,11 +303,7 @@ interface NameStylesProps {
 	onChange?: (v: string) => void;
 }
 
-export function NameStyles({
-	value,
-	values,
-	onChange,
-}: NameStylesProps) {
+export function NameStyles({ value, values, onChange }: NameStylesProps) {
 	return (
 		<Carousel
 			className='name-style-block'
@@ -324,16 +320,8 @@ interface NameStyleProps {
 	children: ReactNode;
 }
 
-function NameStyle({
-	value,
-	type,
-	children,
-}: NameStyleProps) {
-	const elem = (
-		<div class='name-style'>
-			{children}
-		</div>
-	);
+function NameStyle({ value, type, children }: NameStyleProps) {
+	const elem = <div class='name-style'>{children}</div>;
 
 	if (type == 'font') {
 		elem.setAttribute('data-font', value);

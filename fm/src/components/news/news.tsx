@@ -5,11 +5,11 @@
  */
 
 import { tl, trans } from '@/build/trans.ts';
+import { Button } from '@/components/button/button.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import { version } from '@/main.js';
 import { WithChildren } from '@/types/generic.tsx';
 import { DateTime } from 'luxon';
-import { Button } from '@/components/button/button.tsx';
-import { Icon, icons } from '@/components/shared/icon.tsx';
 
 export function NewsTitle() {
 	return (

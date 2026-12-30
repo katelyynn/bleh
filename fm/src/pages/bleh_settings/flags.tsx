@@ -4,20 +4,20 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { tl, trans } from '@/build/trans.ts';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { page } from '@/build/page.ts';
-import { useSettings } from '@/page.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { icons } from '@/components/shared/icon.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
 import { flags } from '@/build/flags.ts';
-import { SubText } from '@/components/text/sub.tsx';
-import { ff } from '@/components/settings/sku.ts';
-import { DateTime } from 'luxon';
-import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import { SelectOption } from '@/components/select/select.tsx';
+import { page } from '@/build/page.ts';
 import { getThemes } from '@/build/theme.ts';
+import { tl, trans } from '@/build/trans.ts';
+import { SelectOption } from '@/components/select/select.tsx';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingSelect } from '@/components/settings/provider/select.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
+import { ff } from '@/components/settings/sku.ts';
+import { icons } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { SubText } from '@/components/text/sub.tsx';
+import { useSettings } from '@/page.tsx';
+import { DateTime } from 'luxon';
 
 export function flags_page() {
 	const grouped = Object.entries(flags)
@@ -81,12 +81,11 @@ export function flags_page() {
 											body={details.notice}
 											sub={`${flag} ${
 												enabled ? '• Active' : ''
-											} • ${
-												DateTime.fromISO(details.date)
-													.toLocaleString(
-														DateTime.DATE_MED,
-													)
-											}`}
+											} • ${DateTime.fromISO(
+												details.date,
+											).toLocaleString(
+												DateTime.DATE_MED,
+											)}`}
 											value={val}
 											onChange={(v) => {
 												const current = useSettings.get(

@@ -4,17 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
+import { tl, translation } from '@/build/trans.ts';
+import { Radio } from '@/components/settings/clickables/radio.tsx';
 import {
 	get_from_store,
 	is_incompatible,
 	SettingIncompatibleWith,
 	SettingLabel,
 } from '@/components/settings/provider/main.tsx';
-import { tl, translation } from '@/build/trans.ts';
-import { SettingIcon } from '@/components/settings/provider/icon.tsx';
 import { useSettings } from '@/page.tsx';
-import { Radio } from '@/components/settings/clickables/radio.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface SettingRadioProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -100,9 +99,7 @@ export function SettingRadio({
 				incompatible,
 				list: incompatible_list,
 				list_strings: incompatible_strings,
-			} = is_incompatible(
-				store,
-			));
+			} = is_incompatible(store));
 		}
 
 		if (incompatible) {
@@ -229,13 +226,7 @@ interface RadioItemProps {
 	onChange: (val: string) => void;
 }
 
-function RadioItem({
-	id,
-	value,
-	name,
-	checked,
-	onChange,
-}: RadioItemProps) {
+function RadioItem({ id, value, name, checked, onChange }: RadioItemProps) {
 	const radio = createRef();
 
 	function update() {

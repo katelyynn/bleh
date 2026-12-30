@@ -16,7 +16,16 @@ export class Snowflake {
 
 	opacity: number;
 
-	constructor(x: number, y: number, radius: number, speed: number, wind: number, color = 'white', minRadius: number, maxRadius: number) {
+	constructor(
+		x: number,
+		y: number,
+		radius: number,
+		speed: number,
+		wind: number,
+		color = 'white',
+		minRadius: number,
+		maxRadius: number,
+	) {
 		this.initialX = x;
 		this.initialRadius = radius;
 		this.initialSpeed = speed;
@@ -33,7 +42,15 @@ export class Snowflake {
 		const minOpacity = 0.1;
 		const maxOpacity = 1;
 
-		this.opacity = Math.max(minOpacity, Math.min(maxOpacity, minOpacity + ((radius - minRadius) / (maxRadius - minRadius)) * (maxOpacity - minOpacity)));
+		this.opacity = Math.max(
+			minOpacity,
+			Math.min(
+				maxOpacity,
+				minOpacity +
+					((radius - minRadius) / (maxRadius - minRadius)) *
+						(maxOpacity - minOpacity),
+			),
+		);
 	}
 
 	update(canvasHeight: number, wind: number, delta: number) {

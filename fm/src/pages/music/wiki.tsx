@@ -4,28 +4,25 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { patch_avatar } from '@/components/shared/avatar';
 import { auth, page, root } from '@/build/page';
-import { copy, desanitise, is_link_external } from '@/build/tools';
+import { desanitise, is_link_external } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { ff } from '@/components/settings/sku';
-import { html } from 'lighterhtml';
-import tippy from 'tippy.js';
-import { settings } from '@/build/config';
-import { ReactElement } from 'jsx-dom';
+import { SideAction, SideActions } from '@/components/button/side';
 import { external_url_prompt } from '@/components/dialog/external_link.tsx';
-import { SymbolPresets } from '@/pages/music/presets.tsx';
-import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
-import { LinkTooltip } from '@/components/text/link.tsx';
+import { Section } from '@/components/jsx/page';
+import { link_strings } from '@/components/markdown/links.tsx';
+import { patch_avatar } from '@/components/shared/avatar';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { hover_tooltip } from '@/components/shared/tooltips.tsx';
+import { Breadcrumb } from '@/components/text/breadcrumb';
+import { PanelHead } from '@/components/text/head';
+import { LinkTooltip } from '@/components/text/link.tsx';
 import { SeeMore } from '@/components/text/see_more.tsx';
 import { SubText } from '@/components/text/sub.tsx';
 import { useSettings } from '@/page.tsx';
-import { link_strings } from '@/components/markdown/links.tsx';
-import { Breadcrumb } from '@/components/text/breadcrumb';
-import { Section } from '@/components/jsx/page';
-import { SideAction, SideActions } from '@/components/button/side';
-import { PanelHead } from '@/components/text/head';
+import { SymbolPresets } from '@/pages/music/presets.tsx';
+import { html } from 'lighterhtml';
+import tippy from 'tippy.js';
 
 export function bleh_wiki() {
 	// make a new panel
@@ -37,9 +34,8 @@ export function bleh_wiki() {
 	page.structure.main.appendChild(wiki_panel);
 	page.structure.main.classList.add('not-a-panel');
 
-	const original_edit_button = page.structure.main.querySelector(
-		'.qa-wiki-edit',
-	);
+	const original_edit_button =
+		page.structure.main.querySelector('.qa-wiki-edit');
 	const original_version_history = page.structure.main.querySelector(
 		'.wiki-history-link--desktop a',
 	);
@@ -93,11 +89,10 @@ export function bleh_wiki() {
 			) as HTMLElement;
 		}
 
-		wiki_panel.insertBefore((
-			<PanelHead icon={icons.wiki}>
-				{h2.textContent.trim()}
-			</PanelHead>
-		), wiki_panel.firstElementChild);
+		wiki_panel.insertBefore(
+			<PanelHead icon={icons.wiki}>{h2.textContent.trim()}</PanelHead>,
+			wiki_panel.firstElementChild,
+		);
 	}
 
 	const wiki = wiki_panel.querySelector('.wiki');
@@ -107,11 +102,7 @@ export function bleh_wiki() {
 
 	const factbox = wiki_panel.querySelector('.factbox') as HTMLElement;
 	if (factbox) {
-		side_actions.after(
-			<Section class='facts'>
-				{factbox}
-			</Section>
-		);
+		side_actions.after(<Section class='facts'>{factbox}</Section>);
 	}
 }
 
@@ -155,25 +146,28 @@ export function bleh_wiki_history() {
 	) as HTMLElement;
 
 	// nav
-	const pagination = buffer_container.querySelector('.pagination') as HTMLElement;
+	const pagination = buffer_container.querySelector(
+		'.pagination',
+	) as HTMLElement;
 
 	// put this in col-main
 	page.structure.main.appendChild(
 		<Section class='wiki-history-panel'>
 			<SubText>
-				<Breadcrumb items={[
-					{
-						href: link.getAttribute('href'),
-						children: link.textContent.trim()
-					}
-				]} current={now} />
+				<Breadcrumb
+					items={[
+						{
+							href: link.getAttribute('href'),
+							children: link.textContent.trim(),
+						},
+					]}
+					current={now}
+				/>
 			</SubText>
-			<PanelHead icon={icons.history}>
-				{tl(trans.edit_history)}
-			</PanelHead>
+			<PanelHead icon={icons.history}>{tl(trans.edit_history)}</PanelHead>
 			{wiki_history_table}
 			{pagination}
-		</Section>
+		</Section>,
 	);
 
 	buffer_container.style.display = 'none';
@@ -259,18 +253,19 @@ export function bleh_wiki_editor() {
 	page.structure.main.appendChild(
 		<Section class='wiki-edit-panel'>
 			<SubText>
-				<Breadcrumb items={[
-					{
-						href: link.getAttribute('href'),
-						children: link.textContent.trim()
-					}
-				]} current={now} />
+				<Breadcrumb
+					items={[
+						{
+							href: link.getAttribute('href'),
+							children: link.textContent.trim(),
+						},
+					]}
+					current={now}
+				/>
 			</SubText>
-			<PanelHead icon={icons.edit}>
-				{tl(trans.edit_wiki)}
-			</PanelHead>
+			<PanelHead icon={icons.edit}>{tl(trans.edit_wiki)}</PanelHead>
 			{page.structure.main.children}
-		</Section>
+		</Section>,
 	);
 
 	page.structure.side.innerHTML = '';
@@ -292,9 +287,7 @@ export function bleh_wiki_editor() {
 	}
 
 	// presets
-	page.structure.side!.appendChild(
-		<SymbolPresets />,
-	);
+	page.structure.side!.appendChild(<SymbolPresets />);
 
 	page.structure.side.appendChild(html.node`
         <section class="wiki-syntax-panel bleh--blank-panel">
@@ -303,29 +296,29 @@ export function bleh_wiki_editor() {
                 <div class="syntax-listing-item">
                     <div class="code-side">[artist]julie[/artist]</div>
                     <div class="detail-side">${{
-			html: tl(trans.links_to).replace(
-				'{link}',
-				`<a href="${root}music/julie" data-link-type="artist" target="_blank">julie</a>`,
-			),
-		}}</div>
+						html: tl(trans.links_to).replace(
+							'{link}',
+							`<a href="${root}music/julie" data-link-type="artist" target="_blank">julie</a>`,
+						),
+					}}</div>
                 </div>
                 <div class="syntax-listing-item">
                     <div class="code-side">[album artist=julie]pushing daisies[/album]</div>
                     <div class="detail-side">${{
-			html: tl(trans.links_to).replace(
-				'{link}',
-				`<a href="${root}music/julie/pushing+daisies" data-link-type="album" target="_blank">pushing daisies</a>`,
-			),
-		}}</div>
+						html: tl(trans.links_to).replace(
+							'{link}',
+							`<a href="${root}music/julie/pushing+daisies" data-link-type="album" target="_blank">pushing daisies</a>`,
+						),
+					}}</div>
                 </div>
                 <div class="syntax-listing-item">
                     <div class="code-side">[track artist=julie]very little effort[/track]</div>
                     <div class="detail-side">${{
-			html: tl(trans.links_to).replace(
-				'{link}',
-				`<a href="${root}music/julie/_/very+little+effort" data-link-type="track" target="_blank">very little effort</a>`,
-			),
-		}}</div>
+						html: tl(trans.links_to).replace(
+							'{link}',
+							`<a href="${root}music/julie/_/very+little+effort" data-link-type="track" target="_blank">very little effort</a>`,
+						),
+					}}</div>
                 </div>
             </div>
             <div class="sep"></div>
@@ -333,20 +326,20 @@ export function bleh_wiki_editor() {
                 <div class="syntax-listing-item">
                     <div class="code-side">[url]https://katelyn.moe/bleh[/url]</div>
                     <div class="detail-side">${{
-			html: tl(trans.links_to).replace(
-				'{link}',
-				`<a href="https://katelyn.moe/bleh" target="_blank">https://katelyn.moe/bleh</a>`,
-			),
-		}}</div>
+						html: tl(trans.links_to).replace(
+							'{link}',
+							`<a href="https://katelyn.moe/bleh" target="_blank">https://katelyn.moe/bleh</a>`,
+						),
+					}}</div>
                 </div>
                 <div class="syntax-listing-item">
                     <div class="code-side">[url=https://katelyn.moe/bleh]blehhh[/url]</div>
                     <div class="detail-side">${{
-			html: tl(trans.links_to).replace(
-				'{link}',
-				`<a href="https://katelyn.moe/bleh" target="_blank">blehhh</a>`,
-			),
-		}}</div>
+						html: tl(trans.links_to).replace(
+							'{link}',
+							`<a href="https://katelyn.moe/bleh" target="_blank">blehhh</a>`,
+						),
+					}}</div>
                 </div>
             </div>
             <div class="sep"></div>
@@ -354,20 +347,20 @@ export function bleh_wiki_editor() {
                 <div class="syntax-listing-item">
                     <div class="code-side">[tag]grunge[/tag]</div>
                     <div class="detail-side">${{
-			html: tl(trans.links_to).replace(
-				'{link}',
-				`<a href="${root}tag/grunge" data-link-type="tag" target="_blank">grunge</a>`,
-			),
-		}}</div>
+						html: tl(trans.links_to).replace(
+							'{link}',
+							`<a href="${root}tag/grunge" data-link-type="tag" target="_blank">grunge</a>`,
+						),
+					}}</div>
                 </div>
                 <div class="syntax-listing-item">
                     <div class="code-side">[user]${auth.name}[/user]</div>
                     <div class="detail-side">${{
-			html: tl(trans.links_to).replace(
-				'{link}',
-				`<a class="mention" href="${root}user/${auth.name}" target="_blank">@${auth.name}</a>`,
-			),
-		}}</div>
+						html: tl(trans.links_to).replace(
+							'{link}',
+							`<a class="mention" href="${root}user/${auth.name}" target="_blank">@${auth.name}</a>`,
+						),
+					}}</div>
                 </div>
             </div>
         </section>
@@ -419,7 +412,7 @@ export function patch_wiki() {
 				>
 					{(tl(trans.edit_wiki) as string).toLowerCase()}
 				</SeeMore>
-				{(!wiki_empty && read_more) && (
+				{!wiki_empty && read_more && (
 					<SeeMore
 						className='wiki-lower'
 						href={read_more.getAttribute('href')!}
@@ -470,9 +463,7 @@ export function patch_wiki_contents(wiki_block: Element) {
 		if (!href.startsWith(root)) {
 			if (href && is_link_external(href)) {
 				link.classList.add('link-with-icon');
-				link.appendChild(
-					<Icon name={icons.external} />,
-				);
+				link.appendChild(<Icon name={icons.external} />);
 
 				const url = new URL(href);
 				const scheme = url.protocol;
@@ -508,7 +499,9 @@ export function patch_wiki_contents(wiki_block: Element) {
 
 		if (href.endsWith('/+wiki')) return;
 
-		href = href.replace(root, '').replace('music/+noredirect/', 'music/')
+		href = href
+			.replace(root, '')
+			.replace('music/+noredirect/', 'music/')
 			.replace('music/', '');
 
 		if (href.startsWith('user/')) return;

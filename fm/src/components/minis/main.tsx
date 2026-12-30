@@ -7,20 +7,11 @@
 import { WithChildren } from '@/types/generic.tsx';
 import { createRef, ReactNode } from 'jsx-dom';
 
-export function CompareHeader({
-	children,
-}: WithChildren) {
-	return (
-		<div class='compare-header'>
-			{children}
-		</div>
-	);
+export function CompareHeader({ children }: WithChildren) {
+	return <div class='compare-header'>{children}</div>;
 }
 
-export function CompareBody({
-	ref,
-	children,
-}: WithChildren) {
+export function CompareBody({ ref, children }: WithChildren) {
 	return (
 		<div
 			class='compare-body'
@@ -90,12 +81,6 @@ export function PlotBody({
 	return elem;
 }
 
-export function PlotBodyMessage({
-	children,
-}: WithChildren) {
-	return (
-		<div class={['plot-body-empty-message']}>
-			{children}
-		</div>
-	);
+export function PlotBodyMessage({ children }: WithChildren) {
+	return <div class={['plot-body-empty-message']}>{children}</div>;
 }

@@ -4,14 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { dialog, modal } from '@/components/dialog/dialog.tsx';
+import { dark_themes, getThemes, light_themes, theme } from '@/build/theme.ts';
 import { tl, trans } from '@/build/trans.ts';
+import { modal } from '@/components/dialog/dialog.tsx';
+import { SelectOption } from '@/components/select/select.tsx';
 import { SettingGroup } from '@/components/settings/group.tsx';
 import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import { dark_themes, getThemes, light_themes, theme } from '@/build/theme.ts';
-import { SelectOption } from '@/components/select/select.tsx';
-import { settings } from '@/build/config.ts';
-import { Icon } from '@/components/shared/icon.tsx';
 import { useSettings } from '@/page.tsx';
 
 export interface theme_min {
@@ -23,9 +21,7 @@ interface theme_schedule_props {
 	onChange?: (val: theme_min) => void;
 }
 
-export function theme_schedule_dialog({
-	onChange,
-}: theme_schedule_props) {
+export function theme_schedule_dialog({ onChange }: theme_schedule_props) {
 	let theme_day = useSettings.get('theme_day') as string;
 	let theme_night = useSettings.get('theme_night') as string;
 

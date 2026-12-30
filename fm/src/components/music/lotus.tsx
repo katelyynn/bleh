@@ -21,20 +21,20 @@ import {
 	set_storage,
 } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { render_setting_page } from '@/pages/bleh_settings/bleh_settings.tsx';
 import { dialog, dialog_rm } from '@/components/dialog/dialog';
-import { html, render } from 'lighterhtml';
-import { redirect } from '@/components/music/music';
 import { status } from '@/components/dialog/status';
-import { input } from '@/components/settings/input';
-import { notify } from '../dialog/notify';
-import { useSettings } from '@/page.tsx';
-import { ReactElement } from 'jsx-dom';
-import { song_tag } from '@/components/track/song_tag.tsx';
+import { redirect } from '@/components/music/music';
 import { SmartTitle } from '@/components/music/smart_title.tsx';
-import { DateTime } from 'luxon';
-import { keys } from '../settings/storage';
+import { input } from '@/components/settings/input';
+import { song_tag } from '@/components/track/song_tag.tsx';
+import { useSettings } from '@/page.tsx';
+import { render_setting_page } from '@/pages/bleh_settings/bleh_settings.tsx';
 import JSON5 from 'json5';
+import { ReactElement } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
+import { DateTime } from 'luxon';
+import { notify } from '../dialog/notify';
+import { keys } from '../settings/storage';
 
 const flat_patterns: flat_pattern[] = [];
 
@@ -72,13 +72,21 @@ export function lotus(force = false) {
 	if (!useSettings.get('corrections')) return;
 
 	const lotus_artist = localStorage.getItem(keys.lotus_artist);
-	const lotus_artist_expire = DateTime.fromISO(localStorage.getItem(keys.lotus_artist_expire) || '');
+	const lotus_artist_expire = DateTime.fromISO(
+		localStorage.getItem(keys.lotus_artist_expire) || '',
+	);
 
 	const lotus_album_track = localStorage.getItem(keys.lotus_album_track);
-	const lotus_album_track_expire = DateTime.fromISO(localStorage.getItem(keys.lotus_album_track_expire) || '');
+	const lotus_album_track_expire = DateTime.fromISO(
+		localStorage.getItem(keys.lotus_album_track_expire) || '',
+	);
 
-	const lotus_combined_artists = localStorage.getItem(keys.lotus_combined_artists);
-	const lotus_combined_artists_expire = DateTime.fromISO(localStorage.getItem(keys.lotus_combined_artists_expire) || '');
+	const lotus_combined_artists = localStorage.getItem(
+		keys.lotus_combined_artists,
+	);
+	const lotus_combined_artists_expire = DateTime.fromISO(
+		localStorage.getItem(keys.lotus_combined_artists_expire) || '',
+	);
 
 	const current_time = DateTime.now();
 
@@ -90,7 +98,11 @@ export function lotus(force = false) {
 		parse(artist_corrections, lotus_artist, 'artist');
 
 		// is it valid?
-		if ((!lotus_artist_expire.isValid || lotus_artist_expire < current_time) && !force) {
+		if (
+			(!lotus_artist_expire.isValid ||
+				lotus_artist_expire < current_time) &&
+			!force
+		) {
 			lotus_request();
 		} else if (force) {
 			lotus_request('artist', true);
@@ -105,7 +117,11 @@ export function lotus(force = false) {
 		parse(album_track_corrections, lotus_album_track, 'album_track');
 
 		// is it valid?
-		if ((!lotus_album_track_expire.isValid || lotus_album_track_expire < current_time) && !force) {
+		if (
+			(!lotus_album_track_expire.isValid ||
+				lotus_album_track_expire < current_time) &&
+			!force
+		) {
 			lotus_request('album_track');
 		} else if (force) {
 			lotus_request('album_track', true);
@@ -120,7 +136,11 @@ export function lotus(force = false) {
 		parse(combined_artists, lotus_combined_artists, 'combined_artists');
 
 		// is it valid?
-		if ((!lotus_combined_artists_expire.isValid || lotus_combined_artists_expire < current_time) && !force) {
+		if (
+			(!lotus_combined_artists_expire.isValid ||
+				lotus_combined_artists_expire < current_time) &&
+			!force
+		) {
 			lotus_request('combined_artists');
 		} else if (force) {
 			lotus_request('combined_artists', true, true);
@@ -170,14 +190,23 @@ function lotus_request(
 			api_expire = api_expire.plus({ hours: 1 });
 		}
 
-
 		if (xhr.status == 200) {
 			if (type == 'artist') {
 				parse(artist_corrections, this.response, 'artist', true);
 			} else if (type == 'album_track') {
-				parse(album_track_corrections, this.response, 'album_track', true);
+				parse(
+					album_track_corrections,
+					this.response,
+					'album_track',
+					true,
+				);
 			} else {
-				parse(combined_artists, this.response, 'combined_artists', true);
+				parse(
+					combined_artists,
+					this.response,
+					'combined_artists',
+					true,
+				);
 			}
 
 			if (send_notify) {
@@ -220,9 +249,9 @@ export function lotus_modal() {
                 </thead>
                 <tbody>
                     ${Object.entries(artist_corrections).map(([key, value]) => {
-			if (key == 'version') return html.node``;
+						if (key == 'version') return html.node``;
 
-			return html.node`
+						return html.node`
                             <tr>
                                 <td>
                                     ${key}
@@ -232,8 +261,7 @@ export function lotus_modal() {
                                 </td>
                             </tr>
                         `;
-		})
-			}
+					})}
                 </tbody>
             </table>
             <table class="responsive-table">
@@ -245,11 +273,12 @@ export function lotus_modal() {
                 </thead>
                 <tbody>
                     ${Object.entries(album_track_corrections).flatMap(
-				([artist, items]) => {
-					if (artist == 'version') return html.node``;
+						([artist, items]) => {
+							if (artist == 'version') return html.node``;
 
-					return Object.entries(items).map(([key, value]) =>
-						html.node`
+							return Object.entries(items).map(
+								([key, value]) =>
+									html.node`
                             <tr>
                                 <td>
                                     ${artist} - ${key}
@@ -258,11 +287,10 @@ export function lotus_modal() {
                                     ${value}
                                 </td>
                             </tr>
-                        `
-					);
-				},
-			)
-			}
+                        `,
+							);
+						},
+					)}
                 </tbody>
             </table>
         `,
@@ -313,7 +341,8 @@ export function correct_generic_combo(parent: string) {
 	if (
 		!useSettings.get('format_guest_features') &&
 		!useSettings.get('corrections')
-	) return;
+	)
+		return;
 
 	albums.forEach((album) => {
 		if (!album.hasAttribute('data-kate-processed')) {
@@ -370,9 +399,7 @@ export function correct_generic_combo_child(
 			e,
 			album,
 			html: album.innerHTML,
-			format_guest_features: useSettings.get(
-				'format_guest_features',
-			),
+			format_guest_features: useSettings.get('format_guest_features'),
 			lotus: useSettings.get('corrections'),
 		});
 	}
@@ -392,7 +419,8 @@ export function correct_generic_combo_no_artist(parent: string) {
 	if (
 		!useSettings.get('format_guest_features') &&
 		!useSettings.get('corrections')
-	) return;
+	)
+		return;
 
 	albums.forEach((album) => {
 		if (!album.hasAttribute('data-kate-processed')) {
@@ -420,10 +448,7 @@ export function correct_generic_combo_no_artist_child(
 	);
 
 	if (useSettings.get('format_guest_features')) {
-		const formatted = name_includes(
-			album_name.textContent,
-			artist_name,
-		);
+		const formatted = name_includes(album_name.textContent, artist_name);
 
 		album_name.classList.add('smart-title');
 		album_name.replaceChildren(
@@ -467,7 +492,8 @@ export function correct_item_by_artist(item, artist) {
 		if (album_track_corrections.hasOwnProperty(artist)) {
 			if (album_track_corrections[artist].hasOwnProperty(item)) {
 				log(
-					`corrected ${item} by ${artist} as ${album_track_corrections[artist][item]
+					`corrected ${item} by ${artist} as ${
+						album_track_corrections[artist][item]
 					}`,
 					'lotus',
 				);
@@ -573,13 +599,15 @@ export function name_includes(
 				const index = lower_title.indexOf(pattern.toLowerCase());
 
 				return index >= 0
-					? [{
-						group,
-						pattern,
-						regex,
-						index,
-						text: pattern,
-					}]
+					? [
+							{
+								group,
+								pattern,
+								regex,
+								index,
+								text: pattern,
+							},
+						]
 					: [];
 			}
 		})
@@ -617,9 +645,10 @@ export function name_includes(
 		// extract each tag block
 		extras = matches.map((match, i) => {
 			const start = match.index;
-			const end = i + 1 < matches.length
-				? matches[i + 1].index
-				: formatted_title.length;
+			const end =
+				i + 1 < matches.length
+					? matches[i + 1].index
+					: formatted_title.length;
 			const tag_text = formatted_title
 				.slice(start, end)
 				.replace(/^[\(\[\{\)\]\}\-\:\s]+|[\(\[\{\)\]\}\-\:\s]+$/g, '')
@@ -697,30 +726,31 @@ export function smart_title(
 	const show_remaster = useSettings.get('show_remaster_tags');
 
 	return html`
-		<span class="title">${fancy_title(
-		romanise(song_title.trim()),
-		in_header,
-	)}</span>
+		<span class="title"
+			>${fancy_title(romanise(song_title.trim()), in_header)}</span
+		>
 		${song_tags.map((tag) => {
-		if (
-			(!show_features && tag.group == 'guests') ||
-			(!show_remaster && tag.group == 'remasters')
-		) {
-			return html.node``;
-		}
+			if (
+				(!show_features && tag.group == 'guests') ||
+				(!show_remaster && tag.group == 'remasters')
+			) {
+				return html.node``;
+			}
 
-		return html.node`
-                <span class="feat" data-tag-type=${tag.type} data-tag-group=${tag.group}>${romanise(tag.text)
-			}</span>
+			return html.node`
+                <span class="feat" data-tag-type=${tag.type} data-tag-group=${tag.group}>${romanise(
+					tag.text,
+				)}</span>
             `;
-	})}
+		})}
 	`;
 }
 
 export function fancy_title(song_title: string, in_header: boolean) {
-	const dollar = page.name == 'WOR$T GIRL IN AMERICA' &&
-		page.sister == 'Slayyyter';
-	const brat = page.name.toLowerCase().startsWith('brat') &&
+	const dollar =
+		page.name == 'WOR$T GIRL IN AMERICA' && page.sister == 'Slayyyter';
+	const brat =
+		page.name.toLowerCase().startsWith('brat') &&
 		page.sister.toLowerCase() == 'charli xcx';
 
 	const elem = html.node`
@@ -737,12 +767,7 @@ export function fancy_title(song_title: string, in_header: boolean) {
 	}
 
 	if (brat && in_header) {
-		render(
-			elem,
-			html`
-				<span class="brat">${song_title}</span>
-			`,
-		);
+		render(elem, html` <span class="brat">${song_title}</span> `);
 	}
 
 	return elem;
@@ -751,13 +776,15 @@ export function fancy_title(song_title: string, in_header: boolean) {
 export function smart_artists(song_artist, song_guests) {
 	// scuffed but if its on one line the comma wont be fucked up
 	return html`
-		<a href="${root}music/${redirect()}${sanitise(song_artist)}">${romanise(
-		song_artist,
-	)}</a>${song_guests.map((guest) =>
-		html.node`,<a href="${root}music/${redirect()}${sanitise(guest)}">${romanise(guest)
-			}</a>
-        `
-	)}
+		<a href="${root}music/${redirect()}${sanitise(song_artist)}"
+			>${romanise(song_artist)}</a
+		>${song_guests.map(
+			(guest) =>
+				html.node`,<a href="${root}music/${redirect()}${sanitise(guest)}">${romanise(
+					guest,
+				)}</a>
+        `,
+		)}
 	`;
 }
 
@@ -795,52 +822,58 @@ export function create_correction(
 		id: 'lotus_correction',
 		title: tl(trans.suggest_correction),
 		body: html.node`
-            ${existing
-				? html.node`
+            ${
+				existing
+					? html.node`
                 <div class="alert alert-warning">
                     <p>${tl(trans.alert_of_correction, { t: capitalised })}</p>
                 </div>
             `
-				: ''
+					: ''
 			}
             <div class="new-scrobble-form">
                 <p class="generic-label">${tl(trans.current)}</p>
                 ${input({
-				type: 'text',
-				value: current,
-				disabled: true,
-			})
-			}
+					type: 'text',
+					value: current,
+					disabled: true,
+				})}
                 <p class="form-tip">${tl(trans.current_tip)}</p>
                 <p class="generic-label">${tl(trans.correction)}</p>
                 ${(correction = input({
-				type: 'text',
-				value: current,
-				placeholder: current,
-				warn_if_empty: true,
-				warn_if_not_matching_lower: current.toLowerCase(),
-			}))}
+					type: 'text',
+					value: current,
+					placeholder: current,
+					warn_if_empty: true,
+					warn_if_not_matching_lower: current.toLowerCase(),
+				}))}
                 <p class="form-tip">${tl(trans.correction_tip)}</p>
                 <p class="generic-label">${tl(trans.sources)}</p>
                 ${(sources = input({
-				type: 'textarea',
-			}))}
+					type: 'textarea',
+				}))}
                 <p class="form-tip">${tl(trans.sources_tip)}</p>
             </div>
             <div class="modal-footer">
                 <button class="see-more cancel left-icon" onclick=${() =>
-				dialog_rm({ id: 'lotus_correction' })}>
+					dialog_rm({ id: 'lotus_correction' })}>
                     ${tl(trans.cancel)}
                 </button>
                 <div class="fill" />
                 <button class="btn primary continue" onclick=${() => {
-				open(
-					`https://github.com/katelyynn/lotus/issues/new?template=${template}&title=${sanitise(title, ' ')
-					}&current=${sanitise(current, ' ')}&correction=${sanitise(correction.value, ' ')
-					}&link=${encodeURIComponent(link)}&sources=${sanitise(sources.value, ' ')
-					}`,
-				);
-			}}>
+					open(
+						`https://github.com/katelyynn/lotus/issues/new?template=${template}&title=${sanitise(
+							title,
+							' ',
+						)}&current=${sanitise(current, ' ')}&correction=${sanitise(
+							correction.value,
+							' ',
+						)}&link=${encodeURIComponent(link)}&sources=${sanitise(
+							sources.value,
+							' ',
+						)}`,
+					);
+				}}>
                     ${tl(trans.suggest)}
                 </button>
             </div>

@@ -1,5 +1,6 @@
 export function detectPlatform() {
-	const platform = navigator.userAgentData?.platform || navigator.platform || '';
+	const platform =
+		navigator.userAgentData?.platform || navigator.platform || '';
 	const ua = navigator.userAgent || '';
 
 	if (/^Win/i.test(platform)) {

@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactElement } from 'jsx-dom';
 import { expand_avatar } from '@/components/shared/avatar.tsx';
+import { ReactElement } from 'jsx-dom';
 
 // for counter-like sites
 // did they really have to call their counter site loli
@@ -22,7 +22,7 @@ const proxy_free = [
 	'lastfm.freetls.fastly.net',
 	'lastfm-img.freetls.fastly.net',
 	'last.fm',
-	'files.catbox.moe'
+	'files.catbox.moe',
 ];
 
 export function proxy_images(
@@ -40,10 +40,7 @@ export function proxy_images(
 			const url = new URL(image.src);
 
 			if (!proxy_free.includes(url.hostname)) {
-				image.setAttribute(
-					'data-unsafe-href',
-					encodeURI(image.src),
-				);
+				image.setAttribute('data-unsafe-href', encodeURI(image.src));
 				image.src = proxy_image(image.src);
 			}
 		} catch (e) {
@@ -68,8 +65,9 @@ export function proxy_image(url: string) {
 		const instance = new URL(url);
 
 		if (proxy_free.includes(instance.hostname)) return url;
-	} catch { }
+	} catch {}
 
-	return `https://images.weserv.nl/?url=${encodeURIComponent(url)
-		}&output=webp&n=-1`;
+	return `https://images.weserv.nl/?url=${encodeURIComponent(
+		url,
+	)}&output=webp&n=-1`;
 }

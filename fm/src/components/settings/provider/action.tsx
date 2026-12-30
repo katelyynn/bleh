@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactNode } from 'jsx-dom';
 import { SettingLabel } from '@/components/settings/provider/main.tsx';
 import { exclude } from '@/types/generic';
+import { ReactNode } from 'jsx-dom';
 
 interface SettingActionProps {
 	id?: string;

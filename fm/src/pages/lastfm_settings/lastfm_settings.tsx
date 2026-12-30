@@ -4,42 +4,40 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { auth, page, root } from '@/build/page';
-import { tl, trans } from '@/build/trans';
-import { bleh_auto_edits } from '@/components/dialog/auto_edit';
-import { select, select_prepare } from '@/components/settings/select';
-import { update_inbuilt_item } from '../../config.tsx';
-import { html, render } from 'lighterhtml';
-import tippy from 'tippy.js';
-import { setting } from '@/components/settings/settings';
 import { settings } from '@/build/config';
 import { log } from '@/build/log';
-import { toggle } from '@/components/settings/toggle';
+import { auth, page, root } from '@/build/page';
+import { tl, trans } from '@/build/trans';
+import { Button } from '@/components/button/button.tsx';
+import { bleh_auto_edits } from '@/components/dialog/auto_edit';
+import { SettingsFooter } from '@/components/form/footer.tsx';
+import { Token } from '@/components/form/token.tsx';
+import { Input } from '@/components/input/input.tsx';
+import { Div } from '@/components/jsx/elements.tsx';
+import { Section } from '@/components/jsx/page.tsx';
 import { radio, radio_convert } from '@/components/radio/radio_toggle';
-import { avatar } from '@/components/shared/avatar';
-import { lastfm_settings_profile } from './profile.tsx';
+import { SettingGroup } from '@/components/settings/group.tsx';
 import {
 	render_shoutbox_preview,
 	render_track_preview,
 } from '@/components/settings/preview';
-import { bleh_name_change } from './name_change.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { Icon, icons, SaveIcon } from '@/components/shared/icon.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { Token } from '@/components/form/token.tsx';
-import { SettingLabel } from '@/components/settings/provider/main.tsx';
-import { Input } from '@/components/input/input.tsx';
-import { Button } from '@/components/button/button.tsx';
-import { createRef } from 'jsx-dom';
+import { SettingAction } from '@/components/settings/provider/action.tsx';
 import { SettingInput } from '@/components/settings/provider/input.tsx';
-import { SettingsFooter } from '@/components/form/footer.tsx';
+import { SettingLabel } from '@/components/settings/provider/main.tsx';
 import { SettingSelect } from '@/components/settings/provider/select.tsx';
 import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { SettingAction } from '@/components/settings/provider/action.tsx';
-import { SeeMore } from '@/components/text/see_more.tsx';
-import { Section } from '@/components/jsx/page.tsx';
+import { select, select_prepare } from '@/components/settings/select';
+import { setting } from '@/components/settings/settings';
+import { toggle } from '@/components/settings/toggle';
+import { avatar } from '@/components/shared/avatar';
+import { icons, SaveIcon } from '@/components/shared/icon.tsx';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
-import { Div } from '@/components/jsx/elements.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { SeeMore } from '@/components/text/see_more.tsx';
+import { html, render } from 'lighterhtml';
+import tippy from 'tippy.js';
+import { bleh_name_change } from './name_change.tsx';
+import { lastfm_settings_profile } from './profile.tsx';
 
 // patch last.fm settings
 export function bleh_native_settings() {
@@ -47,8 +45,9 @@ export function bleh_native_settings() {
 		page.structure.main.insertBefore(
 			html.node`
             <section class="loading-disabled">
-                <div class="alert alert-warning">${tl(trans.you_have_disabled_bleh_visuals_for_settings)
-				}</div>
+                <div class="alert alert-warning">${tl(
+					trans.you_have_disabled_bleh_visuals_for_settings,
+				)}</div>
             </section>
         `,
 			page.structure.main.firstElementChild,
@@ -120,8 +119,9 @@ export function bleh_native_settings() {
 			html.node`
             <div class="bleh--panel">
                 <div class="loading-data-container">
-                    <div class="alert alert-error">${e && e.message ? e.message : e
-				}</div>
+                    <div class="alert alert-error">${
+						e && e.message ? e.message : e
+					}</div>
                 </div>
             </div>
         `,
@@ -178,38 +178,41 @@ function bleh_communication_panel(token) {
 	const exceed_amount = 10;
 	let amount = 0;
 
-	Array.from(list).reverse().forEach((item, index) => {
-		const name = item.querySelector('td').textContent.trim();
-		const form = item.querySelector('form');
-		const button = form.querySelector('button');
+	Array.from(list)
+		.reverse()
+		.forEach((item, index) => {
+			const name = item.querySelector('td').textContent.trim();
+			const form = item.querySelector('form');
+			const button = form.querySelector('button');
 
-		button.classList.add(
-			'btn',
-			'icon',
-			'chibi',
-			'danger-subtle',
-			'list-action',
-			'colourful',
-		);
-		button.setAttribute('data-type', 'x');
-		tippy(button, {
-			content: tl(trans.remove),
-		});
+			button.classList.add(
+				'btn',
+				'icon',
+				'chibi',
+				'danger-subtle',
+				'list-action',
+				'colourful',
+			);
+			button.setAttribute('data-type', 'x');
+			tippy(button, {
+				content: tl(trans.remove),
+			});
 
-		const entry = html.node`
+			const entry = html.node`
             <div class="generic-table-list-entry user-vertical-list-item">
                 <div class="name">
                     <a class="mention" href="${root}user/${name}" target="_blank">@${name}</a>
                 </div>
                 <div class="text preview">
-                    ${profile_notes.hasOwnProperty(name)
-				? html.node`
+                    ${
+						profile_notes.hasOwnProperty(name)
+							? html.node`
                         <p id="profile-note-row-preview--${name}">${{
-						html: profile_notes[name],
-					}}</p>
+							html: profile_notes[name],
+						}}</p>
                     `
-				: ''
-			}
+							: ''
+					}
                 </div>
                 <div class="actions">
                     ${form}
@@ -217,13 +220,13 @@ function bleh_communication_panel(token) {
             </div>
         `;
 
-		if (index > exceed_amount && !exceeded) exceeded = true;
+			if (index > exceed_amount && !exceeded) exceeded = true;
 
-		if (exceeded) entry.classList.add('entry-is-exceeded');
+			if (exceeded) entry.classList.add('entry-is-exceeded');
 
-		new_list.appendChild(entry);
-		amount += 1;
-	});
+			new_list.appendChild(entry);
+			amount += 1;
+		});
 
 	if (exceeded) {
 		const remainder = amount - exceed_amount;
@@ -236,8 +239,10 @@ function bleh_communication_panel(token) {
 				expand.style.display = 'none';
 				new_list.setAttribute('data-expanded', 'true');
 			}}>
-                ${tl(trans.view_count_more).replace('{c}', remainder.toString())
-			}
+                ${tl(trans.view_count_more).replace(
+					'{c}',
+					remainder.toString(),
+				)}
             </button>
         `;
 
@@ -270,10 +275,16 @@ function bleh_communication_panel(token) {
 				</div>
 			</div>
 			${alert}
-			<form action="${root}settings/privacy#ignorelist" name="ignorelist"
-				method="post">
-				<input type="hidden" name="csrfmiddlewaretoken" value=${page
-				.token} />
+			<form
+				action="${root}settings/privacy#ignorelist"
+				name="ignorelist"
+				method="post"
+			>
+				<input
+					type="hidden"
+					name="csrfmiddlewaretoken"
+					value=${page.token}
+				/>
 				<div class="setting-group">
 					<div class="setting v" data-type="text">
 						<div class="heading">
@@ -301,17 +312,15 @@ function bleh_communication_panel(token) {
 								class="btn primary icon block colourful danger-subtle"
 								type="submit"
 							>
-			                    ${tl(trans.block)}
-			                </button>
+								${tl(trans.block)}
+							</button>
 						</div>
 					</div>
 				</div>
 			</form>
-			<div class="setting-group">
-			    ${new_list}
-			</div>
+			<div class="setting-group">${new_list}</div>
 			<div class="alert alert-info">
-			    ${tl(trans.blocked_count, { c: amount })}
+				${tl(trans.blocked_count, { c: amount })}
 			</div>
 			<div class="sep" />
 			<h5>${tl(trans.when_blocked)}</h5>
@@ -354,67 +363,81 @@ function patch_settings_privacy_panel(token, privacy_panel) {
 		html`
 			<h4>${tl(trans.privacy)}</h4>
 			<form action="${root}settings/privacy" name="privacy" method="post">
-				<input type="hidden" name="csrfmiddlewaretoken" value=${token}>
-				<div class="inner-preview pad" ref=${(el) =>
-				recent_listening_preview = el}>
-			        ${render_track_preview(
-					original_privacy_settings.recent_listening.checked,
-					false,
-					true,
-					true,
-				)}
-			    </div>
+				<input
+					type="hidden"
+					name="csrfmiddlewaretoken"
+					value=${token}
+				/>
+				<div
+					class="inner-preview pad"
+					ref=${(el) => (recent_listening_preview = el)}
+				>
+					${render_track_preview(
+						original_privacy_settings.recent_listening.checked,
+						false,
+						true,
+						true,
+					)}
+				</div>
 				<div class="setting-group">
-			        ${toggle({
-					value: original_privacy_settings.recent_listening.checked,
-					name: original_privacy_settings.recent_listening.name,
-					title: tl(trans.recent_listening.name),
-					body: tl(trans.recent_listening.body),
-					standalone: false,
-					func: (val: boolean) => {
-						render(
-							recent_listening_preview,
-							render_track_preview(val, false, true, true),
-						);
-					},
-				})}
-			        <div class="setting" data-type="select">
-			            <div class="heading">
-			                <h5>${tl(trans.allow_messages_from)}</h5>
-			            </div>
-			            ${select({
-					values: select_prepare(
-						original_privacy_settings.receiving_msgs,
-					),
-					initial: original_privacy_settings.receiving_msgs.value,
-					name: original_privacy_settings.receiving_msgs.name,
-					in_settings: true,
-				})}
-			        </div>
-			    </div>
-				<div class="inner-preview pad" ref=${(el) =>
-				shoutbox_preview = el}>
-			        ${render_shoutbox_preview(
-					original_privacy_settings.disable_shoutbox.checked,
-				)}
-			    </div>
+					${toggle({
+						value: original_privacy_settings.recent_listening
+							.checked,
+						name: original_privacy_settings.recent_listening.name,
+						title: tl(trans.recent_listening.name),
+						body: tl(trans.recent_listening.body),
+						standalone: false,
+						func: (val: boolean) => {
+							render(
+								recent_listening_preview,
+								render_track_preview(val, false, true, true),
+							);
+						},
+					})}
+					<div class="setting" data-type="select">
+						<div class="heading">
+							<h5>${tl(trans.allow_messages_from)}</h5>
+						</div>
+						${select({
+							values: select_prepare(
+								original_privacy_settings.receiving_msgs,
+							),
+							initial:
+								original_privacy_settings.receiving_msgs.value,
+							name: original_privacy_settings.receiving_msgs.name,
+							in_settings: true,
+						})}
+					</div>
+				</div>
+				<div
+					class="inner-preview pad"
+					ref=${(el) => (shoutbox_preview = el)}
+				>
+					${render_shoutbox_preview(
+						original_privacy_settings.disable_shoutbox.checked,
+					)}
+				</div>
 				<div class="setting-group">
-			        ${toggle({
-					value: original_privacy_settings.disable_shoutbox.checked,
-					name: original_privacy_settings.disable_shoutbox.name,
-					title: tl(trans.close_shouts.name),
-					body: tl(trans.close_shouts.body),
-					standalone: false,
-					func: (val: boolean) => {
-						render(shoutbox_preview, render_shoutbox_preview(val));
-					},
-				})}
-			    </div>
+					${toggle({
+						value: original_privacy_settings.disable_shoutbox
+							.checked,
+						name: original_privacy_settings.disable_shoutbox.name,
+						title: tl(trans.close_shouts.name),
+						body: tl(trans.close_shouts.body),
+						standalone: false,
+						func: (val: boolean) => {
+							render(
+								shoutbox_preview,
+								render_shoutbox_preview(val),
+							);
+						},
+					})}
+				</div>
 				<div class="settings-footer">
 					<button type="submit" class="btn-primary save">
-			            ${tl(trans.save)}
-			        </button>
-					<input type="hidden" value="privacy" name="submit">
+						${tl(trans.save)}
+					</button>
+					<input type="hidden" value="privacy" name="submit" />
 				</div>
 			</form>
 		`,
@@ -422,47 +445,93 @@ function patch_settings_privacy_panel(token, privacy_panel) {
 }
 
 function bleh_accounts() {
-	const token = page.structure.main!
-		.querySelector('[name="csrfmiddlewaretoken"]')!
+	const token = page.structure
+		.main!.querySelector('[name="csrfmiddlewaretoken"]')!
 		.getAttribute('value')!;
 
-	const email_language = page.structure.main!.querySelector('[name="language"]') as HTMLSelectElement;
-	const marketing_emails = page.structure.main!.querySelector('[name="opt_in_marketing"]') as HTMLInputElement;
-	const email = (page.structure.main!.querySelector('[name="email"]') as HTMLInputElement).value;
-	const captcha = page.structure.main!.querySelector('.lfm-recaptcha') as HTMLElement;
+	const email_language = page.structure.main!.querySelector(
+		'[name="language"]',
+	) as HTMLSelectElement;
+	const marketing_emails = page.structure.main!.querySelector(
+		'[name="opt_in_marketing"]',
+	) as HTMLInputElement;
+	const email = (
+		page.structure.main!.querySelector('[name="email"]') as HTMLInputElement
+	).value;
+	const captcha = page.structure.main!.querySelector(
+		'.lfm-recaptcha',
+	) as HTMLElement;
 
-	const alert = page.structure.main!.querySelector('.alert-success') as HTMLElement;
+	const alert = page.structure.main!.querySelector(
+		'.alert-success',
+	) as HTMLElement;
 
 	page.structure.main!.replaceChildren(
 		<>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.user}>
-					{tl(trans.information)}
-				</PanelHead>
+				<PanelHead icon={icons.user}>{tl(trans.information)}</PanelHead>
 				{alert}
 				<SettingGroup>
-					<form action={`${root}settings/change-username/send-email`} method='post'>
+					<form
+						action={`${root}settings/change-username/send-email`}
+						method='post'
+					>
 						<Token value={token} />
 						<div class='setting' data-type='text'>
-							<SettingLabel name={tl(trans.username.name)} body={tl(trans.username.body, {
-								contact_support: (
-									<a href='https://support.last.fm' target='_blank'>
-										{tl(trans.username.contact_support)}
-									</a>
-								)
-							})} />
-							<Input type='text' name='current_username' value={auth.name!} disabled required saveManually saveIcon={icons.message} saveText={tl(trans.send)} submit />
-							<input type='hidden' value='change_username' name='submit' />
+							<SettingLabel
+								name={tl(trans.username.name)}
+								body={tl(trans.username.body, {
+									contact_support: (
+										<a
+											href='https://support.last.fm'
+											target='_blank'
+										>
+											{tl(trans.username.contact_support)}
+										</a>
+									),
+								})}
+							/>
+							<Input
+								type='text'
+								name='current_username'
+								value={auth.name!}
+								disabled
+								required
+								saveManually
+								saveIcon={icons.message}
+								saveText={tl(trans.send)}
+								submit
+							/>
+							<input
+								type='hidden'
+								value='change_username'
+								name='submit'
+							/>
 						</div>
 					</form>
 				</SettingGroup>
 				<SettingGroup>
-					<form action={`${root}settings/account`} name='change-email' method='post'>
+					<form
+						action={`${root}settings/account`}
+						name='change-email'
+						method='post'
+					>
 						<Token value={token} />
 						<div class='setting' data-type='text'>
 							<SettingLabel name={tl(trans.email)} />
-							<Input type='text' name='email' value={email} required saveManually submit />
-							<input type='hidden' value='email_update' name='submit' />
+							<Input
+								type='text'
+								name='email'
+								value={email}
+								required
+								saveManually
+								submit
+							/>
+							<input
+								type='hidden'
+								value='email_update'
+								name='submit'
+							/>
 						</div>
 					</form>
 				</SettingGroup>
@@ -471,12 +540,34 @@ function bleh_accounts() {
 				<PanelHead icon={icons.password}>
 					{tl(trans.password)}
 				</PanelHead>
-				<form action={`${root}settings/account/password`} name='change-password' method='post'>
+				<form
+					action={`${root}settings/account/password`}
+					name='change-password'
+					method='post'
+				>
 					<Token value={token} />
 					<SettingGroup>
-						<SettingInput name={tl(trans.password)} type='password' id='password' required saveManually={false} />
-						<SettingInput name={tl(trans.new_password)} type='password' id='new_password' required saveManually={false} />
-						<SettingInput name={tl(trans.confirm_password)} type='password' id='new_password_confirmation' required saveManually={false} />
+						<SettingInput
+							name={tl(trans.password)}
+							type='password'
+							id='password'
+							required
+							saveManually={false}
+						/>
+						<SettingInput
+							name={tl(trans.new_password)}
+							type='password'
+							id='new_password'
+							required
+							saveManually={false}
+						/>
+						<SettingInput
+							name={tl(trans.confirm_password)}
+							type='password'
+							id='new_password_confirmation'
+							required
+							saveManually={false}
+						/>
 						{captcha}
 					</SettingGroup>
 					<SettingsFooter>
@@ -491,39 +582,72 @@ function bleh_accounts() {
 				<PanelHead icon={icons.shoutbox}>
 					{tl(trans.communication)}
 				</PanelHead>
-				<form action={`${root}settings/account`} name='email-settings' method='post'>
+				<form
+					action={`${root}settings/account`}
+					name='email-settings'
+					method='post'
+				>
 					<Token value={token} />
 					<SettingGroup>
-						<SettingSelect name={tl(trans.email_language)} values={select_prepare(email_language)} value={email_language.value} id={email_language.name} />
-						<SettingSwitch name={tl(trans.marketing_emails.name)} body={tl(trans.marketing_emails.body)} value={marketing_emails.checked} id={marketing_emails.name} />
+						<SettingSelect
+							name={tl(trans.email_language)}
+							values={select_prepare(email_language)}
+							value={email_language.value}
+							id={email_language.name}
+						/>
+						<SettingSwitch
+							name={tl(trans.marketing_emails.name)}
+							body={tl(trans.marketing_emails.body)}
+							value={marketing_emails.checked}
+							id={marketing_emails.name}
+						/>
 					</SettingGroup>
 					<SettingsFooter>
 						<Button primary type='submit'>
 							<SaveIcon />
 							{tl(trans.save)}
 						</Button>
-						<input type='hidden' value='email_settings' name='submit' />
+						<input
+							type='hidden'
+							value='email_settings'
+							name='submit'
+						/>
 					</SettingsFooter>
 				</form>
 			</section>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.lock}>
-					{tl(trans.security)}
-				</PanelHead>
+				<PanelHead icon={icons.lock}>{tl(trans.security)}</PanelHead>
 				<SettingGroup>
 					<SettingAction name={tl(trans.logout_everywhere)}>
-						<SeeMore icon={icons.logout} iconPlacement='left' colourful className='danger-subtle' href={`${root}settings/account/logout-everywhere`}>
+						<SeeMore
+							icon={icons.logout}
+							iconPlacement='left'
+							colourful
+							className='danger-subtle'
+							href={`${root}settings/account/logout-everywhere`}
+						>
 							{tl(trans.logout)}
 						</SeeMore>
 					</SettingAction>
-					<SettingAction name={tl(trans.delete_account.name)} body={tl(trans.delete_account.body)}>
-						<SeeMore icon={icons.trash} iconPlacement='left' colourful className='danger-subtle' href={`${root}settings/account/delete`}>
-							{tl(trans.delete_account_permanently, { u: auth.name })}
+					<SettingAction
+						name={tl(trans.delete_account.name)}
+						body={tl(trans.delete_account.body)}
+					>
+						<SeeMore
+							icon={icons.trash}
+							iconPlacement='left'
+							colourful
+							className='danger-subtle'
+							href={`${root}settings/account/delete`}
+						>
+							{tl(trans.delete_account_permanently, {
+								u: auth.name,
+							})}
 						</SeeMore>
 					</SettingAction>
 				</SettingGroup>
 			</section>
-		</>
+		</>,
 	);
 }
 
@@ -559,27 +683,27 @@ function bleh_website() {
                     <div class="setting-group">
                         <div class="setting v2" data-type="options">
                             <div class="heading">
-                                <h5>${tl(trans.auto_correct_scrobbles.name)
-			}</h5>
+                                <h5>${tl(
+									trans.auto_correct_scrobbles.name,
+								)}</h5>
                                 <p>${tl(trans.auto_correct_scrobbles.body)}</p>
                             </div>
                             ${radio({
-				name: auto_correct.name,
-				value: auto_correct.value,
-				values: {
-					False: {
-						name: tl(
-							trans.auto_correct_scrobbles.false,
-						),
-					},
-					True: {
-						name: tl(
-							trans.auto_correct_scrobbles.true,
-						),
-					},
-				},
-			})
-			}
+								name: auto_correct.name,
+								value: auto_correct.value,
+								values: {
+									False: {
+										name: tl(
+											trans.auto_correct_scrobbles.false,
+										),
+									},
+									True: {
+										name: tl(
+											trans.auto_correct_scrobbles.true,
+										),
+									},
+								},
+							})}
                         </div>
                     </div>
                     <div class="alert alert-danger">
@@ -592,43 +716,43 @@ function bleh_website() {
                         <div class="setting v2" data-type="select">
                             <div class="heading">
                                 <h5>${tl(trans.timezone)}</h5>
-                                <p ref=${(
-				el,
-			) => (timezone_text = el)}>${help_text.textContent.trim()}</p>
+                                <p ref=${(el) =>
+									(timezone_text =
+										el)}>${help_text.textContent.trim()}</p>
                             </div>
                             ${select({
-				values: select_prepare(timezone),
-				initial: timezone.value,
-				name: timezone.name,
-				func: (val: string) => {
-					fetch(
-						`${root}settings/partial/timezone-help-text?tz=${val}&ajax=1`,
-					)
-						.then((res) => res.text())
-						.then((dom) => {
-							const parser = new DOMParser();
-							const doc = parser.parseFromString(
-								dom,
-								'text/html',
-							);
+								values: select_prepare(timezone),
+								initial: timezone.value,
+								name: timezone.name,
+								func: (val: string) => {
+									fetch(
+										`${root}settings/partial/timezone-help-text?tz=${val}&ajax=1`,
+									)
+										.then((res) => res.text())
+										.then((dom) => {
+											const parser = new DOMParser();
+											const doc = parser.parseFromString(
+												dom,
+												'text/html',
+											);
 
-							const text = doc.querySelector('p');
-							if (!text) return;
+											const text = doc.querySelector('p');
+											if (!text) return;
 
-							timezone_text.textContent = text.textContent;
-						})
-						.catch((e) =>
-							log(
-								'unable to get text',
-								'timezone',
-								'error',
-								{ e },
-							)
-						);
-				},
-				in_settings: true,
-			})
-			}
+											timezone_text.textContent =
+												text.textContent;
+										})
+										.catch((e) =>
+											log(
+												'unable to get text',
+												'timezone',
+												'error',
+												{ e },
+											),
+										);
+								},
+								in_settings: true,
+							})}
                         </div>
                         <div class="setting v2" data-type="action">
                             <div class="heading">
@@ -644,12 +768,11 @@ function bleh_website() {
                                 <h5>${tl(trans.event_radius)}</h5>
                             </div>
                             ${select({
-				values: select_prepare(radius),
-				initial: radius.value,
-				name: radius.name,
-				in_settings: true,
-			})
-			}
+								values: select_prepare(radius),
+								initial: radius.value,
+								name: radius.name,
+								in_settings: true,
+							})}
                         </div>
                     </div>
                     <div class="settings-footer end">
@@ -671,15 +794,14 @@ function bleh_website() {
                                 <p>${tl(trans.preferred_affiliate.body)}</p>
                             </div>
                             ${radio({
-				name: preferred_affiliate.name,
-				value: preferred_affiliate.value,
-				values: radio_convert(
-					page.structure.main.querySelectorAll(
-						'#id_preferred_affiliate > .lfm-form-radio',
-					),
-				),
-			})
-			}
+								name: preferred_affiliate.name,
+								value: preferred_affiliate.value,
+								values: radio_convert(
+									page.structure.main.querySelectorAll(
+										'#id_preferred_affiliate > .lfm-form-radio',
+									),
+								),
+							})}
                         </div>
                     </div>
                     <div class="settings-footer end">
@@ -702,7 +824,9 @@ function bleh_website() {
 }
 
 function lastfmSessions() {
-	const sessionTypes = page.structure.main.querySelectorAll('.api-sessions') as NodeListOf<HTMLElement>;
+	const sessionTypes = page.structure.main.querySelectorAll(
+		'.api-sessions',
+	) as NodeListOf<HTMLElement>;
 
 	let suggested: HTMLElement;
 	let connected: HTMLElement;
@@ -731,12 +855,10 @@ function lastfmSessions() {
 				</Section>
 			)}
 			<Section>
-				<PanelHead icon={icons.check}>
-					{tl(trans.connected)}
-				</PanelHead>
+				<PanelHead icon={icons.check}>{tl(trans.connected)}</PanelHead>
 				{connected}
 			</Section>
-		</>
+		</>,
 	);
 
 	sessionTypes.forEach((sessionType) => {
@@ -754,13 +876,26 @@ function lastfmSessions() {
 				'chibi',
 			);
 
-			hover_tooltip(button, <Tooltip>{button.textContent.trim()}</Tooltip>);
+			hover_tooltip(
+				button,
+				<Tooltip>{button.textContent.trim()}</Tooltip>,
+			);
 
-			const name = details.querySelector('.api-session-app-name') as HTMLElement;
-			const desc = details.querySelector('.api-session-app-description') as HTMLElement;
-			const status = details.querySelector('.api-session-status') as HTMLElement;
-			const used = details.querySelector('.api-session-app-last-used') as HTMLElement;
-			const image = details.querySelector('.api-session-app-image') as HTMLImageElement;
+			const name = details.querySelector(
+				'.api-session-app-name',
+			) as HTMLElement;
+			const desc = details.querySelector(
+				'.api-session-app-description',
+			) as HTMLElement;
+			const status = details.querySelector(
+				'.api-session-status',
+			) as HTMLElement;
+			const used = details.querySelector(
+				'.api-session-app-last-used',
+			) as HTMLElement;
+			const image = details.querySelector(
+				'.api-session-app-image',
+			) as HTMLImageElement;
 
 			image.classList = '';
 
@@ -771,7 +906,10 @@ function lastfmSessions() {
 			session.replaceChildren(
 				<>
 					<Div class='session-header'>
-						<Div class='session-image' data-default-image={String(defaultImage)}>
+						<Div
+							class='session-image'
+							data-default-image={String(defaultImage)}
+						>
 							{image}
 						</Div>
 						<Div class='session-details'>
@@ -786,7 +924,7 @@ function lastfmSessions() {
 							{used}
 						</Div>
 					)}
-				</>
+				</>,
 			);
 		});
 	});

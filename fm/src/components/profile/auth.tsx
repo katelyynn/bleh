@@ -7,8 +7,8 @@
 import { log } from '@/build/log';
 import { auth } from '@/build/page';
 import { header_colour } from '../page/colour';
-import { avatar } from '../shared/avatar';
 import { onIdle } from '../page/idle';
+import { avatar } from '../shared/avatar';
 
 export function register_auth() {
 	const handler = document.body.querySelector(

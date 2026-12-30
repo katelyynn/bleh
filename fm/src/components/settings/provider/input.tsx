@@ -4,17 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
+import { settings } from '@/build/config.ts';
+import { Input, InputType } from '@/components/input/input.tsx';
 import {
 	get_from_store,
 	is_incompatible,
 	SettingIncompatibleWith,
 	SettingLabel,
 } from '@/components/settings/provider/main.tsx';
-import { settings } from '@/build/config.ts';
-import { Input, InputType } from '@/components/input/input.tsx';
-import { SettingIcon } from '@/components/settings/provider/icon.tsx';
 import { useSettings } from '@/page.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface SettingInputProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -88,9 +87,8 @@ export function SettingInput({
 		let incompatible_list: Record<string, boolean> = {};
 
 		if (store) {
-			({ incompatible, list: incompatible_list } = is_incompatible(
-				store,
-			));
+			({ incompatible, list: incompatible_list } =
+				is_incompatible(store));
 		}
 
 		if (incompatible) {

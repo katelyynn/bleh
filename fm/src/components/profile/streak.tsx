@@ -4,23 +4,20 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Button } from '@/components/button/button.tsx';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { lang, tl, trans } from '@/build/trans.ts';
-import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
-import { dialog } from '@/components/dialog/dialog.tsx';
-import { api_key, auth, page } from '@/build/page.ts';
-import { SponsorUsername } from '@/components/user/name.tsx';
-import { avatar } from '@/components/shared/avatar.tsx';
-import { createRef } from 'jsx-dom';
-import {
-	return_artist_from_generic,
-	return_artist_from_track,
-} from '@/build/tools.ts';
 import { log } from '@/build/log.ts';
+import { api_key, auth, page } from '@/build/page.ts';
+import { return_artist_from_track } from '@/build/tools.ts';
+import { lang, tl, trans } from '@/build/trans.ts';
+import { Button } from '@/components/button/button.tsx';
+import { dialog } from '@/components/dialog/dialog.tsx';
 import { correct_item_by_artist } from '@/components/music/lotus.tsx';
-import { DateTime } from 'luxon';
+import { avatar } from '@/components/shared/avatar.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { CardTip } from '@/components/text/tip.tsx';
+import { SponsorUsername } from '@/components/user/name.tsx';
+import { createRef } from 'jsx-dom';
+import { DateTime } from 'luxon';
 
 const HIGHEST_STREAK = 100;
 
@@ -46,8 +43,7 @@ export function get_profile_streak(
 		return;
 	}
 
-	const url =
-		`https://ws.audioscrobbler.com/2.0/?method=user.getRecentTracks&user=${page.name}&api_key=${api_key}&format=json&limit=100`;
+	const url = `https://ws.audioscrobbler.com/2.0/?method=user.getRecentTracks&user=${page.name}&api_key=${api_key}&format=json&limit=100`;
 
 	let streaks: streaks = {};
 
@@ -82,9 +78,11 @@ export function get_profile_streak(
 }
 
 function assess_if_streak_exists(panel: HTMLDivElement) {
-	const tracks = Array.from(panel.querySelectorAll(
-		'.chartlist-row:not(.chartlist__placeholder-row, .chartlist-row--interlist-ad)',
-	)) as HTMLDivElement[];
+	const tracks = Array.from(
+		panel.querySelectorAll(
+			'.chartlist-row:not(.chartlist__placeholder-row, .chartlist-row--interlist-ad)',
+		),
+	) as HTMLDivElement[];
 
 	const streaks = calculate_streak({}, tracks, true);
 
@@ -129,10 +127,7 @@ function calculate_streak(
 		}
 
 		if (album_active) {
-			if (
-				track.artist == latest.artist &&
-				track.album == latest.album
-			) {
+			if (track.artist == latest.artist && track.album == latest.album) {
 				streaks.album ??= {
 					name: latest.album!,
 					count: 1,
@@ -146,10 +141,7 @@ function calculate_streak(
 		}
 
 		if (track_active) {
-			if (
-				track.artist == latest.artist &&
-				track.name == latest.name
-			) {
+			if (track.artist == latest.artist && track.name == latest.name) {
 				streaks.track ??= {
 					name: latest.name,
 					count: 1,
@@ -254,19 +246,22 @@ export function ProfileStreak({
 		track?.count || 0,
 	);
 
-	const val = artist?.count == highest
-		? artist
-		: album?.count == highest
-		? album
-		: track?.count
-		? track
-		: undefined;
+	const val =
+		artist?.count == highest
+			? artist
+			: album?.count == highest
+				? album
+				: track?.count
+					? track
+					: undefined;
 	if (!val) {
 		const elem = (
 			<Button className='profile-streak profile-streak-empty' ref={ref}>
-				{!loading
-					? <Icon name={icons.streak_empty} />
-					: <Icon name={icons.spinner} />}
+				{!loading ? (
+					<Icon name={icons.streak_empty} />
+				) : (
+					<Icon name={icons.spinner} />
+				)}
 				<span class='streak-value'>
 					{tl(trans.streak, {
 						v: <span class='streak-count'>0</span>,
@@ -276,10 +271,7 @@ export function ProfileStreak({
 		);
 
 		if (!loading && self) {
-			hover_tooltip(
-				elem,
-				<Tooltip>{tl(trans.start_streak)}</Tooltip>,
-			);
+			hover_tooltip(elem, <Tooltip>{tl(trans.start_streak)}</Tooltip>);
 		}
 
 		return elem;
@@ -382,8 +374,10 @@ export function ProfileStreak({
 					{
 						v: (
 							<span class='streak-count'>
-								{Math.min(highest, HIGHEST_STREAK)
-									.toLocaleString(lang)}
+								{Math.min(
+									highest,
+									HIGHEST_STREAK,
+								).toLocaleString(lang)}
 							</span>
 						),
 					},
@@ -397,9 +391,7 @@ export function ProfileStreak({
 			elem,
 			<Tooltip>
 				{tl(trans.streak_started, {
-					v: DateTime.fromSeconds(
-						Number(val.date),
-					).toRelative(),
+					v: DateTime.fromSeconds(Number(val.date)).toRelative(),
 				})}
 			</Tooltip>,
 		);
@@ -415,12 +407,7 @@ interface StreakValueProps {
 	max: number;
 }
 
-function StreakValue({
-	type,
-	label,
-	value,
-	max,
-}: StreakValueProps) {
+function StreakValue({ type, label, value, max }: StreakValueProps) {
 	return (
 		<div class='streak-value-container'>
 			<div class='streak-value-top'>
@@ -428,9 +415,7 @@ function StreakValue({
 					<Icon name={icons[type]} />
 					{label}
 				</div>
-				<div class='streak-value-count'>
-					{value}
-				</div>
+				<div class='streak-value-count'>{value}</div>
 			</div>
 			<StreakBar value={value} max={max} />
 		</div>
@@ -442,10 +427,7 @@ interface StreakBarProps {
 	max: number;
 }
 
-function StreakBar({
-	value,
-	max,
-}: StreakBarProps) {
+function StreakBar({ value, max }: StreakBarProps) {
 	return (
 		<div class='streak-bar'>
 			<div

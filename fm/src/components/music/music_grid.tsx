@@ -8,24 +8,24 @@ import { settings } from '@/build/config';
 import { page, root } from '@/build/page';
 import { copy, int_from_string, lazy, romanise } from '@/build/tools';
 import { lang, tl, trans } from '@/build/trans';
-import { bleh_glacier_insights } from '@/pages/profile/glacier';
+import { register_menu } from '@/components/menu';
 import { parse_scrobbles_as_rank } from '@/components/music/colourful_counts';
+import { save_hoshino_artwork } from '@/components/music/hoshino';
 import {
 	correct_artist,
 	correct_item_by_artist,
 	name_includes,
 } from '@/components/music/lotus';
-import { html } from 'lighterhtml';
-import { register_menu } from '@/components/menu';
-import tippy from 'tippy.js';
 import { expand_avatar } from '@/components/shared/avatar';
-import { save_hoshino_artwork } from '@/components/music/hoshino';
-import { header_colour } from '../page/colour';
 import { useSettings } from '@/page.tsx';
-import { Wordmark } from './wordmark';
-import { SmartArtist, SmartTitle } from './smart_title';
+import { bleh_glacier_insights } from '@/pages/profile/glacier';
 import { exclude } from '@/types/generic';
+import { html } from 'lighterhtml';
+import tippy from 'tippy.js';
 import { Span } from '../jsx/elements';
+import { header_colour } from '../page/colour';
+import { SmartArtist, SmartTitle } from './smart_title';
+import { Wordmark } from './wordmark';
 
 export function music_grids(search = page.structure.main, useColour = true) {
 	if (!search) return;

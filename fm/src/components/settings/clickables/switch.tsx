@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef } from 'jsx-dom';
-import { useSettings } from '@/page.tsx';
 import { tl, trans } from '@/build/trans.ts';
+import { useSettings } from '@/page.tsx';
 import { exclude } from '@/types/generic';
+import { createRef } from 'jsx-dom';
 
 interface SwitchProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -41,7 +41,15 @@ export function Switch({
 	}
 
 	const wrap = (
-		<div class={['toggle-wrap', className && className, menu && 'menu-switch-wrap']} ref={ref} {...exclude}>
+		<div
+			class={[
+				'toggle-wrap',
+				className && className,
+				menu && 'menu-switch-wrap',
+			]}
+			ref={ref}
+			{...exclude}
+		>
 			<input type='checkbox' name={name} ref={checkbox} />
 			<button
 				type='button'

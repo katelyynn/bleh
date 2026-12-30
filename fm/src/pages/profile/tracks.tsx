@@ -5,30 +5,18 @@
  */
 
 import { page, root } from '@/build/page.ts';
-import { createRef } from 'jsx-dom';
-import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { icons, SaveIcon } from '@/components/shared/icon.tsx';
 import { tl, trans } from '@/build/trans.ts';
-import { Tabbed, TabbedPage } from '@/components/tab/tabbed.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
-import { menu_tooltip } from '@/components/shared/tooltips.tsx';
-import {
-	FloatingWindow,
-	FloatingWindowContents,
-} from '@/components/menu/floating_window.tsx';
-import { get_token, Token } from '@/components/form/token.tsx';
-import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import { prepareForRadio, select_prepare } from '@/components/settings/select.ts';
-import { SettingsFooter } from '@/components/form/footer.tsx';
 import { Button } from '@/components/button/button.tsx';
-import { SettingRadio } from '@/components/settings/provider/radio.tsx';
-import { convert_to_select } from '@/components/select/select.tsx';
+import { get_token, Token } from '@/components/form/token.tsx';
 import { MenuContents, MenuLabel, MenuSeparator } from '@/components/menu/menu';
-import { MenuSwitch } from '@/components/settings/provider/menu/switch';
+import { convert_to_select } from '@/components/select/select.tsx';
 import { MenuRadio } from '@/components/settings/provider/menu/radio';
+import { MenuSwitch } from '@/components/settings/provider/menu/switch';
+import { prepareForRadio } from '@/components/settings/select.ts';
+import { icons, SaveIcon } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
+import { createRef } from 'jsx-dom';
 
 export function profile_tracks() {
 	const panel = page.structure.main!.querySelector('#top-tracks');
@@ -36,7 +24,9 @@ export function profile_tracks() {
 
 	panel.classList.remove('section-with-settings');
 
-	const form = panel.querySelector('#track-chart-settings') as HTMLFormElement;
+	const form = panel.querySelector(
+		'#track-chart-settings',
+	) as HTMLFormElement;
 	const list = panel.querySelector('#tracks_range')!;
 
 	const collage_btn = createRef();
@@ -72,9 +62,7 @@ export function profile_tracks() {
 		form.replaceChildren(
 			<>
 				<MenuSeparator />
-				<MenuLabel>
-					{tl(trans.behaviour)}
-				</MenuLabel>
+				<MenuLabel>{tl(trans.behaviour)}</MenuLabel>
 				<Token value={page.token} />
 				<MenuRadio
 					name={tl(trans.default_timeframe)}
@@ -88,11 +76,7 @@ export function profile_tracks() {
 					value={chartlist_length.value}
 					id={chartlist_length.name}
 				/>
-				<Button
-					menu
-					accented
-					type='submit'
-				>
+				<Button menu accented type='submit'>
 					<SaveIcon />
 					{tl(trans.save)}
 				</Button>
@@ -107,9 +91,7 @@ export function profile_tracks() {
 			<PanelHead top icon={icons.tracks}>
 				{tl(trans.tracks)}
 			</PanelHead>
-			<ViewButtons accompany>
-				{select_btn}
-			</ViewButtons>
+			<ViewButtons accompany>{select_btn}</ViewButtons>
 			<ViewButtons>
 				<SeeMore
 					blend
@@ -125,12 +107,10 @@ export function profile_tracks() {
 						const link = new URL(
 							'https://www.last.fm' + btn.getAttribute('href'),
 						);
-						const selected = link.searchParams.get(
-							'tracks_date_preset',
-						);
+						const selected =
+							link.searchParams.get('tracks_date_preset');
 
-						window.location.href =
-							`${root}bleh/minis/collage?type=tracks&timeframe=date_preset=${selected}&profile=${page.name}`;
+						window.location.href = `${root}bleh/minis/collage?type=tracks&timeframe=date_preset=${selected}&profile=${page.name}`;
 					}}
 				>
 					{tl(trans.collage)}
@@ -140,11 +120,9 @@ export function profile_tracks() {
 					iconPlacement='left'
 					icon={icons.settings}
 					chibi
-					opens={(
+					opens={
 						<MenuContents>
-							<MenuLabel>
-								{tl(trans.visual)}
-							</MenuLabel>
+							<MenuLabel>{tl(trans.visual)}</MenuLabel>
 							<MenuSwitch bind='format_guest_features' />
 							<MenuSwitch bind='show_guest_features' />
 							<MenuRadio bind='album_radius' />
@@ -153,7 +131,7 @@ export function profile_tracks() {
 							<MenuRadio bind='count_bar_axis' />
 							{form}
 						</MenuContents>
-					)}
+					}
 				>
 					{tl(trans.settings)}
 				</SeeMore>

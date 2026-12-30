@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactElement, ReactNode } from 'jsx-dom';
+import { log } from '@/build/log.ts';
 import { Button } from '@/components/button/button.tsx';
 import { Icon } from '@/components/shared/icon.tsx';
-import { log } from '@/build/log.ts';
+import { createRef, ReactNode } from 'jsx-dom';
 
 export interface TabbedPage {
 	icon: string;
@@ -27,13 +27,7 @@ interface TabbedProps {
 	page?: string;
 }
 
-export function Tabbed({
-	ref,
-	header,
-	chibi,
-	pages,
-	page,
-}: TabbedProps) {
+export function Tabbed({ ref, header, chibi, pages, page }: TabbedProps) {
 	const tabs: TabElement[] = [];
 	const content = createRef();
 
@@ -42,11 +36,7 @@ export function Tabbed({
 	const elem = (
 		<div class='tabbed' ref={ref}>
 			<div class={['tabbed-top', header != undefined && 'with-header']}>
-				{header && (
-					<div class='tabbed-top-header'>
-						{header}
-					</div>
-				)}
+				{header && <div class='tabbed-top-header'>{header}</div>}
 				<nav class='tabbed-tabs'>
 					{Object.entries(pages).map(([p, value]) => {
 						const elem = (
@@ -116,14 +106,7 @@ type TabElement = HTMLButtonElement & {
 	active: boolean;
 };
 
-export function Tab({
-	label,
-	icon,
-	chibi,
-	active,
-	id,
-	onChange,
-}: TabProps) {
+export function Tab({ label, icon, chibi, active, id, onChange }: TabProps) {
 	const elem = (
 		<Button
 			className={`tabbed-tab ${chibi && 'tabbed-tab-chibi'}`}

@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef } from 'jsx-dom';
-import { useSettings } from '@/page.tsx';
-import { Icon, icons } from '@/components/shared/icon.tsx';
 import { tl, trans } from '@/build/trans.ts';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { useSettings } from '@/page.tsx';
+import { createRef } from 'jsx-dom';
 
 interface ProfileSidebarProps {
 	ref?: ReturnType<typeof createRef<ProfileSidebarElement>>;
@@ -17,9 +17,7 @@ type ProfileSidebarElement = HTMLDivElement & {
 	update: () => void;
 };
 
-export function ProfileSidebar({
-	ref,
-}: ProfileSidebarProps) {
+export function ProfileSidebar({ ref }: ProfileSidebarProps) {
 	const about = createRef();
 	const progress = createRef();
 

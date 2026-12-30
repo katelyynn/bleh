@@ -44,16 +44,11 @@ export function SubTextPair({
 	const elem = (
 		<dl class={['sub-text-pair', `sub-text-${type}`]}>
 			<SubTextLabel icon={icon} text={label} />
-			<dd class={['sub-text-item', !isText && 'not-text']}>
-				{value}
-			</dd>
+			<dd class={['sub-text-item', !isText && 'not-text']}>{value}</dd>
 		</dl>
 	);
 
-	hover_tooltip(
-		elem,
-		<Tooltip>{label}</Tooltip>,
-	);
+	hover_tooltip(elem, <Tooltip>{label}</Tooltip>);
 
 	return elem;
 }
@@ -63,10 +58,7 @@ interface SubTextLabelProps {
 	text: ReactNode;
 }
 
-function SubTextLabel({
-	icon,
-	text,
-}: SubTextLabelProps) {
+function SubTextLabel({ icon, text }: SubTextLabelProps) {
 	return (
 		<dt class='sub-text-label'>
 			<Icon name={icon} />

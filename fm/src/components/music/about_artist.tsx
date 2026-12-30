@@ -4,19 +4,17 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
 import { auth, page, root } from '@/build/page';
 import { romanise, sanitise } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { avatar } from '@/components/shared/avatar';
 import { correct_artist } from '@/components/music/lotus';
 import { redirect } from '@/components/music/music';
+import { avatar } from '@/components/shared/avatar';
 import { bleh_tags_mini } from '@/pages/tag';
+import { Button } from '../button/button';
+import { Icon, icons } from '../shared/icon';
 import { SubText } from '../text/sub';
 import { Wordmark } from './wordmark';
-import { Icon, icons } from '../shared/icon';
-import { Button } from '../button/button';
-import { Tooltip } from '../shared/tooltips';
 
 export function aboutArtist() {
 	const legacy_container = page.structure.main.querySelector('.about-artist');

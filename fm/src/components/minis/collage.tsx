@@ -4,43 +4,43 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { lang, tl, trans } from '@/build/trans';
-import { html } from 'lighterhtml';
-import { auth, page, root } from '@/build/page';
-import { notify, notify_rm } from '@/components/dialog/notify';
-import { clean_number, pad2, sanitise } from '@/build/tools';
-import { log } from '@/build/log.ts';
-import { music_grids } from '@/components/music/music_grid';
 import { settings } from '@/build/config';
-import { version } from '@/main';
-import { download } from '@/components/dialog/share';
-import { redirect } from '@/components/music/music';
-import html2canvas from 'html2canvas-pro';
-import { Icon, icons, SaveIcon } from '../shared/icon';
-import { HybridTimeframePicker, timeframe_text } from '../date/timeframe';
-import { avatar } from '../shared/avatar';
-import { useSettings } from '@/page.tsx';
-import { createRef, CSSProperties } from 'jsx-dom';
-import { CompareBody } from '@/components/minis/main.tsx';
-import { InputGroup } from '@/components/input/input.tsx';
-import { Select, SelectOption } from '@/components/select/select.tsx';
+import { log } from '@/build/log.ts';
+import { auth, page, root } from '@/build/page';
+import { clean_number, pad2, sanitise } from '@/build/tools';
+import { lang, tl, trans } from '@/build/trans';
 import { Button } from '@/components/button/button.tsx';
+import { notify, notify_rm } from '@/components/dialog/notify';
+import { download } from '@/components/dialog/share';
+import { SettingsFooter } from '@/components/form/footer.tsx';
+import { InputGroup } from '@/components/input/input.tsx';
 import { LoadingData } from '@/components/loading/loading.tsx';
-import { Alert } from '@/components/text/alert.tsx';
 import { Placeholder } from '@/components/loading/placeholder.tsx';
-import { IconLabel } from '@/components/text/text.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingStub } from '@/components/settings/provider/stub.tsx';
+import { CompareBody } from '@/components/minis/main.tsx';
+import { redirect } from '@/components/music/music';
+import { music_grids } from '@/components/music/music_grid';
+import { Select, SelectOption } from '@/components/select/select.tsx';
 import { UserSelect } from '@/components/select/user.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
+import { SettingGroup } from '@/components/settings/group.tsx';
 import { CollageGridPreview } from '@/components/settings/previews/collage.tsx';
 import { SettingSelect } from '@/components/settings/provider/select.tsx';
+import { SettingStub } from '@/components/settings/provider/stub.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
 import { ff } from '@/components/settings/sku.ts';
-import { SettingsFooter } from '@/components/form/footer.tsx';
+import { Alert } from '@/components/text/alert.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { IconLabel } from '@/components/text/text.tsx';
+import { CardTip } from '@/components/text/tip.tsx';
+import { version } from '@/main';
+import { useSettings } from '@/page.tsx';
 import { load_profile_cache_externally } from '@/pages/profile/profile.tsx';
 import { formatHex } from 'culori';
-import { CardTip } from '@/components/text/tip.tsx';
+import html2canvas from 'html2canvas-pro';
+import { createRef, CSSProperties } from 'jsx-dom';
+import { html } from 'lighterhtml';
+import { HybridTimeframePicker, timeframe_text } from '../date/timeframe';
+import { avatar } from '../shared/avatar';
+import { Icon, icons, SaveIcon } from '../shared/icon';
 
 interface collage_item {
 	avatar?: string;
@@ -75,8 +75,8 @@ export function collage({ host, sidebar } = {}) {
 	const previous_year = current_year - 1;
 
 	const default_type = page.requested.type || 'albums';
-	const default_timeframe = page.requested.timeframe ||
-		'date_preset=LAST_30_DAYS';
+	const default_timeframe =
+		page.requested.timeframe || 'date_preset=LAST_30_DAYS';
 
 	let blob_url: string;
 	let filename: string;
@@ -151,9 +151,11 @@ export function collage({ host, sidebar } = {}) {
 				onChange={(v) => {
 					grid_preview.current.col = Number(v);
 				}}
-				disabled={ff('collage_style')
-					? useSettings.get('collage_style') == 'stack'
-					: false}
+				disabled={
+					ff('collage_style')
+						? useSettings.get('collage_style') == 'stack'
+						: false
+				}
 			/>
 		</InputGroup>
 	);
@@ -173,9 +175,7 @@ export function collage({ host, sidebar } = {}) {
 
 	sidebar.replaceChildren(
 		<>
-			<PanelHead icon={icons.preview}>
-				{tl(trans.preview)}
-			</PanelHead>
+			<PanelHead icon={icons.preview}>{tl(trans.preview)}</PanelHead>
 			<div class='collage-grid-preview-stack'>
 				<CollageGridPreview
 					row={width.current.value}
@@ -249,9 +249,7 @@ export function collage({ host, sidebar } = {}) {
 				<SettingSwitch bind='collage_title' />
 				<SettingSwitch bind='collage_grid_gap' />
 			</SettingGroup>
-			<PanelHead icon={icons.visual}>
-				{tl(trans.visual)}
-			</PanelHead>
+			<PanelHead icon={icons.visual}>{tl(trans.visual)}</PanelHead>
 			<SettingGroup ref={group2}>
 				<SettingSwitch bind='collage_centered' />
 				<SettingSwitch bind='collage_grid_text' />
@@ -289,7 +287,7 @@ export function collage({ host, sidebar } = {}) {
 
 	function collage_error(e) {
 		body.current.replaceChildren(
-			<Alert type='error'>{(e && e.message) ? e.message : e}</Alert>,
+			<Alert type='error'>{e && e.message ? e.message : e}</Alert>,
 		);
 
 		console.error(e);
@@ -329,7 +327,7 @@ export function collage({ host, sidebar } = {}) {
 		}
 
 		const rows =
-			(ff('collage_style') && useSettings.get('collage_style') == 'stack')
+			ff('collage_style') && useSettings.get('collage_style') == 'stack'
 				? 1
 				: height.current.value;
 
@@ -344,9 +342,7 @@ export function collage({ host, sidebar } = {}) {
 		if (current == last_collage) {
 			body.current.replaceChildren(
 				<>
-					<LoadingData>
-						{tl(trans.loading)}
-					</LoadingData>
+					<LoadingData>{tl(trans.loading)}</LoadingData>
 				</>,
 			);
 
@@ -359,9 +355,7 @@ export function collage({ host, sidebar } = {}) {
 		});
 
 		const per_page = 50; // decided by last.fm
-		const pages = Math.ceil(
-			(width.current.value * rows) / per_page,
-		);
+		const pages = Math.ceil((width.current.value * rows) / per_page);
 
 		if (pages > 4 && !bypass) {
 			const warn = notify({
@@ -429,9 +423,7 @@ export function collage({ host, sidebar } = {}) {
 							plays: 0,
 						};
 
-						const avi = track.querySelector(
-							'.chartlist-image img',
-						);
+						const avi = track.querySelector('.chartlist-image img');
 						if (avi) {
 							item.avatar = avi.getAttribute('src')!;
 						}
@@ -474,12 +466,7 @@ export function collage({ host, sidebar } = {}) {
 
 	function continue_collage() {
 		try {
-			log(
-				'gathered initial values',
-				'collage',
-				'info',
-				collage_items,
-			);
+			log('gathered initial values', 'collage', 'info', collage_items);
 
 			if (collage_items.length == 0) {
 				body.current.replaceChildren(
@@ -496,7 +483,8 @@ export function collage({ host, sidebar } = {}) {
 				return;
 			}
 
-			const stack = ff('collage_style') &&
+			const stack =
+				ff('collage_style') &&
 				useSettings.get('collage_style') == 'stack';
 
 			const rows = stack ? 1 : height.current.value;
@@ -517,10 +505,12 @@ export function collage({ host, sidebar } = {}) {
 						'collage-grid',
 						stack && 'collage-stack',
 					]}
-					style={{
-						'--width': width.current.value,
-						'--height': rows,
-					} as CSSProperties}
+					style={
+						{
+							'--width': width.current.value,
+							'--height': rows,
+						} as CSSProperties
+					}
 					data-width={width.current.value}
 					data-height={rows}
 					data-centered={useSettings.get('collage_centered')}
@@ -535,8 +525,7 @@ export function collage({ host, sidebar } = {}) {
 			const total = width.current.value * rows - 1;
 			grid.style.setProperty(
 				'--highest',
-				Math.max(+width.current.value, +rows)
-					.toString(),
+				Math.max(+width.current.value, +rows).toString(),
 			);
 
 			collage_items.some((data, index) => {
@@ -545,105 +534,98 @@ export function collage({ host, sidebar } = {}) {
 				let template;
 				if (type.current.value == 'artists') {
 					template = sanitise(data.name);
-				} else {template = `${sanitise(data.sister)}/${
-						sanitise(data.name)
-					}`;}
+				} else {
+					template = `${sanitise(data.sister)}/${sanitise(
+						data.name,
+					)}`;
+				}
 
 				grid.appendChild(html.node`
                     <li class="compare-item grid-items-item" style="--index: ${index}">
                         <div class="grid-items-cover-image">
                             <div class="grid-items-cover-image-image ${
-					data.avatar.endsWith(
-							'/c6f59c1e5e7240a4c0d427abd71f3dbb.jpg',
-						) ||
-						data.avatar.endsWith(
-							'/2a96cbd8b46e442fc41c2b86b821562f.jpg',
-						)
-						? 'grid-items-cover-default'
-						: ''
-				}">
-                                <img src="${
-					avatar(data.avatar, '500x500')
-				}" alt=${data.name} loading="lazy">
+								data.avatar.endsWith(
+									'/c6f59c1e5e7240a4c0d427abd71f3dbb.jpg',
+								) ||
+								data.avatar.endsWith(
+									'/2a96cbd8b46e442fc41c2b86b821562f.jpg',
+								)
+									? 'grid-items-cover-default'
+									: ''
+							}">
+                                <img src="${avatar(
+									data.avatar,
+									'500x500',
+								)}" alt=${data.name} loading="lazy">
                             </div>
                             ${
-					(
-							settings.collage_grid_text ||
-							settings.collage_grid_plays
-						)
-						? html.node`
+								settings.collage_grid_text ||
+								settings.collage_grid_plays
+									? html.node`
                             <div class="grid-items-item-details">
                                 ${
-							settings.collage_grid_text
-								? html.node`
+									settings.collage_grid_text
+										? html.node`
                                 <p class="grid-items-item-main-text">
                                     <a class="link-block-target" href="${root}music/${redirect()}${template}" title="${data.name}">
                                         ${data.name}
                                     </a>
                                 </p>
                                 `
-								: ''
-						}
+										: ''
+								}
                                 ${
-							type.current.value != 'artists'
-								? html.node`
+									type.current.value != 'artists'
+										? html.node`
                                 <p class="grid-items-item-aux-text">
                                     ${
-									settings.collage_grid_text
-										? html.node`
+										settings.collage_grid_text
+											? html.node`
                                     <a class="grid-items-item-aux-block" href="${root}music/${redirect()}${data.sister}">
                                         ${data.sister}
                                     </a>
                                     ${
-											settings.collage_grid_plays
-												? html.node`
+										settings.collage_grid_plays
+											? html.node`
                                     <a class="grid-item-plays icon-mask" href="${root}user/${page.name}/library/music/${redirect()}${template}?date_preset=${timeframe.current.value}" target="_blank">
                                         ${data.plays.toLocaleString(lang)}
                                     </a>
                                     `
-												: ''
-										}
+											: ''
+									}
                                     `
-										: settings.collage_grid_plays
-										? html.node`
+											: settings.collage_grid_plays
+												? html.node`
                                     <a class="grid-item-plays icon-mask" href="${root}user/${page.name}/library/music/${redirect()}${template}?date_preset=${timeframe.current.value}" target="_blank">
-                                        ${
-											tl(trans.count_plays, {
-												c: data.plays.toLocaleString(
-													lang,
-												),
-											})
-										}
+                                        ${tl(trans.count_plays, {
+											c: data.plays.toLocaleString(lang),
+										})}
                                     </a>
                                     `
-										: ''
-								}
+												: ''
+									}
                                 </p>
                                 `
-								: html.node`
+										: html.node`
                                 ${
 									settings.collage_grid_plays
 										? html.node`
                                 <p class="grid-items-item-aux-text">
                                     <a class="grid-item-plays icon-mask" href="${root}user/${page.name}/library/music/${redirect()}${template}?date_preset=${timeframe.current.value}" target="_blank">
-                                        ${
-											tl(trans.count_plays, {
-												c: data.plays.toLocaleString(
-													lang,
-												),
-											})
-										}
+                                        ${tl(trans.count_plays, {
+											c: data.plays.toLocaleString(lang),
+										})}
                                     </a>
                                 </p>
                                 `
 										: ''
 								}
                                 `
-						}
+								}
                             </div>
                             `
-						: ''
-				}
+									: ''
+							}
                         </div>
                     </li>
                 `);
@@ -677,14 +659,10 @@ export function collage({ host, sidebar } = {}) {
 								</span>
 								<span class='collage-header-value'>
 									{!stack
-										? (
-											`${width.current.value}×${rows}`
-										)
-										: (
-											`${width.current.value}× (${
-												tl(trans.stack)
-											})`
-										)}
+										? `${width.current.value}×${rows}`
+										: `${width.current.value}× (${tl(
+												trans.stack,
+											)})`}
 								</span>
 							</div>
 							<div class='collage-header-right'>
@@ -719,26 +697,27 @@ export function collage({ host, sidebar } = {}) {
 			// 15 = card-gap
 			const default_size = 420;
 			const base = 6;
-			const highest = Math.max(
-				+width.current.value,
-				+rows,
-			);
+			const highest = Math.max(+width.current.value, +rows);
 
-			const grid_item_size = stack ? 400 : Math.min(
-				default_size,
-				Math.floor((default_size * base) / highest),
-			);
+			const grid_item_size = stack
+				? 400
+				: Math.min(
+						default_size,
+						Math.floor((default_size * base) / highest),
+					);
 			const grid_item_gap = stack
 				? -120
 				: useSettings.get('collage_grid_gap')
-				? 6
-				: 0;
+					? 6
+					: 0;
 			const padding = useSettings.get('collage_grid_gap') ? 15 : 0;
 			const title_height = useSettings.get('collage_title') ? 32 + 15 : 0;
-			const cv_width = padding * 2 +
+			const cv_width =
+				padding * 2 +
 				grid_item_size * width.current.value +
 				grid_item_gap * (width.current.value - 1);
-			const cv_height = padding * 2 +
+			const cv_height =
+				padding * 2 +
 				title_height +
 				grid_item_size * rows +
 				grid_item_gap * (rows - 1);
@@ -759,12 +738,12 @@ export function collage({ host, sidebar } = {}) {
 			);
 
 			const preview = page.state.colour_preview;
-			const bg_colour =
-				window.getComputedStyle(preview as Element).backgroundColor;
+			const bg_colour = window.getComputedStyle(
+				preview as Element,
+			).backgroundColor;
 
 			const final = formatHex(bg_colour);
-			collage_dom.style.background =
-				`linear-gradient(180deg, color-mix(in srgb, ${final}, #000 90%), #000)`;
+			collage_dom.style.background = `linear-gradient(180deg, color-mix(in srgb, ${final}, #000 90%), #000)`;
 
 			const initial_canvas = (
 				<canvas
@@ -809,9 +788,9 @@ export function collage({ host, sidebar } = {}) {
 							type: tl(trans[type.current.value]),
 							size: `${width.current.value}×${rows}`,
 							brand: version.brand,
-							date: `${date.getFullYear()}-${
-								pad2(date.getMonth() + 1)
-							}-${pad2(date.getDate())}`,
+							date: `${date.getFullYear()}-${pad2(
+								date.getMonth() + 1,
+							)}-${pad2(date.getDate())}`,
 						}) as string;
 
 						body.current.replaceChildren(

@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { lazy } from '@/build/tools';
 import { lang, tl, trans } from '@/build/trans.ts';
-import { createRef, ReactNode } from 'jsx-dom';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { CountUp } from 'countup.js';
-import { lazy } from '@/build/tools';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface ProfileSummaryBlocksProps {
 	large?: boolean;
@@ -20,11 +20,7 @@ export function ProfileSummaryBlocks({
 	large,
 	children,
 }: ProfileSummaryBlocksProps) {
-	return (
-		<div class={['summary-blocks', large && 'size-lg']}>
-			{children}
-		</div>
-	);
+	return <div class={['summary-blocks', large && 'size-lg']}>{children}</div>;
 }
 
 interface ProfileSummaryBlockProps {
@@ -68,7 +64,13 @@ export function ProfileSummaryBlock({
 	const value_elem = createRef();
 
 	const elem = (
-		<div class={['summary-block', counter && 'summary-block-hidden', large && 'size-lg']}>
+		<div
+			class={[
+				'summary-block',
+				counter && 'summary-block-hidden',
+				large && 'size-lg',
+			]}
+		>
 			<div class={['summary-icon', large && 'size-lg']}>
 				<Icon name={icon_name} identifier='summary' />
 			</div>
@@ -82,10 +84,7 @@ export function ProfileSummaryBlock({
 	);
 
 	if (tooltip) {
-		hover_tooltip(
-			elem,
-			<Tooltip>{tooltip}</Tooltip>,
-		);
+		hover_tooltip(elem, <Tooltip>{tooltip}</Tooltip>);
 	}
 
 	if (counter) {

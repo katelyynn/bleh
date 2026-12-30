@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { settings } from '@/build/config';
 import { log } from '@/build/log';
 import { auth, page, root, urls } from '@/build/page';
 import { romanise } from '@/build/tools';
@@ -19,8 +18,8 @@ import { header_colour } from '@/components/page/colour';
 import { checkup_page_structure } from '@/components/page/structure';
 import { avatar } from '@/components/shared/avatar';
 import { is_url, register_background, update_page } from '@/page';
-import { html, render } from 'lighterhtml';
 import { useSettings } from '@/page.tsx';
+import { html, render } from 'lighterhtml';
 
 export function bleh_now() {
 	page.structure.container = document.body.querySelector('.page-content');
@@ -57,8 +56,11 @@ export function bleh_now() {
 	render(
 		page.structure.main,
 		html`
-			<header class="now-header" ref=${(el) => now_header = el} />
-			<section class="now-content sour" ref=${(el) => now_content = el} />
+			<header class="now-header" ref=${(el) => (now_header = el)} />
+			<section
+				class="now-content sour"
+				ref=${(el) => (now_content = el)}
+			/>
 		`,
 	);
 
@@ -94,12 +96,14 @@ export function bleh_now() {
 				if (!items) return;
 
 				const most_recent = items[0];
-				const name = most_recent.querySelector('.chartlist-name')
+				const name = most_recent
+					.querySelector('.chartlist-name')
 					.textContent.trim();
-				const artist = most_recent.querySelector('.chartlist-artist')
+				const artist = most_recent
+					.querySelector('.chartlist-artist')
 					.textContent.trim();
-				const cover = most_recent.querySelector('.cover-art > img')
-					?.src;
+				const cover =
+					most_recent.querySelector('.cover-art > img')?.src;
 
 				const previous_now = now;
 				now = {
@@ -108,9 +112,8 @@ export function bleh_now() {
 					cover,
 				};
 
-				if (
-					previous_now.name == name && previous_now.artist == artist
-				) return;
+				if (previous_now.name == name && previous_now.artist == artist)
+					return;
 
 				new_poll();
 			});
@@ -141,9 +144,10 @@ export function bleh_now() {
 				smart_title(formatted.song_title, formatted.song_tags),
 			);
 
-			artist_link = html.node`${
-				smart_artists(formatted.song_artist, formatted.song_guests)
-			}`;
+			artist_link = html.node`${smart_artists(
+				formatted.song_artist,
+				formatted.song_guests,
+			)}`;
 		} else {
 			song_link.textContent = name;
 		}
@@ -155,30 +159,28 @@ export function bleh_now() {
 			now_header,
 			html`
 				<div class="now-header-image-container">
-					<div class="now-header-image cover-art colourful" ref=${(
-						el,
-					) => now_image = el}>
-						<img src=${avatar(now.cover, '500x500')} alt=${name}>
+					<div
+						class="now-header-image cover-art colourful"
+						ref=${(el) => (now_image = el)}
+					>
+						<img src=${avatar(now.cover, '500x500')} alt=${name} />
 					</div>
 					<div class="now-header-image now-header-image-reflect">
-						<img src=${avatar(now.cover, '500x500')} alt=${name}>
+						<img src=${avatar(now.cover, '500x500')} alt=${name} />
 					</div>
 				</div>
 				<div class="now-header-info">
-					<h1 class="now-header-head">
-				        ${song_link}
-				    </h1>
-					<h3 class="now-header-artist">
-				        ${artist_link}
-				    </h3>
+					<h1 class="now-header-head">${song_link}</h1>
+					<h3 class="now-header-artist">${artist_link}</h3>
 				</div>
 			`,
 		);
 
 		header_colour(
-			html.node`<img src=${
-				avatar(now.cover, 'avatar300s')
-			} />` as HTMLImageElement,
+			html.node`<img src=${avatar(
+				now.cover,
+				'avatar300s',
+			)} />` as HTMLImageElement,
 			true,
 			[now_image],
 		);

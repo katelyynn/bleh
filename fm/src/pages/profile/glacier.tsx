@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
 import { settings } from '@/build/config';
 import { log } from '@/build/log';
 import { auth, page, root } from '@/build/page';
@@ -15,38 +14,39 @@ import {
 	year_from_date,
 } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
+import { Button } from '@/components/button/button';
+import { Div } from '@/components/jsx/elements';
+import { Section } from '@/components/jsx/page';
+import { MenuContents, MenuSeparator } from '@/components/menu/menu';
 import { prep_chart_colours } from '@/components/music/chart';
 import {
 	correct_artist,
 	correct_item_by_artist,
 } from '@/components/music/lotus';
-import { ff } from '@/components/settings/sku';
-import { input } from '@/components/settings/input';
-import { setting } from '@/components/settings/settings';
 import { redirect } from '@/components/music/music';
-import tippy from 'tippy.js';
-import { Chart } from '@/main';
-import { load_profile_cache_externally } from '@/pages/profile/profile';
+import { PageToolbar } from '@/components/page/toolbar';
 import { convert_to_select } from '@/components/select/select.tsx';
+import { input } from '@/components/settings/input';
+import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox';
+import { MenuRadio } from '@/components/settings/provider/menu/radio';
+import { setting } from '@/components/settings/settings';
+import { ff } from '@/components/settings/sku';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { menu_tooltip } from '@/components/shared/tooltips';
 import {
 	ProfileSummaryBlock,
 	ProfileSummaryBlocks,
 } from '@/components/summary/block';
 import { PanelHead, PanelHeadExtra } from '@/components/text/head';
 import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more';
-import { menu_tooltip } from '@/components/shared/tooltips';
-import { MenuContents, MenuSeparator } from '@/components/menu/menu';
-import { createRef } from 'jsx-dom';
-import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox';
-import { Button } from '@/components/button/button';
 import { IconLabel } from '@/components/text/text';
-import { MenuRadio } from '@/components/settings/provider/menu/radio';
-import { PageToolbar } from '@/components/page/toolbar';
-import { isWrappedEligible } from './wrapped';
+import { Chart } from '@/main';
+import { load_profile_cache_externally } from '@/pages/profile/profile';
 import { exclude } from '@/types/generic';
-import { Div } from '@/components/jsx/elements';
-import { Section } from '@/components/jsx/page';
+import { createRef } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
+import tippy from 'tippy.js';
+import { isWrappedEligible } from './wrapped';
 
 export function bleh_user_library() {
 	// date sidebar into its own panel

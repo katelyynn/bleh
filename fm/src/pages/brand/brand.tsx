@@ -1,26 +1,16 @@
-import { createRef } from 'jsx-dom';
 import { useSeasons } from '@/page.tsx';
+import { createRef } from 'jsx-dom';
 
 interface BrandProps {
 	className?: string;
 }
 
-export function Brand({
-	className,
-}: BrandProps) {
+export function Brand({ className }: BrandProps) {
 	const inner = createRef();
 
 	const elem = (
-		<div
-			class={[
-				'bleh-logo',
-				className,
-			]}
-		>
-			<div
-				class={['brand-inner']}
-				ref={inner}
-			/>
+		<div class={['bleh-logo', className]}>
+			<div class={['brand-inner']} ref={inner} />
 		</div>
 	);
 
@@ -28,10 +18,7 @@ export function Brand({
 		const season = useSeasons.get().current?.id || '';
 
 		elem.setAttribute('data-season', season);
-		inner.current.setAttribute(
-			'data-season',
-			season,
-		);
+		inner.current.setAttribute('data-season', season);
 	}
 
 	update();

@@ -4,29 +4,18 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
 import { log } from '@/build/log';
-import { page, root } from '@/build/page';
-import { tl, trans } from '@/build/trans';
-import { dialog, dialog_rm, modal } from '@/components/dialog/dialog';
+import { page } from '@/build/page';
 import { sponsor_list } from '@/build/sponsor';
-import { markdown } from '@/components/markdown/markdown';
 import { set_storage } from '@/build/tools';
-import { sponsor } from '@/components/sponsor';
-import tippy from 'tippy.js';
-import {
-	NewsAction,
-	NewsDate,
-	NewsPieceBack,
-	NewsPieceBack2,
-	NewsPieceMain,
-	NewsPieces,
-	NewsTitle,
-} from '@/components/news/news.tsx';
+import { tl, trans } from '@/build/trans';
+import { dialog_rm, modal } from '@/components/dialog/dialog';
+import { markdown } from '@/components/markdown/markdown';
+import { NewsAction } from '@/components/news/news.tsx';
 import { createRef } from 'jsx-dom';
-import { keys } from './settings/storage';
 import { Div } from './jsx/elements';
 import { proxy_image } from './markdown/proxy';
+import { keys } from './settings/storage';
 
 export function news() {
 	const changelog = localStorage.getItem('bleh_changelog');

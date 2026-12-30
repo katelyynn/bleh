@@ -4,34 +4,33 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { settings } from '@/build/config';
 import { log } from '@/build/log';
 import { auth, page } from '@/build/page';
 import { aboutArtist } from '@/components/music/about_artist.tsx';
+import { page_header_title, PageHeaderAvatar } from '@/components/music/header';
+import { hoshino_return } from '@/components/music/hoshino.js';
 import {
 	bleh_music_page_charts,
 	show_your_scrobbles,
 	similar_items,
 } from '@/components/music/music';
-import { checkup_page_structure } from '@/components/page/structure';
-import { register_background, update_page, useSettings } from '@/page';
-import { ff } from '@/components/settings/sku';
-import { bleh_tags_mini } from '@/pages/tag';
-import {
-	bleh_wiki,
-	bleh_wiki_editor,
-	bleh_wiki_history,
-} from '@/pages/music/wiki';
-import { avatar } from '@/components/shared/avatar';
-import { decideOracleLoad, oracle_process } from '@/components/music/oracle';
-import { hoshino_return } from '@/components/music/hoshino.js';
-import { page_header_title, PageHeaderAvatar } from '@/components/music/header';
+import { decideOracleLoad } from '@/components/music/oracle';
 import {
 	append_header,
 	PageHeader,
 	PageHeaderArtist,
 	PageHeaderTitle,
 } from '@/components/page/header.tsx';
+import { checkup_page_structure } from '@/components/page/structure';
+import { ff } from '@/components/settings/sku';
+import { avatar } from '@/components/shared/avatar';
+import { register_background, update_page, useSettings } from '@/page';
+import {
+	bleh_wiki,
+	bleh_wiki_editor,
+	bleh_wiki_history,
+} from '@/pages/music/wiki';
+import { bleh_tags_mini } from '@/pages/tag';
 import { createRef, ReactElement, RefObject } from 'jsx-dom';
 
 export function bleh_tracks() {

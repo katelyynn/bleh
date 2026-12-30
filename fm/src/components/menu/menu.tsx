@@ -4,34 +4,33 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { exclude, WithChildren } from '@/types/generic.tsx';
 import { Tooltip } from '@/components/shared/tooltips.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
 import { Separator } from '../divider/separator';
 
-export function MenuContents({
-	children,
-}: WithChildren) {
-	return (
-		<Tooltip theme='context-menu'>
-			{children}
-		</Tooltip>
-	);
+export function MenuContents({ children }: WithChildren) {
+	return <Tooltip theme='context-menu'>{children}</Tooltip>;
 }
 
-export function MenuLabel({
-	children
-}: WithChildren) {
+export function MenuLabel({ children }: WithChildren) {
 	return (
 		<label class='menu-label' {...exclude}>
 			{children}
 		</label>
-	)
+	);
 }
 
 export function MenuSeparator({
 	hideBelow,
 	shrinkBelow,
-	showAbove
+	showAbove,
 }: WithChildren) {
-	return <Separator className='menu-separator' hideBelow={hideBelow} shrinkBelow={shrinkBelow} showAbove={showAbove} />;
+	return (
+		<Separator
+			className='menu-separator'
+			hideBelow={hideBelow}
+			shrinkBelow={shrinkBelow}
+			showAbove={showAbove}
+		/>
+	);
 }

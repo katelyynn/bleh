@@ -4,16 +4,14 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Icon, icons } from '@/components/shared/icon.tsx';
 import { tl, trans } from '@/build/trans.ts';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 
 interface TranslatedHeaderProps {
 	from: string;
 }
 
-export function TranslatedHeader({
-	from,
-}: TranslatedHeaderProps) {
+export function TranslatedHeader({ from }: TranslatedHeaderProps) {
 	return (
 		<div class='translated-notice'>
 			<Icon name={icons.translate} className='translated-notice-icon' />

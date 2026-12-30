@@ -4,17 +4,17 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
+import { tl, trans } from '@/build/trans.ts';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { menu_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import { exclude } from '@/types/generic';
 import {
 	flip,
 	inline,
 	offset as offsetMiddleware,
 	shift as shiftMiddleware,
 } from '@floating-ui/dom';
-import { menu_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
-import { tl, trans } from '@/build/trans.ts';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { exclude } from '@/types/generic';
+import { createRef, ReactNode } from 'jsx-dom';
 
 export interface SelectOption {
 	value?: string;
@@ -78,7 +78,11 @@ export function Select({
 				ref={button}
 				{...exclude}
 			>
-				<span class='select-value-indicator' ref={indicator} {...exclude} />
+				<span
+					class='select-value-indicator'
+					ref={indicator}
+					{...exclude}
+				/>
 			</button>
 			<input
 				class={['select-input']}
@@ -95,10 +99,7 @@ export function Select({
 						if (temporary_focus < 0) find_temporary_focus();
 					}
 
-					if (
-						e.key == 'ArrowUp' &&
-						temporary_focus - 1 >= 0
-					) {
+					if (e.key == 'ArrowUp' && temporary_focus - 1 >= 0) {
 						temporary_focus--;
 						search();
 					} else if (
@@ -173,14 +174,14 @@ export function Select({
 						const padding = 100;
 
 						const visible_top = element.scrollTop + padding;
-						const visible_bottom = element.scrollTop +
-							element.clientHeight - padding;
+						const visible_bottom =
+							element.scrollTop + element.clientHeight - padding;
 
 						if (top < visible_top) {
 							element.scrollTop = top - padding;
 						} else if (bottom > visible_bottom) {
-							element.scrollTop = bottom - element.clientHeight +
-								padding;
+							element.scrollTop =
+								bottom - element.clientHeight + padding;
 						}
 					}, 1);
 				}
@@ -214,16 +215,13 @@ export function Select({
 
 			if (typeof val.text == 'function') {
 				const text = (val.text() as Element).textContent
-					.trim().toLowerCase();
+					.trim()
+					.toLowerCase();
 				console.info('testing elem', text);
 				if (!text.includes(query)) return false;
 			} else {
 				console.info('testing', val.text);
-				if (
-					!(val.text as string).toLowerCase().includes(
-						query,
-					)
-				) {
+				if (!(val.text as string).toLowerCase().includes(query)) {
 					return false;
 				}
 			}
@@ -233,7 +231,8 @@ export function Select({
 
 		if (
 			!results.find((v) => v.value == query.toLowerCase()) &&
-			query != '' && allowArbitrary
+			query != '' &&
+			allowArbitrary
 		) {
 			results = [
 				{
@@ -250,7 +249,8 @@ export function Select({
 		}
 
 		if (
-			query && (temporary_focus < 0 || temporary_focus > results.length)
+			query &&
+			(temporary_focus < 0 || temporary_focus > results.length)
 		) {
 			find_temporary_focus();
 		}
@@ -310,8 +310,9 @@ export function Select({
 								'btn',
 								'dropdown-menu-clickable-item',
 								'select-item',
-								(i == temporary_focus && val.value != value) &&
-								'candidate',
+								i == temporary_focus &&
+									val.value != value &&
+									'candidate',
 							]}
 							aria-checked={String(selected)}
 							onClick={() => {
@@ -326,7 +327,7 @@ export function Select({
 						</button>
 					);
 				})}
-				{(allowArbitrary && !query) && (
+				{allowArbitrary && !query && (
 					<div class='select-header'>
 						{tl(trans.select_arbitrary)}
 					</div>

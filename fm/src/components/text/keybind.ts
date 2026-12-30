@@ -4,11 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { log } from '@/build/log.ts';
-
 export function is_keybind_active(keybind: string[], e: KeyboardEvent) {
-	const is_cmd_down = e.getModifierState('Control') ||
-		e.getModifierState('Meta');
+	const is_cmd_down =
+		e.getModifierState('Control') || e.getModifierState('Meta');
 	const pressed_key = e.key.toLowerCase();
 
 	let active = 0;

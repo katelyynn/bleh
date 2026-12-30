@@ -4,22 +4,22 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
-import { load_profile_cache_externally } from '@/pages/profile/profile.tsx';
-import { SponsorUsername } from '@/components/user/name.tsx';
-import { lang, tl, trans } from '@/build/trans.ts';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { avatar } from '@/components/shared/avatar.ts';
-import { header_colour } from '@/components/page/colour.ts';
-import { SeeMore } from '@/components/text/see_more.tsx';
 import { root } from '@/build/page.ts';
-import { redirect } from '@/components/music/music.tsx';
 import { clean_number, lazy } from '@/build/tools.ts';
+import { lang, tl, trans } from '@/build/trans.ts';
 import { parse_scrobbles_as_rank } from '@/components/music/colourful_counts.js';
+import { redirect } from '@/components/music/music.tsx';
+import { header_colour } from '@/components/page/colour.ts';
 import {
 	Keybind,
 	KeybindList,
 } from '@/components/settings/clickables/keybind.tsx';
+import { avatar } from '@/components/shared/avatar.ts';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { SeeMore } from '@/components/text/see_more.tsx';
+import { SponsorUsername } from '@/components/user/name.tsx';
+import { load_profile_cache_externally } from '@/pages/profile/profile.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface ListenBoardProps {
 	url?: string;

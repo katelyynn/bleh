@@ -5,54 +5,53 @@
  */
 
 import { settings } from '@/build/config';
+import { flags } from '@/build/flags.ts';
 import { album_track_corrections, artist_corrections } from '@/build/music';
 import { auth, page, root } from '@/build/page';
 import { copy, set_storage } from '@/build/tools';
 import { get_trans_key, lang_info, tl, trans } from '@/build/trans';
+import { SideAction, SideActions } from '@/components/button/side.tsx';
+import { Cta } from '@/components/cta/cta.tsx';
 import { dialog, dialog_rm, modal } from '@/components/dialog/dialog';
-import { load_settings } from '../../config.tsx';
-import { version } from '@/main';
-import { update_page, useSettings } from '@/page';
-import { ff } from '@/components/settings/sku.ts';
-import { html, render } from 'lighterhtml';
-import { compile_settings } from '@/components/settings/settings';
-import tippy from 'tippy.js';
+import { queue_popup } from '@/components/dialog/popup';
+import { Separator } from '@/components/divider/separator.tsx';
+import { Input } from '@/components/input/input.tsx';
+import { Section } from '@/components/jsx/page.tsx';
+import { LoadingData } from '@/components/loading/loading.tsx';
+import { PageToolbar } from '@/components/page/toolbar.tsx';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingInput } from '@/components/settings/provider/input.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
 import {
 	select,
 	select_prepare_convert_from_setting,
 } from '@/components/settings/select';
-import { DateTime } from 'luxon';
-import { sponsor, sponsor_manage } from '@/components/sponsor';
-import { version as florence_version } from '@tealmiku/florence';
-import { queue_popup } from '@/components/dialog/popup';
-import { visual } from '@/pages/bleh_settings/visual';
-import { general } from '@/pages/bleh_settings/general.tsx';
-import { seasonal } from './seasonal';
-import { Icon, icons } from '@/components/shared/icon.js';
+import { compile_settings } from '@/components/settings/settings';
+import { ff } from '@/components/settings/sku.ts';
 import { convert_lang_to_country, flag } from '@/components/shared/flag.js';
+import { Icon, icons } from '@/components/shared/icon.js';
+import { sponsor, sponsor_manage } from '@/components/sponsor';
+import { Alert } from '@/components/text/alert.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { SeeMore } from '@/components/text/see_more.tsx';
+import { IconLabel } from '@/components/text/text.tsx';
+import { version } from '@/main';
+import { update_page, useSettings } from '@/page';
+import { accessibility } from '@/pages/bleh_settings/accessibility.tsx';
+import { flags_page } from '@/pages/bleh_settings/flags.tsx';
+import { general } from '@/pages/bleh_settings/general.tsx';
 import { interface_page } from '@/pages/bleh_settings/interface.tsx';
 import { playback } from '@/pages/bleh_settings/playback.tsx';
 import { profile } from '@/pages/bleh_settings/profile.tsx';
-import { accessibility } from '@/pages/bleh_settings/accessibility.tsx';
-import { Cta } from '@/components/cta/cta.tsx';
-import { SeeMore } from '@/components/text/see_more.tsx';
-import { SideAction, SideActions } from '@/components/button/side.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
-import { LoadingData } from '@/components/loading/loading.tsx';
-import { flags_page } from '@/pages/bleh_settings/flags.tsx';
-import { Alert } from '@/components/text/alert.tsx';
-import { Input } from '@/components/input/input.tsx';
+import { visual } from '@/pages/bleh_settings/visual';
+import { version as florence_version } from '@tealmiku/florence';
 import { createRef, ReactNode } from 'jsx-dom';
-import { IconLabel } from '@/components/text/text.tsx';
-import { flags } from '@/build/flags.ts';
-import { PageToolbar } from '@/components/page/toolbar.tsx';
+import { html, render } from 'lighterhtml';
+import { DateTime } from 'luxon';
+import tippy from 'tippy.js';
+import { load_settings } from '../../config.tsx';
 import { SettingsSearch } from './search.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { Separator } from '@/components/divider/separator.tsx';
-import { SettingInput } from '@/components/settings/provider/input.tsx';
-import { Section } from '@/components/jsx/page.tsx';
+import { seasonal } from './seasonal';
 
 export interface SettingTab {
 	name?: ReactNode;

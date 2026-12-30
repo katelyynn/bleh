@@ -6,31 +6,31 @@
 
 import { auth, page, root } from '@/build/page';
 import { tl, trans } from '@/build/trans';
+import { status } from '@/components/dialog/status.js';
 import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { icons } from '@/components/shared/icon.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { SettingOptions } from '@/components/settings/provider/options.tsx';
+import { ProfileSidebar } from '@/components/settings/previews/profile_sidebar.tsx';
+import { SettingAction } from '@/components/settings/provider/action.tsx';
 import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
+import { SettingList } from '@/components/settings/provider/list.tsx';
+import { SettingOptions } from '@/components/settings/provider/options.tsx';
+import { StarredFriend } from '@/components/settings/provider/starred_friend.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
+import { avatar } from '@/components/shared/avatar.tsx';
+import { icons } from '@/components/shared/icon.tsx';
+import { Alert } from '@/components/text/alert.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
 import { SeeMore } from '@/components/text/see_more.tsx';
+import { CardTip } from '@/components/text/tip.tsx';
+import { useSettings } from '@/page.tsx';
 import {
 	page_loading,
 	render_setting_page,
 } from '@/pages/bleh_settings/bleh_settings.tsx';
-import { SettingList } from '@/components/settings/provider/list.tsx';
-import { useSettings } from '@/page.tsx';
 import {
 	checkup_friend_cache,
 	load_profile_cache_externally,
 } from '@/pages/profile/profile.tsx';
-import { StarredFriend } from '@/components/settings/provider/starred_friend.tsx';
 import { createRef } from 'jsx-dom';
-import { avatar } from '@/components/shared/avatar.tsx';
-import { SettingAction } from '@/components/settings/provider/action.tsx';
-import { status } from '@/components/dialog/status.js';
-import { ProfileSidebar } from '@/components/settings/previews/profile_sidebar.tsx';
-import { Alert } from '@/components/text/alert.tsx';
 
 export async function profile() {
 	if (!auth.name) {
@@ -72,9 +72,7 @@ export async function profile() {
 	page.structure.main!.replaceChildren(
 		<>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.friends}>
-					{tl(trans.friends)}
-				</PanelHead>
+				<PanelHead icon={icons.friends}>{tl(trans.friends)}</PanelHead>
 				<SettingGroup>
 					<SettingList
 						bind='friends'
@@ -108,9 +106,7 @@ export async function profile() {
 				</SettingGroup>
 			</section>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.user}>
-					{tl(trans.profile)}
-				</PanelHead>
+				<PanelHead icon={icons.user}>{tl(trans.profile)}</PanelHead>
 				<div class={['inner-preview', 'pad']}>
 					<ProfileSidebar ref={profile_preview} />
 				</div>
@@ -138,9 +134,7 @@ export async function profile() {
 				</SettingGroup>
 			</section>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.banner}>
-					{tl(trans.banners)}
-				</PanelHead>
+				<PanelHead icon={icons.banner}>{tl(trans.banners)}</PanelHead>
 				<div class={['inner-preview', 'pad']} ref={banner_preview} />
 				<SettingGroup>
 					<SettingOptions name={tl(trans.view_backgrounds_on)}>
@@ -155,9 +149,7 @@ export async function profile() {
 				<CardTip>
 					{tl(trans.related_setting, {
 						v: (
-							<a
-								href={`${root}settings`}
-							>
+							<a href={`${root}settings`}>
 								{tl(trans.edit_profile)}
 							</a>
 						),
@@ -218,9 +210,10 @@ export async function profile() {
 					<div
 						class='banner-preview-avatar'
 						style={{
-							backgroundImage: `url(${
-								avatar(auth.avatar, 'ar0')
-							})`,
+							backgroundImage: `url(${avatar(
+								auth.avatar,
+								'ar0',
+							)})`,
 						}}
 					/>
 					<div
@@ -233,8 +226,8 @@ export async function profile() {
 								cache.banner
 									? cache.banner
 									: avatar_replace
-									? avatar(auth.avatar, 'ar0')
-									: fallback_url
+										? avatar(auth.avatar, 'ar0')
+										: fallback_url
 							})`,
 						}}
 					/>

@@ -10,7 +10,8 @@ export function age(date: string, compare?: string) {
 
 	let age = today.getFullYear() - birth.getFullYear();
 
-	const had_birthday = today.getMonth() > birth.getMonth() ||
+	const had_birthday =
+		today.getMonth() > birth.getMonth() ||
 		(today.getMonth() == birth.getMonth() &&
 			today.getDate() >= birth.getDate());
 

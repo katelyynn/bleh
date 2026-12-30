@@ -4,94 +4,86 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { get_activity_list } from '@/components/shared/activity';
 import { settings } from '@/build/config';
 import { log } from '@/build/log.ts';
 import { auth, page, root } from '@/build/page';
 import { sponsor_list } from '@/build/sponsor';
-import { clean_number, romanise, sanitise, set_storage } from '@/build/tools';
+import { clean_number, sanitise, set_storage } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { load_chart_colours } from '@/components/music/chart';
-import { create_badge, load_badges } from '@/components/shared/badge';
+import { ActivityItem, ActivityList } from '@/components/activity/activity.tsx';
+import { Cta } from '@/components/cta/cta.tsx';
+import { present_badge } from '@/components/dialog/badge';
 import { dialog } from '@/components/dialog/dialog';
-import {
-	correct_artist,
-	correct_item_by_artist,
-	name_includes,
-	smart_artists,
-	smart_title,
-} from '@/components/music/lotus';
+import { queue_popup } from '@/components/dialog/popup';
+import { status } from '@/components/dialog/status.js';
+import { LoadingData } from '@/components/loading/loading.tsx';
 import { markdown } from '@/components/markdown/markdown';
-import { redesign_profile_header } from '@/components/profile/profile_header';
+import { load_chart_colours } from '@/components/music/chart';
+import { PageHeaderAvatar } from '@/components/music/header.tsx';
+import { redirect } from '@/components/music/music.tsx';
+import {
+	append_header,
+	PageHeader,
+	PageHeaderTitle,
+} from '@/components/page/header.tsx';
+import { onIdle } from '@/components/page/idle.ts';
 import {
 	checkup_page_structure,
 	convert_to_toolbar,
 } from '@/components/page/structure.tsx';
-import { register_background, update_page } from '@/page';
-import { ff } from '@/components/settings/sku';
-import { bleh_user_library } from '@/pages/profile/glacier';
-import { bleh_obsession, obsession_list } from '@/pages/profile/obsession';
-import { html, render } from 'lighterhtml';
-import { avatar } from '@/components/shared/avatar';
-import { status } from '@/components/dialog/status.js';
-import { hoshino } from '@/components/music/hoshino.js';
+import { PageToolbar } from '@/components/page/toolbar.tsx';
+import { redesign_profile_header } from '@/components/profile/profile_header';
 import { find_pronouns } from '@/components/profile/pronouns';
-import { queue_popup } from '@/components/dialog/popup';
-import { bleh_playlist } from '@/pages/profile/playlist';
-import { profile_reports } from './reports';
+import { SubTextDot, SubTextPair } from '@/components/profile/sub.tsx';
 import { profile_summary } from '@/components/profile/summary';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingList } from '@/components/settings/provider/list.tsx';
+import { StarredFriend } from '@/components/settings/provider/starred_friend.tsx';
+import { ff } from '@/components/settings/sku';
 import { keys } from '@/components/settings/storage';
-import { beta_indicator } from '@/components/shared/indicator';
-import { present_badge } from '@/components/dialog/badge';
-import { useSettings } from '@/page.tsx';
-import {
-	bleh_event_profile,
-	profile_event_list,
-} from '@/pages/profile/event.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
+import { get_activity_list } from '@/components/shared/activity';
+import { avatar } from '@/components/shared/avatar';
+import { create_badge, load_badges } from '@/components/shared/badge';
 import { icons } from '@/components/shared/icon.tsx';
-import { ActivityItem, ActivityList } from '@/components/activity/activity.tsx';
+import { beta_indicator } from '@/components/shared/indicator';
+import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import { page_with_users } from '@/components/shared/users.tsx';
+import { is_sponsor } from '@/components/sponsor.ts';
+import { PanelHead } from '@/components/text/head.tsx';
 import {
 	PanelTop,
 	SeeMore,
 	SeeMoreContainer,
 	ViewButtons,
 } from '@/components/text/see_more.tsx';
-import { createRef, ReactElement, ReactNode } from 'jsx-dom';
-import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
-import { SubTextDot, SubTextPair } from '@/components/profile/sub.tsx';
+import { IconLabel } from '@/components/text/text.tsx';
+import { CardTip } from '@/components/text/tip.tsx';
+import { Track, Tracklist } from '@/components/track/track.tsx';
+import { register_background, update_page } from '@/page';
+import { useSettings } from '@/page.tsx';
 import {
 	AboutElement,
 	profile_about,
 	profile_bio_markdown_settings,
 } from '@/pages/profile/about.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
-import {
-	append_header,
-	PageHeader,
-	PageHeaderTitle,
-} from '@/components/page/header.tsx';
-import { LoadingData } from '@/components/loading/loading.tsx';
-import { profile_recents } from '@/pages/profile/recents.tsx';
-import { Cta } from '@/components/cta/cta.tsx';
-import { profile_tracks } from '@/pages/profile/tracks.tsx';
-import { PageHeaderAvatar } from '@/components/music/header.tsx';
-import { SettingList } from '@/components/settings/provider/list.tsx';
-import { StarredFriend } from '@/components/settings/provider/starred_friend.tsx';
-import { profile_cache, profile_cache_list } from '@/types/profile.ts';
-import { profile_artists } from '@/pages/profile/artists.tsx';
 import { profile_albums } from '@/pages/profile/albums.tsx';
-import { ProfileBadges } from './badges.tsx';
+import { profile_artists } from '@/pages/profile/artists.tsx';
+import {
+	bleh_event_profile,
+	profile_event_list,
+} from '@/pages/profile/event.tsx';
+import { bleh_user_library } from '@/pages/profile/glacier';
+import { bleh_obsession, obsession_list } from '@/pages/profile/obsession';
+import { bleh_playlist } from '@/pages/profile/playlist';
+import { profile_recents } from '@/pages/profile/recents.tsx';
+import { profile_tracks } from '@/pages/profile/tracks.tsx';
+import { profile_cache, profile_cache_list } from '@/types/profile.ts';
+import { createRef, ReactElement, ReactNode } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
 import { DateTime } from 'luxon';
-import { is_sponsor } from '@/components/sponsor.ts';
+import { ProfileBadges } from './badges.tsx';
+import { profile_reports } from './reports';
 import { set_obsession } from './set_obsession.tsx';
-import { page_with_users } from '@/components/shared/users.tsx';
-import { PageToolbar } from '@/components/page/toolbar.tsx';
-import { IconLabel } from '@/components/text/text.tsx';
-import { Track, Tracklist } from '@/components/track/track.tsx';
-import { redirect } from '@/components/music/music.tsx';
-import { onIdle } from '@/components/page/idle.ts';
 
 export function bleh_profiles() {
 	// the obsessions page is a user subpage but works very differently

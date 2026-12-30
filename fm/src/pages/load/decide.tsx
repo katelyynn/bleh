@@ -1,35 +1,35 @@
-import { is_url, useSettings } from "@/page";
-import { bleh_setup } from "../bleh_setup";
-import { bleh_sponsor_page } from "@/components/sponsor";
-import { bleh_auth } from "../home/auth";
-import { mualani } from "../home/mualani";
-import { bleh_now } from "../now/now";
-import { bleh_home, bleh_home_legacy } from "../home";
-import { page, urls } from "@/build/page";
-import { bleh_minis } from "../home/minis";
-import { bleh_settings } from "../bleh_settings/bleh_settings";
-import { bleh_error } from "../error";
-import { append_nav } from "@/components/page/navigation";
-import { pageTitle } from "./title";
-import { nag_bar } from "@/components/dialog/nag_bar";
-import { correct_generic_combo } from "@/components/music/lotus";
-import { bleh_profiles } from "../profile/profile";
-import { bleh_artists } from "../artist";
-import { bleh_albums } from "../album";
-import { bleh_tracks } from "../track";
-import { bleh_events } from "../event";
-import { bleh_tags, bleh_tags_large } from "../tag";
-import { bleh_search } from "../home/search";
-import { bleh_inbox } from "../inbox";
-import { bleh_api } from "../home/api";
-import { bleh_labs } from "../profile/labs";
-import { auth_page } from "../auth/main";
-import { lastfm_generic_page } from "../home/lastfm_about";
-import { bleh_users } from "@/components/shared/users";
-import { patch_wiki } from "../music/wiki";
-import { bleh_radio } from "@/components/radio/radio";
-import { Icon } from "@/components/shared/icon";
-import { tl, trans } from "@/build/trans";
+import { page, urls } from '@/build/page';
+import { tl, trans } from '@/build/trans';
+import { nag_bar } from '@/components/dialog/nag_bar';
+import { correct_generic_combo } from '@/components/music/lotus';
+import { append_nav } from '@/components/page/navigation';
+import { bleh_radio } from '@/components/radio/radio';
+import { Icon } from '@/components/shared/icon';
+import { bleh_users } from '@/components/shared/users';
+import { bleh_sponsor_page } from '@/components/sponsor';
+import { is_url, useSettings } from '@/page';
+import { bleh_albums } from '../album';
+import { bleh_artists } from '../artist';
+import { auth_page } from '../auth/main';
+import { bleh_settings } from '../bleh_settings/bleh_settings';
+import { bleh_setup } from '../bleh_setup';
+import { bleh_error } from '../error';
+import { bleh_events } from '../event';
+import { bleh_home, bleh_home_legacy } from '../home';
+import { bleh_api } from '../home/api';
+import { bleh_auth } from '../home/auth';
+import { lastfm_generic_page } from '../home/lastfm_about';
+import { bleh_minis } from '../home/minis';
+import { mualani } from '../home/mualani';
+import { bleh_search } from '../home/search';
+import { bleh_inbox } from '../inbox';
+import { patch_wiki } from '../music/wiki';
+import { bleh_now } from '../now/now';
+import { bleh_labs } from '../profile/labs';
+import { bleh_profiles } from '../profile/profile';
+import { bleh_tags, bleh_tags_large } from '../tag';
+import { bleh_tracks } from '../track';
+import { pageTitle } from './title';
 
 export function decidePageLoad() {
 	if (is_url(urls.setup)) {
@@ -102,7 +102,8 @@ export function decidePageLoad() {
 		} else if (page.type == 'api') bleh_api();
 		else if (page.type == 'labs') bleh_labs();
 		else if (page.type == 'auth') auth_page();
-		else if (['about', 'features'].includes(page.type)) lastfm_generic_page();
+		else if (['about', 'features'].includes(page.type))
+			lastfm_generic_page();
 
 		shared();
 	}
@@ -133,9 +134,7 @@ function shared() {
 	}
 
 	if (
-		(page.type == 'user' ||
-			page.type == 'tag' ||
-			page.type == 'events') &&
+		(page.type == 'user' || page.type == 'tag' || page.type == 'events') &&
 		(page.subpage == 'overview' || page.subpage == 'event_overview')
 	) {
 		bleh_radio();
@@ -160,7 +159,7 @@ function shared() {
 
 		if (sort_button && sort_menu) {
 			page.structure.main!.insertBefore(
-				<div class='dropdown-top-wrap' >
+				<div class='dropdown-top-wrap'>
 					{sort_button}
 					{sort_menu}
 				</div>,
@@ -170,9 +169,7 @@ function shared() {
 	}
 
 	if (page.subpage == 'image') {
-		const images = page.structure.row!.querySelectorAll(
-			'.gallery-image',
-		);
+		const images = page.structure.row!.querySelectorAll('.gallery-image');
 		images.forEach((image) => {
 			const star = image.querySelector(
 				'.gallery-image-preferred-container',
@@ -182,8 +179,7 @@ function shared() {
 			star.replaceChildren(
 				<>
 					<Icon />
-					{tl(trans.starred)
-					}
+					{tl(trans.starred)}
 				</>,
 			);
 		});

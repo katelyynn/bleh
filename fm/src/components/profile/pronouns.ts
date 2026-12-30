@@ -32,8 +32,8 @@ export function find_pronouns(text: string) {
 function fix_up_string(text?: string) {
 	if (!text) return null;
 
-	return text.replace(/^[,\-–—.;:|•·/]+\s*/, '').replace(
-		/\s*[,\-–—.;:|•·/]+$/,
-		'',
-	).trim();
+	return text
+		.replace(/^[,\-–—.;:|•·/]+\s*/, '')
+		.replace(/\s*[,\-–—.;:|•·/]+$/, '')
+		.trim();
 }

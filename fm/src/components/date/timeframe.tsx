@@ -4,25 +4,24 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { tl, trans } from '@/build/trans';
-import { html, render } from 'lighterhtml';
-import tippy from 'tippy.js';
-import { setting } from '../settings/settings';
-import { settings } from '@/build/config';
-import { input } from '../settings/input';
-import { DateTime } from 'luxon';
 import { pad2 } from '@/build/tools';
-import { useSettings } from '@/page.tsx';
+import { tl, trans } from '@/build/trans';
 import { Button } from '@/components/button/button.tsx';
 import {
 	FloatingWindow,
 	FloatingWindowContents,
 } from '@/components/menu/floating_window.tsx';
-import { Tabbed } from '@/components/tab/tabbed.tsx';
 import { icons } from '@/components/shared/icon.tsx';
-import { createRef } from 'jsx-dom';
 import { menu_tooltip } from '@/components/shared/tooltips.tsx';
+import { Tabbed } from '@/components/tab/tabbed.tsx';
 import { Alert } from '@/components/text/alert.tsx';
+import { useSettings } from '@/page.tsx';
+import { createRef } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
+import { DateTime } from 'luxon';
+import tippy from 'tippy.js';
+import { input } from '../settings/input';
+import { setting } from '../settings/settings';
 
 interface HybridTimeframePickerProps {
 	ref?: ReturnType<typeof createRef<HybridTimeframePickerElement>>;
@@ -83,10 +82,7 @@ export function HybridTimeframePicker({
 		/>
 	) as HybridTimeframePickerElement;
 
-	menu_tooltip(
-		elem,
-		modal,
-	);
+	menu_tooltip(elem, modal);
 
 	function update() {
 		if (disabled) {
@@ -95,11 +91,7 @@ export function HybridTimeframePicker({
 			elem.removeAttribute('disabled');
 		}
 
-		elem.replaceChildren(
-			<>
-				{timeframe_text(value!)}
-			</>,
-		);
+		elem.replaceChildren(<>{timeframe_text(value!)}</>);
 
 		alert.current.setAttribute('data-hidden', String(timeframe_valid));
 		alert.current.textContent = timeframe_invalid_reason;
@@ -137,9 +129,12 @@ export function HybridTimeframePicker({
 	function PresetPage() {
 		const buttons: TimeframePresetElement[] = [];
 
-		const years = Array.from({
-			length: new Date().getFullYear() - 2002,
-		}, (_, i) => 2003 + i).reverse();
+		const years = Array.from(
+			{
+				length: new Date().getFullYear() - 2002,
+			},
+			(_, i) => 2003 + i,
+		).reverse();
 
 		const elem = (
 			<div class='timeframe-menu-content'>
@@ -227,37 +222,41 @@ export function HybridTimeframePicker({
 						<label class='timeframe-picker-label'>
 							{tl(trans.from)}
 						</label>
-						{from = input({
-							type: 'date',
-							min,
-							max: date,
-							value: time_from || date,
-							show_time: false,
-							func: (val: string) => {
-								time_from = val;
-								check_timeframe_valid();
-								update_range();
-							},
-							hide_on_change: true,
-						})}
+						{
+							(from = input({
+								type: 'date',
+								min,
+								max: date,
+								value: time_from || date,
+								show_time: false,
+								func: (val: string) => {
+									time_from = val;
+									check_timeframe_valid();
+									update_range();
+								},
+								hide_on_change: true,
+							}))
+						}
 					</div>
 					<div class='timeframe-picker-item'>
 						<label class='timeframe-picker-label'>
 							{tl(trans.to)}
 						</label>
-						{to = input({
-							type: 'date',
-							min,
-							max: date,
-							value: time_to || date,
-							show_time: false,
-							func: (val: string) => {
-								time_to = val;
-								check_timeframe_valid();
-								update_range();
-							},
-							hide_on_change: true,
-						})}
+						{
+							(to = input({
+								type: 'date',
+								min,
+								max: date,
+								value: time_to || date,
+								show_time: false,
+								func: (val: string) => {
+									time_to = val;
+									check_timeframe_valid();
+									update_range();
+								},
+								hide_on_change: true,
+							}))
+						}
 					</div>
 				</div>
 			</div>
@@ -461,15 +460,14 @@ export function hybrid_timeframe_picker({
 			menu.setContent(html.node`
                 <div class="timeframe-menu">
                     ${setting({
-				id: 'date_selector',
-				func: (val: string) => render_page(val),
-			})
-				}
+						id: 'date_selector',
+						func: (val: string) => render_page(val),
+					})}
                     <div class="timeframe-menu-content" ref=${(el) =>
-					content = el} />
+						(content = el)} />
                     <div class="alert alert-error timeframe-error" data-hidden="true" ref=${(
 						el,
-					) => alert = el} />
+					) => (alert = el)} />
                 </div>
             `);
 
@@ -489,41 +487,46 @@ export function hybrid_timeframe_picker({
 		if (!['preset', 'custom'].includes(page)) page = 'preset';
 
 		if (page == 'preset') {
-			const years = Array.from({
-				length: new Date().getFullYear() - 2002,
-			}, (_, i) => 2003 + i).reverse();
+			const years = Array.from(
+				{
+					length: new Date().getFullYear() - 2002,
+				},
+				(_, i) => 2003 + i,
+			).reverse();
 
 			render(
 				content,
 				html`
 					<div class="date-range-picker-presets-wrap">
 						<ul class="date-range-picker-presets">
-					        ${render_timeframe_preset(
-					'date_preset=LAST_7_DAYS',
-				)}
-					        ${render_timeframe_preset(
-					'date_preset=LAST_30_DAYS',
-				)}
-					        ${render_timeframe_preset(
-					'date_preset=LAST_90_DAYS',
-				)}
-					    </ul>
-						<ul class="date-range-picker-presets date-range-picker-presets--col-2">
-					        ${render_timeframe_preset(
-					'date_preset=LAST_180_DAYS',
-				)}
-					        ${render_timeframe_preset(
-					'date_preset=LAST_365_DAYS',
-				)}
-					        ${render_timeframe_preset('date_preset=ALL')}
-					    </ul>
+							${render_timeframe_preset(
+								'date_preset=LAST_7_DAYS',
+							)}
+							${render_timeframe_preset(
+								'date_preset=LAST_30_DAYS',
+							)}
+							${render_timeframe_preset(
+								'date_preset=LAST_90_DAYS',
+							)}
+						</ul>
+						<ul
+							class="date-range-picker-presets date-range-picker-presets--col-2"
+						>
+							${render_timeframe_preset(
+								'date_preset=LAST_180_DAYS',
+							)}
+							${render_timeframe_preset(
+								'date_preset=LAST_365_DAYS',
+							)}
+							${render_timeframe_preset('date_preset=ALL')}
+						</ul>
 					</div>
 					<div class="date-range-picker-years">
-					    ${years.map((year: number) =>
-					render_timeframe_preset(
-						`from=${year}-01-01&rangetype=year`,
-					)
-				)}
+						${years.map((year: number) =>
+							render_timeframe_preset(
+								`from=${year}-01-01&rangetype=year`,
+							),
+						)}
 					</div>
 				`,
 			);
@@ -544,39 +547,39 @@ export function hybrid_timeframe_picker({
 				html`
 					<div class="timeframe-picker-custom">
 						<div class="timeframe-picker-item">
-					        <label class="timeframe-picker-label">From</label>
-					        ${from = input({
-					type: 'date',
-					min: '2003-01-01',
-					max: date,
-					value: time_from || date,
-					show_time: false,
-					func: (val: string) => {
-						time_from = val;
-						console.info('timeframe from', time_from);
-						check_timeframe_valid();
-						update_range();
-					},
-					hide_on_change: true,
-				})}
-					    </div>
+							<label class="timeframe-picker-label">From</label>
+							${(from = input({
+								type: 'date',
+								min: '2003-01-01',
+								max: date,
+								value: time_from || date,
+								show_time: false,
+								func: (val: string) => {
+									time_from = val;
+									console.info('timeframe from', time_from);
+									check_timeframe_valid();
+									update_range();
+								},
+								hide_on_change: true,
+							}))}
+						</div>
 						<div class="timeframe-picker-item">
-					        <label class="timeframe-picker-label">To</label>
-					        ${to = input({
-					type: 'date',
-					min: '2003-01-01',
-					max: date,
-					value: time_to || date,
-					show_time: false,
-					func: (val: string) => {
-						time_to = val;
-						console.info('timeframe to', time_to);
-						check_timeframe_valid();
-						update_range();
-					},
-					hide_on_change: true,
-				})}
-					    </div>
+							<label class="timeframe-picker-label">To</label>
+							${(to = input({
+								type: 'date',
+								min: '2003-01-01',
+								max: date,
+								value: time_to || date,
+								show_time: false,
+								func: (val: string) => {
+									time_to = val;
+									console.info('timeframe to', time_to);
+									check_timeframe_valid();
+									update_range();
+								},
+								hide_on_change: true,
+							}))}
+						</div>
 					</div>
 				`,
 			);
@@ -616,14 +619,15 @@ export function hybrid_timeframe_picker({
 		const current = type == value;
 
 		return html.node`
-            <li class="date-range-picker-preset ${current ? 'date-range-picker-preset--selected' : ''
+            <li class="date-range-picker-preset ${
+				current ? 'date-range-picker-preset--selected' : ''
 			}">
                 <button class="btn date-picker-preset-item" onclick=${() => {
-				alert.setAttribute('data-hidden', 'true');
-				timeframe_valid = true;
+					alert.setAttribute('data-hidden', 'true');
+					timeframe_valid = true;
 
-				set_value(type);
-			}}>${timeframe_text(type)}</button>
+					set_value(type);
+				}}>${timeframe_text(type)}</button>
             </li>
         `;
 	}
@@ -647,12 +651,14 @@ export function timeframe_text(value: string) {
 
 		console.info('timeframe text', value, params, from, to);
 
-		return `${DateTime.fromISO(from).toLocaleString(DateTime.DATE_MED)} - ${DateTime.fromISO(to).toLocaleString(DateTime.DATE_MED)
-			}`;
+		return `${DateTime.fromISO(from).toLocaleString(DateTime.DATE_MED)} - ${DateTime.fromISO(
+			to,
+		).toLocaleString(DateTime.DATE_MED)}`;
 	}
 }
 
 function date_to_iso(date: Date) {
-	return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())
-		}`;
+	return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(
+		date.getDate(),
+	)}`;
 }

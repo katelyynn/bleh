@@ -4,24 +4,21 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef } from 'jsx-dom';
+import { root } from '@/build/page.ts';
 import {
 	avatar,
 	patch_avatar,
 	style_name_from_badge,
 } from '@/components/shared/avatar.tsx';
-import { root } from '@/build/page.ts';
 import { WithChildren } from '@/types/generic.tsx';
+import { createRef } from 'jsx-dom';
 
 interface MessageSenderProps {
 	image: string;
 	name: string;
 }
 
-export function MessageSender({
-	image,
-	name,
-}: MessageSenderProps) {
+export function MessageSender({ image, name }: MessageSenderProps) {
 	const avi = createRef();
 
 	const elem = (
@@ -43,12 +40,6 @@ export function MessageSender({
 	return elem;
 }
 
-export function MessageContent({
-	children,
-}: WithChildren) {
-	return (
-		<div class='message-content'>
-			{children}
-		</div>
-	);
+export function MessageContent({ children }: WithChildren) {
+	return <div class='message-content'>{children}</div>;
 }

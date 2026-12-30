@@ -13,10 +13,7 @@ interface AvatarDecorationProps {
 	children: ReactNode;
 }
 
-export function AvatarDecoration({
-	type,
-	children,
-}: AvatarDecorationProps) {
+export function AvatarDecoration({ type, children }: AvatarDecorationProps) {
 	return (
 		<div class='avatar-decoration-container'>
 			{children}

@@ -4,19 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { exclude, WithChildren } from '@/types/generic.tsx';
-import { Tooltip } from '@/components/shared/tooltips.tsx';
-import { createRef, ReactNode } from 'jsx-dom';
 import { Icon } from '@/components/shared/icon.tsx';
+import { Tooltip } from '@/components/shared/tooltips.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
-export function NavWindow({
-	children,
-}: WithChildren) {
-	return (
-		<Tooltip theme='nav-window'>
-			{children}
-		</Tooltip>
-	);
+export function NavWindow({ children }: WithChildren) {
+	return <Tooltip theme='nav-window'>{children}</Tooltip>;
 }
 
 interface NavWindowHeaderProps {
@@ -24,14 +18,13 @@ interface NavWindowHeaderProps {
 	name: ReactNode;
 }
 
-export function NavWindowHeader({
-	icon,
-	name,
-}: NavWindowHeaderProps) {
+export function NavWindowHeader({ icon, name }: NavWindowHeaderProps) {
 	return (
 		<div class='window-header' {...exclude}>
 			<Icon name={icon} identifier='window_header' />
-			<div class='window-title' {...exclude}>{name}</div>
+			<div class='window-title' {...exclude}>
+				{name}
+			</div>
 		</div>
 	);
 }
@@ -48,7 +41,11 @@ export function NavWindowContents({
 	children,
 }: NavWindowContentsProps) {
 	return (
-		<div class={['window-content', className && className]} ref={ref} {...exclude}>
+		<div
+			class={['window-content', className && className]}
+			ref={ref}
+			{...exclude}
+		>
 			{children}
 		</div>
 	);

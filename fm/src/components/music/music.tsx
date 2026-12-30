@@ -4,13 +4,15 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
 import { settings } from '@/build/config';
 import { log } from '@/build/log';
 import { auth, page } from '@/build/page';
 import { clean_number, romanise, sanitise_text } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { ff } from '@/components/settings/sku';
+import { SideAction, SideActions } from '@/components/button/side.tsx';
+import { Cta } from '@/components/cta/cta.tsx';
+import { create_music_links } from '@/components/music/link_types.tsx';
+import { Listen, ListenBoard } from '@/components/music/listen.tsx';
 import {
 	correct_artist,
 	correct_generic_artist,
@@ -19,25 +21,21 @@ import {
 	name_includes,
 	smart_title,
 } from '@/components/music/lotus';
-import { submit_scrobble } from '@/components/music/scrobble';
 import { oracle_credits } from '@/components/music/oracle';
+import { submit_scrobble } from '@/components/music/scrobble';
 import { setting } from '@/components/settings/settings';
+import { ff } from '@/components/settings/sku';
+import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { patch_user_list_item } from '@/components/shared/users';
+import { SeeMore } from '@/components/text/see_more.tsx';
+import { useSettings } from '@/page.tsx';
+import { ReactNode } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
+import { showLyrics } from '../lyrics/display';
+import { icons } from '../shared/icon';
+import { BetaIndicator } from '../shared/indicator';
 import { join_the_conversation } from '../shared/shout';
 import { music_summary } from './summary';
-import { Icon, icons } from '../shared/icon';
-import { BetaIndicator } from '../shared/indicator';
-import { useSettings } from '@/page.tsx';
-import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
-import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
-import { ReactNode } from 'jsx-dom';
-import { Listen, ListenBoard } from '@/components/music/listen.tsx';
-import { SideAction, SideActions } from '@/components/button/side.tsx';
-import { Cta } from '@/components/cta/cta.tsx';
-import { create_music_links } from '@/components/music/link_types.tsx';
-import { PanelHead } from '../text/head';
-import { IconLabel } from '../text/text';
-import { showLyrics } from '../lyrics/display';
 import { trackVideo } from './video';
 
 export function show_your_scrobbles() {

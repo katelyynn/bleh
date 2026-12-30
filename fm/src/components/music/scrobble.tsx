@@ -4,25 +4,14 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
-import { random_list, root } from '@/build/page';
-import { tl, trans } from '@/build/trans';
-import {
-	dialog,
-	dialog_rm,
-	FooterFill,
-	modal,
-	ModalFooter,
-} from '@/components/dialog/dialog';
-import { input } from '@/components/settings/input';
-import { notify } from '@/components/dialog/notify';
-import { log } from '@/build/log.ts';
-import { toggle } from '@/components/settings/toggle';
-import { pad2 } from '@/build/tools';
-import tippy from 'tippy.js';
-import { setting } from '../settings/settings';
 import { settings } from '@/build/config';
-import { DateTime } from 'luxon';
+import { log } from '@/build/log.ts';
+import { random_list, root } from '@/build/page';
+import { pad2 } from '@/build/tools';
+import { tl, trans } from '@/build/trans';
+import { Button } from '@/components/button/button.tsx';
+import { dialog_rm, modal } from '@/components/dialog/dialog';
+import { notify } from '@/components/dialog/notify';
 import {
 	FormActions,
 	FormCombo,
@@ -31,12 +20,11 @@ import {
 	ScrobbleForm,
 } from '@/components/form/form.tsx';
 import { Input } from '@/components/input/input.tsx';
-import { Button, ButtonGroup } from '@/components/button/button.tsx';
+import { input } from '@/components/settings/input';
+import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { createRef } from 'jsx-dom';
-import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
-import { HybridTimeframePicker } from '@/components/date/timeframe.tsx';
-import { SeeMore } from '@/components/text/see_more.tsx';
+import { DateTime } from 'luxon';
 
 interface submit_scrobble {
 	pre_track?: string;
@@ -58,8 +46,10 @@ export function submit_scrobble({
 	can_api,
 }: submit_scrobble) {
 	if (can_api == undefined) {
-		can_api = localStorage.getItem('bleh_auth') &&
-				localStorage.getItem('bleh_auth_valid') === 'true' || false;
+		can_api =
+			(localStorage.getItem('bleh_auth') &&
+				localStorage.getItem('bleh_auth_valid') === 'true') ||
+			false;
 	}
 
 	if (!can_api) {
@@ -106,17 +96,21 @@ export function submit_scrobble({
 							<GenericLabel>{tl(trans.track)}</GenericLabel>
 							<Input
 								value={pre_track}
-								placeholder={tl(trans.example, {
-									v: random.track,
-								}) as string}
+								placeholder={
+									tl(trans.example, {
+										v: random.track,
+									}) as string
+								}
 								ref={track}
 							/>
 							<GenericLabel>{tl(trans.album)}</GenericLabel>
 							<Input
 								value={pre_album}
-								placeholder={tl(trans.example, {
-									v: random.album,
-								}) as string}
+								placeholder={
+									tl(trans.example, {
+										v: random.album,
+									}) as string
+								}
 								ref={album}
 							/>
 						</FormInner>
@@ -145,9 +139,11 @@ export function submit_scrobble({
 							<GenericLabel>{tl(trans.artist)}</GenericLabel>
 							<Input
 								value={pre_artist}
-								placeholder={tl(trans.example, {
-									v: random.artist,
-								}) as string}
+								placeholder={
+									tl(trans.example, {
+										v: random.artist,
+									}) as string
+								}
 								ref={artist}
 							/>
 							<GenericLabel>
@@ -155,9 +151,11 @@ export function submit_scrobble({
 							</GenericLabel>
 							<Input
 								value={pre_album_artist}
-								placeholder={tl(trans.example, {
-									v: random.album_artist,
-								}) as string}
+								placeholder={
+									tl(trans.example, {
+										v: random.album_artist,
+									}) as string
+								}
 								ref={album_artist}
 							/>
 						</FormInner>
@@ -195,21 +193,20 @@ export function submit_scrobble({
 								date.disabled(v);
 							}}
 						/>
-						{date = input({
-							type: 'date',
-							value: pre_existing_date ? pre_timestamp : null,
-							max: `${max_date.getFullYear()}-${
-								pad2(max_date.getMonth() + 1)
-							}-${pad2(max_date.getDate())}`,
-							disabled: !pre_existing_date,
-							value_in_iso: typeof pre_timestamp == 'number',
-						})}
+						{
+							(date = input({
+								type: 'date',
+								value: pre_existing_date ? pre_timestamp : null,
+								max: `${max_date.getFullYear()}-${pad2(
+									max_date.getMonth() + 1,
+								)}-${pad2(max_date.getDate())}`,
+								disabled: !pre_existing_date,
+								value_in_iso: typeof pre_timestamp == 'number',
+							}))
+						}
 					</div>
 				</ScrobbleForm>
-				<SettingCheckbox
-					bind='auto_close_scrobble_modal'
-					standalone
-				/>
+				<SettingCheckbox bind='auto_close_scrobble_modal' standalone />
 			</>
 		),
 		actions: [
@@ -243,8 +240,7 @@ export function submit_scrobble({
 						album.current.value != '' &&
 						album_artist.current.value == ''
 					) {
-						album_artist.current.value =
-							artist.current.value;
+						album_artist.current.value = artist.current.value;
 					}
 
 					const params = {
@@ -260,8 +256,7 @@ export function submit_scrobble({
 						params.album = album.current.value;
 					}
 					if (album_artist.current.value != '') {
-						params.albumArtist =
-							album_artist.current.value;
+						params.albumArtist = album_artist.current.value;
 					}
 
 					const res = await fetch(
@@ -279,14 +274,9 @@ export function submit_scrobble({
 					);
 
 					const json = await res.json();
-					log(
-						'received response',
-						'submit scrobble',
-						'info',
-						{
-							result: json,
-						},
-					);
+					log('received response', 'submit scrobble', 'info', {
+						result: json,
+					});
 
 					function re_enable() {
 						track.current.disabled = false;
@@ -320,12 +310,7 @@ export function submit_scrobble({
 						notify({
 							id: 'submit_scrobble',
 							title: tl(trans.scrobble_failed),
-							body: tl(
-								trans
-									.scrobble_error_codes[
-										error_code
-									],
-							),
+							body: tl(trans.scrobble_error_codes[error_code]),
 							type: 'error',
 							persist: true,
 						});
@@ -362,8 +347,8 @@ export function submit_scrobble({
 						<Icon name={icons.plus} />
 						{tl(trans.scrobble)}
 					</>
-				)
-			}
-		]
+				),
+			},
+		],
 	});
 }

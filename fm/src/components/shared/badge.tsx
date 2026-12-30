@@ -5,13 +5,13 @@
  */
 
 import { log } from '@/build/log';
+import { page } from '@/build/page';
 import { sponsor_list } from '@/build/sponsor';
 import { lang_info, tl, trans } from '@/build/trans';
-import { page } from '@/build/page';
-import { flag_url } from './flag';
-import { present_badge } from '../dialog/badge';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { badge } from '@/types/badge.ts';
+import { present_badge } from '../dialog/badge';
+import { flag_url } from './flag';
 
 export function load_badges(user: string, solo = false): badge[] {
 	if (!user || !sponsor_list.version) return [];
@@ -93,21 +93,23 @@ export function get_amount_of_badge(badge: badge) {
 
 	return Object.values(users)
 		.flat()
-		.filter((b) =>
-			b.type == badge.type && b.name == badge.name &&
-			b.reason == badge.reason
-		)
-		.length;
+		.filter(
+			(b) =>
+				b.type == badge.type &&
+				b.name == badge.name &&
+				b.reason == badge.reason,
+		).length;
 }
 
 function get_trans_contributions(user: string) {
 	if (!user) return [];
 
 	return Object.entries(lang_info)
-		.filter(([code, info]) =>
-			info.by.map((name) => name.toLowerCase()).includes(
-				user.toLowerCase(),
-			) && code != 'en'
+		.filter(
+			([code, info]) =>
+				info.by
+					.map((name) => name.toLowerCase())
+					.includes(user.toLowerCase()) && code != 'en',
 		)
 		.map(([code, info]) => ({
 			code,
@@ -188,9 +190,7 @@ export function create_badge(
 	);
 
 	if (small) {
-		elem.appendChild(
-			<span class='badge-back' />,
-		);
+		elem.appendChild(<span class='badge-back' />);
 	}
 
 	if (badge.translation_code) {
@@ -223,10 +223,7 @@ export function create_badge(
 
 	if (on_avatar || small) return elem;
 
-	hover_tooltip(
-		elem,
-		<Tooltip>{badge.reason}</Tooltip>,
-	);
+	hover_tooltip(elem, <Tooltip>{badge.reason}</Tooltip>);
 
 	return elem;
 }

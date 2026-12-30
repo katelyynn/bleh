@@ -1,18 +1,18 @@
-import { tl, trans } from "@/build/trans";
-import { modal } from "../dialog/dialog";
-import { Icon, icons } from "../shared/icon";
-import { WithChildren } from "@/types/generic";
-import { createRef, Ref } from "jsx-dom";
-import { CardTip } from "../text/tip";
-import { Input } from "../input/input";
-import { copy, romanise, sanitise } from "@/build/tools";
-import { SettingCheckbox } from "../settings/provider/checkbox";
-import { useSettings } from "@/page";
-import { log } from "@/build/log";
-import { getLyrics } from "./retrieve";
-import { Alert } from "../text/alert";
-import { page } from "@/build/page";
-import { correct_item_by_artist } from "../music/lotus";
+import { log } from '@/build/log';
+import { page } from '@/build/page';
+import { copy, romanise } from '@/build/tools';
+import { tl, trans } from '@/build/trans';
+import { useSettings } from '@/page';
+import { WithChildren } from '@/types/generic';
+import { createRef, Ref } from 'jsx-dom';
+import { modal } from '../dialog/dialog';
+import { Input } from '../input/input';
+import { correct_item_by_artist } from '../music/lotus';
+import { SettingCheckbox } from '../settings/provider/checkbox';
+import { Icon, icons } from '../shared/icon';
+import { Alert } from '../text/alert';
+import { CardTip } from '../text/tip';
+import { getLyrics } from './retrieve';
 
 interface LyricsSnippetProps {
 	lyrics: string;
@@ -20,10 +20,7 @@ interface LyricsSnippetProps {
 	art?: string;
 }
 
-export function LyricsSnippetPlaceholder({
-	children,
-	ref
-}: WithChildren) {
+export function LyricsSnippetPlaceholder({ children, ref }: WithChildren) {
 	return (
 		<div class='lyrics-snippet-btn' ref={ref as Ref<HTMLDivElement>}>
 			<div class='lyrics-snippet-placeholder'>
@@ -32,7 +29,9 @@ export function LyricsSnippetPlaceholder({
 						<Icon name={icons.spinner} />
 						{tl(trans.loading_lyrics)}
 					</>
-				) : children}
+				) : (
+					children
+				)}
 			</div>
 		</div>
 	);
@@ -41,17 +40,15 @@ export function LyricsSnippetPlaceholder({
 function handleLyrics(lyrics: string) {
 	lyrics = lyrics.replace(/^\[offset:-?\d+\]\s*/, '').trim();
 
-	const segments = lyrics.split('\n\n').map(segment => segment.split('\n'));
-	const lines = lyrics.split('\n\n').flatMap(segment => segment.split('\n'));
+	const segments = lyrics.split('\n\n').map((segment) => segment.split('\n'));
+	const lines = lyrics
+		.split('\n\n')
+		.flatMap((segment) => segment.split('\n'));
 
 	return { segments, lines };
 }
 
-export function LyricsSnippet({
-	lyrics,
-	id,
-	art
-}: LyricsSnippetProps) {
+export function LyricsSnippet({ lyrics, id, art }: LyricsSnippetProps) {
 	const { segments, lines } = handleLyrics(lyrics);
 
 	const frequencies: Record<string, number[]> = {};
@@ -69,12 +66,13 @@ export function LyricsSnippet({
 
 	const repeatedIndex = repeated[0]?.[1][1] || repeated[0]?.[1][0];
 
-	const result = repeatedIndex == null
-		? lines.slice(Math.floor(lines.length / 2) - 1, Math.floor(lines.length / 2) + 2)
-		: lines.slice(
-			Math.max(0, repeatedIndex - 1),
-			repeatedIndex + 2
-		);
+	const result =
+		repeatedIndex == null
+			? lines.slice(
+					Math.floor(lines.length / 2) - 1,
+					Math.floor(lines.length / 2) + 2,
+				)
+			: lines.slice(Math.max(0, repeatedIndex - 1), repeatedIndex + 2);
 
 	function open() {
 		lyricsModal(segments, page.name, page.sister, id);
@@ -90,7 +88,7 @@ export function LyricsSnippet({
 	function render() {
 		inner.current.replaceChildren(
 			<>
-				{result.map(line => {
+				{result.map((line) => {
 					if (useSettings.get('romanise_lyrics')) {
 						line = romanise(line, true);
 					}
@@ -101,7 +99,7 @@ export function LyricsSnippet({
 						</p>
 					);
 				})}
-			</>
+			</>,
 		);
 	}
 
@@ -120,9 +118,7 @@ export async function lyricsFromMenu(name: string, artist: string) {
 			modal({
 				id: 'lyrics',
 				title: tl(trans.lyrics),
-				body: (
-					<Alert type='error'>{tl(trans.no_lyrics)}</Alert>
-				)
+				body: <Alert type='error'>{tl(trans.no_lyrics)}</Alert>,
 			});
 			return;
 		}
@@ -133,7 +129,7 @@ export async function lyricsFromMenu(name: string, artist: string) {
 				title: tl(trans.lyrics),
 				body: (
 					<Alert type='error'>{tl(trans.lyrics_instrumental)}</Alert>
-				)
+				),
 			});
 			return;
 		}
@@ -148,33 +144,50 @@ export async function lyricsFromMenu(name: string, artist: string) {
 		modal({
 			id: 'lyrics',
 			title: tl(trans.lyrics),
-			body: (
-				<Alert type='error'>{tl(trans.no_lyrics)}</Alert>
-			)
+			body: <Alert type='error'>{tl(trans.no_lyrics)}</Alert>,
 		});
 	}
 }
 
-function lyricsModal(segments: string[][], name?: string, artist?: string, id?: number) {
+function lyricsModal(
+	segments: string[][],
+	name?: string,
+	artist?: string,
+	id?: number,
+) {
 	const container = createRef();
 
 	modal({
 		id: 'lyrics',
-		title: tl(trans.lyrics_for_value, { v: <i>{romanise(correct_item_by_artist(name, artist))}</i> }),
+		title: tl(trans.lyrics_for_value, {
+			v: <i>{romanise(correct_item_by_artist(name, artist))}</i>,
+		}),
 		body: (
 			<>
 				<div class='lyric-search'>
-					<Input className='lyrics-search-input' placeholder={tl(trans.search_lyrics) as string} search onSubmit={render} onChange={render} />
+					<Input
+						className='lyrics-search-input'
+						placeholder={tl(trans.search_lyrics) as string}
+						search
+						onSubmit={render}
+						onChange={render}
+					/>
 					<SettingCheckbox bind='romanise_lyrics' standalone />
 				</div>
 				<div class='lyric-segments' ref={container} />
 				{id && (
 					<CardTip gap={false}>
-						{tl(trans.sourced_from, { v: <a href={`https://lrclib.net/tracks/${id}`}>LRCLIB</a> })}
+						{tl(trans.sourced_from, {
+							v: (
+								<a href={`https://lrclib.net/tracks/${id}`}>
+									LRCLIB
+								</a>
+							),
+						})}
 					</CardTip>
 				)}
 			</>
-		)
+		),
 	});
 
 	function render(query = '') {
@@ -183,27 +196,25 @@ function lyricsModal(segments: string[][], name?: string, artist?: string, id?: 
 		if (!query) {
 			container.current.replaceChildren(
 				<>
-					{segments.map(segment => (
+					{segments.map((segment) => (
 						<LyricSegment lines={segment} />
 					))}
-				</>
+				</>,
 			);
 
 			return;
 		}
 
-		const filtered = segments.filter(segment => (
-			segment.some(line => (
-				line.toLowerCase().includes(query)
-			))
-		));
+		const filtered = segments.filter((segment) =>
+			segment.some((line) => line.toLowerCase().includes(query)),
+		);
 
 		container.current.replaceChildren(
 			<>
-				{filtered.map(segment => (
+				{filtered.map((segment) => (
 					<LyricSegment lines={segment} />
 				))}
-			</>
+			</>,
 		);
 	}
 
@@ -215,26 +226,27 @@ interface LyricSegmentProps {
 	lines: string[];
 }
 
-function LyricSegment({
-	lines
-}: LyricSegmentProps) {
+function LyricSegment({ lines }: LyricSegmentProps) {
 	return (
 		<div class='lyric-segment'>
-			{lines.map(line => {
+			{lines.map((line) => {
 				if (useSettings.get('romanise_lyrics')) {
 					line = romanise(line, true);
 				}
 
 				const elem = (
-					<p class='lyric-line' onClick={() => {
-						elem.scrollIntoView({
-							behavior: 'smooth',
-							block: 'center',
-							container: 'nearest'
-						});
+					<p
+						class='lyric-line'
+						onClick={() => {
+							elem.scrollIntoView({
+								behavior: 'smooth',
+								block: 'center',
+								container: 'nearest',
+							});
 
-						copy(line);
-					}}>
+							copy(line);
+						}}
+					>
 						<LyricLineInner line={line} />
 						<Icon name={icons.copy} className='lyric-line-copy' />
 					</p>
@@ -243,16 +255,14 @@ function LyricSegment({
 				return elem;
 			})}
 		</div>
-	)
+	);
 }
 
 interface LyricLineInnerProps {
 	line: string;
 }
 
-function LyricLineInner({
-	line
-}: LyricLineInnerProps) {
+function LyricLineInner({ line }: LyricLineInnerProps) {
 	const regex = /^(.*?)\s*\(([^()]*)\)(.*)$/;
 
 	const match = line.match(regex);
@@ -264,14 +274,11 @@ function LyricLineInner({
 			{match[1]}
 			{match[2] && (
 				<>
-					{' '}<span class='lyric-line-adlib'>({match[2]})</span>
+					{' '}
+					<span class='lyric-line-adlib'>({match[2]})</span>
 				</>
 			)}
-			{match[3] && (
-				<>
-					{' '}{match[3]}
-				</>
-			)}
+			{match[3] && <> {match[3]}</>}
 		</>
-	)
+	);
 }

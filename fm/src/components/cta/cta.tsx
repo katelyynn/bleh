@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactNode } from 'jsx-dom';
 import { Icon } from '@/components/shared/icon.tsx';
+import { ReactNode } from 'jsx-dom';
 import { Div } from '../jsx/elements';
 
 interface CtaProps {

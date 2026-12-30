@@ -7,10 +7,10 @@
 import { log } from '@/build/log';
 import { page } from '@/build/page';
 import { tl, trans } from '@/build/trans';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { createRef, ReactNode } from 'jsx-dom';
 import { Button } from '@/components/button/button.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import { IconLabel } from '@/components/text/text.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 export function load_notifications() {
 	if (!page.structure.notifications) {
@@ -103,11 +103,7 @@ export function notify({
 
 	actions.push({
 		onClick: () => notify_rm(notif),
-		children: (
-			<IconLabel icon={icons.x}>
-				{tl(trans.close)}
-			</IconLabel>
-		),
+		children: <IconLabel icon={icons.x}>{tl(trans.close)}</IconLabel>,
 	});
 
 	if (progress && persist) persist = false;

@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
 import { pad2 } from '@/build/tools';
-import tippy from 'tippy.js';
 import { lang, tl, trans } from '@/build/trans';
 import { register_menu } from '@/components/menu';
 import { input } from '@/components/settings/input';
+import { html } from 'lighterhtml';
 import { DateTime } from 'luxon';
+import tippy from 'tippy.js';
 
 export function calendar({
 	value,

@@ -4,14 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
 import { log } from '@/build/log';
 import { dialogs, page } from '@/build/page';
 import { tl, trans } from '@/build/trans';
-import { createRef, ReactElement, ReactNode } from 'jsx-dom';
-import { PanelHead } from '@/components/text/head.tsx';
-import { WithChildren } from '@/types/generic.tsx';
-import { useSettings } from '@/page.tsx';
 import { Button } from '@/components/button/button.tsx';
 import {
 	CancelIcon,
@@ -19,6 +14,11 @@ import {
 	icons,
 	SaveIcon,
 } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { useSettings } from '@/page.tsx';
+import { WithChildren } from '@/types/generic.tsx';
+import { createRef, ReactElement, ReactNode } from 'jsx-dom';
+import { html } from 'lighterhtml';
 import { Div } from '../jsx/elements';
 
 export function load_dialogs() {
@@ -46,7 +46,8 @@ export function load_dialogs() {
 		if (!latest) return;
 
 		if (
-			dialogs[latest].dismiss && !dialogs[latest].handle_escape_manually
+			dialogs[latest].dismiss &&
+			!dialogs[latest].handle_escape_manually
 		) {
 			dialog_rm({ id: latest, modal_bg: true });
 		}
@@ -142,7 +143,9 @@ export function dialog({
 				id='modal_title'
 				data-theme={useSettings.get('theme')}
 			>
-				<PanelHead top margin={false} icon={icon}>{title}</PanelHead>
+				<PanelHead top margin={false} icon={icon}>
+					{title}
+				</PanelHead>
 				{subtitle && <p class='bleh-modal-subtitle'>{subtitle}</p>}
 			</div>,
 		);
@@ -184,11 +187,7 @@ export function dialog({
 	return modal;
 }
 
-export function dialog_rm({
-	id = '',
-	all = false,
-	modal_bg = false,
-}) {
+export function dialog_rm({ id = '', all = false, modal_bg = false }) {
 	// prevents clicks inside modal being broken
 	if (modal_bg) {
 		// @ts-ignore
@@ -232,14 +231,8 @@ export function dialog_rm({
 	}
 }
 
-export function ModalFooter({
-	children,
-}: WithChildren) {
-	return (
-		<div class='modal-footer'>
-			{children}
-		</div>
-	);
+export function ModalFooter({ children }: WithChildren) {
+	return <div class='modal-footer'>{children}</div>;
 }
 
 export function FooterFill() {
@@ -395,15 +388,20 @@ export function Modal({
 					if (canClose) i++;
 
 					if (action.reference) {
-						action.reference.classList.add('btn', 'flex-button', 'bleh-modal-v2-action');
-						if (action.className) action.reference.classList.add(action.className);
-						if (action.colourful) action.reference.classList.add('colourful');
-						if (action.primary) action.reference.classList.add('action-primary');
+						action.reference.classList.add(
+							'btn',
+							'flex-button',
+							'bleh-modal-v2-action',
+						);
+						if (action.className)
+							action.reference.classList.add(action.className);
+						if (action.colourful)
+							action.reference.classList.add('colourful');
+						if (action.primary)
+							action.reference.classList.add('action-primary');
 
 						action.reference.replaceChildren(
-							<>
-								{action.children}
-							</>
+							<>{action.children}</>,
 						);
 
 						return (
@@ -411,15 +409,16 @@ export function Modal({
 								{i > 0 && <ModalActionSeparator />}
 								{action.reference}
 							</>
-						)
+						);
 					}
 
 					return (
 						<>
 							{i > 0 && <ModalActionSeparator />}
 							<Button
-								className={`bleh-modal-v2-action ${action.className} ${action.colourful && 'colourful'
-									} ${action.primary && 'action-primary'}`}
+								className={`bleh-modal-v2-action ${action.className} ${
+									action.colourful && 'colourful'
+								} ${action.primary && 'action-primary'}`}
 								onClick={action.onClick}
 							>
 								{action.children}

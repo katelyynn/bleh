@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { tl, trans } from '@/build/trans.ts';
-import { PanelHead } from '@/components/text/head.tsx';
-import { icons } from '@/components/shared/icon.tsx';
 import { copy } from '@/build/tools.ts';
+import { tl, trans } from '@/build/trans.ts';
+import { icons } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
 import tippy from 'tippy.js';
 
 export function SymbolPresets() {
@@ -20,14 +20,16 @@ export function SymbolPresets() {
 
 	return (
 		<section class='wiki-presets-panel'>
-			<PanelHead icon={icons.wiki}>
-				{tl(trans.symbol_presets)}
-			</PanelHead>
+			<PanelHead icon={icons.wiki}>{tl(trans.symbol_presets)}</PanelHead>
 			<div class='presets'>
-				{presets.map((preset) => <SymbolPreset preset={preset} />)}
+				{presets.map((preset) => (
+					<SymbolPreset preset={preset} />
+				))}
 			</div>
 			<ul class='wiki-standards generic-list'>
-				{standards.map((standard) => <li>{standard}</li>)}
+				{standards.map((standard) => (
+					<li>{standard}</li>
+				))}
 			</ul>
 		</section>
 	);
@@ -37,9 +39,7 @@ interface SymbolPresetProps {
 	preset: string;
 }
 
-function SymbolPreset({
-	preset,
-}: SymbolPresetProps) {
+function SymbolPreset({ preset }: SymbolPresetProps) {
 	const elem = (
 		<div class='preset' onClick={() => copy(preset)}>
 			{preset}

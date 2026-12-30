@@ -4,16 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
+import { settings } from '@/build/config.ts';
+import { Range } from '@/components/range/range.tsx';
 import {
 	get_from_store,
 	is_incompatible,
 	SettingIncompatibleWith,
 	SettingLabel,
 } from '@/components/settings/provider/main.tsx';
-import { settings } from '@/build/config.ts';
-import { Range } from '@/components/range/range.tsx';
 import { useSettings } from '@/page.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface SettingRangeProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -106,9 +106,7 @@ export function SettingRange({
 				incompatible,
 				list: incompatible_list,
 				list_strings: incompatible_strings,
-			} = is_incompatible(
-				store,
-			));
+			} = is_incompatible(store));
 		}
 
 		if (incompatible) {

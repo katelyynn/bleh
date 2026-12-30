@@ -4,20 +4,19 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
+import { settings } from '@/build/config.ts';
+import {
+	Keybind,
+	KeybindList,
+} from '@/components/settings/clickables/keybind.tsx';
 import {
 	get_from_store,
 	is_incompatible,
 	SettingIncompatibleWith,
 	SettingLabel,
 } from '@/components/settings/provider/main.tsx';
-import { settings } from '@/build/config.ts';
-import {
-	Keybind,
-	KeybindList,
-} from '@/components/settings/clickables/keybind.tsx';
-import { SettingIcon } from '@/components/settings/provider/icon.tsx';
 import { useSettings } from '@/page.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface SettingKeybindProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -93,9 +92,7 @@ export function SettingKeybind({
 				incompatible,
 				list: incompatible_list,
 				list_strings: incompatible_strings,
-			} = is_incompatible(
-				store,
-			));
+			} = is_incompatible(store));
 		}
 
 		if (incompatible) {
@@ -127,8 +124,15 @@ export function SettingKeybind({
 				)}
 				<KeybindList ref={input}>
 					{value.map((key, index) => {
-						const interact = !['⌘', '⇧', '⌥', '⌃', '⏎', '⎋', '⌫']
-							.includes(key);
+						const interact = ![
+							'⌘',
+							'⇧',
+							'⌥',
+							'⌃',
+							'⏎',
+							'⎋',
+							'⌫',
+						].includes(key);
 
 						return (
 							<Keybind

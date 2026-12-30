@@ -1,11 +1,9 @@
-import { WithChildren } from '@/types/generic.tsx';
-import { useSettings } from '@/page.tsx';
-import { createRef } from 'jsx-dom';
 import { ff } from '@/components/settings/sku.ts';
+import { useSettings } from '@/page.tsx';
+import { WithChildren } from '@/types/generic.tsx';
+import { createRef } from 'jsx-dom';
 
-export function ProfileBadges({
-	children,
-}: WithChildren) {
+export function ProfileBadges({ children }: WithChildren) {
 	const list = createRef();
 	const refresh = ff('header_refresh');
 

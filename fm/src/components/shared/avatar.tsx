@@ -4,18 +4,18 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { log } from '@/build/log';
 import { auth, root } from '@/build/page';
+import { control_gif_pause } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
+import { dialog } from '@/components/dialog/dialog';
+import { register_menu } from '@/components/menu';
 import {
 	create_badge,
 	load_badges,
 	process_badge,
 } from '@/components/shared/badge';
-import { dialog } from '@/components/dialog/dialog';
 import tippy from 'tippy.js';
-import { control_gif_pause } from '@/build/tools';
-import { register_menu } from '@/components/menu';
-import { log } from '@/build/log';
 import { SeeMore } from '../text/see_more';
 
 export function patch_avatar(

@@ -4,19 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactNode } from 'jsx-dom';
 import { useSettings } from '@/page.tsx';
 import { exclude, WithChildren } from '@/types/generic.tsx';
+import { ReactNode } from 'jsx-dom';
 
 interface SideActionsProps {
 	inset?: boolean;
 	children?: ReactNode;
 }
 
-export function SideActions({
-	inset = true,
-	children,
-}: SideActionsProps) {
+export function SideActions({ inset = true, children }: SideActionsProps) {
 	const elem = (
 		<section class={['side-actions', !inset && 'no-inset']} {...exclude}>
 			{children}
@@ -48,11 +45,7 @@ export function SideAction({
 	disabled,
 	children,
 }: SideActionProps) {
-	const classes = [
-		'btn',
-		'side-action',
-		type && 'icon-mask'
-	];
+	const classes = ['btn', 'side-action', type && 'icon-mask'];
 
 	if (href) {
 		return (
@@ -67,7 +60,7 @@ export function SideAction({
 			>
 				{children}
 			</a>
-		)
+		);
 	}
 
 	return (
@@ -84,14 +77,18 @@ export function SideAction({
 	);
 }
 
-export function SideActionLabel({
-	children,
-}: WithChildren) {
-	return <label class='side-action-label' {...exclude}>{children}</label>;
+export function SideActionLabel({ children }: WithChildren) {
+	return (
+		<label class='side-action-label' {...exclude}>
+			{children}
+		</label>
+	);
 }
 
-export function SideActionContent({
-	children,
-}: WithChildren) {
-	return <p class='side-action-content' {...exclude}>{children}</p>;
+export function SideActionContent({ children }: WithChildren) {
+	return (
+		<p class='side-action-content' {...exclude}>
+			{children}
+		</p>
+	);
 }

@@ -10,13 +10,13 @@ import {
 	settings_store,
 } from '@/build/config.ts';
 import { tl, trans } from '@/build/trans.ts';
-import { Icon, icons } from '@/components/shared/icon.tsx';
 import { SettingReset } from '@/components/settings/provider/reset.tsx';
-import { createRef, ReactNode } from 'jsx-dom';
-import { useSettings } from '@/page.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import { NewIndicator } from '@/components/shared/indicator.tsx';
-import { SettingIcon } from './icon';
+import { useSettings } from '@/page.tsx';
 import { exclude } from '@/types/generic';
+import { createRef, ReactNode } from 'jsx-dom';
+import { SettingIcon } from './icon';
 
 interface SettingLabelProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -59,9 +59,7 @@ export function SettingLabel({
 	if (!name) {
 		return (
 			<div class={['heading', 'setting-inner']} {...exclude}>
-				<div class='alert alert-error no-margin'>
-					No name provided
-				</div>
+				<div class='alert alert-error no-margin'>No name provided</div>
 			</div>
 		);
 	}
@@ -72,13 +70,16 @@ export function SettingLabel({
 				{name}
 				{new_release && <NewIndicator />}
 				{sponsorOnly && (
-					<label class={['new-badge', 'colourful', 'sponsor-related']} {...exclude}>
+					<label
+						class={['new-badge', 'colourful', 'sponsor-related']}
+						{...exclude}
+					>
 						{tl(trans.sponsors_only)}
 					</label>
 				)}
-				{(value != undefined && setValue != undefined &&
-					defaultValue != undefined) &&
-					(
+				{value != undefined &&
+					setValue != undefined &&
+					defaultValue != undefined && (
 						<SettingReset
 							value={value}
 							setValue={setValue}
@@ -87,8 +88,16 @@ export function SettingLabel({
 						/>
 					)}
 			</h5>
-			{body && <p class='setting-body' {...exclude}>{body}</p>}
-			{sub && <p class='setting-sub' {...exclude}>{sub}</p>}
+			{body && (
+				<p class='setting-body' {...exclude}>
+					{body}
+				</p>
+			)}
+			{sub && (
+				<p class='setting-sub' {...exclude}>
+					{sub}
+				</p>
+			)}
 			{children}
 		</div>
 	);
@@ -180,7 +189,10 @@ export function is_incompatible(store: setting_instance) {
 export function SettingIncompatibleWith({
 	list,
 	strings,
-}: { list: Record<string, boolean>; strings: string[] }) {
+}: {
+	list: Record<string, boolean>;
+	strings: string[];
+}) {
 	return (
 		<div class='setting-incompatible-with colourful' {...exclude}>
 			<Icon name={icons.error} identifier='setting-incompatible-with' />
@@ -188,26 +200,28 @@ export function SettingIncompatibleWith({
 				{tl(trans.incompatible)}
 			</strong>
 			<p class='setting-incompatible-with-list' {...exclude}>
-				{Object.entries(list).map(([key, val], index) => {
-					let title = key;
+				{Object.entries(list)
+					.map(([key, val], index) => {
+						let title = key;
 
-					if (strings[index] && strings[index] != '') {
-						return tl(strings[index]);
-					}
+						if (strings[index] && strings[index] != '') {
+							return tl(strings[index]);
+						}
 
-					if (settings_store[key]?.title) {
-						title = tl(settings_store[key].title) as string;
-					}
+						if (settings_store[key]?.title) {
+							title = tl(settings_store[key].title) as string;
+						}
 
-					if (val === true) {
-						return tl(trans.value_is_enabled, { v: title });
-					} else if (val === false) {
-						return tl(trans.value_is_disabled, { v: title });
-					}
+						if (val === true) {
+							return tl(trans.value_is_enabled, { v: title });
+						} else if (val === false) {
+							return tl(trans.value_is_disabled, { v: title });
+						}
 
-					//return tl(trans.value_is_value, { v: title, v2: settings_store[key]?.values?.[val].text || tl(settings_store[key]?.values?.[val].name) });
-					return tl(trans.value_is_value, { v: title, v2: val });
-				}).join(', ')}
+						//return tl(trans.value_is_value, { v: title, v2: settings_store[key]?.values?.[val].text || tl(settings_store[key]?.values?.[val].name) });
+						return tl(trans.value_is_value, { v: title, v2: val });
+					})
+					.join(', ')}
 			</p>
 		</div>
 	);

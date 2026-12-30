@@ -4,30 +4,23 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { combined_artists } from '@/build/music';
 import { page, root } from '@/build/page';
-import { html, render } from 'lighterhtml';
-import { avatar, expand_avatar } from '../shared/avatar';
 import { romanise, sanitise } from '@/build/tools';
-import { redirect } from './music';
 import { tl, trans } from '@/build/trans';
-import {
-	correct_artist,
-	correct_item_by_artist,
-	name_includes,
-	smart_title,
-} from './lotus';
-import { artist_corrections, combined_artists } from '@/build/music';
-import { log } from '@/build/log';
-import { useSettings } from '@/page.tsx';
-import { createRef } from 'jsx-dom';
-import { header_colour } from '@/components/page/colour.ts';
-import { context_menu_tooltip } from '@/components/shared/tooltips.tsx';
-import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
 import { Button } from '@/components/button/button.tsx';
+import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
+import { header_colour } from '@/components/page/colour.ts';
 import { Icon, icons } from '@/components/shared/icon.tsx';
-import { SmartArtist, SmartTitle } from './smart_title';
-import { MenuRadio } from '../settings/provider/menu/radio';
+import { context_menu_tooltip } from '@/components/shared/tooltips.tsx';
+import { useSettings } from '@/page.tsx';
 import { exclude } from '@/types/generic';
+import { createRef } from 'jsx-dom';
+import { MenuRadio } from '../settings/provider/menu/radio';
+import { avatar, expand_avatar } from '../shared/avatar';
+import { correct_artist, correct_item_by_artist, name_includes } from './lotus';
+import { redirect } from './music';
+import { SmartArtist, SmartTitle } from './smart_title';
 
 type PageHeaderAvatarElement = HTMLDivElement & {
 	image: HTMLImageElement;
@@ -78,24 +71,26 @@ export function PageHeaderAvatar({
 			ref={ref}
 			{...exclude}
 		>
-			{url
-				? (
-					<img
-						src={avatar(url, 'avatar300s')}
-						crossOrigin='anonymous'
-						ref={image}
-						{...exclude}
-					/>
-				)
-				: (
-					<img
-						class={`missing-${page.type}`}
-						crossOrigin='anonymous'
-						ref={image}
-						{...exclude}
-					/>
-				)}
-			<div class={['page-header-avatar-glow', 'colourful']} ref={glow} {...exclude} />
+			{url ? (
+				<img
+					src={avatar(url, 'avatar300s')}
+					crossOrigin='anonymous'
+					ref={image}
+					{...exclude}
+				/>
+			) : (
+				<img
+					class={`missing-${page.type}`}
+					crossOrigin='anonymous'
+					ref={image}
+					{...exclude}
+				/>
+			)}
+			<div
+				class={['page-header-avatar-glow', 'colourful']}
+				ref={glow}
+				{...exclude}
+			/>
 		</div>
 	) as PageHeaderAvatarElement;
 
@@ -111,10 +106,7 @@ export function PageHeaderAvatar({
 		},
 	});
 
-	header_colour(image.current, paint, [
-		elem,
-		glow.current,
-	]);
+	header_colour(image.current, paint, [elem, glow.current]);
 
 	const menu = context_menu_tooltip(
 		elem,
@@ -187,7 +179,9 @@ export function PageHeaderDisc() {
 
 	const motion = useSettings.get('reduced_motion');
 
-	return <div class={['page-header-disc', !motion && 'motion']} {...exclude} />;
+	return (
+		<div class={['page-header-disc', !motion && 'motion']} {...exclude} />
+	);
 }
 
 export function artist_title(header = document.body) {
@@ -262,7 +256,8 @@ export function page_header_title(header = document.body) {
 
 	if (
 		!useSettings.get('corrections') &&
-		!useSettings.get('format_guest_features') && !page.multi
+		!useSettings.get('format_guest_features') &&
+		!page.multi
 	) {
 		return;
 	}
@@ -276,12 +271,22 @@ export function page_header_title(header = document.body) {
 	if (!track_title) return;
 
 	track_title.classList.add('page-header-title');
-	track_title.textContent = romanise(correct_item_by_artist(track_title.textContent, track_artist.textContent));
+	track_title.textContent = romanise(
+		correct_item_by_artist(
+			track_title.textContent,
+			track_artist.textContent,
+		),
+	);
 
 	// correct artist
 	if (track_artist) {
-		track_artist.parentElement!.setAttribute('href', `${root}music/${redirect()}${sanitise(track_artist.textContent)}`);
-		track_artist.textContent = romanise(correct_artist(track_artist.textContent));
+		track_artist.parentElement!.setAttribute(
+			'href',
+			`${root}music/${redirect()}${sanitise(track_artist.textContent)}`,
+		);
+		track_artist.textContent = romanise(
+			correct_artist(track_artist.textContent),
+		);
 	}
 
 	if (useSettings.get('format_guest_features')) {
@@ -290,15 +295,21 @@ export function page_header_title(header = document.body) {
 			track_artist.textContent,
 		);
 
-		page.corrected =
-			formatted.corrected_title != track_title.textContent;
+		page.corrected = formatted.corrected_title != track_title.textContent;
 
 		// combine
 		track_title.replaceChildren(
-			<SmartTitle title={formatted.song_title} tags={formatted.song_tags} />
+			<SmartTitle
+				title={formatted.song_title}
+				tags={formatted.song_tags}
+			/>,
 		);
 		artists.replaceChildren(
-			<SmartArtist artist={formatted.song_artist} guests={formatted.song_guests} className='header-new-crumb' />
+			<SmartArtist
+				artist={formatted.song_artist}
+				guests={formatted.song_guests}
+				className='header-new-crumb'
+			/>,
 		);
 
 		// (spotify) / (explicit) / (clean) in title

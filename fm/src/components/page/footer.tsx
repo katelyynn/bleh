@@ -4,16 +4,14 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
-import { lang, lang_info, tl, trans } from '@/build/trans';
-import { sponsor_list } from '@/build/sponsor';
 import { root } from '@/build/page';
+import { sponsor_list } from '@/build/sponsor';
+import { lang, lang_info, tl, trans } from '@/build/trans';
 import { sponsor } from '@/components/sponsor';
 import { version } from '@/main';
-import { settings } from '@/build/config';
-import { Icon, icon, icons } from '../shared/icon';
 import { useSettings } from '@/page.tsx';
 import { ReactNode } from 'jsx-dom';
+import { Icon, icons } from '../shared/icon';
 
 export function bleh_footer() {
 	const footer = document.body.querySelector('footer.footer');
@@ -45,9 +43,7 @@ export function bleh_footer() {
 				>
 					{version.brand}
 				</a>
-				<span class='footer-version'>
-					{version.build}
-				</span>
+				<span class='footer-version'>{version.build}</span>
 				<div class={['new-badge', 'sku', 'spacing']}>
 					{version.sku}
 					{useSettings.get('dev') && (
@@ -59,31 +55,35 @@ export function bleh_footer() {
 				<FooterDot />
 				<div class='footer-credit'>
 					<p class='footer-credit-text'>
-						{tl(trans.made_with_love, {
-							u: (
-								<a class='b' href={`${root}user/${kate}`}>
-									{kate}
-								</a>
-							),
-							c: (
-								<a class='b' href={contributors}>
-									{tl(trans.made_with_love.contributors)}
-								</a>
-							),
-							h: (
-								<span
-									class={[
-										'bleh-icon',
-										'heart',
-										'sponsor-related',
-										'colourful',
-									]}
-									onClick={() => sponsor()}
-								>
-									{tl(trans.love_lower)}
-								</span>
-							),
-						}, false)}
+						{tl(
+							trans.made_with_love,
+							{
+								u: (
+									<a class='b' href={`${root}user/${kate}`}>
+										{kate}
+									</a>
+								),
+								c: (
+									<a class='b' href={contributors}>
+										{tl(trans.made_with_love.contributors)}
+									</a>
+								),
+								h: (
+									<span
+										class={[
+											'bleh-icon',
+											'heart',
+											'sponsor-related',
+											'colourful',
+										]}
+										onClick={() => sponsor()}
+									>
+										{tl(trans.love_lower)}
+									</span>
+								),
+							},
+							false,
+						)}
 					</p>
 				</div>
 				<FooterDot />
@@ -97,28 +97,36 @@ export function bleh_footer() {
 					</FooterLink>
 				</div>
 			</div>
-			{(lang != 'en' && lang in lang_info) && (
+			{lang != 'en' && lang in lang_info && (
 				<div class='footer-bleh-top'>
 					<div class='footer-credit'>
 						<p>
-							{tl(trans.translations, {
-								l: lang_info[lang].name,
-								u: (
-									<span class='b'>
-										{lang_info[lang].by.map((user, i) => (
-											<>
-												<a href={`${root}user/${user}`}>
-													{user}
-												</a>
-												{i <
-													lang_info[lang].by
-														.length - 1 &&
-													', '}
-											</>
-										))}
-									</span>
-								),
-							}, false)}
+							{tl(
+								trans.translations,
+								{
+									l: lang_info[lang].name,
+									u: (
+										<span class='b'>
+											{lang_info[lang].by.map(
+												(user, i) => (
+													<>
+														<a
+															href={`${root}user/${user}`}
+														>
+															{user}
+														</a>
+														{i <
+															lang_info[lang].by
+																.length -
+																1 && ', '}
+													</>
+												),
+											)}
+										</span>
+									),
+								},
+								false,
+							)}
 						</p>
 					</div>
 				</div>
@@ -133,11 +141,7 @@ interface FooterLinkProps {
 	children: ReactNode;
 }
 
-function FooterLink({
-	href,
-	type,
-	children,
-}: FooterLinkProps) {
+function FooterLink({ href, type, children }: FooterLinkProps) {
 	return (
 		<a
 			class={['music-link', 'footer-link', 'icon']}

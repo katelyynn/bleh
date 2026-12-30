@@ -4,15 +4,14 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
 import { page } from '@/build/page';
 import { tl, trans } from '@/build/trans';
 import {
 	SideActionContent,
 	SideActionLabel,
 } from '@/components/button/side.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
 import { icons } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
 
 export function bleh_radio() {
 	const radios = page.structure.side!.querySelectorAll('.stationlink');
@@ -51,9 +50,7 @@ export function bleh_radio() {
 
 		const header = promo_v3.querySelector('h2');
 		header?.replaceWith(
-			<PanelHead icon={icons.play}>
-				{tl(trans.listening)}
-			</PanelHead>,
+			<PanelHead icon={icons.play}>{tl(trans.listening)}</PanelHead>,
 		);
 
 		const promos = promo_v3.querySelectorAll('.listening-report-promo');
@@ -74,9 +71,7 @@ export function bleh_radio() {
 			'.stationlinks-header',
 		);
 		header?.replaceWith(
-			<PanelHead icon={icons.play}>
-				{tl(trans.listening)}
-			</PanelHead>,
+			<PanelHead icon={icons.play}>{tl(trans.listening)}</PanelHead>,
 		);
 	}
 }

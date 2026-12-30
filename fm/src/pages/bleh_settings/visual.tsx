@@ -4,38 +4,32 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { auth, page } from '@/build/page';
+import { page } from '@/build/page';
 import { tl, trans } from '@/build/trans';
-import { save_setting } from '@/components/settings/settings';
-import {
-	page_loading,
-	register_skip_to,
-	render_setting_page,
-} from './bleh_settings';
-import { settings } from '@/build/config';
-import { colour_type } from '@/components/settings/swatch';
 import { header_colour } from '@/components/page/colour';
-import { avatar } from '@/components/shared/avatar';
-import { SettingTheme } from '@/components/settings/provider/theme.tsx';
 import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { SettingRange } from '@/components/settings/provider/range.tsx';
-import { createRef } from 'jsx-dom';
+import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
 import {
 	ColourTile,
 	ColourTiles,
 	SettingColour,
 } from '@/components/settings/provider/colour.tsx';
+import { SettingInput } from '@/components/settings/provider/input.tsx';
 import {
 	SettingOptions,
 	SettingOptionsSeparator,
 } from '@/components/settings/provider/options.tsx';
-import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { icons } from '@/components/shared/icon.tsx';
 import { SettingRadio } from '@/components/settings/provider/radio.tsx';
+import { SettingRange } from '@/components/settings/provider/range.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
+import { SettingTheme } from '@/components/settings/provider/theme.tsx';
+import { colour_type } from '@/components/settings/swatch';
+import { avatar } from '@/components/shared/avatar';
+import { icons } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
 import { useSeasons, useSettings } from '@/page.tsx';
-import { SettingInput } from '@/components/settings/provider/input.tsx';
+import { createRef } from 'jsx-dom';
+import { register_skip_to } from './bleh_settings';
 
 export function visual() {
 	// TODO: investigate
@@ -88,9 +82,7 @@ export function visual() {
 				</SettingGroup>
 			</section>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.accent}>
-					{tl(trans.colours)}
-				</PanelHead>
+				<PanelHead icon={icons.accent}>{tl(trans.colours)}</PanelHead>
 				<div class='inner-preview'>
 					<ColourTiles>
 						<ColourTile type='b2' />
@@ -122,10 +114,7 @@ export function visual() {
 						<SettingCheckbox standalone bind='hue_from_album' />
 						<SettingCheckbox standalone bind='hue_from_track' />
 						<SettingOptionsSeparator />
-						<SettingCheckbox
-							standalone
-							bind='colourful_tracks'
-						/>
+						<SettingCheckbox standalone bind='colourful_tracks' />
 						<SettingCheckbox
 							standalone
 							bind='colourful_tracks_all'
@@ -134,9 +123,7 @@ export function visual() {
 				</SettingGroup>
 			</section>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.text}>
-					{tl(trans.fonts)}
-				</PanelHead>
+				<PanelHead icon={icons.text}>{tl(trans.fonts)}</PanelHead>
 				<div class='inner-preview' ref={font_preview} />
 				<SettingGroup>
 					<SettingRadio bind='font_choice' />
@@ -161,9 +148,7 @@ export function visual() {
 				</SettingGroup>
 			</section>
 			<section class='bleh--panel'>
-				<PanelHead icon={icons.image}>
-					{tl(trans.artwork)}
-				</PanelHead>
+				<PanelHead icon={icons.image}>{tl(trans.artwork)}</PanelHead>
 				<div class={['inner-preview', 'pad']}>
 					<div class='album-cover-examples'>
 						<AlbumCoverExample url='https://lastfm-img.freetls.fastly.net/i/u/ar0/b9436242d32247cbce3d403581284cd3.jpg' />
@@ -202,9 +187,9 @@ export function visual() {
 	function render_font_preview() {
 		if (!useSettings.get('font_serif')) hovering_serif = false;
 
-		let font = window.getComputedStyle(document.body).getPropertyValue(
-			'--font-choice',
-		);
+		let font = window
+			.getComputedStyle(document.body)
+			.getPropertyValue('--font-choice');
 		if (font == `""`) font = tl(trans.no_font_selected) as string;
 
 		if (hovering_serif) font = tl(trans.font_serif) as string;
@@ -232,9 +217,7 @@ interface AlbumCoverExampleProps {
 	url: string;
 }
 
-function AlbumCoverExample({
-	url,
-}: AlbumCoverExampleProps) {
+function AlbumCoverExample({ url }: AlbumCoverExampleProps) {
 	url = avatar(url, '300x300');
 
 	const elem = (
@@ -245,7 +228,7 @@ function AlbumCoverExample({
 		</div>
 	);
 
-	header_colour(<img src={url} /> as HTMLImageElement, false, [elem]);
+	header_colour((<img src={url} />) as HTMLImageElement, false, [elem]);
 
 	return elem;
 }

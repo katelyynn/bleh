@@ -7,7 +7,12 @@
 import { settings } from '@/build/config';
 import { auth, page, root } from '@/build/page';
 import { lazy, romanise, sanitise } from '@/build/tools';
-import { lang, tl, trans } from '@/build/trans';
+import { tl, trans } from '@/build/trans';
+import { SideAction, SideActions } from '@/components/button/side';
+import { CampfireItem } from '@/components/campfire/item';
+import { Separator } from '@/components/divider/separator';
+import { Input } from '@/components/input/input';
+import { MenuContents } from '@/components/menu/menu';
 import {
 	correct_artist,
 	correct_item_by_artist,
@@ -16,27 +21,22 @@ import {
 	smart_title,
 } from '@/components/music/lotus';
 import { redirect } from '@/components/music/music';
-import { Hole, html, render } from 'lighterhtml';
+import { SmartArtist, SmartTitle } from '@/components/music/smart_title';
+import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox';
+import { UnderConstruction } from '@/components/shared/construction.tsx';
+import { Icon, icon, icons } from '@/components/shared/icon';
+import { is_sponsor, sponsor } from '@/components/sponsor';
+import { PanelHead } from '@/components/text/head';
+import { SeeMore, ViewButtons } from '@/components/text/see_more';
+import { useSettings } from '@/page.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
+import { DateTime } from 'luxon';
+import { load_recent_tracks } from '../home';
 import {
 	load_profile_cache_externally,
 	open_starred_friend_window,
 } from '../profile/profile';
-import { load_recent_tracks } from '../home';
-import { is_sponsor, sponsor } from '@/components/sponsor';
-import { DateTime } from 'luxon';
-import { Icon, icon, icons } from '@/components/shared/icon';
-import { UnderConstruction } from '@/components/shared/construction.tsx';
-import { useSettings } from '@/page.tsx';
-import { CampfireItem } from '@/components/campfire/item';
-import { createRef, ReactNode } from 'jsx-dom';
-import { SmartArtist, SmartTitle } from '@/components/music/smart_title';
-import { SideAction, SideActions } from '@/components/button/side';
-import { Separator } from '@/components/divider/separator';
-import { Input } from '@/components/input/input';
-import { PanelHead } from '@/components/text/head';
-import { SeeMore, ViewButtons } from '@/components/text/see_more';
-import { MenuContents } from '@/components/menu/menu';
-import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox';
 
 interface album {
 	image: string;
@@ -72,11 +72,16 @@ export function campfire() {
 						</h2>
 						<div class='campfire-intro-span'>
 							<ViewButtons>
-								<SeeMore blend iconPlacement='left' icon={icons.settings} opens={(
-									<MenuContents>
-										<MenuCheckbox bind='campfire_minimise' />
-									</MenuContents>
-								)}>
+								<SeeMore
+									blend
+									iconPlacement='left'
+									icon={icons.settings}
+									opens={
+										<MenuContents>
+											<MenuCheckbox bind='campfire_minimise' />
+										</MenuContents>
+									}
+								>
 									{tl(trans.settings)}
 								</SeeMore>
 							</ViewButtons>
@@ -94,21 +99,28 @@ export function campfire() {
 			<SideAction type='profile' href={`${root}user/${auth.name}`}>
 				{tl(trans.profile)}
 			</SideAction>
-			<SideAction type='library' href={`${root}user/${auth.name}/library`}>
+			<SideAction
+				type='library'
+				href={`${root}user/${auth.name}/library`}
+			>
 				{tl(trans.library)}
 			</SideAction>
-			<SideAction type='friends' href={`${root}user/${auth.name}/friends`}>
+			<SideAction
+				type='friends'
+				href={`${root}user/${auth.name}/friends`}
+			>
 				{tl(trans.friends)}
 			</SideAction>
-			<SideAction type='shouts' href={`${root}user/${auth.name}/shoutbox`}>
+			<SideAction
+				type='shouts'
+				href={`${root}user/${auth.name}/shoutbox`}
+			>
 				{tl(trans.shouts)}
 			</SideAction>
-		</SideActions>
+		</SideActions>,
 	);
 
-	const wrapper = (
-		<div class='campfire-wrapper' />
-	);
+	const wrapper = <div class='campfire-wrapper' />;
 
 	page.structure.main!.insertBefore(wrapper, page.structure.main.firstChild);
 
@@ -121,14 +133,16 @@ export function campfire() {
 		<>
 			<Separator />
 			<section class='home-search'>
-				<PanelHead icon={icons.search}>
-					{tl(trans.search)}
-				</PanelHead>
-				<Input search placeholder={tl(trans.search_for_anything) as string} onSubmit={(v) => {
-					window.location.href = `${root}search?q=${v}`;
-				}} />
+				<PanelHead icon={icons.search}>{tl(trans.search)}</PanelHead>
+				<Input
+					search
+					placeholder={tl(trans.search_for_anything) as string}
+					onSubmit={(v) => {
+						window.location.href = `${root}search?q=${v}`;
+					}}
+				/>
 			</section>
-		</>
+		</>,
 	);
 
 	const albums: album[] = [];
@@ -150,11 +164,14 @@ export function campfire() {
 				const items = doc.querySelectorAll('.chartlist-row');
 				items.forEach((item) => {
 					const image = item.querySelector('.cover-art > img').src;
-					const title =
-						item.querySelector('.chartlist-name > a').textContent;
-					const artist =
-						item.querySelector('.chartlist-artist > a').textContent;
-					const plays = item.querySelector('.chartlist-count-bar-slug')
+					const title = item.querySelector(
+						'.chartlist-name > a',
+					).textContent;
+					const artist = item.querySelector(
+						'.chartlist-artist > a',
+					).textContent;
+					const plays = item
+						.querySelector('.chartlist-count-bar-slug')
 						.getAttribute('data-stat-value');
 
 					const corrected_title = romanise(
@@ -192,50 +209,62 @@ export function campfire() {
 								albums.length;
 
 							const elem = (
-								<CampfireItem art={album.image} name={album.corrected_title} index={i} onClick={() => {
-									if (is_wrapping) return;
+								<CampfireItem
+									art={album.image}
+									name={album.corrected_title}
+									index={i}
+									onClick={() => {
+										if (is_wrapping) return;
 
-									if (item_index != real_index) {
-										let diff = item_index - real_index;
-										if (diff > (max_index + 1) / 2) {
-											diff -= max_index + 1;
-										} else if (diff < -(max_index + 1) / 2) {
-											diff += max_index + 1;
+										if (item_index != real_index) {
+											let diff = item_index - real_index;
+											if (diff > (max_index + 1) / 2) {
+												diff -= max_index + 1;
+											} else if (
+												diff <
+												-(max_index + 1) / 2
+											) {
+												diff += max_index + 1;
+											}
+
+											set_index(visual_index + diff);
 										}
-
-										set_index(visual_index + diff);
-									}
-								}} />
-							) as HTMLElement
+									}}
+								/>
+							) as HTMLElement;
 
 							album_elements.push({ elem, index: item_index });
 
 							return elem;
 						})}
-					</>
+					</>,
 				);
 
 				let timeout: NodeJS.Timeout;
-				top.current.addEventListener('wheel', (e) => {
-					e.preventDefault();
-					if (timeout) return;
-					console.error('wheel', e);
+				top.current.addEventListener(
+					'wheel',
+					(e) => {
+						e.preventDefault();
+						if (timeout) return;
+						console.error('wheel', e);
 
-					timeout = setTimeout(() => {
-						timeout = null;
-					}, 20);
+						timeout = setTimeout(() => {
+							timeout = null;
+						}, 20);
 
-					const delta =
-						Math.abs(e.deltaX) > Math.abs(e.deltaY)
-							? e.deltaX
-							: e.deltaY;
+						const delta =
+							Math.abs(e.deltaX) > Math.abs(e.deltaY)
+								? e.deltaX
+								: e.deltaY;
 
-					const direction = Math.sign(delta);
+						const direction = Math.sign(delta);
 
-					if (direction == 0) return;
+						if (direction == 0) return;
 
-					set_index(visual_index + direction);
-				}, { passive: false });
+						set_index(visual_index + direction);
+					},
+					{ passive: false },
+				);
 
 				set_index(visual_index);
 			});
@@ -243,13 +272,16 @@ export function campfire() {
 
 	if (useSettings.get('campfire_minimise')) {
 		itemsContainer.current.replaceChildren(
-			<div class='campfire-stub' onClick={() => {
-				itemsContainer.current.innerHTML = '';
-				open();
-			}}>
+			<div
+				class='campfire-stub'
+				onClick={() => {
+					itemsContainer.current.innerHTML = '';
+					open();
+				}}
+			>
 				<Icon name={icons.mouse} />
 				<p class='campfire-stub-text'>{tl(trans.click_to_view)}</p>
-			</div>
+			</div>,
 		);
 	} else {
 		open();
@@ -283,7 +315,7 @@ export function campfire() {
 			elem.setAttribute('data-proximity', dist.toString());
 		});
 
-		if (visual_index <= max_index || visual_index >= (max_index * 2) + 2) {
+		if (visual_index <= max_index || visual_index >= max_index * 2 + 2) {
 			is_wrapping = true;
 
 			setTimeout(() => {
@@ -304,7 +336,10 @@ export function campfire() {
 
 		const album = albums[real_index];
 
-		background.current.style.setProperty('background-image', `url(${album.image})`);
+		background.current.style.setProperty(
+			'background-image',
+			`url(${album.image})`,
+		);
 
 		console.info('album', album);
 
@@ -315,21 +350,36 @@ export function campfire() {
 			const formatted = name_includes(album.title, album.artist);
 
 			formatted_title = (
-				<SmartTitle title={formatted.song_title} tags={formatted.song_tags} />
+				<SmartTitle
+					title={formatted.song_title}
+					tags={formatted.song_tags}
+				/>
 			);
 			formatted_artist = (
-				<SmartArtist artist={formatted.song_artist} guests={formatted.song_guests} />
+				<SmartArtist
+					artist={formatted.song_artist}
+					guests={formatted.song_guests}
+				/>
 			);
 		}
 
 		itemDetails.current.replaceChildren(
 			<>
-				<a class={['campfire-title', 'smart-title']} href={`${root}music/${sanitise(album.artist)}/${sanitise(album.title)}`} target='_blank'>
+				<a
+					class={['campfire-title', 'smart-title']}
+					href={`${root}music/${sanitise(album.artist)}/${sanitise(album.title)}`}
+					target='_blank'
+				>
 					{formatted_title}
 				</a>
 				<span class={['campfire-artist', 'smart-artist']}>
-					{useSettings.get('format_guest_features') ? formatted_artist : (
-						<a href={`${root}music/${redirect()}${sanitise(album.artist)}`} target='_blank'>
+					{useSettings.get('format_guest_features') ? (
+						formatted_artist
+					) : (
+						<a
+							href={`${root}music/${redirect()}${sanitise(album.artist)}`}
+							target='_blank'
+						>
 							{album.corrected_artist}
 						</a>
 					)}
@@ -337,7 +387,7 @@ export function campfire() {
 				<div class='campfire-plays'>
 					{tl(trans.count_plays, { c: album.plays.toLocaleString() })}
 				</div>
-			</>
+			</>,
 		);
 	}
 }
@@ -351,26 +401,30 @@ function campfire_extended() {
 	page.structure.side.appendChild(html.node`
         <section class="friends-panel">
             <h2>${tl(trans.scrobbling_now)}</h2>
-            ${friends.length > 0
-			? html.node`
+            ${
+				friends.length > 0
+					? html.node`
                 <div class="friends">
                   ${campfire_friend(auth.name, true)}
                   ${friends.map((friend: string) => campfire_friend(friend))}
                 </div>
             `
-			: html.node`
+					: html.node`
                 <div class="friends">
                   ${campfire_friend(auth.name, true)}
                 </div>
                 <div class="placeholder-block">
                   <div class="placeholder-head">ദ്ദി◝ ⩊ ◜.ᐟ</div>
                   <div class="placeholder-summary" ref=${(el) =>
-					summary = el}>${{
-						html: tl(trans.better_with_friends, { a: `<a>`, '/a': '</a>' }),
+						(summary = el)}>${{
+						html: tl(trans.better_with_friends, {
+							a: `<a>`,
+							'/a': '</a>',
+						}),
 					}}</div>
                 </div>
             `
-		}
+			}
         </section>
     `);
 
@@ -392,18 +446,18 @@ function campfire_friend(friend: string, own = false) {
 
 	const elem = html.node`
         <div class="user friend hidden-user" data-live="false" data-own=${own}>
-          <div class="user-avatar avatar" ref=${(el) => user_avatar = el}>
+          <div class="user-avatar avatar" ref=${(el) => (user_avatar = el)}>
               <div class="bleh-icon loading-spinner" />
           </div>
             <div class="user-info">
                 <div class="user-name">
                     <a class="user-name-inner" href="${root}user/${friend}" ref=${(
-		el,
-	) => user_name = el}>@${friend}</a>
+						el,
+					) => (user_name = el)}>@${friend}</a>
                     <span class="track-time icon-mask" ref=${(el) =>
-			track_time = el} />
+						(track_time = el)} />
                 </div>
-                <div class="user-about track" ref=${(el) => track_info = el}>
+                <div class="user-about track" ref=${(el) => (track_info = el)}>
                   <div class="status">
                       <div class="status-image smaller" />
                   </div>
@@ -417,7 +471,10 @@ function campfire_friend(friend: string, own = false) {
 			render(
 				user_avatar,
 				html`
-					<img src=${own ? auth.avatar : cache.avatar} alt=${friend}>
+					<img
+						src=${own ? auth.avatar : cache.avatar}
+						alt=${friend}
+					/>
 				`,
 			);
 
@@ -435,13 +492,14 @@ function campfire_friend(friend: string, own = false) {
 					if (useSettings.get('format_guest_features')) {
 						const formatted = name_includes(name, sister);
 
-						name = html.node`${smart_title(formatted.song_title, formatted.song_tags)
-							}`;
+						name = html.node`${smart_title(
+							formatted.song_title,
+							formatted.song_tags,
+						)}`;
 						sister = html.node`${smart_artists(
 							formatted.song_artist,
 							formatted.song_guests,
-						)
-							}`;
+						)}`;
 					} else if (useSettings.get('corrections')) {
 						sister = romanise(correct_artist(item.sister));
 						name = romanise(
@@ -456,11 +514,12 @@ function campfire_friend(friend: string, own = false) {
 							user_name,
 							html`
 								<strong class="username-combo">
-									<span class="username-custom">${cache
-									.username}</span>
+									<span class="username-custom"
+										>${cache.username}</span
+									>
 									<span class="username-original">
-								        <span class="at">@</span>${friend}
-								    </span>
+										<span class="at">@</span>${friend}
+									</span>
 								</strong>
 							`,
 						);
@@ -468,14 +527,17 @@ function campfire_friend(friend: string, own = false) {
 						render(
 							user_name,
 							html`
-								<strong><span class="at">@</span>${friend}</strong>
+								<strong
+									><span class="at">@</span>${friend}</strong
+								>
 							`,
 						);
 					}
 
 					if (!item.live) {
-						track_time.textContent = DateTime.fromSeconds(item.time)
-							.toRelative();
+						track_time.textContent = DateTime.fromSeconds(
+							item.time,
+						).toRelative();
 					} else {
 						elem.classList.remove('hidden-user');
 						track_time.textContent = tl(trans.scrobbling_now);
@@ -488,19 +550,28 @@ function campfire_friend(friend: string, own = false) {
 						track_info,
 						html`
 							<div class="status">
-								<div class="status-image smaller" data-live=${item
-								.live}>
-									<img src=${item.avatar} alt=${name}>
+								<div
+									class="status-image smaller"
+									data-live=${item.live}
+								>
+									<img src=${item.avatar} alt=${name} />
 								</div>
 								<div class="status-info">
 									<strong
-										class="status-text status-title smaller"><a class="smart-title" href="${root}music/${redirect()}${sanitise(
-									item.sister,
-								)}/_/${sanitise(
-									item.name,
-								)}">${name}</a></strong>
+										class="status-text status-title smaller"
+										><a
+											class="smart-title"
+											href="${root}music/${redirect()}${sanitise(
+												item.sister,
+											)}/_/${sanitise(item.name)}"
+											>${name}</a
+										></strong
+									>
 									<p
-										class="status-text status-artist smaller"><span class="artist">${sister}</span></p>
+										class="status-text status-artist smaller"
+									>
+										<span class="artist">${sister}</span>
+									</p>
 								</div>
 							</div>
 						`,
@@ -530,10 +601,12 @@ function campfire_cta(container: Element) {
                     ${icon({ name: icons.collage })}
                 </div>
                 <div class="campfire-cta-text">
-                    <strong class="campfire-cta-text-head">${tl(trans.collage_cta.name)
-		}</strong>
-                    <p class="campfire-cta-text-sub">${tl(trans.collage_cta.body)
-		}</p>
+                    <strong class="campfire-cta-text-head">${tl(
+						trans.collage_cta.name,
+					)}</strong>
+                    <p class="campfire-cta-text-sub">${tl(
+						trans.collage_cta.body,
+					)}</p>
                 </div>
             </a>
             <a class="btn campfire-cta-btn" href="${root}bleh/minis/compare">
@@ -541,10 +614,12 @@ function campfire_cta(container: Element) {
                     ${icon({ name: icons.compare })}
                 </div>
                 <div class="campfire-cta-text">
-                    <strong class="campfire-cta-text-head">${tl(trans.compare_cta.name)
-		}</strong>
-                    <p class="campfire-cta-text-sub">${tl(trans.compare_cta.body)
-		}</p>
+                    <strong class="campfire-cta-text-head">${tl(
+						trans.compare_cta.name,
+					)}</strong>
+                    <p class="campfire-cta-text-sub">${tl(
+						trans.compare_cta.body,
+					)}</p>
                 </div>
             </a>
             <button class="btn campfire-cta-btn" onclick=${() => sponsor()}>
@@ -552,10 +627,12 @@ function campfire_cta(container: Element) {
                     ${icon({ name: icons.sponsor })}
                 </div>
                 <div class="campfire-cta-text">
-                    <strong class="campfire-cta-text-head">${tl(trans.sponsor)
-		}</strong>
-                    <p class="campfire-cta-text-sub">${tl(trans.sponsor_cta.body)
-		}</p>
+                    <strong class="campfire-cta-text-head">${tl(
+						trans.sponsor,
+					)}</strong>
+                    <p class="campfire-cta-text-sub">${tl(
+						trans.sponsor_cta.body,
+					)}</p>
                 </div>
             </button>
         </div>
