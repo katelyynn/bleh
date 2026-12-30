@@ -119170,7 +119170,6 @@ var bleh = (() => {
     details.removeChild(heading);
     const name_elem = details.querySelector(".featured-item-name");
     const artist_elem = details.querySelector(".featured-item-artist");
-    const artist_elem_full = artist_elem;
     const img = art.querySelector(".cover-art>img");
     if (form) {
       const button2 = form.querySelector("button");
@@ -127809,10 +127808,11 @@ var bleh = (() => {
           "X-PJAX-CONTAINER": "#content",
           "X-Requested-With": "XMLHttpRequest",
           Accept: "text/html, */*; q=0.01"
-        }
+        },
+        priority: "high"
       }).then(async (res) => {
         if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
+          return;
         }
         const type = res.headers.get("content-type") || "";
         if (!type.includes("text/html")) {
@@ -127826,12 +127826,10 @@ var bleh = (() => {
         addPreloadCache(url, html3, headers, cache2);
         log("finished", "preload", "info", {
           url,
-          html: html3,
           headers,
           cache: cache2
         });
       }).catch((e4) => {
-        if (e4.name == "HTTP 404") return;
         if (e4.name == "AbortError") return;
         log(e4, "preload", "error");
         throw e4;
@@ -127849,7 +127847,7 @@ var bleh = (() => {
       const timer = setTimeout(() => {
         preload(link.href);
         hovers.delete(link);
-      }, 96);
+      }, 45);
       hovers.set(link, timer);
     });
     $(document.body).on("mouseleave.bleh", "a[href]", (event3) => {
@@ -129842,7 +129840,6 @@ var bleh = (() => {
 
   // src/pages/lastfm_settings/name_change.tsx
   function bleh_name_change() {
-    const token = get_token(page.structure.row);
     const head = page.structure.row.querySelector(".content-top-header");
     if (!head) return;
     const para = page.structure.row.querySelector("p");
@@ -131389,7 +131386,7 @@ var bleh = (() => {
     bleh_communication_panel(token);
     patch_settings_privacy_panel(token, privacy_panel);
   }
-  function bleh_communication_panel(token) {
+  function bleh_communication_panel() {
     const profile_notes = JSON.parse(localStorage.getItem("bleh_profile_notes")) || {};
     const panel = page.structure.main.querySelector("#ignorelist");
     panel.classList.add("bleh--panel");
@@ -135179,7 +135176,7 @@ var bleh = (() => {
       page.structure.row = page.structure.container.querySelector(".row");
       page.structure.main = page.structure.row.querySelector(".col-main");
       page.structure.side = page.structure.row.querySelector(".col-sidebar");
-    } catch (e4) {
+    } catch {
       log("unable to find elements", "page structure");
     }
     checkup_page_structure();
@@ -135204,7 +135201,6 @@ var bleh = (() => {
       allow_alignment: true,
       allow_lists: true
     };
-    let md_body_links;
     const colours = [
       [0, 0, 0],
       [64, 64, 64],

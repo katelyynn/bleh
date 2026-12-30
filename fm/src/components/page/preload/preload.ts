@@ -54,10 +54,11 @@ export function linkPreloader() {
 				'X-Requested-With': 'XMLHttpRequest',
 				Accept: 'text/html, */*; q=0.01',
 			},
+			priority: 'high',
 		})
 			.then(async (res) => {
 				if (!res.ok) {
-					throw new Error(`HTTP ${res.status}`);
+					return;
 				}
 
 				const type = res.headers.get('content-type') || '';
@@ -77,14 +78,11 @@ export function linkPreloader() {
 
 				log('finished', 'preload', 'info', {
 					url,
-					html,
 					headers,
 					cache,
 				});
 			})
 			.catch((e) => {
-				if (e.name == 'HTTP 404') return;
-
 				if (e.name == 'AbortError') return;
 
 				log(e, 'preload', 'error');
@@ -115,7 +113,7 @@ export function linkPreloader() {
 		const timer = setTimeout(() => {
 			preload(link.href);
 			hovers.delete(link);
-		}, 96);
+		}, 45);
 
 		hovers.set(link, timer);
 	});
