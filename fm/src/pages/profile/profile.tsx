@@ -883,8 +883,6 @@ function bleh_featured_profile_track(object) {
 	const name_elem = details.querySelector('.featured-item-name');
 	const artist_elem = details.querySelector('.featured-item-artist');
 
-	const artist_elem_full = artist_elem;
-
 	const img = art.querySelector('.cover-art>img') as HTMLImageElement;
 	/*hoshino(
 		img.querySelector(':scope > img'),

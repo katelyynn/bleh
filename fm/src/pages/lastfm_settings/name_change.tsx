@@ -5,12 +5,11 @@
  */
 
 import { page } from '@/build/page.ts';
-import { get_token } from '@/components/form/token.tsx';
 import { icons } from '@/components/shared/icon.tsx';
 import { PanelHead } from '@/components/text/head.tsx';
 
 export function bleh_name_change() {
-	const token = get_token(page.structure.row!);
+	//const token = get_token(page.structure.row!);
 
 	const head = page.structure.row!.querySelector('.content-top-header');
 	if (!head) return;

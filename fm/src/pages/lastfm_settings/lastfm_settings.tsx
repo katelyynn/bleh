@@ -156,7 +156,7 @@ function patch_settings_privacy_tab() {
 	patch_settings_privacy_panel(token, privacy_panel);
 }
 
-function bleh_communication_panel(token) {
+function bleh_communication_panel() {
 	const profile_notes =
 		JSON.parse(localStorage.getItem('bleh_profile_notes')) || {};
 

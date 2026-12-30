@@ -140,7 +140,7 @@ export function mualani() {
 		page.structure.row = page.structure.container.querySelector('.row');
 		page.structure.main = page.structure.row.querySelector('.col-main');
 		page.structure.side = page.structure.row.querySelector('.col-sidebar');
-	} catch (e) {
+	} catch {
 		log('unable to find elements', 'page structure');
 	}
 
@@ -174,8 +174,6 @@ export function mualani() {
 		allow_alignment: true,
 		allow_lists: true,
 	};
-
-	let md_body_links;
 
 	const colours = [
 		[0, 0, 0],
