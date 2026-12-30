@@ -7,6 +7,7 @@
 import { log } from '@/build/log';
 import { useSettings } from '@/page';
 import { addPreloadCache, getPreloadCache, PreloadCache } from './cache';
+import { isPreloadCandidate } from './candidate';
 import { createPreloadHeaders } from './headers';
 import { createPreloadURL } from './url';
 
@@ -23,7 +24,9 @@ declare global {
 	const unsafeWindow: Window;
 }
 
-// jquery is so strange
+/**
+ * Enables preloading for links on hover
+ */
 export function linkPreloader() {
 	const $ = unsafeWindow.jQuery as JQueryStatic; // last.fms very own
 
@@ -111,16 +114,7 @@ export function linkPreloader() {
 	$(document.body).on('mouseenter.bleh', 'a[href]', (event) => {
 		const link = event.currentTarget as HTMLAnchorElement;
 
-		if (link.target && link.target != '_self') return;
-
-		if (
-			link.hasAttribute('download') ||
-			link.hasAttribute('data-no-preload') ||
-			link.hasAttribute('data-partial-href')
-		)
-			return;
-
-		if (link.origin != location.origin) return;
+		if (!isPreloadCandidate(link)) return;
 
 		const timer = setTimeout(() => {
 			preload(link.href);

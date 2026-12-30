@@ -127610,6 +127610,15 @@ var bleh = (() => {
     }
   }
 
+  // src/components/page/preload/candidate.ts
+  function isPreloadCandidate(link) {
+    if (link.target && link.target != "_self") return false;
+    if (link.hasAttribute("download") || link.hasAttribute("data-no-preload") || link.hasAttribute("data-partial-href"))
+      return false;
+    if (link.origin != location.origin) return false;
+    return true;
+  }
+
   // src/components/page/preload/headers.ts
   function createPreloadHeaders(headers = {}) {
     let result = "";
@@ -127696,10 +127705,7 @@ var bleh = (() => {
     }
     $(document.body).on("mouseenter.bleh", "a[href]", (event3) => {
       const link = event3.currentTarget;
-      if (link.target && link.target != "_self") return;
-      if (link.hasAttribute("download") || link.hasAttribute("data-no-preload") || link.hasAttribute("data-partial-href"))
-        return;
-      if (link.origin != location.origin) return;
+      if (!isPreloadCandidate(link)) return;
       const timer = setTimeout(() => {
         preload(link.href);
         hovers.delete(link);
