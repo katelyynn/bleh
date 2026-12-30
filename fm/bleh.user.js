@@ -127819,11 +127819,12 @@ var bleh = (() => {
       });
       pending.set(url, { promise });
     }
-    $("#content").on("mouseenter.bleh", "a[href]", () => {
-      if (this.target && this.target != "self") return;
-      if (this.hasAttribute("download")) return;
-      if (this.origin != location.origin) return;
-      preload(this.href);
+    $("#content").on("mouseenter.bleh", "a[href]", (event3) => {
+      const link = event3.currentTarget;
+      if (link.target && link.target != "self") return;
+      if (link.hasAttribute("download")) return;
+      if (link.origin != location.origin) return;
+      preload(link.href);
     });
     $.ajaxTransport("+*", (options) => {
       if (options.type != "GET") return;

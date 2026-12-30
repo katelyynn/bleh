@@ -79,14 +79,17 @@ export function linkPreloader() {
 		pending.set(url, { promise });
 	}
 
-	$('#content').on('mouseenter.bleh', 'a[href]', () => {
-		if (this.target && this.target != 'self') return;
+	// TODO: type with jquery nonsense
+	$('#content').on('mouseenter.bleh', 'a[href]', (event) => {
+		const link = event.currentTarget;
 
-		if (this.hasAttribute('download')) return;
+		if (link.target && link.target != 'self') return;
 
-		if (this.origin != location.origin) return;
+		if (link.hasAttribute('download')) return;
 
-		preload(this.href);
+		if (link.origin != location.origin) return;
+
+		preload(link.href);
 	});
 
 	$.ajaxTransport('+*', (options) => {
