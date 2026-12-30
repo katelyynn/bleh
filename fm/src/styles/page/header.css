@@ -61,6 +61,11 @@
 		margin-top: unset !important;
 	}
 
+	&.demo {
+		margin-top: -8px !important;
+		margin-bottom: unset !important;
+	}
+
 	&.no-top-margin {
 		margin: 0 -40px !important;
 		padding-left: 40px !important;

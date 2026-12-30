@@ -13,6 +13,7 @@ import {
 	root,
 } from '@/build/page';
 import { tl, trans } from '@/build/trans';
+import { Div, Span } from '@/components/jsx/elements';
 import { lotus, lotus_modal } from '@/components/music/lotus.tsx';
 import { manage_oracle_data, oracle_data } from '@/components/music/oracle.tsx';
 import { SettingGroup } from '@/components/settings/group.tsx';
@@ -61,27 +62,27 @@ export function playback() {
 		const show_artist_tag = useSettings.get('show_guest_features');
 
 		header_preview.current.replaceChildren(
-			<div class={['page-header', 'no-margin']}>
-				<div class='page-header-info'>
-					<div class='title-container'>
+			<Div class={['page-header', 'no-margin', 'demo']}>
+				<Div class='page-header-info'>
+					<Div class='title-container'>
 						<h1
 							class='header-new-title page-header-title'
 							data-kate-processed='true'
 						>
-							<div class='title'>
+							<Div class='title'>
 								THE END
 								{!format &&
 									' (feat. will.i.am & Jessica Pratt)'}
-							</div>
+							</Div>
 							{format && show_artist_tag && (
-								<div class='feat' data-tag-group='guests'>
+								<Div class='feat' data-tag-group='guests'>
 									feat. will.i.am & Jessica Pratt
-								</div>
+								</Div>
 							)}
 						</h1>
-					</div>
+					</Div>
 					<h2 class='page-header-artist artist-for-track'>
-						<span itemProp='byArtist' style={{ display: 'flex' }}>
+						<Span itemProp='byArtist'>
 							<a class='header-new-crumb'>A$AP Rocky</a>
 							{', '}
 							{format && (
@@ -93,10 +94,10 @@ export function playback() {
 									</a>
 								</>
 							)}
-						</span>
+						</Span>
 					</h2>
-				</div>
-			</div>,
+				</Div>
+			</Div>,
 		);
 	}
 
