@@ -8,13 +8,12 @@ import { page, root } from '@/build/page.ts';
 import { copy, get_language_name, translate } from '@/build/tools.ts';
 import { lang, tl, trans } from '@/build/trans.ts';
 import { Button } from '@/components/button/button.tsx';
-import { Separator } from '@/components/divider/separator.tsx';
 import { markdown } from '@/components/markdown/markdown.tsx';
 import {
 	MarkdownUsage,
 	MarkdownUsageItem,
 } from '@/components/markdown/usage.tsx';
-import { MenuContents } from '@/components/menu/menu.tsx';
+import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
 import { MenuSwitch } from '@/components/settings/provider/menu/switch';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { Tooltip } from '@/components/shared/tooltips.tsx';
@@ -135,7 +134,7 @@ export function profile_about(
 					opens={
 						<MenuContents>
 							<MenuSwitch bind='bio_markdown' />
-							<Separator />
+							<MenuSeparator />
 							<Button
 								menu
 								ref={translator}

@@ -113,8 +113,8 @@ body,
 	--card-overlay-opacity: 0.16;
 	--card-overlay-mix-mode: lighten;
 
-	--card-shadow: 0 8px 35px
-		oklch(0.01 calc(var(--sat) * 0.02 * var(--sat-bg, 1)) var(--hue) / 0.3);
+	--card-shadow: 0 8px 45px
+		oklch(0.12 calc(var(--sat) * 0.02 * var(--sat-bg, 1)) var(--hue) / 0.8);
 
 	--modal-bg: oklch(var(--b6) / 0.6);
 
