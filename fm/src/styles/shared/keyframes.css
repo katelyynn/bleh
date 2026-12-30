@@ -121,7 +121,6 @@
 }
 
 @keyframes blur_in {
-
 	from,
 	to {
 		scale: 1;
@@ -193,7 +192,6 @@
 }
 
 @keyframes oracle {
-
 	from,
 	to {
 		opacity: 1;
@@ -218,20 +216,17 @@
 
 @keyframes solarium_menu {
 	from {
-		filter: blur(calc(var(--solarium-percent) * 3px));
 		transform-origin: top;
 		transform: scaleY(0.95);
 	}
 
 	to {
-		filter: blur(0);
 		transform-origin: top;
 		transform: scale(1);
 	}
 }
 
 @keyframes highlight_setting {
-
 	from,
 	to {
 		background: transparent;
@@ -290,7 +285,6 @@
 }
 
 @keyframes stem {
-
 	from,
 	65% {
 		opacity: 1;
@@ -303,7 +297,6 @@
 }
 
 @keyframes splat {
-
 	from,
 	80% {
 		opacity: 1;
@@ -380,7 +373,6 @@
 }
 
 @keyframes requested {
-
 	from,
 	to {
 		transform: scale(1);
@@ -411,7 +403,6 @@
 }
 
 @keyframes progress {
-
 	from,
 	to {
 		background-color: oklch(var(--h3));
@@ -423,7 +414,6 @@
 }
 
 @keyframes valentine {
-
 	from,
 	to {
 		opacity: 0.4;
@@ -499,7 +489,6 @@
 }
 
 @keyframes follow_notice {
-
 	from,
 	to {
 		color: oklch(var(--l3-c));
@@ -511,7 +500,6 @@
 }
 
 @keyframes ina {
-
 	from,
 	to {
 		scale: 1 1;

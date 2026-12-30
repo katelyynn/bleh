@@ -5,7 +5,9 @@
  */
 
 import { correct_generic_combo_no_artist_child } from '@/components/music/lotus.tsx';
+import { exclude } from '@/types/generic';
 import { ReactNode } from 'jsx-dom';
+import { Div, Span } from '../jsx/elements';
 
 interface TopAlbumProps {
 	image?: string;
@@ -27,8 +29,8 @@ export function TopAlbum({
 	href,
 }: TopAlbumProps) {
 	const elem = (
-		<li class='artist-top-albums-item-wrap'>
-			<div
+		<li class='artist-top-albums-item-wrap' {...exclude}>
+			<Div
 				class={[
 					'artist-top-albums-item',
 					'js-link-block',
@@ -36,45 +38,52 @@ export function TopAlbum({
 				]}
 				data-kate-processed='true'
 			>
-				<h3 class='artist-top-albums-item-name'>
-					<a class={['link-block-target']} href={href}>
+				<h3 class='artist-top-albums-item-name' {...exclude}>
+					<a class={['link-block-target']} href={href} {...exclude}>
 						{name}
 					</a>
 				</h3>
-				<meta itemProp='byArtist' content={artist} />
+				<meta itemProp='byArtist' content={artist} {...exclude} />
 				{listeners && (
 					<p
 						class={[
 							'artist-top-albums-item-aux-text',
 							'artist-top-albums-item-listeners',
 						]}
+						{...exclude}
 					>
 						{listeners}
 					</p>
 				)}
 				{(date || tracks) && (
-					<p class='artist-top-albums-item-aux-text'>
+					<p class='artist-top-albums-item-aux-text' {...exclude}>
 						{date}
 						{tracks && ` · ${tracks}`}
 					</p>
 				)}
-				<div class='media-item'>
-					<span class={['artist-top-albums-item-image', 'cover-art']}>
+				<Div class='media-item'>
+					<Span class={['artist-top-albums-item-image', 'cover-art']}>
 						{image ? (
-							<img src={image} alt={name} loading='lazy' />
+							<img
+								src={image}
+								alt={name}
+								loading='lazy'
+								{...exclude}
+							/>
 						) : (
-							<img class='missing-album' />
+							<img class='missing-album' {...exclude} />
 						)}
-					</span>
-				</div>
+					</Span>
+				</Div>
 				<a
 					class={[
 						'js-link-block-cover-link',
 						'link-block-cover-link',
 					]}
 					href={href}
+					{...exclude}
 				/>
-			</div>
+			</Div>
 		</li>
 	);
 

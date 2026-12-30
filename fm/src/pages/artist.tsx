@@ -11,6 +11,7 @@ import { auth, page, root } from '@/build/page';
 import { romanise, sanitise, sanitise_text } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
 import { TopAlbum } from '@/components/album/top_album.tsx';
+import { Div } from '@/components/jsx/elements';
 import {
 	FloatingWindow,
 	FloatingWindowContents,
@@ -144,10 +145,6 @@ export function bleh_artists() {
 
 	checkup_page_structure(is_subpage, artist_header);
 
-	const featured_items = artist_header.querySelector(
-		'.artist-header-featured-items',
-	);
-
 	if (ff('refreshed_music_nav')) {
 		const avatar = artist_header.querySelector(
 			'.header-new-background-image',
@@ -278,8 +275,6 @@ export function bleh_artists() {
 		}
 
 		const top_albums = page.structure.main!.querySelector('#top-albums');
-		// TODO: move some of this code to main loop as
-		// this isnt detecting when sort order changes
 		if (top_albums) {
 			const top = top_albums.querySelector('.section-controls')!;
 
@@ -306,94 +301,6 @@ export function bleh_artists() {
 					)}
 				</PanelTop>,
 			);
-
-			const albums = top_albums.querySelector(
-				'.buffer-standard',
-			) as HTMLDivElement;
-			albums.classList.remove('buffer-standard');
-			albums.classList.add('top-albums-buffer');
-
-			const ol = albums.firstElementChild;
-			ol!.classList.add('in-carousel');
-
-			const carousel = <div class='top-albums-carousel'>{albums}</div>;
-			top_albums.appendChild(carousel);
-
-			const link = albums.querySelector('.more-link-fullwidth-right');
-			if (link) carousel.after(link);
-
-			const list = featured_items?.querySelectorAll('li');
-			const new_album = list?.[0];
-
-			if (new_album) {
-				const name =
-					new_album
-						.querySelector(
-							'.artist-header-featured-items-item-name',
-						)
-						?.textContent.trim() || '';
-				const aux = new_album
-					.querySelector(
-						'.artist-header-featured-items-item-aux-text',
-					)
-					?.textContent.trim();
-				const href =
-					new_album
-						.querySelector('.link-block-cover-link')
-						?.getAttribute('href') || '';
-				const image = new_album.querySelector('img')!.src;
-
-				carousel.insertBefore(
-					<TopAlbum
-						name={clean_streaming_titles(name)}
-						artist={page.name}
-						listeners={tl(trans.latest_album)}
-						date={aux}
-						href={`${root}music/${sanitise(page.name)}/${sanitise(
-							clean_streaming_titles(name),
-						)}`}
-						image={avatar(image, '300x300')}
-					/>,
-					carousel.firstElementChild,
-				);
-
-				const existing_albums = albums.querySelectorAll(
-					'.artist-top-albums-item-wrap',
-				);
-				// TODO: this will wipe listeners and tracks
-				// even though that data is accessible
-				existing_albums.forEach((existing) => {
-					const existing_name =
-						existing
-							.querySelector('.artist-top-albums-item-name')
-							?.textContent.trim() || '';
-					if (existing_name == name) {
-						existing.remove();
-					}
-				});
-			}
-
-			if (useSettings.get('simulate_scroll')) {
-				carousel.addEventListener('wheel', (e) => {
-					e.preventDefault();
-
-					if (e.deltaY > 0) {
-						carousel.scrollBy({
-							top: 0,
-							left: +200,
-							behavior: 'smooth',
-						});
-					} else {
-						carousel.scrollBy({
-							top: 0,
-							left: -200,
-							behavior: 'smooth',
-						});
-					}
-				});
-			} else {
-				carousel.classList.add('scroll-manually');
-			}
 		}
 
 		if (top_tracks && top_albums) top_albums.after(top_tracks);
@@ -506,6 +413,107 @@ export function bleh_artists() {
 
 	log('status is', 'page', 'info', page);
 	update_page();
+}
+
+export function artistOverview() {
+	const topAlbums = page.structure.main!.querySelector('#top-albums');
+	const featuredItems = document.body.querySelector(
+		'.artist-header-featured-items',
+	);
+
+	const ol = topAlbums.querySelector(
+		'.artist-top-albums:not([data-artist-overview])',
+	);
+
+	if (!ol) return;
+	ol.setAttribute('data-artist-overview', '');
+
+	const oldItems = topAlbums.querySelectorAll(
+		':scope > .top-albums-carousel, :scope > .more-link-fullwidth-right',
+	);
+	oldItems.forEach((item) => item.remove());
+
+	ol!.classList.add('in-carousel');
+
+	const albums = ol.parentElement as HTMLDivElement;
+	albums.classList.remove('buffer-standard');
+	albums.classList.add('top-albums-buffer');
+
+	const carousel = <Div class='top-albums-carousel'>{albums}</Div>;
+	topAlbums.appendChild(carousel);
+
+	const link = albums.querySelector('.more-link-fullwidth-right');
+	if (link) carousel.after(link);
+
+	const list = featuredItems?.querySelectorAll('li');
+	const new_album = list?.[0];
+
+	if (new_album) {
+		const name =
+			new_album
+				.querySelector('.artist-header-featured-items-item-name')
+				?.textContent.trim() || '';
+		const aux = new_album
+			.querySelector('.artist-header-featured-items-item-aux-text')
+			?.textContent.trim();
+		const href =
+			new_album
+				.querySelector('.link-block-cover-link')
+				?.getAttribute('href') || '';
+		const image = new_album.querySelector('img')!.src;
+
+		carousel.insertBefore(
+			<TopAlbum
+				name={clean_streaming_titles(name)}
+				artist={page.name}
+				listeners={tl(trans.latest_album)}
+				date={aux}
+				href={`${root}music/${sanitise(page.name)}/${sanitise(
+					clean_streaming_titles(name),
+				)}`}
+				image={avatar(image, '300x300')}
+			/>,
+			carousel.firstElementChild,
+		);
+
+		const existing_albums = albums.querySelectorAll(
+			'.artist-top-albums-item-wrap',
+		);
+		// TODO: this will wipe listeners and tracks
+		// even though that data is accessible
+		existing_albums.forEach((existing) => {
+			const existing_name =
+				existing
+					.querySelector('.artist-top-albums-item-name')
+					?.textContent.trim() || '';
+
+			if (existing_name == name) {
+				existing.remove();
+			}
+		});
+	}
+
+	if (useSettings.get('simulate_scroll')) {
+		carousel.addEventListener('wheel', (e) => {
+			e.preventDefault();
+
+			if (e.deltaY > 0) {
+				carousel.scrollBy({
+					top: 0,
+					left: +200,
+					behavior: 'smooth',
+				});
+			} else {
+				carousel.scrollBy({
+					top: 0,
+					left: -200,
+					behavior: 'smooth',
+				});
+			}
+		});
+	} else {
+		carousel.classList.add('scroll-manually');
+	}
 }
 
 function bleh_artist_tracks() {

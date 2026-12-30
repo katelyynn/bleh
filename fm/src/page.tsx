@@ -4,79 +4,80 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import {
-	load_activities,
-	subscribe_to_events,
-} from '@/components/shared/activity';
 import { log } from '@/build/log';
 import { auth, discord, page, root, shout_parse_queue } from '@/build/page';
 import { Seasons } from '@/build/seasonal';
+import { copy } from '@/build/tools.ts';
 import { lookup_lang, tl, trans, translation_stats } from '@/build/trans';
 import { load_dialogs, modal } from '@/components/dialog/dialog';
+import { dialog_extender } from '@/components/dialog/dialog_extender.tsx';
+import { load_dismissed } from '@/components/dialog/dismissed';
+import { notices } from '@/components/dialog/notices';
+import { load_notifications, notify } from '@/components/dialog/notify';
+import { clear_popup_queue } from '@/components/dialog/popup';
+import { register_rabbit } from '@/components/dialog/rabbit';
+import { load_status } from '@/components/dialog/status.js';
+import { page_menu } from '@/components/menu.js';
 import {
 	correct_generic_artist,
 	correct_generic_combo,
 	correct_generic_combo_no_artist,
 	lotus,
 } from '@/components/music/lotus';
+import { prepare_music } from '@/components/music/music';
 import { music_grids } from '@/components/music/music_grid';
-import { load_notifications, notify } from '@/components/dialog/notify';
+import { oracle_data } from '@/components/music/oracle';
+import { tag_page } from '@/components/music/tags';
 import { patch_titles } from '@/components/music/track.tsx';
-import { load_settings, Settings } from '@/config';
-import { version } from '@/main';
+import { bleh_footer } from '@/components/page/footer';
 import { append_nav, update_branding_type } from '@/components/page/navigation';
-import { bleh_gallery, bleh_gallery_upload_check } from '@/pages/music/gallery';
-import {
-	bleh_glacier_library,
-	bleh_glacier_library_bulk_edit,
-} from '@/pages/profile/glacier.tsx';
-import { checkup_friend_cache } from '@/pages/profile/profile';
 import { start_rain } from '@/components/page/rain';
+import {
+	append_style,
+	remove_lastfm_styles,
+	update_check,
+} from '@/components/page/style';
+import { dynamic_theming } from '@/components/settings/dynamic_theming';
+import { seasonal_colour_switch } from '@/components/settings/settings';
+import { ff } from '@/components/settings/sku';
+import {
+	load_activities,
+	subscribe_to_events,
+} from '@/components/shared/activity';
 import {
 	parse_shout_queue,
 	patch_shouts,
 	shout_header,
 	shout_messages,
 } from '@/components/shared/shout';
-import { ff } from '@/components/settings/sku';
 import { sponsors } from '@/components/sponsor';
+import { load_settings, Settings } from '@/config';
+import { applyCSP } from '@/csp.ts';
+import { version } from '@/main';
+import { bleh_gallery, bleh_gallery_upload_check } from '@/pages/music/gallery';
 import {
-	append_style,
-	remove_lastfm_styles,
-	update_check,
-} from '@/components/page/style';
-import { bleh_footer } from '@/components/page/footer';
-import { register_rabbit } from '@/components/dialog/rabbit';
-import { dialog_extender } from '@/components/dialog/dialog_extender.tsx';
-import { load_status } from '@/components/dialog/status.js';
-import { load_dismissed } from '@/components/dialog/dismissed';
-import { oracle_data } from '@/components/music/oracle';
-import { dynamic_theming } from '@/components/settings/dynamic_theming';
-import { prepare_music } from '@/components/music/music';
-import { page_menu } from '@/components/menu.js';
-import { seasonal_colour_switch } from '@/components/settings/settings';
+	bleh_glacier_library,
+	bleh_glacier_library_bulk_edit,
+} from '@/pages/profile/glacier.tsx';
+import { checkup_friend_cache } from '@/pages/profile/profile';
 import florence from '@tealmiku/florence';
 import { hideAll } from 'tippy.js';
-import { notices } from '@/components/dialog/notices';
-import { tag_page } from '@/components/music/tags';
-import { clear_popup_queue } from '@/components/dialog/popup';
-import { verified } from './components/shared/badge';
-import { see_more } from './components/page/see_more';
-import { Icon, icons } from './components/shared/icon';
-import { avatar } from './components/shared/avatar';
-import { clean_storage } from './components/settings/storage';
-import { register_auth } from './components/profile/auth';
-import { notify_if_new_update } from './components/page/update';
-import { applyCSP } from '@/csp.ts';
-import { copy } from '@/build/tools.ts';
-import { wrappedProfileCta } from './pages/profile/wrapped';
-import { getBlacklistLevel } from './pages/load/blacklist';
-import { decidePageLoad } from './pages/load/decide';
-import { pageTitle } from './pages/load/title';
-import { detectPlatform } from './pages/load/platform';
-import { processBackground } from './pages/load/banner';
 import { onIdle } from './components/page/idle';
 import { onBodyInput } from './components/page/keyboard';
+import { see_more } from './components/page/see_more';
+import { notify_if_new_update } from './components/page/update';
+import { register_auth } from './components/profile/auth';
+import { clean_storage } from './components/settings/storage';
+import { avatar } from './components/shared/avatar';
+import { verified } from './components/shared/badge';
+import { Icon, icons } from './components/shared/icon';
+import { artistOverview } from './pages/artist';
+import { processBackground } from './pages/load/banner';
+import { getBlacklistLevel } from './pages/load/blacklist';
+import { decidePageLoad } from './pages/load/decide';
+import { detectPlatform } from './pages/load/platform';
+import { pageTitle } from './pages/load/title';
+import { wrappedProfileCta } from './pages/profile/wrapped';
 
 export const useSettings: Settings = new Settings();
 export let useSeasons: Seasons;
@@ -389,6 +390,12 @@ function main_flow() {
 				) {
 					bleh_glacier_library_bulk_edit();
 				}
+			}
+		}
+
+		if (page.type == 'artist') {
+			if (page.subpage == 'overview') {
+				artistOverview();
 			}
 		}
 
