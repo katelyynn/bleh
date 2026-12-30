@@ -12,7 +12,7 @@ import { Separator } from '@/components/divider/separator';
 import { hoshino } from '@/components/music/hoshino';
 import { correct_artist, name_includes } from '@/components/music/lotus';
 import { SmartArtist, SmartTitle } from '@/components/music/smart_title';
-import { header_colour } from '@/components/page/colour';
+import { colourFromImage } from '@/components/page/colour';
 import {
 	PageHeader,
 	PageHeaderArtist,
@@ -68,7 +68,7 @@ export function bleh_obsession() {
 	if (!background.endsWith('/4128a6eb29f94943c9d206c08e625904.jpg')) {
 		register_background(background);
 
-		header_colour(
+		colourFromImage(
 			(
 				<img src={avatar(background, 'avatar300s')} />
 			) as HTMLImageElement,

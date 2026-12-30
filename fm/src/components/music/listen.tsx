@@ -9,7 +9,7 @@ import { clean_number, lazy } from '@/build/tools.ts';
 import { lang, tl, trans } from '@/build/trans.ts';
 import { parse_scrobbles_as_rank } from '@/components/music/colourful_counts.js';
 import { redirect } from '@/components/music/music.tsx';
-import { header_colour } from '@/components/page/colour.ts';
+import { colourFromImage } from '@/components/page/colour.ts';
 import {
 	Keybind,
 	KeybindList,
@@ -223,7 +223,7 @@ export function Listen({
 			if (last_image != image) {
 				last_image = image;
 
-				header_colour(
+				colourFromImage(
 					(
 						<img src={avatar(image, 'avatar300s')} />
 					) as HTMLImageElement,

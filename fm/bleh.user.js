@@ -64955,12 +64955,12 @@ var bleh = (() => {
   }
 
   // src/components/page/colour.ts
-  async function header_colour(source, apply_to_page = false, apply_to_elem) {
-    if (!apply_to_elem) apply_to_elem = [];
+  async function colourFromImage(source, applyPage = false, elements2) {
+    if (!elements2) elements2 = [];
     log("applying header colour", "accent", "info", {
       source,
-      apply_to_page,
-      apply_to_elem
+      applyPage,
+      elements: elements2
     });
     apply3(0, 0, 0.5, true);
     try {
@@ -64989,25 +64989,25 @@ var bleh = (() => {
       log("error calculating colour", "accent", "error", {
         e: e4,
         source,
-        apply_to_page,
-        apply_to_elem
+        applyPage,
+        elements: elements2
       });
       return { hue: 0, sat: 0, lit: 0 };
     }
     function apply3(hue4, sat, lit, skip2 = false) {
-      if (apply_to_page && !skip2) {
+      if (applyPage && !skip2) {
         page.state.replaced_accent = true;
-        document.body.style.setProperty("--hue-album", hue4);
-        document.body.style.setProperty("--sat-album", sat);
-        document.body.style.setProperty("--lit-album", lit);
+        document.body.style.setProperty("--hue-album", String(hue4));
+        document.body.style.setProperty("--sat-album", String(sat));
+        document.body.style.setProperty("--lit-album", String(lit));
         chart_reflow();
       }
-      if (apply_to_elem.length > 0) {
-        apply_to_elem.forEach((elem) => {
+      if (elements2.length > 0) {
+        elements2.forEach((elem) => {
           if (!(elem instanceof HTMLElement)) return;
-          elem.style.setProperty("--hue-over", hue4);
-          elem.style.setProperty("--sat-over", sat);
-          elem.style.setProperty("--lit-over", lit);
+          elem.style.setProperty("--hue-over", String(hue4));
+          elem.style.setProperty("--sat-over", String(sat));
+          elem.style.setProperty("--lit-over", String(lit));
         });
       }
     }
@@ -65447,7 +65447,7 @@ var bleh = (() => {
         return url;
       }
     });
-    header_colour(image2.current, paint, [elem, glow.current]);
+    colourFromImage(image2.current, paint, [elem, glow.current]);
     const menu = context_menu_tooltip(
       elem,
       /* @__PURE__ */ jsx(MenuContents, { children: [
@@ -84536,7 +84536,7 @@ var bleh = (() => {
       image2.setAttribute("crossorigin", "anonymous");
       lazy(grid, () => {
         console.info("scrolled", grid, "into view");
-        header_colour(image2, false, [grid]);
+        colourFromImage(image2, false, [grid]);
         cover.classList.add("colourful");
         grid.classList.add("grid-items-item-has-colour");
       });
@@ -101595,7 +101595,7 @@ var bleh = (() => {
           image2.setAttribute("crossorigin", "anonymous");
           try {
             image2.onload = async () => {
-              const { hue: hue4, sat, lit } = await header_colour(image2);
+              const { hue: hue4, sat, lit } = await colourFromImage(image2);
               const to_colour = track.querySelectorAll(
                 ".chartlist-count-bar, .chartlist-loved"
               );
@@ -102787,7 +102787,7 @@ var bleh = (() => {
         }
       )
     ] });
-    header_colour(
+    colourFromImage(
       /* @__PURE__ */ jsx("img", { src: avatar(image2, "avatar300s") }),
       false,
       [elem, value.current]
@@ -109087,7 +109087,7 @@ var bleh = (() => {
         ]
       }
     );
-    header_colour(
+    colourFromImage(
       /* @__PURE__ */ jsx("img", { src: avatar2(image2.src, "avatar300s") }),
       false,
       [elem, name_elem.current]
@@ -113718,7 +113718,7 @@ var bleh = (() => {
   function AlbumCoverExample({ url }) {
     url = avatar(url, "300x300");
     const elem = /* @__PURE__ */ jsx("div", { class: ["album-cover-example", "colourful"], children: /* @__PURE__ */ jsx("div", { class: ["cover-art", "album-cover-example-art"], children: /* @__PURE__ */ jsx("img", { src: url }) }) });
-    header_colour(/* @__PURE__ */ jsx("img", { src: url }), false, [elem]);
+    colourFromImage(/* @__PURE__ */ jsx("img", { src: url }), false, [elem]);
     return elem;
   }
 
@@ -116296,7 +116296,7 @@ var bleh = (() => {
         "/avatar300s/"
       )})" />
         `);
-      header_colour(img, false, [user]);
+      colourFromImage(img, false, [user]);
     }
     img.src = img.src.replace("/avatar70s/", "/avatar170s/");
     return user;
@@ -117328,7 +117328,7 @@ var bleh = (() => {
     background = background.style.getPropertyValue("background-image").replace('url("', "").replace('")', "");
     if (!background.endsWith("/4128a6eb29f94943c9d206c08e625904.jpg")) {
       register_background(background);
-      header_colour(
+      colourFromImage(
         /* @__PURE__ */ jsx("img", { src: avatar(background, "avatar300s") }),
         true
       );
@@ -121059,7 +121059,7 @@ var bleh = (() => {
         );
         if (last_image != image2) {
           last_image = image2;
-          header_colour(
+          colourFromImage(
             /* @__PURE__ */ jsx("img", { src: avatar2(image2, "avatar300s") }),
             false,
             [elem, item_name.current]
@@ -127832,7 +127832,7 @@ var bleh = (() => {
       if (auth.avatar != previous_avatar) {
         image2.onload = async () => {
           onIdle(async () => {
-            const { hue: hue4, sat, lit } = await header_colour(
+            const { hue: hue4, sat, lit } = await colourFromImage(
               /* @__PURE__ */ jsx(
                 "img",
                 {
@@ -137803,7 +137803,7 @@ Either way, you've had one hell of a night, are you feeling alright?
 				</div>
 			`
       );
-      header_colour(
+      colourFromImage(
         html.node`<img src=${avatar(
           now2.cover,
           "avatar300s"

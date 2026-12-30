@@ -23,7 +23,7 @@ import { exclude } from '@/types/generic';
 import { html } from 'lighterhtml';
 import tippy from 'tippy.js';
 import { Span } from '../jsx/elements';
-import { header_colour } from '../page/colour';
+import { colourFromImage } from '../page/colour';
 import { SmartArtist, SmartTitle } from './smart_title';
 import { Wordmark } from './wordmark';
 
@@ -137,7 +137,7 @@ function parseItem(
 		lazy(grid, () => {
 			console.info('scrolled', grid, 'into view');
 
-			header_colour(image, false, [grid]);
+			colourFromImage(image, false, [grid]);
 			cover.classList.add('colourful');
 			grid.classList.add('grid-items-item-has-colour');
 		});

@@ -6,7 +6,7 @@
 
 import { page } from '@/build/page';
 import { tl, trans } from '@/build/trans';
-import { header_colour } from '@/components/page/colour';
+import { colourFromImage } from '@/components/page/colour';
 import { SettingGroup } from '@/components/settings/group.tsx';
 import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
 import {
@@ -228,7 +228,7 @@ function AlbumCoverExample({ url }: AlbumCoverExampleProps) {
 		</div>
 	);
 
-	header_colour((<img src={url} />) as HTMLImageElement, false, [elem]);
+	colourFromImage((<img src={url} />) as HTMLImageElement, false, [elem]);
 
 	return elem;
 }

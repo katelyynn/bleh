@@ -10,7 +10,7 @@ import { desanitise } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
 import { SideActions } from '@/components/button/side.tsx';
 import { page_header_title } from '@/components/music/header';
-import { header_colour } from '@/components/page/colour.ts';
+import { colourFromImage } from '@/components/page/colour.ts';
 import { append_header, PageHeader } from '@/components/page/header.tsx';
 import { checkup_page_structure } from '@/components/page/structure';
 import { avatar } from '@/components/shared/avatar.ts';
@@ -288,7 +288,7 @@ function Recommended({ name, image }: RecommendedProps) {
 		</a>
 	);
 
-	header_colour(
+	colourFromImage(
 		(<img src={avatar(image.src, 'avatar300s')} />) as HTMLImageElement,
 		false,
 		[elem, name_elem.current],

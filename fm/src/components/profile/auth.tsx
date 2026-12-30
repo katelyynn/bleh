@@ -6,7 +6,7 @@
 
 import { log } from '@/build/log';
 import { auth } from '@/build/page';
-import { header_colour } from '../page/colour';
+import { colourFromImage } from '../page/colour';
 import { onIdle } from '../page/idle';
 import { avatar } from '../shared/avatar';
 
@@ -41,7 +41,7 @@ export function register_auth() {
 		if (auth.avatar != previous_avatar) {
 			image.onload = async () => {
 				onIdle(async () => {
-					const { hue, sat, lit } = await header_colour(
+					const { hue, sat, lit } = await colourFromImage(
 						(
 							<img
 								src={avatar(image.src, 'avatar300s')}

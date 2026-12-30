@@ -51,7 +51,7 @@ import { createRef, ReactElement } from 'jsx-dom';
 import { html } from 'lighterhtml';
 import { Div } from '../jsx/elements';
 import { lyricsFromMenu } from '../lyrics/lyrics';
-import { header_colour } from '../page/colour';
+import { colourFromImage } from '../page/colour';
 import { onIdle } from '../page/idle';
 
 export type TrackElement = HTMLElement & {
@@ -966,7 +966,7 @@ export function patch_titles(search = page.structure.main) {
 				image.setAttribute('crossorigin', 'anonymous');
 				try {
 					image.onload = async () => {
-						const { hue, sat, lit } = await header_colour(image);
+						const { hue, sat, lit } = await colourFromImage(image);
 
 						const to_colour = track.querySelectorAll(
 							'.chartlist-count-bar, .chartlist-loved',

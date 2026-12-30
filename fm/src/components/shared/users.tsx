@@ -14,7 +14,7 @@ import {
 	style_name_from_badge,
 } from '@/components/shared/avatar';
 import { html, render } from 'lighterhtml';
-import { header_colour } from '../page/colour';
+import { colourFromImage } from '../page/colour';
 import { setting } from '../settings/settings';
 import { keys } from '../settings/storage';
 import { is_sponsor } from '../sponsor';
@@ -115,7 +115,7 @@ export function patch_user_list_item(user, index, cache = {}) {
 			)})" />
         `);
 
-		header_colour(img, false, [user]);
+		colourFromImage(img, false, [user]);
 	}
 	img.src = img.src.replace('/avatar70s/', '/avatar170s/');
 

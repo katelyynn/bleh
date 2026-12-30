@@ -19,7 +19,7 @@ import { CompareUser, CompareUsers } from '@/components/minis/user.tsx';
 import { redirect } from '@/components/music/music';
 import { music_grids } from '@/components/music/music_grid';
 import { patch_titles } from '@/components/music/track';
-import { header_colour } from '@/components/page/colour.ts';
+import { colourFromImage } from '@/components/page/colour.ts';
 import { Select } from '@/components/select/select.tsx';
 import { NoFriendsAlert, UserSelect } from '@/components/select/user.tsx';
 import { SettingGroup } from '@/components/settings/group.tsx';
@@ -659,7 +659,7 @@ function ComparisonBar({ image, plays, flip, link }: ComparisonBarProps) {
 		</a>
 	);
 
-	header_colour(
+	colourFromImage(
 		(<img src={avatar(image, 'avatar300s')} />) as HTMLImageElement,
 		false,
 		[elem, value.current],

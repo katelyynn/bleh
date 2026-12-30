@@ -10,7 +10,7 @@ import { romanise, sanitise } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
 import { Button } from '@/components/button/button.tsx';
 import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
-import { header_colour } from '@/components/page/colour.ts';
+import { colourFromImage } from '@/components/page/colour.ts';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { context_menu_tooltip } from '@/components/shared/tooltips.tsx';
 import { useSettings } from '@/page.tsx';
@@ -106,7 +106,7 @@ export function PageHeaderAvatar({
 		},
 	});
 
-	header_colour(image.current, paint, [elem, glow.current]);
+	colourFromImage(image.current, paint, [elem, glow.current]);
 
 	const menu = context_menu_tooltip(
 		elem,

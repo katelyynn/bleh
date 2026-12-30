@@ -14,7 +14,7 @@ import {
 	smart_artists,
 	smart_title,
 } from '@/components/music/lotus';
-import { header_colour } from '@/components/page/colour';
+import { colourFromImage } from '@/components/page/colour';
 import { checkup_page_structure } from '@/components/page/structure';
 import { avatar } from '@/components/shared/avatar';
 import { is_url, register_background, update_page } from '@/page';
@@ -176,7 +176,7 @@ export function bleh_now() {
 			`,
 		);
 
-		header_colour(
+		colourFromImage(
 			html.node`<img src=${avatar(
 				now.cover,
 				'avatar300s',

@@ -13,7 +13,7 @@ import {
 	correct_artist,
 	correct_item_by_artist,
 } from '@/components/music/lotus';
-import { header_colour } from '@/components/page/colour';
+import { colourFromImage } from '@/components/page/colour';
 import { convertToSeeMore } from '@/components/page/see_more';
 import { select } from '@/components/settings/select';
 import { flag } from '@/components/shared/flag';
@@ -294,7 +294,7 @@ function bleh_geo_charts() {
 	function render_geo(val: string) {
 		const flag_code = geos.find((g) => g.value == val).flag;
 
-		header_colour(
+		colourFromImage(
 			html.node`
             <img src="https://purecatamphetamine.github.io/country-flag-icons/3x2/${flag_code}.svg" />
         ` as HTMLImageElement,
