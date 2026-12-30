@@ -127740,6 +127740,20 @@ var bleh = (() => {
     }
   }
 
+  // src/components/page/preload/headers.ts
+  function createPreloadHeaders(headers = {}) {
+    let result = "";
+    if (headers.contentType) {
+      result += `Content-Type: ${headers.contentType}\r
+`;
+    }
+    if (headers.pjaxVersion) {
+      result += `X-PJAX-Version: ${headers.pjaxVersion}\r
+`;
+    }
+    return result;
+  }
+
   // src/components/page/preload/url.ts
   function createPreloadURL(href) {
     const url = new URL(href, window.location.href);
@@ -127751,8 +127765,15 @@ var bleh = (() => {
 
   // src/components/page/preload/preload.ts
   function linkPreloader() {
-    const $ = window.jQuery;
-    const MAX = 20;
+    const $ = unsafeWindow.jQuery;
+    if (!$) {
+      log("missing jQuery", "preload", "error");
+      return;
+    }
+    if (!$.ajaxTransport) {
+      log("missing ajaxTransport", "preload", "error");
+      return;
+    }
     const cache2 = /* @__PURE__ */ new Map();
     const pending = /* @__PURE__ */ new Map();
     function preload(href) {
@@ -127803,6 +127824,43 @@ var bleh = (() => {
       if (this.hasAttribute("download")) return;
       if (this.origin != location.origin) return;
       preload(this.href);
+    });
+    $.ajaxTransport("+*", (options) => {
+      if (options.type != "GET") return;
+      if (!options.url.includes("_pjax=%23content")) return;
+      const url = new URL(options.url, window.location.href);
+      const href = url.href;
+      const cached = getPreloadCache(href, cache2);
+      const processing = pending.get(href);
+      if (!cached && !processing) return;
+      if (cached) {
+        log("hit cache", "preload");
+      } else {
+        log("waiting for fetch", "preload");
+      }
+      return {
+        send: (headers, complete) => {
+          if (cached) {
+            complete(
+              200,
+              "success",
+              { text: cached.html },
+              createPreloadHeaders(cached.headers)
+            );
+            return;
+          }
+          processing.promise.then(({ html: html3, headers: headers2 }) => {
+            complete(
+              200,
+              "success",
+              { text: html3 },
+              createPreloadHeaders(headers2)
+            );
+          });
+        },
+        abort: () => {
+        }
+      };
     });
   }
 
@@ -138205,7 +138263,9 @@ Either way, you've had one hell of a night, are you feeling alright?
         );
       });
       remove_lastfm_styles();
-      linkPreloader();
+      setTimeout(() => {
+        linkPreloader();
+      }, 500);
     });
     load_dialogs();
     register_rabbit();

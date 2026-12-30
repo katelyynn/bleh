@@ -183,7 +183,9 @@ function body() {
 
 		remove_lastfm_styles();
 
-		linkPreloader();
+		setTimeout(() => {
+			linkPreloader();
+		}, 500);
 	});
 
 	// messaging

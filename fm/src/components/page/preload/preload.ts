@@ -1,12 +1,21 @@
 import { log } from '@/build/log';
 import { addPreloadCache, getPreloadCache } from './cache';
+import { createPreloadHeaders } from './headers';
 import { createPreloadURL } from './url';
 
 // jquery is so strange
 export function linkPreloader() {
-	const $ = window.jQuery; // last.fms very own
+	const $ = unsafeWindow.jQuery; // last.fms very own
 
-	const MAX = 20;
+	if (!$) {
+		log('missing jQuery', 'preload', 'error');
+		return;
+	}
+
+	if (!$.ajaxTransport) {
+		log('missing ajaxTransport', 'preload', 'error');
+		return;
+	}
 
 	const cache = new Map();
 	const pending = new Map();
@@ -78,5 +87,51 @@ export function linkPreloader() {
 		if (this.origin != location.origin) return;
 
 		preload(this.href);
+	});
+
+	$.ajaxTransport('+*', (options) => {
+		if (options.type != 'GET') return;
+		if (!options.url.includes('_pjax=%23content')) return;
+
+		const url = new URL(options.url, window.location.href);
+
+		const href = url.href;
+
+		const cached = getPreloadCache(href, cache);
+
+		const processing = pending.get(href);
+
+		if (!cached && !processing) return;
+
+		if (cached) {
+			log('hit cache', 'preload');
+		} else {
+			log('waiting for fetch', 'preload');
+		}
+
+		return {
+			send: (headers, complete) => {
+				if (cached) {
+					complete(
+						200,
+						'success',
+						{ text: cached.html },
+						createPreloadHeaders(cached.headers),
+					);
+
+					return;
+				}
+
+				processing.promise.then(({ html, headers }) => {
+					complete(
+						200,
+						'success',
+						{ text: html },
+						createPreloadHeaders(headers),
+					);
+				});
+			},
+			abort: () => {},
+		};
 	});
 }
