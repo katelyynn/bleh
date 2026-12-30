@@ -153,6 +153,7 @@ export function interface_page() {
 				<SettingGroup>
 					<SettingRadio bind='default_avatar_action' />
 					<SettingSwitch bind='simulate_scroll' />
+					<SettingSwitch bind='preload' />
 				</SettingGroup>
 			</section>
 			<section class='bleh--panel'>

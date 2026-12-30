@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { tl, trans, translation } from '@/build/trans';
-import { icons } from '@/components/shared/icon.tsx';
 import { saturation_themes_unsupported } from '@/build/theme.ts';
+import { tl, trans, translation } from '@/build/trans';
 import { RadioOptions } from '@/components/settings/provider/radio.tsx';
+import { icons } from '@/components/shared/icon.tsx';
 
 export type setting_value = string | boolean | number | [] | string[] | {};
 
@@ -1175,5 +1175,11 @@ export const settings_store: Record<string, setting_instance> = {
 		title: trans.minimise_until_open,
 		new_release: true,
 		require_reload: 'partial',
+	},
+	preload: {
+		default: true,
+		title: trans.preload_links.name,
+		body: trans.preload_links.body,
+		new_release: true,
 	},
 };

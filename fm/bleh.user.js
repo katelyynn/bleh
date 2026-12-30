@@ -46770,6 +46770,14 @@ var bleh = (() => {
       en: "Top of {y}",
       es: "Top de {y}",
       it: "I migliori del {y}"
+    },
+    preload_links: {
+      name: {
+        en: "Preload links on hover"
+      },
+      body: {
+        en: "This improves performance by having the page ready for when you click. This increases network usage."
+      }
     }
   };
   var translation_fallback = "NO_TRANSLATION_FOUND";
@@ -51101,6 +51109,12 @@ var bleh = (() => {
       title: trans.minimise_until_open,
       new_release: true,
       require_reload: "partial"
+    },
+    preload: {
+      default: true,
+      title: trans.preload_links.name,
+      body: trans.preload_links.body,
+      new_release: true
     }
   };
 
@@ -108734,7 +108748,8 @@ var bleh = (() => {
           ) }),
           /* @__PURE__ */ jsx(SettingGroup, { children: [
             /* @__PURE__ */ jsx(SettingRadio, { bind: "default_avatar_action" }),
-            /* @__PURE__ */ jsx(SettingSwitch, { bind: "simulate_scroll" })
+            /* @__PURE__ */ jsx(SettingSwitch, { bind: "simulate_scroll" }),
+            /* @__PURE__ */ jsx(SettingSwitch, { bind: "preload" })
           ] })
         ] }),
         /* @__PURE__ */ jsx("section", { class: "bleh--panel", children: [
@@ -127777,6 +127792,7 @@ var bleh = (() => {
     const cache2 = /* @__PURE__ */ new Map();
     const pending = /* @__PURE__ */ new Map();
     function preload(href) {
+      if (!useSettings.get("preload")) return;
       const url = createPreloadURL(href);
       if (!url) return;
       if (getPreloadCache(url, cache2)) return;
@@ -127822,7 +127838,7 @@ var bleh = (() => {
       });
       pending.set(url, { promise, controller });
     }
-    $("#content").on("mouseenter.bleh", "a[href]", (event3) => {
+    $(document.body).on("mouseenter.bleh", "a[href]", (event3) => {
       const link = event3.currentTarget;
       if (link.target && link.target != "_self") return;
       if (link.hasAttribute("download")) return;
@@ -127830,6 +127846,7 @@ var bleh = (() => {
       preload(link.href);
     });
     $.ajaxTransport("+*", (options) => {
+      if (!useSettings.get("preload")) return;
       if (options.type != "GET") return;
       if (!options.url.includes("_pjax=%23content")) return;
       const url = new URL(options.url, window.location.href);

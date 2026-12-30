@@ -7,8 +7,8 @@
 import { log } from '@/build/log';
 import { page, setRoot } from '@/build/page';
 import { get_language_name } from '@/build/tools';
-import { Settings } from 'luxon';
 import { ReactNode } from 'jsx-dom';
+import { Settings } from 'luxon';
 
 // loads your selected language in Last.fm
 export let lang = 'en';
@@ -13283,6 +13283,14 @@ export const trans = {
 		en: 'Top of {y}',
 		es: 'Top de {y}',
 		it: 'I migliori del {y}',
+	},
+	preload_links: {
+		name: {
+			en: 'Preload links on hover',
+		},
+		body: {
+			en: 'This improves performance by having the page ready for when you click. This increases network usage.',
+		},
 	},
 } as const satisfies Record<string, any>;
 

@@ -1,4 +1,5 @@
 import { log } from '@/build/log';
+import { useSettings } from '@/page';
 import { addPreloadCache, getPreloadCache } from './cache';
 import { createPreloadHeaders } from './headers';
 import { createPreloadURL } from './url';
@@ -24,6 +25,8 @@ export function linkPreloader() {
 	>();
 
 	function preload(href: string) {
+		if (!useSettings.get('preload')) return;
+
 		const url = createPreloadURL(href);
 		if (!url) return;
 
@@ -89,7 +92,7 @@ export function linkPreloader() {
 	}
 
 	// TODO: type with jquery nonsense
-	$('#content').on('mouseenter.bleh', 'a[href]', (event) => {
+	$(document.body).on('mouseenter.bleh', 'a[href]', (event) => {
 		const link = event.currentTarget;
 
 		if (link.target && link.target != '_self') return;
@@ -102,6 +105,8 @@ export function linkPreloader() {
 	});
 
 	$.ajaxTransport('+*', (options) => {
+		if (!useSettings.get('preload')) return;
+
 		if (options.type != 'GET') return;
 		if (!options.url.includes('_pjax=%23content')) return;
 
