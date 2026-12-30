@@ -109,7 +109,7 @@ export function linkPreloader() {
 		const timer = setTimeout(() => {
 			preload(link.href);
 			hovers.delete(link);
-		}, 120);
+		}, 96);
 
 		hovers.set(link, timer);
 	});

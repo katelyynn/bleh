@@ -461,7 +461,7 @@
 	line-height: var(--line-height);
 	text-shadow: none;
 	filter: drop-shadow(0 0 8px var(--shadow))
-		drop-shadow(0 1px 2px var(--shadow));
+		drop-shadow(0 1px 1px var(--shadow));
 	overflow: hidden;
 	padding: 8px;
 	left: 0;
