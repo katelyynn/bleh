@@ -18,7 +18,10 @@ export function linkPreloader() {
 	}
 
 	const cache = new Map();
-	const pending = new Map();
+	const pending = new Map<
+		string,
+		{ promise: Promise<void>; controller: AbortController }
+	>();
 
 	function preload(href: string) {
 		const url = createPreloadURL(href);
@@ -29,6 +32,8 @@ export function linkPreloader() {
 		if (pending.has(url)) return;
 
 		log('prefetching', 'preload', 'info', { url });
+
+		const controller = new AbortController();
 
 		const promise = fetch(url, {
 			method: 'GET',
@@ -68,6 +73,10 @@ export function linkPreloader() {
 				});
 			})
 			.catch((e) => {
+				if (e.name == 'HTTP 404') return;
+
+				if (e.name == 'AbortError') return;
+
 				log(e, 'preload', 'error');
 
 				throw e;
@@ -76,14 +85,14 @@ export function linkPreloader() {
 				pending.delete(url);
 			});
 
-		pending.set(url, { promise });
+		pending.set(url, { promise, controller });
 	}
 
 	// TODO: type with jquery nonsense
 	$('#content').on('mouseenter.bleh', 'a[href]', (event) => {
 		const link = event.currentTarget;
 
-		if (link.target && link.target != 'self') return;
+		if (link.target && link.target != '_self') return;
 
 		if (link.hasAttribute('download')) return;
 
@@ -102,39 +111,42 @@ export function linkPreloader() {
 
 		const cached = getPreloadCache(href, cache);
 
-		const processing = pending.get(href);
-
-		if (!cached && !processing) return;
-
 		if (cached) {
 			log('hit cache', 'preload');
-		} else {
-			log('waiting for fetch', 'preload');
+
+			return {
+				send: (headers, complete) => {
+					if (cached) {
+						complete(
+							200,
+							'success',
+							{ text: cached.html },
+							createPreloadHeaders(cached.headers),
+						);
+
+						return;
+					}
+
+					processing.promise.then(({ html, headers }) => {
+						complete(
+							200,
+							'success',
+							{ text: html },
+							createPreloadHeaders(headers),
+						);
+					});
+				},
+				abort: () => {},
+			};
 		}
 
-		return {
-			send: (headers, complete) => {
-				if (cached) {
-					complete(
-						200,
-						'success',
-						{ text: cached.html },
-						createPreloadHeaders(cached.headers),
-					);
+		const processing = pending.get(href);
 
-					return;
-				}
+		if (processing) {
+			log('took too long, aborting', 'preload');
 
-				processing.promise.then(({ html, headers }) => {
-					complete(
-						200,
-						'success',
-						{ text: html },
-						createPreloadHeaders(headers),
-					);
-				});
-			},
-			abort: () => {},
-		};
+			processing.controller.abort();
+			pending.delete(href);
+		}
 	});
 }

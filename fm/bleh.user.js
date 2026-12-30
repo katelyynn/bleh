@@ -127782,6 +127782,7 @@ var bleh = (() => {
       if (getPreloadCache(url, cache2)) return;
       if (pending.has(url)) return;
       log("prefetching", "preload", "info", { url });
+      const controller = new AbortController();
       const promise = fetch(url, {
         method: "GET",
         credentials: "same-origin",
@@ -127812,16 +127813,18 @@ var bleh = (() => {
           cache: cache2
         });
       }).catch((e4) => {
+        if (e4.name == "HTTP 404") return;
+        if (e4.name == "AbortError") return;
         log(e4, "preload", "error");
         throw e4;
       }).finally(() => {
         pending.delete(url);
       });
-      pending.set(url, { promise });
+      pending.set(url, { promise, controller });
     }
     $("#content").on("mouseenter.bleh", "a[href]", (event3) => {
       const link = event3.currentTarget;
-      if (link.target && link.target != "self") return;
+      if (link.target && link.target != "_self") return;
       if (link.hasAttribute("download")) return;
       if (link.origin != location.origin) return;
       preload(link.href);
@@ -127832,36 +127835,38 @@ var bleh = (() => {
       const url = new URL(options.url, window.location.href);
       const href = url.href;
       const cached = getPreloadCache(href, cache2);
-      const processing = pending.get(href);
-      if (!cached && !processing) return;
       if (cached) {
         log("hit cache", "preload");
-      } else {
-        log("waiting for fetch", "preload");
-      }
-      return {
-        send: (headers, complete) => {
-          if (cached) {
-            complete(
-              200,
-              "success",
-              { text: cached.html },
-              createPreloadHeaders(cached.headers)
-            );
-            return;
+        return {
+          send: (headers, complete) => {
+            if (cached) {
+              complete(
+                200,
+                "success",
+                { text: cached.html },
+                createPreloadHeaders(cached.headers)
+              );
+              return;
+            }
+            processing.promise.then(({ html: html3, headers: headers2 }) => {
+              complete(
+                200,
+                "success",
+                { text: html3 },
+                createPreloadHeaders(headers2)
+              );
+            });
+          },
+          abort: () => {
           }
-          processing.promise.then(({ html: html3, headers: headers2 }) => {
-            complete(
-              200,
-              "success",
-              { text: html3 },
-              createPreloadHeaders(headers2)
-            );
-          });
-        },
-        abort: () => {
-        }
-      };
+        };
+      }
+      const processing = pending.get(href);
+      if (processing) {
+        log("took too long, aborting", "preload");
+        processing.controller.abort();
+        pending.delete(href);
+      }
     });
   }
 
