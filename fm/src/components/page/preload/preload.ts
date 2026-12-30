@@ -23,6 +23,7 @@ export function linkPreloader() {
 		string,
 		{ promise: Promise<void>; controller: AbortController }
 	>();
+	const hovers = new WeakMap<HTMLAnchorElement, NodeJS.Timeout>();
 
 	function preload(href: string) {
 		if (!useSettings.get('preload')) return;
@@ -93,15 +94,33 @@ export function linkPreloader() {
 
 	// TODO: type with jquery nonsense
 	$(document.body).on('mouseenter.bleh', 'a[href]', (event) => {
-		const link = event.currentTarget;
+		const link = event.currentTarget as HTMLAnchorElement;
 
 		if (link.target && link.target != '_self') return;
 
-		if (link.hasAttribute('download')) return;
+		if (
+			link.hasAttribute('download') ||
+			link.hasAttribute('data-no-preload')
+		)
+			return;
 
 		if (link.origin != location.origin) return;
 
-		preload(link.href);
+		const timer = setTimeout(() => {
+			preload(link.href);
+			hovers.delete(link);
+		}, 90);
+
+		hovers.set(link, timer);
+	});
+	$(document.body).on('mouseleave.bleh', 'a[href]', (event) => {
+		const link = event.currentTarget as HTMLAnchorElement;
+		const timer = hovers.get(link);
+
+		if (timer != undefined) {
+			clearTimeout(timer);
+			hovers.delete(link);
+		}
 	});
 
 	$.ajaxTransport('+*', (options) => {

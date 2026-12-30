@@ -464,6 +464,7 @@ export function append_nav() {
 	);
 
 	auth_link?.classList.add('select-button', 'select-in-settings');
+	auth_link?.setAttribute('data-no-preload', '');
 
 	function update() {
 		const theme = useSettings.get('theme') as string;

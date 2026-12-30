@@ -105705,6 +105705,7 @@ var bleh = (() => {
       ".masthead-nav-wrap > .site-auth .auth-link"
     );
     auth_link?.classList.add("select-button", "select-in-settings");
+    auth_link?.setAttribute("data-no-preload", "");
     function update() {
       const theme4 = useSettings.get("theme");
       masthead?.setAttribute("data-theme", theme4);
@@ -127791,6 +127792,7 @@ var bleh = (() => {
     }
     const cache2 = /* @__PURE__ */ new Map();
     const pending = /* @__PURE__ */ new Map();
+    const hovers = /* @__PURE__ */ new WeakMap();
     function preload(href) {
       if (!useSettings.get("preload")) return;
       const url = createPreloadURL(href);
@@ -127841,9 +127843,22 @@ var bleh = (() => {
     $(document.body).on("mouseenter.bleh", "a[href]", (event3) => {
       const link = event3.currentTarget;
       if (link.target && link.target != "_self") return;
-      if (link.hasAttribute("download")) return;
+      if (link.hasAttribute("download") || link.hasAttribute("data-no-preload"))
+        return;
       if (link.origin != location.origin) return;
-      preload(link.href);
+      const timer = setTimeout(() => {
+        preload(link.href);
+        hovers.delete(link);
+      }, 90);
+      hovers.set(link, timer);
+    });
+    $(document.body).on("mouseleave.bleh", "a[href]", (event3) => {
+      const link = event3.currentTarget;
+      const timer = hovers.get(link);
+      if (timer != void 0) {
+        clearTimeout(timer);
+        hovers.delete(link);
+      }
     });
     $.ajaxTransport("+*", (options) => {
       if (!useSettings.get("preload")) return;
