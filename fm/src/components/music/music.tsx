@@ -634,7 +634,7 @@ export function show_your_scrobbles() {
 	);
 }
 
-function show_numbers_on_side(header_type) {
+function show_numbers_on_side() {
 	const metadata = document.body.querySelectorAll(
 		'.header-metadata-tnew-item',
 	);

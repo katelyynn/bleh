@@ -6,6 +6,10 @@
 
 import { html } from 'lighterhtml';
 
+/**
+ *
+ * @deprecated
+ */
 export function toggle({
 	value = false,
 	type = 'toggle',
@@ -24,49 +28,46 @@ export function toggle({
 
 	const elem = html.node`
         <div class="setting ${
-		standalone ? 'standalone' : ''
-	}" data-type=${type} onclick=${() => {
-		if (disabled) return;
+			standalone ? 'standalone' : ''
+		}" data-type=${type} onclick=${() => {
+			if (disabled) return;
 
-		const current = checkbox.checked;
+			const current = checkbox.checked;
 
-		if (func) func(!current);
+			if (func) func(!current);
 
-		checkbox.checked = !current;
-		state.setAttribute('aria-checked', !current);
-	}}>
+			checkbox.checked = !current;
+			state.setAttribute('aria-checked', !current);
+		}}>
             <div class="heading">
                 <h5>${title}</h5>
                 ${body != '' ? html.node`<p>${body}</p>` : ''}
                 ${small != '' ? html.node`<small>${small}</small>` : ''}
             </div>
             ${
-		type == 'toggle'
-			? html.node`
+				type == 'toggle'
+					? html.node`
             <div class="toggle-wrap">
-                <input type="checkbox" ref=${(
-				el,
-			) => (checkbox = el)} id=${id} name=${name} />
-                <button class="btn toggle" ref=${(
-				el,
-			) => (state = el)} aria-checked=${value} type="button">
+                <input type="checkbox" ref=${(el) =>
+					(checkbox = el)} id=${id} name=${name} />
+                <button class="btn toggle" ref=${(el) =>
+					(state = el)} aria-checked=${value} type="button">
                     <div class="dot" />
                 </button>
             </div>
             `
-			: html.node`
+					: html.node`
             <div class="check">
-                <input type="checkbox" ref=${(
-				el,
-			) => (checkbox = el)} id=${id} name=${name} disabled=${disabled} />
-                <div class="box" ref=${(
-				el,
-			) => (state = el)} aria-checked=${value} disabled=${disabled}>
+                <input type="checkbox" ref=${(el) =>
+					(checkbox =
+						el)} id=${id} name=${name} disabled=${disabled} />
+                <div class="box" ref=${(el) =>
+					(state = el)} aria-checked=${value} disabled=${disabled}>
                     <div class="bleh-icon" />
                 </div>
             </div>
             `
-	}
+			}
         </div>
     `;
 

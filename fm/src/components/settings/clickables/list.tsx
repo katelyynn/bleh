@@ -41,7 +41,6 @@ export function ListItem({
 	icon,
 	host,
 	name,
-	onMove,
 	onRemove,
 	canRemove = true,
 }: ListItemProps) {

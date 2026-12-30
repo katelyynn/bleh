@@ -40,6 +40,10 @@ interface select_element extends HTMLElement {
 	value?: string;
 }
 
+/**
+ *
+ * @deprecated
+ */
 export function select({
 	values,
 	initial = '',

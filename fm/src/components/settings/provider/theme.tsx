@@ -11,7 +11,7 @@ import {
 	theme_min,
 	theme_schedule_dialog,
 } from '@/components/dialog/theme_schedule.tsx';
-import { match } from '@/components/settings/dynamic_theming.js';
+import { match } from '@/components/settings/dynamic_theming.ts';
 import { SettingGroup } from '@/components/settings/group.tsx';
 import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
 import { SettingLabel } from '@/components/settings/provider/main.tsx';

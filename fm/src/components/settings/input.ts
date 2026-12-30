@@ -44,6 +44,10 @@ interface input_element extends HTMLElement {
 	value: string;
 }
 
+/**
+ *
+ * @deprecated
+ */
 export function input({
 	type = 'text',
 	value,

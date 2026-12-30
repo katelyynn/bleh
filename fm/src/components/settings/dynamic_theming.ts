@@ -4,10 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { settings } from '@/build/config';
 import { log } from '@/build/log';
 import { page } from '@/build/page';
-import { save_setting } from '@/components/settings/settings';
 import { useSettings } from '@/page.tsx';
 
 export function dynamic_theming() {

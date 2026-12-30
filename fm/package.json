@@ -10,7 +10,7 @@
 	"scripts": {
 		"build": "node index.ts",
 		"dev": "node index.ts serve",
-		"fmt": "eslint . && tsx scripts/copyright.ts"
+		"fmt": "tsx scripts/copyright.ts && eslint ./src --fix"
 	},
 	"dependencies": {
 		"@floating-ui/dom": "^1.8.0",

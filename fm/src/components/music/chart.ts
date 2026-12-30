@@ -176,7 +176,7 @@ export function load_chart_colours() {
 				suggestedMax: 10,
 			},
 		},
-		onClick: (e, active, chart) => {
+		onClick: (e, active) => {
 			//console.info(active[0].index);
 			bleh_glacier_library_open_index(active[0].index);
 		},
@@ -247,7 +247,7 @@ export function load_chart_colours() {
 				min: 0,
 			},
 		},
-		onClick: (e, active, chart) => {
+		onClick: (e, active) => {
 			//console.info(active[0].index);
 			bleh_glacier_library_open_index(active[0].index);
 		},
@@ -309,7 +309,7 @@ export function load_chart_colours() {
 				caretSize: 0,
 			},
 		},
-		onClick: (e, active, chart) => {
+		onClick: (e, active) => {
 			//console.info(active[0].index);
 			bleh_glacier_library_open_index(active[0].index);
 		},
@@ -332,7 +332,7 @@ export function load_chart_colours() {
 				caretSize: 0,
 			},
 		},
-		onClick: (e, active, chart) => {
+		onClick: (e, active) => {
 			//console.info(active[0].index);
 			bleh_glacier_library_open_index(active[0].index);
 		},

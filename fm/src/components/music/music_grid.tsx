@@ -523,7 +523,7 @@ function parseItem(
 		appendTo: document.body,
 
 		onCreate(instance) {
-			instance.popper.addEventListener('click', (event) => {
+			instance.popper.addEventListener('click', () => {
 				instance.hide();
 			});
 		},
