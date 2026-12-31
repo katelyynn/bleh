@@ -129,7 +129,7 @@ export function linkPreloader() {
 					});
 				}
 			}, 100);
-		}, 45);
+		}, 40);
 
 		hovers.set(link, timer);
 	});
