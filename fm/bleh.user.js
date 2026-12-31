@@ -127639,7 +127639,7 @@ var bleh = (() => {
   // src/components/page/preload/candidate.ts
   function isPreloadCandidate(link) {
     if (link.target && link.target != "_self") return false;
-    if (link.hasAttribute("download") || link.hasAttribute("data-no-preload") || link.hasAttribute("data-partial-href") || link.hasAttribute("data-date-picker-button") || link.hasAttribute("data-open-modal") || link.hasAttribute("data-dropdown-layout-at"))
+    if (link.hasAttribute("download") || link.hasAttribute("data-no-preload") || link.hasAttribute("data-partial-href") || link.hasAttribute("data-date-picker-button") || link.hasAttribute("data-open-modal") || link.hasAttribute("data-dropdown-layout-at") || link.hasAttribute("data-playback-id"))
       return false;
     if (link.origin != location.origin) return false;
     return true;

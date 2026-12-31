@@ -10,7 +10,8 @@ export function isPreloadCandidate(link: HTMLAnchorElement) {
 		link.hasAttribute('data-partial-href') ||
 		link.hasAttribute('data-date-picker-button') ||
 		link.hasAttribute('data-open-modal') ||
-		link.hasAttribute('data-dropdown-layout-at')
+		link.hasAttribute('data-dropdown-layout-at') ||
+		link.hasAttribute('data-playback-id')
 	)
 		return false;
 
