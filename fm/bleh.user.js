@@ -127703,7 +127703,7 @@ var bleh = (() => {
       if (!url) return;
       if (getPreloadCache(url, cache2)) return;
       if (pending.has(url)) return;
-      log("prefetching", "preload", "info", { url });
+      log("prefetching", "preload", "info", { url, cache: cache2 });
       const controller = new AbortController();
       const promise = fetch(url, {
         method: "GET",
@@ -127717,9 +127717,6 @@ var bleh = (() => {
         priority: "high",
         signal: controller.signal
       }).then(async (res) => {
-        if (!res.ok) {
-          return;
-        }
         const type = res.headers.get("content-type") || "";
         if (!type.includes("text/html")) {
           throw new Error(`expected text/html not.. ${type}`);
@@ -127751,6 +127748,17 @@ var bleh = (() => {
       const timer = setTimeout(() => {
         preload(link.href);
         hovers.delete(link);
+        setTimeout(() => {
+          if (!link.matches(":hover")) {
+            const url = createPreloadURL(link.href);
+            const processing = url && pending.get(url);
+            processing?.controller.abort();
+            log("cancelled due to leaving hover", "preload", "info", {
+              link,
+              url
+            });
+          }
+        }, 100);
       }, 45);
       hovers.set(link, timer);
     });
@@ -127766,8 +127774,8 @@ var bleh = (() => {
       if (!useSettings.get("preload")) return;
       if (options.type != "GET") return;
       if (!options.url.includes("_pjax=%23content")) return;
-      const url = new URL(options.url, window.location.href);
-      const href = url.href;
+      const href = createPreloadURL(options.url);
+      if (!href) return;
       const cached = getPreloadCache(href, cache2);
       if (cached) {
         log("hit cache", "preload");
