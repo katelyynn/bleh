@@ -53,6 +53,7 @@
 		width: var(--grid-item-size);
 		height: var(--grid-item-size);
 		animation: none !important;
+		aspect-ratio: unset !important;
 
 		&:after,
 		&:before {

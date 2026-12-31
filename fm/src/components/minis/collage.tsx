@@ -559,12 +559,12 @@ export function collage({ content, settings }: MiniElements) {
 								)}" alt=${data.name} loading="lazy">
                             </div>
                             ${
-								settings.collage_grid_text ||
-								settings.collage_grid_plays
+								useSettings.get('collage_grid_text') ||
+								useSettings.get('collage_grid_plays')
 									? html.node`
                             <div class="grid-items-item-details">
                                 ${
-									settings.collage_grid_text
+									useSettings.get('collage_grid_text')
 										? html.node`
                                 <p class="grid-items-item-main-text">
                                     <a class="link-block-target" href="${root}music/${redirect()}${template}" title="${data.name}">
@@ -579,13 +579,13 @@ export function collage({ content, settings }: MiniElements) {
 										? html.node`
                                 <p class="grid-items-item-aux-text">
                                     ${
-										settings.collage_grid_text
+										useSettings.get('collage_grid_text')
 											? html.node`
                                     <a class="grid-items-item-aux-block" href="${root}music/${redirect()}${data.sister}">
                                         ${data.sister}
                                     </a>
                                     ${
-										settings.collage_grid_plays
+										useSettings.get('collage_grid_plays')
 											? html.node`
                                     <a class="grid-item-plays icon-mask" href="${root}user/${page.name}/library/music/${redirect()}${template}?date_preset=${timeframe.current.value}" target="_blank">
                                         ${data.plays.toLocaleString(lang)}
@@ -594,7 +594,9 @@ export function collage({ content, settings }: MiniElements) {
 											: ''
 									}
                                     `
-											: settings.collage_grid_plays
+											: useSettings.get(
+														'collage_grid_plays',
+												  )
 												? html.node`
                                     <a class="grid-item-plays icon-mask" href="${root}user/${page.name}/library/music/${redirect()}${template}?date_preset=${timeframe.current.value}" target="_blank">
                                         ${tl(trans.count_plays, {
@@ -608,7 +610,7 @@ export function collage({ content, settings }: MiniElements) {
                                 `
 										: html.node`
                                 ${
-									settings.collage_grid_plays
+									useSettings.get('collage_grid_plays')
 										? html.node`
                                 <p class="grid-items-item-aux-text">
                                     <a class="grid-item-plays icon-mask" href="${root}user/${page.name}/library/music/${redirect()}${template}?date_preset=${timeframe.current.value}" target="_blank">
