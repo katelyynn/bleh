@@ -30,6 +30,7 @@ import { status } from '@/components/dialog/status.js';
 import { EventSmallCalendar } from '@/components/event/icon';
 import { EventItem } from '@/components/event/item.tsx';
 import { Input } from '@/components/input/input.tsx';
+import { LoadingState } from '@/components/loading/loading';
 import {
 	LyricsSnippet,
 	LyricsSnippetPlaceholder,
@@ -1979,6 +1980,13 @@ export function mualani() {
 					</DemoItem>
 					<DemoItem label='LyricsSnippet (loading)'>
 						<LyricsSnippetPlaceholder />
+					</DemoItem>
+				</DemoGrid>
+			</section>
+			<section id='loading'>
+				<DemoGrid>
+					<DemoItem label='LoadingState'>
+						<LoadingState />
 					</DemoItem>
 				</DemoGrid>
 			</section>

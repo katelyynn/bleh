@@ -8,7 +8,7 @@ import { log } from '@/build/log';
 import { auth, page, root } from '@/build/page';
 import { lang, tl, trans } from '@/build/trans';
 import { HeatmapTooltip } from '@/components/date/heatmap.tsx';
-import { LoadingData } from '@/components/loading/loading.tsx';
+import { LoadingData, LoadingState } from '@/components/loading/loading.tsx';
 import { collect_last_60 } from '@/components/profile/graph.tsx';
 import { hover_tooltip } from '@/components/shared/tooltips.tsx';
 import {
@@ -100,11 +100,11 @@ export function profile_summary(
 									'icon-mask',
 								]}
 							>
-								<LoadingData>
+								<LoadingState>
 									{tl(trans.loading_count_days, {
 										c: 60,
 									})}
-								</LoadingData>
+								</LoadingState>
 							</Div>
 						) : (
 							auth.name && (

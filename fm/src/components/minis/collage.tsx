@@ -13,7 +13,7 @@ import { notify, notify_rm } from '@/components/dialog/notify';
 import { download } from '@/components/dialog/share';
 import { SettingsFooter } from '@/components/form/footer.tsx';
 import { InputGroup } from '@/components/input/input.tsx';
-import { LoadingData } from '@/components/loading/loading.tsx';
+import { LoadingData, LoadingState } from '@/components/loading/loading.tsx';
 import { Placeholder } from '@/components/loading/placeholder.tsx';
 import { CompareBody } from '@/components/minis/main.tsx';
 import { redirect } from '@/components/music/music';
@@ -395,13 +395,13 @@ export function collage({ content, settings }: MiniElements) {
 
 	function get_grid(current_page: number, pages: number) {
 		body.current.replaceChildren(
-			<LoadingData>
+			<LoadingState>
 				{tl(trans.gathering_plays_for_user_pages, {
 					u: page.name,
 					current_page,
 					pages,
 				})}
-			</LoadingData>,
+			</LoadingState>,
 		);
 
 		fetch(
@@ -686,9 +686,9 @@ export function collage({ content, settings }: MiniElements) {
 			const loading = createRef();
 			body.current.replaceChildren(
 				<>
-					<LoadingData ref={loading}>
+					<LoadingState ref={loading}>
 						{tl(trans.waiting_for_images)}
-					</LoadingData>
+					</LoadingState>
 					{collage_dom}
 				</>,
 			);

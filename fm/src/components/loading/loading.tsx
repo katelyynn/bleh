@@ -5,7 +5,8 @@
  */
 
 import { createRef, ReactNode } from 'jsx-dom';
-import { Div } from '../jsx/elements';
+import { Div, Span } from '../jsx/elements';
+import { Icon, icons } from '../shared/icon';
 
 interface LoadingDataProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -24,6 +25,35 @@ export function LoadingData({
 				class={['loading-data-text', type != 'loading' && type]}
 				ref={ref}
 			>
+				{children}
+			</Div>
+		</Div>
+	);
+}
+
+interface LoadingStateProps {
+	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
+	children?: ReactNode;
+}
+
+export function LoadingState({
+	ref,
+	children = 'Loading something awesome...',
+}: LoadingStateProps) {
+	return (
+		<Div class='loading-state'>
+			<Div class='loading-state-top'>
+				<Span class='loading-state-item item1'>
+					<Icon name={icons.artist} />
+				</Span>
+				<Span class='loading-state-item item2'>
+					<Icon name={icons.album} />
+				</Span>
+				<Span class='loading-state-item item3'>
+					<Icon name={icons.track} />
+				</Span>
+			</Div>
+			<Div class='loading-state-bottom' ref={ref}>
 				{children}
 			</Div>
 		</Div>
