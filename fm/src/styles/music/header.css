@@ -17,6 +17,11 @@
 		display: none !important;
 	}
 }
+.social-links {
+	flex-direction: column;
+	gap: 1px;
+	flex-wrap: unset;
+}
 
 .music-link {
 	display: flex !important;
@@ -26,9 +31,11 @@
 	padding: 0 0 0 calc(var(--icon-size) + 4px);
 	--col: oklch(var(--l3-c));
 	color: var(--col) !important;
-	--mask-colour: color-mix(in oklch,
-			oklch(var(--l3-c)),
-			oklch(var(--l4-c)) 30%);
+	--mask-colour: color-mix(
+		in oklch,
+		oklch(var(--l3-c)),
+		oklch(var(--l4-c)) 30%
+	);
 	--shadow: none;
 	--radius: 0;
 	transform: unset !important;
@@ -58,14 +65,20 @@
 	--line-colour: transparent;
 	--line-colour-active: currentColor;
 
-	--bg: linear-gradient(to right, var(--line-colour-active), var(--line-colour-active)),
-	linear-gradient(to right, var(--line-colour), var(--line-colour)) !important;
+	--bg:
+		linear-gradient(
+			to right,
+			var(--line-colour-active),
+			var(--line-colour-active)
+		),
+		linear-gradient(to right, var(--line-colour), var(--line-colour)) !important;
 	background-repeat: no-repeat !important;
-	background-size: var(--link-underline-size, 0%) var(--line-thickness),
-	100% var(--line-thickness) !important;
+	background-size:
+		var(--link-underline-size, 0%) var(--line-thickness),
+		100% var(--line-thickness) !important;
 	background-position: calc(-1 * (var(--icon-size) + 2px)) 100% !important;
 
-	&[data-host-unknown="true"] {
+	&[data-host-unknown='true'] {
 		&:before {
 			mask-image: none !important;
 			-webkit-mask-image: none !important;
@@ -80,11 +93,13 @@
 		display: none !important;
 	}
 
-	background-image: linear-gradient(to right, var(--mask-colour), var(--mask-colour)),
-	linear-gradient(to right, transparent, transparent);
+	background-image:
+		linear-gradient(to right, var(--mask-colour), var(--mask-colour)),
+		linear-gradient(to right, transparent, transparent);
 	background-repeat: no-repeat;
-	background-size: 0% var(--line-thickness),
-	100% var(--line-thickness);
+	background-size:
+		0% var(--line-thickness),
+		100% var(--line-thickness);
 	background-position: calc(-1 * (12px + 2px)) 100%;
 
 	transition-property: background-size;
@@ -92,17 +107,87 @@
 	transition-timing-function: var(--trans-function);
 
 	&:hover {
-		background-size: 100% var(--line-thickness), 100% var(--line-thickness);
+		background-size:
+			100% var(--line-thickness),
+			100% var(--line-thickness);
 	}
+
+	&.on-side {
+		background-color: oklch(var(--k4) / 10%);
+		border-radius: var(--radius-xs);
+		background-image: unset;
+
+		--v: 7px;
+		--s: 9px;
+
+		padding: var(--v) var(--s) var(--v)
+			calc(var(--s) + var(--icon-size) + 6px);
+		--left: var(--s);
+
+		transition-property: background-color, translate;
+		transition-duration: var(--trans);
+		transition-timing-function: var(--trans-function);
+
+		&:hover {
+			background-color: oklch(var(--k4) / 20%);
+			transition-property: translate;
+		}
+
+		&:active {
+			background-color: oklch(var(--k4) / 30%);
+			translate: 0 1px;
+		}
+
+		&:first-child {
+			border-top-left-radius: var(--radius-m);
+			border-top-right-radius: var(--radius-m);
+		}
+
+		&:last-child {
+			border-bottom-left-radius: var(--radius-m);
+			border-bottom-right-radius: var(--radius-m);
+		}
+	}
+}
+.social-link-name {
+	font-weight: var(--font-weight-medium);
+	flex: 1;
+}
+.social-link-href {
+	opacity: 0.5;
+	max-width: 50%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	-webkit-box-orient: horizontal;
+	display: -webkit-box;
+	-webkit-line-clamp: 1;
+}
+.social-link-icon {
+	flex-shrink: 0;
+}
+
+.social-link-disclaimer {
+	cursor: default;
+	color: oklch(var(--c3));
+	font-size: var(--font-size-sm);
+	line-height: var(--line-height-sm);
+
+	margin-top: 4px;
+	text-align: center;
 }
 
 .music-small-header {
 	margin-top: var(--card-gap);
 	margin-bottom: 6px;
 
-	&>span>.new-badge {
+	& > span > .new-badge {
 		margin-left: 6px;
 	}
+
+	justify-content: unset;
+	align-items: center;
+	--icon-size: 12px;
+	gap: 2px;
 }
 
 .metadata-row {
@@ -112,8 +197,8 @@
 
 	flex-direction: column;
 
-	&>.metadata-group {
-		&>.music-small-header {
+	& > .metadata-group {
+		& > .music-small-header {
 			margin-top: unset;
 		}
 	}
@@ -163,7 +248,7 @@
 	opacity: 0 !important;
 }
 
-.col-main>.section-controls {
+.col-main > .section-controls {
 	display: none;
 }
 

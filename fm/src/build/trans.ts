@@ -1984,6 +1984,9 @@ export const trans = {
 		pl: 'Linki',
 		zh: '链接',
 	},
+	social_link_disclaimer: {
+		en: 'Provided by the user, be careful when browsing.',
+	},
 	event: {
 		en: 'Event',
 		de: 'Event',

@@ -18,14 +18,21 @@ import { Icon, icons } from '@/components/shared/icon.tsx';
 import { can_trust_link } from '@/pages/music/wiki.tsx';
 import { exclude } from '@/types/generic';
 import { ReactNode } from 'jsx-dom';
+import { Span } from '../jsx/elements';
 
 interface SocialLinkProps {
 	className?: string;
 	href: string;
+	side?: boolean;
 	children?: ReactNode;
 }
 
-export function SocialLink({ className, href, children }: SocialLinkProps) {
+export function SocialLink({
+	className,
+	href,
+	side,
+	children,
+}: SocialLinkProps) {
 	const link = new URL(href, `https://www.last.fm${root}`);
 	const host = link.hostname;
 	const path = link.pathname;
@@ -51,6 +58,7 @@ export function SocialLink({ className, href, children }: SocialLinkProps) {
 				'colourful',
 				'icon',
 				className,
+				side && 'on-side',
 			]}
 			href={href}
 			target='_blank'
@@ -68,8 +76,20 @@ export function SocialLink({ className, href, children }: SocialLinkProps) {
 			style={`--favi: url(https://icons.duckduckgo.com/ip3/${link.host}.ico)`}
 			{...exclude}
 		>
-			{label}
-			<Icon name={icons.external} />
+			{!side ? (
+				<>
+					{label}
+					<Icon name={icons.external} />
+				</>
+			) : (
+				<>
+					<Span class='social-link-name'>{label}</Span>
+					{children && (
+						<Span class='social-link-href'>{link.host}</Span>
+					)}
+					<Icon className='social-link-icon' name={icons.external} />
+				</>
+			)}
 		</a>
 	);
 }

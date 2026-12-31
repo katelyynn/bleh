@@ -10,6 +10,9 @@ import { SocialLink } from '@/components/text/social_link.tsx';
 import { social_link } from '@/types/markdown.ts';
 import DOMPurify from 'dompurify';
 import { ReactElement } from 'jsx-dom';
+import { Div } from '../jsx/elements';
+import { Icon, icons } from '../shared/icon';
+import { SubText } from '../text/sub';
 
 // retrieves social links if a user supplies them
 export const social_links_extension = (links: social_link[]) => [
@@ -113,13 +116,23 @@ export function social_links(body: ReactElement, links: social_link[]) {
 	if (links.length == 0) return;
 
 	body.appendChild(
-		<div class='social-links-container'>
-			<div class='sub-text music-small-header'>{tl(trans.links)}</div>
-			<div class='music-links social-links'>
+		<Div class='social-links-container'>
+			<SubText smallHeader>
+				<Icon name={icons.profile_links} />
+				{tl(trans.links)}
+			</SubText>
+			<Div class='music-links social-links'>
 				{links.map((link) => {
-					return <SocialLink href={link.url}>{link.name}</SocialLink>;
+					return (
+						<SocialLink href={link.url} side>
+							{link.name}
+						</SocialLink>
+					);
 				})}
-			</div>
-		</div>,
+			</Div>
+			<Div class='social-link-disclaimer'>
+				{tl(trans.social_link_disclaimer)}
+			</Div>
+		</Div>,
 	);
 }

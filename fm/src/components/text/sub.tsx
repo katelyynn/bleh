@@ -10,13 +10,24 @@ import { ReactNode } from 'jsx-dom';
 interface SubTextProps {
 	className?: string;
 	spaceBelow?: boolean;
+	smallHeader?: boolean;
 	children: ReactNode;
 }
 
-export function SubText({ className, spaceBelow, children }: SubTextProps) {
+export function SubText({
+	className,
+	spaceBelow,
+	smallHeader,
+	children,
+}: SubTextProps) {
 	return (
 		<label
-			class={['sub-text', className, spaceBelow && 'space-below']}
+			class={[
+				'sub-text',
+				className,
+				spaceBelow && 'space-below',
+				smallHeader && 'music-small-header',
+			]}
 			{...exclude}
 		>
 			{children}
