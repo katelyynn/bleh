@@ -8,8 +8,10 @@ import { auth, page, root } from '@/build/page';
 import { copy, sanitise } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
 import { Button } from '../button/button';
+import { Div } from '../jsx/elements';
+import { Section } from '../jsx/page';
 import { LoadingData } from '../loading/loading';
-import { MenuContents } from '../menu/menu';
+import { MenuContents, MenuSeparator } from '../menu/menu';
 import { redirect } from '../music/music';
 import { avatar } from '../shared/avatar';
 import { Icon, icons } from '../shared/icon';
@@ -37,11 +39,11 @@ export function TasteArtist({ artist }: TasteArtistProps) {
 	);
 }
 
-export type profileTaste =
+export type ProfileTaste =
 	'super' | 'very_high' | 'high' | 'medium' | 'low' | 'very_low' | '';
 
 interface ProfileTasteProps {
-	tier: profileTaste;
+	tier: ProfileTaste;
 	formal: string;
 	percentage: string;
 	artists: string[];
@@ -133,7 +135,7 @@ export function ProfileTaste({
 					</Button>
 				</>
 			)}
-			<div class='sep' />
+			<MenuSeparator />
 			<Button
 				menu
 				onClick={() => {
@@ -153,54 +155,54 @@ export function ProfileTaste({
 	);
 
 	const taste_wrap = (
-		<section class={['profile-taste', 'colourful']} data-taste={tier}>
-			<div class='profile-taste-texture'>
+		<Section class={['profile-taste', 'colourful']} data-taste={tier}>
+			<Div class='profile-taste-texture'>
 				<Icon />
 				<Icon />
 				<Icon />
-			</div>
-			<div class='profile-taste-top'>
-				<div class={['profile-taste-top-badges']}>
-					<div class='profile-taste-top-icon'>
+			</Div>
+			<Div class='profile-taste-top'>
+				<Div class={['profile-taste-top-badges']}>
+					<Div class='profile-taste-top-icon'>
 						<Icon />
 						{!['super', 'very_low'].includes(tier) && (
 							<Icon className='profile-taste-top-icon-back' />
 						)}
-					</div>
-					<div class='profile-taste-top-badge-percent'>
+					</Div>
+					<Div class='profile-taste-top-badge-percent'>
 						{percentage.slice(0, -1)}
 						<span class='percent-marker'>%</span>
-					</div>
-					<div class='profile-taste-top-badge-formal'>{formal}</div>
-				</div>
+					</Div>
+					<Div class='profile-taste-top-badge-formal'>{formal}</Div>
+				</Div>
 				<div class={['profile-taste-top-bar']}>
-					<div
+					<Div
 						class={['profile-taste-top-bar-fill']}
 						style={{ width: percentage }}
 					/>
 				</div>
-			</div>
-			<div class='profile-taste-middle'>
+			</Div>
+			<Div class='profile-taste-middle'>
 				{valentine && (
 					<>
-						<div class='profile-taste-valentine-top'>
-							<div class={['profile-taste-avatar', 'avatar']}>
+						<Div class='profile-taste-valentine-top'>
+							<Div class={['profile-taste-avatar', 'avatar']}>
 								<img
 									src={avatar(auth.avatar!, 'avatar170s')}
 									alt={auth.name!}
 								/>
-							</div>
-							<div class='profile-taste-heart'>
+							</Div>
+							<Div class='profile-taste-heart'>
 								<Icon />
-							</div>
-							<div class={['profile-taste-avatar', 'avatar']}>
+							</Div>
+							<Div class={['profile-taste-avatar', 'avatar']}>
 								<img
 									src={avatar(page.avatar, 'avatar170s')}
 									alt={page.name}
 								/>
-							</div>
-						</div>
-						<div class='profile-taste-valentine'>
+							</Div>
+						</Div>
+						<Div class='profile-taste-valentine'>
 							{tl(trans.valentine_header, {
 								u: (
 									<i class='profile-taste-valentine-subtle'>
@@ -208,10 +210,10 @@ export function ProfileTaste({
 									</i>
 								),
 							})}
-						</div>
+						</Div>
 					</>
 				)}
-				<div class='profile-taste-artists'>
+				<Div class='profile-taste-artists'>
 					{tl(trans.you_share_artists_with, {
 						artists: (
 							<>
@@ -233,16 +235,16 @@ export function ProfileTaste({
 							</>
 						),
 					})}
-				</div>
-			</div>
+				</Div>
+			</Div>
 			{artists.length > 0 && (
-				<div class='profile-taste-lower'>
+				<Div class='profile-taste-lower'>
 					<SeeMore opens={taste_menu}>
 						{tl(trans.view_details)}
 					</SeeMore>
-				</div>
+				</Div>
 			)}
-		</section>
+		</Section>
 	);
 
 	return taste_wrap;

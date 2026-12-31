@@ -19,7 +19,7 @@ import { Button } from '@/components/button/button.tsx';
 import { notify } from '@/components/dialog/notify';
 import { MarkdownField } from '@/components/markdown/field.tsx';
 import { markdown, markdown_preview } from '@/components/markdown/markdown';
-import { MenuContents } from '@/components/menu/menu.tsx';
+import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
 import {
 	correct_artist,
 	correct_item_by_artist,
@@ -297,7 +297,7 @@ export function patch_shouts() {
 						<Icon name={icons.copy} />
 						{tl(trans.copy)}
 					</Button>
-					<div class='sep' />
+					<MenuSeparator />
 				</>,
 				menu.firstElementChild,
 			);

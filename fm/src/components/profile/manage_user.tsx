@@ -9,7 +9,7 @@ import { copy } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
 import { Button } from '@/components/button/button.tsx';
 import { share } from '@/components/dialog/share';
-import { MenuContents } from '@/components/menu/menu.tsx';
+import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
 import { ff } from '@/components/settings/sku';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { menu_tooltip } from '@/components/shared/tooltips.tsx';
@@ -44,7 +44,7 @@ export function manage_user(button) {
 			</Button>
 			{can_block_or_report && (
 				<>
-					<div class='sep' />
+					<MenuSeparator />
 					{can_block && (
 						<Button
 							menu

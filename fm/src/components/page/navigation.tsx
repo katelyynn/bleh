@@ -1340,7 +1340,7 @@ export function append_nav() {
 				<Icon name={icons.copy} />
 				{tl(trans.copy_username)}
 			</Button>
-			<div class='sep' />
+			<MenuSeparator />
 			<GenericLinkMenu
 				link={`${root}user/${auth.name}`}
 				copy_link={`${root}user/${auth.name}`}
@@ -2012,7 +2012,7 @@ function NavigationFriends({ instance, side }: NavigationFriendsProps) {
 			{friends.map((friend: string, i: number) => (
 				<NavigationFriend name={friend} key={i} instance={instance} />
 			))}
-			<div class='sep' />
+			<MenuSeparator />
 			<Button
 				menu
 				onClick={() => {
