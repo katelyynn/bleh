@@ -174,6 +174,7 @@ export function patch_shouts() {
 							button.firstChild,
 						);
 					} else if (button.classList.contains('shout-reply')) {
+						button.setAttribute('data-no-preload', '');
 						button.appendChild(<Icon name={icons.external} />);
 					}
 				});

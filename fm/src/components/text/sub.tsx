@@ -10,6 +10,7 @@ import { ReactNode } from 'jsx-dom';
 interface SubTextProps {
 	className?: string;
 	spaceBelow?: boolean;
+	spaceBetween?: boolean;
 	smallHeader?: boolean;
 	children: ReactNode;
 }
@@ -17,6 +18,7 @@ interface SubTextProps {
 export function SubText({
 	className,
 	spaceBelow,
+	spaceBetween,
 	smallHeader,
 	children,
 }: SubTextProps) {
@@ -26,6 +28,7 @@ export function SubText({
 				'sub-text',
 				className,
 				spaceBelow && 'space-below',
+				spaceBetween && 'space-between',
 				smallHeader && 'music-small-header',
 			]}
 			{...exclude}

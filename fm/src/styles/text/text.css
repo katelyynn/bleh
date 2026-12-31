@@ -41,6 +41,9 @@
 	&.space-below {
 		margin-bottom: var(--card-gap);
 	}
+	&.space-between {
+		justify-content: space-between !important;
+	}
 
 	& + .header-with-icon {
 		margin-top: 4px;
