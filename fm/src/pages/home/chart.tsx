@@ -83,6 +83,16 @@ export function bleh_charts() {
 			);
 		});
 
+		const slides = document.body.querySelectorAll('.charts-header-item');
+		slides.forEach((slide) => {
+			const image = slide.querySelector(
+				'.charts-header-thumbnail',
+			) as HTMLImageElement;
+
+			colourFromImage(image, false, [slide]);
+			slide.classList.add('colourful');
+		});
+
 		return;
 	}
 

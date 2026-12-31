@@ -5,6 +5,10 @@
 	background-image: unset;
 }
 
+body {
+	--chart-header-size: 500px;
+}
+
 .charts-header-date {
 	background: oklch(var(--k4) / 50%) !important;
 	border-radius: var(--radius-s);
@@ -42,6 +46,7 @@
 
 .charts-header-item {
 	border: unset;
+	height: var(--chart-header-size);
 }
 
 .charts-header {
@@ -116,7 +121,7 @@
 		position: absolute;
 		inset: -400px -200px -180px;
 		border-radius: var(--radius-m);
-		background-color: oklch(var(--k4) / 15%);
+		background: linear-gradient(90deg, oklch(var(--k4) / 10%), transparent);
 
 		rotate: -12deg;
 
@@ -137,7 +142,9 @@
 .charts-header-thumbnail {
 	border-radius: var(--radius-m);
 	box-shadow: var(--card-shadow);
-	rotate: 2deg;
+
+	position: relative;
+	top: 20px;
 }
 
 .chart-station-button {
