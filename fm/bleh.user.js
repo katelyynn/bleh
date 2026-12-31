@@ -122648,18 +122648,12 @@ var bleh = (() => {
       const playlink = video.querySelector(
         ".video-preview-playlink a"
       );
-      playlink?.remove();
-      video.appendChild(
-        /* @__PURE__ */ jsx(
-          "a",
-          {
-            class: ["link-block-cover-link", "track-video-cover"],
-            href: playlink.href,
-            target: "_blank",
-            children: /* @__PURE__ */ jsx("span", { class: "track-video-play", children: /* @__PURE__ */ jsx(Icon, { name: icons.play }) })
-          }
-        )
+      playlink.classList = "link-block-cover-link track-video-cover js-playlink";
+      playlink.removeAttribute("title");
+      playlink.replaceChildren(
+        /* @__PURE__ */ jsx(Span, { class: "track-video-play", children: /* @__PURE__ */ jsx(Icon, { name: icons.play }) })
       );
+      video.appendChild(playlink);
     }
   }
 

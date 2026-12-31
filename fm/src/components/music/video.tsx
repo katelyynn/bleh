@@ -6,6 +6,7 @@
 
 import { page } from '@/build/page';
 import { tl, trans } from '@/build/trans';
+import { Span } from '../jsx/elements';
 import { Icon, icons } from '../shared/icon';
 import { PanelHead } from '../text/head';
 import { PanelTop, ViewButtons } from '../text/see_more';
@@ -70,18 +71,17 @@ export function trackVideo() {
 		const playlink = video.querySelector(
 			'.video-preview-playlink a',
 		) as HTMLAnchorElement;
-		playlink?.remove();
 
-		video.appendChild(
-			<a
-				class={['link-block-cover-link', 'track-video-cover']}
-				href={playlink.href}
-				target='_blank'
-			>
-				<span class='track-video-play'>
-					<Icon name={icons.play} />
-				</span>
-			</a>,
+		playlink.classList =
+			'link-block-cover-link track-video-cover js-playlink';
+		playlink.removeAttribute('title');
+
+		playlink.replaceChildren(
+			<Span class='track-video-play'>
+				<Icon name={icons.play} />
+			</Span>,
 		);
+
+		video.appendChild(playlink);
 	}
 }
