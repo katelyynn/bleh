@@ -146,7 +146,7 @@ export function bleh_artists() {
 	checkup_page_structure(is_subpage, artist_header);
 
 	if (ff('refreshed_music_nav')) {
-		const avatar = artist_header.querySelector(
+		const image = artist_header.querySelector(
 			'.header-new-background-image',
 		) as HTMLElement;
 		const title = artist_header.querySelector(
@@ -166,7 +166,7 @@ export function bleh_artists() {
 				type='artist'
 				avatar={
 					<PageHeaderAvatar
-						url={avatar?.getAttribute('content') || ''}
+						url={image?.getAttribute('content') || ''}
 						paint={useSettings.get('hue_from_artist') as boolean}
 						type='artist'
 					/>
@@ -191,7 +191,7 @@ export function bleh_artists() {
 			);
 		}
 
-		if (avatar) register_background(avatar.getAttribute('content'));
+		if (image) register_background(image.getAttribute('content'));
 		else register_background(null);
 
 		append_header(pageHeader);

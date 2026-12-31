@@ -236,6 +236,7 @@ export type avatar_dimensions =
 	| '300x300'
 	| '370x208'
 	| '500x500'
+	| '770x0'
 	| '1170x658'
 	| 'arG'
 	| 'ar0';

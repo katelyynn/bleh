@@ -434,10 +434,7 @@
 
 	&[aria-expanded='true'],
 	&:hover {
-		translate: 0 -1px;
-
 		& > .page-header-avatar-glow {
-			scale: 1;
 			opacity: 0.6;
 			/*animation: page_avatar 3s var(--trans-function-ani) infinite;*/
 		}
@@ -463,10 +460,10 @@
 		}
 	}
 
-	&[data-type='artist'] {
-		aspect-ratio: var(--artist-size, 1 / 1);
+	/*&[data-type='artist'] {
 		width: unset;
-	}
+		min-width: 200px;
+	}*/
 }
 
 .page-header-avatar-glow {
@@ -475,12 +472,10 @@
 	border-radius: var(--page-header-avatar-radius);
 
 	outline: 3px solid oklch(var(--l3-c) / 90%);
-	outline-offset: 3px;
 
-	scale: 1.06;
 	opacity: 0;
 
-	transition-property: scale, opacity;
+	transition-property: opacity;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 }

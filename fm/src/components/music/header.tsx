@@ -55,6 +55,9 @@ export function PageHeaderAvatar({
 	const image = createRef();
 	const glow = createRef();
 
+	//const sizing = type == 'artist' ? '770x0' : 'avatar300s';
+	const sizing = 'avatar300s';
+
 	const elem = (
 		<div
 			class={['page-header-avatar', 'colourful']}
@@ -73,7 +76,7 @@ export function PageHeaderAvatar({
 		>
 			{url ? (
 				<img
-					src={avatar(url, 'avatar300s')}
+					src={avatar(url, sizing)}
 					crossOrigin='anonymous'
 					ref={image}
 					{...exclude}
