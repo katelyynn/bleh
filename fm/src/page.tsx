@@ -186,11 +186,12 @@ function body() {
 		setTimeout(() => {
 			linkPreloader();
 		}, 500);
+
+		register_rabbit();
 	});
 
 	// messaging
 	load_dialogs();
-	register_rabbit();
 
 	notices();
 

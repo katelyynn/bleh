@@ -21613,982 +21613,53 @@ var bleh = (() => {
     version: () => version
   });
 
-  // node_modules/.pnpm/@ungap+weakmap@0.2.1/node_modules/@ungap/weakmap/esm/index.js
-  var self2 = {};
-  try {
-    self2.WeakMap = WeakMap;
-  } catch (WeakMap2) {
-    self2.WeakMap = (function(id, Object2) {
-      "use strict";
-      var dP = Object2.defineProperty;
-      var hOP = Object2.hasOwnProperty;
-      var proto = WeakMap3.prototype;
-      proto.delete = function(key) {
-        return this.has(key) && delete key[this._];
-      };
-      proto.get = function(key) {
-        return this.has(key) ? key[this._] : void 0;
-      };
-      proto.has = function(key) {
-        return hOP.call(key, this._);
-      };
-      proto.set = function(key, value) {
-        dP(key, this._, { configurable: true, value });
-        return this;
-      };
-      return WeakMap3;
-      function WeakMap3(iterable) {
-        dP(this, "_", { value: "_@ungap/weakmap" + id++ });
-        if (iterable)
-          iterable.forEach(add, this);
-      }
-      function add(pair) {
-        this.set(pair[0], pair[1]);
-      }
-    })(Math.random(), Object);
-  }
-  var esm_default = self2.WeakMap;
-
-  // node_modules/.pnpm/domconstants@0.1.2/node_modules/domconstants/esm/index.js
-  var UID = "-" + Math.random().toFixed(6) + "%";
-  var UID_IE = false;
-  try {
-    if (!(function(template, content2, tabindex) {
-      return content2 in template && (template.innerHTML = "<p " + tabindex + '="' + UID + '"></p>', template[content2].childNodes[0].getAttribute(tabindex) == UID);
-    })(document.createElement("template"), "content", "tabindex")) {
-      UID = "_dt: " + UID.slice(1, -1) + ";";
-      UID_IE = true;
+  // src/build/log.ts
+  function log(text4, identifier, type = "info", append = {}) {
+    let identifierColour = "#C8DD88";
+    switch (identifier) {
+      case "load":
+        identifierColour = "#8CB9D9";
+        break;
+      case "lotus":
+        identifierColour = "#8CD9A6";
+        break;
+      case "season":
+        identifierColour = "#65B6D8";
+        break;
+      case "page":
+        identifierColour = "#E4B381";
+        break;
+      case "page structure":
+        identifierColour = "#D88A69";
+        break;
+      case "style":
+        identifierColour = "#C9C678";
+        break;
+      case "profile":
+        identifierColour = "#D56854";
+        break;
+      case "settings":
+        identifierColour = "#6D6977";
+        break;
+      case "sponsor":
+        identifierColour = "#CE4E88";
+        break;
     }
-  } catch (meh) {
-  }
-  var UIDC = "<!--" + UID + "-->";
-  var COMMENT_NODE = 8;
-  var ELEMENT_NODE = 1;
-  var TEXT_NODE = 3;
-  var SHOULD_USE_TEXT_CONTENT = /^(?:plaintext|script|style|textarea|title|xmp)$/i;
-  var VOID_ELEMENTS = /^(?:area|base|br|col|embed|hr|img|input|keygen|link|menuitem|meta|param|source|track|wbr)$/i;
-
-  // node_modules/.pnpm/domsanitizer@0.2.3/node_modules/domsanitizer/esm/index.js
-  function esm_default2(template) {
-    return template.join(UIDC).replace(selfClosing, fullClosing).replace(attrSeeker, attrReplacer);
-  }
-  var spaces = " \\f\\n\\r\\t";
-  var almostEverything = "[^" + spaces + `\\/>"'=]+`;
-  var attrName = "[" + spaces + "]+" + almostEverything;
-  var tagName = "<([A-Za-z]+[A-Za-z0-9:._-]*)((?:";
-  var attrPartials = `(?:\\s*=\\s*(?:'[^']*?'|"[^"]*?"|<[^>]*?>|` + almostEverything.replace("\\/", "") + "))?)";
-  var attrSeeker = new RegExp(tagName + attrName + attrPartials + "+)([" + spaces + "]*/?>)", "g");
-  var selfClosing = new RegExp(tagName + attrName + attrPartials + "*)([" + spaces + "]*/>)", "g");
-  var findAttributes = new RegExp("(" + attrName + `\\s*=\\s*)(['"]?)` + UIDC + "\\2", "gi");
-  function attrReplacer($0, $1, $2, $3) {
-    return "<" + $1 + $2.replace(findAttributes, replaceAttributes) + $3;
-  }
-  function replaceAttributes($0, $1, $2) {
-    return $1 + ($2 || '"') + UID + ($2 || '"');
-  }
-  function fullClosing($0, $1, $2) {
-    return VOID_ELEMENTS.test($1) ? $0 : "<" + $1 + $2 + "></" + $1 + ">";
-  }
-
-  // node_modules/.pnpm/uarray@1.0.0/node_modules/uarray/esm/index.js
-  var { isArray } = Array;
-  var { indexOf, slice } = [];
-
-  // node_modules/.pnpm/umap@1.0.2/node_modules/umap/esm/index.js
-  var esm_default3 = (_) => ({
-    // About: get: _.get.bind(_)
-    // It looks like WebKit/Safari didn't optimize bind at all,
-    // so that using bind slows it down by 60%.
-    // Firefox and Chrome are just fine in both cases,
-    // so let's use the approach that works fast everywhere 👍
-    get: (key) => _.get(key),
-    set: (key, value) => (_.set(key, value), value)
-  });
-
-  // node_modules/.pnpm/uwire@1.1.0/node_modules/uwire/esm/index.js
-  var ELEMENT_NODE2 = 1;
-  var nodeType = 111;
-  var remove = ({ firstChild, lastChild: lastChild2 }) => {
-    const range = document.createRange();
-    range.setStartAfter(firstChild);
-    range.setEndAfter(lastChild2);
-    range.deleteContents();
-    return firstChild;
-  };
-  var diffable = (node, operation) => node.nodeType === nodeType ? 1 / operation < 0 ? operation ? remove(node) : node.lastChild : operation ? node.valueOf() : node.firstChild : node;
-  var persistent = (fragment) => {
-    const { childNodes } = fragment;
-    const { length } = childNodes;
-    if (length < 2)
-      return length ? childNodes[0] : fragment;
-    const nodes = slice.call(childNodes, 0);
-    const firstChild = nodes[0];
-    const lastChild2 = nodes[length - 1];
-    return {
-      ELEMENT_NODE: ELEMENT_NODE2,
-      nodeType,
-      firstChild,
-      lastChild: lastChild2,
-      valueOf() {
-        if (childNodes.length !== length) {
-          let i2 = 0;
-          while (i2 < length)
-            fragment.appendChild(nodes[i2++]);
-        }
-        return fragment;
-      }
-    };
-  };
-
-  // node_modules/.pnpm/@ungap+create-content@0.2.0/node_modules/@ungap/create-content/esm/index.js
-  var createContent = (function(document2) {
-    "use strict";
-    var FRAGMENT = "fragment";
-    var TEMPLATE = "template";
-    var HAS_CONTENT = "content" in create3(TEMPLATE);
-    var createHTML = HAS_CONTENT ? function(html3) {
-      var template = create3(TEMPLATE);
-      template.innerHTML = html3;
-      return template.content;
-    } : function(html3) {
-      var content2 = create3(FRAGMENT);
-      var template = create3(TEMPLATE);
-      var childNodes = null;
-      if (/^[^\S]*?<(col(?:group)?|t(?:head|body|foot|r|d|h))/i.test(html3)) {
-        var selector = RegExp.$1;
-        template.innerHTML = "<table>" + html3 + "</table>";
-        childNodes = template.querySelectorAll(selector);
-      } else {
-        template.innerHTML = html3;
-        childNodes = template.childNodes;
-      }
-      append(content2, childNodes);
-      return content2;
-    };
-    return function createContent2(markup, type) {
-      return (type === "svg" ? createSVG : createHTML)(markup);
-    };
-    function append(root2, childNodes) {
-      var length = childNodes.length;
-      while (length--)
-        root2.appendChild(childNodes[0]);
+    const appending = Object.keys(append).length > 0;
+    if (appending) {
+      console[type](
+        `%c${identifier}%c ${text4}`,
+        `background: ${identifierColour}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`,
+        "color: unset",
+        append
+      );
+    } else {
+      console[type](
+        `%c${identifier}%c ${text4}`,
+        `background: ${identifierColour}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`,
+        "color: unset"
+      );
     }
-    function create3(element) {
-      return element === FRAGMENT ? document2.createDocumentFragment() : document2.createElementNS("http://www.w3.org/1999/xhtml", element);
-    }
-    function createSVG(svg4) {
-      var content2 = create3(FRAGMENT);
-      var template = create3("div");
-      template.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + svg4 + "</svg>";
-      append(content2, template.firstChild.childNodes);
-      return content2;
-    }
-  })(document);
-  var esm_default4 = createContent;
-
-  // node_modules/.pnpm/udomdiff@1.1.2/node_modules/udomdiff/esm/index.js
-  var esm_default5 = (parentNode, a, b, get, before) => {
-    const bLength = b.length;
-    let aEnd = a.length;
-    let bEnd = bLength;
-    let aStart = 0;
-    let bStart = 0;
-    let map3 = null;
-    while (aStart < aEnd || bStart < bEnd) {
-      if (aEnd === aStart) {
-        const node = bEnd < bLength ? bStart ? get(b[bStart - 1], -0).nextSibling : get(b[bEnd], 0) : before;
-        while (bStart < bEnd)
-          parentNode.insertBefore(get(b[bStart++], 1), node);
-      } else if (bEnd === bStart) {
-        while (aStart < aEnd) {
-          if (!map3 || !map3.has(a[aStart]))
-            parentNode.removeChild(get(a[aStart], -1));
-          aStart++;
-        }
-      } else if (a[aStart] === b[bStart]) {
-        aStart++;
-        bStart++;
-      } else if (a[aEnd - 1] === b[bEnd - 1]) {
-        aEnd--;
-        bEnd--;
-      } else if (a[aStart] === b[bEnd - 1] && b[bStart] === a[aEnd - 1]) {
-        const node = get(a[--aEnd], -0).nextSibling;
-        parentNode.insertBefore(
-          get(b[bStart++], 1),
-          get(a[aStart++], -0).nextSibling
-        );
-        parentNode.insertBefore(get(b[--bEnd], 1), node);
-        a[aEnd] = b[bEnd];
-      } else {
-        if (!map3) {
-          map3 = /* @__PURE__ */ new Map();
-          let i2 = bStart;
-          while (i2 < bEnd)
-            map3.set(b[i2], i2++);
-        }
-        if (map3.has(a[aStart])) {
-          const index3 = map3.get(a[aStart]);
-          if (bStart < index3 && index3 < bEnd) {
-            let i2 = aStart;
-            let sequence = 1;
-            while (++i2 < aEnd && i2 < bEnd && map3.get(a[i2]) === index3 + sequence)
-              sequence++;
-            if (sequence > index3 - bStart) {
-              const node = get(a[aStart], 0);
-              while (bStart < index3)
-                parentNode.insertBefore(get(b[bStart++], 1), node);
-            } else {
-              parentNode.replaceChild(
-                get(b[bStart++], 1),
-                get(a[aStart++], -1)
-              );
-            }
-          } else
-            aStart++;
-        } else
-          parentNode.removeChild(get(a[aStart++], -1));
-      }
-    }
-    return b;
-  };
-
-  // node_modules/.pnpm/@ungap+import-node@0.2.0/node_modules/@ungap/import-node/esm/index.js
-  var importNode = (function(document2, appendChild2, cloneNode, createTextNode, importNode2) {
-    var native = importNode2 in document2;
-    var fragment = document2.createDocumentFragment();
-    fragment[appendChild2](document2[createTextNode]("g"));
-    fragment[appendChild2](document2[createTextNode](""));
-    var content2 = native ? document2[importNode2](fragment, true) : fragment[cloneNode](true);
-    return content2.childNodes.length < 2 ? function importNode3(node, deep) {
-      var clone6 = node[cloneNode]();
-      for (var childNodes = node.childNodes || [], length = childNodes.length, i2 = 0; deep && i2 < length; i2++) {
-        clone6[appendChild2](importNode3(childNodes[i2], deep));
-      }
-      return clone6;
-    } : (
-      /* istanbul ignore next */
-      native ? document2[importNode2] : function(node, deep) {
-        return node[cloneNode](!!deep);
-      }
-    );
-  })(
-    document,
-    "appendChild",
-    "cloneNode",
-    "createTextNode",
-    "importNode"
-  );
-  var esm_default6 = importNode;
-
-  // node_modules/.pnpm/@ungap+trim@0.2.0/node_modules/@ungap/trim/esm/index.js
-  var trim = "".trim || /* istanbul ignore next */
-  function() {
-    return String(this).replace(/^\s+|\s+/g, "");
-  };
-  var esm_default7 = trim;
-
-  // node_modules/.pnpm/domtagger@0.7.2/node_modules/domtagger/esm/walker.js
-  var normalizeAttributes = UID_IE ? function(attributes2, parts) {
-    var html3 = parts.join(" ");
-    return parts.slice.call(attributes2, 0).sort(function(left2, right2) {
-      return html3.indexOf(left2.name) <= html3.indexOf(right2.name) ? -1 : 1;
-    });
-  } : function(attributes2, parts) {
-    return parts.slice.call(attributes2, 0);
-  };
-  function find(node, path) {
-    var length = path.length;
-    var i2 = 0;
-    while (i2 < length)
-      node = node.childNodes[path[i2++]];
-    return node;
-  }
-  function parse(node, holes, parts, path) {
-    var childNodes = node.childNodes;
-    var length = childNodes.length;
-    var i2 = 0;
-    while (i2 < length) {
-      var child = childNodes[i2];
-      switch (child.nodeType) {
-        case ELEMENT_NODE:
-          var childPath = path.concat(i2);
-          parseAttributes(child, holes, parts, childPath);
-          parse(child, holes, parts, childPath);
-          break;
-        case COMMENT_NODE:
-          var textContent = child.textContent;
-          if (textContent === UID) {
-            parts.shift();
-            holes.push(
-              // basicHTML or other non standard engines
-              // might end up having comments in nodes
-              // where they shouldn't, hence this check.
-              SHOULD_USE_TEXT_CONTENT.test(node.nodeName) ? Text2(node, path) : Any(child, path.concat(i2))
-            );
-          } else {
-            switch (textContent.slice(0, 2)) {
-              case "/*":
-                if (textContent.slice(-2) !== "*/")
-                  break;
-              case "\u{1F47B}":
-                node.removeChild(child);
-                i2--;
-                length--;
-            }
-          }
-          break;
-        case TEXT_NODE:
-          if (SHOULD_USE_TEXT_CONTENT.test(node.nodeName) && esm_default7.call(child.textContent) === UIDC) {
-            parts.shift();
-            holes.push(Text2(node, path));
-          }
-          break;
-      }
-      i2++;
-    }
-  }
-  function parseAttributes(node, holes, parts, path) {
-    var attributes2 = node.attributes;
-    var cache2 = [];
-    var remove2 = [];
-    var array = normalizeAttributes(attributes2, parts);
-    var length = array.length;
-    var i2 = 0;
-    while (i2 < length) {
-      var attribute3 = array[i2++];
-      var direct = attribute3.value === UID;
-      var sparse;
-      if (direct || 1 < (sparse = attribute3.value.split(UIDC)).length) {
-        var name = attribute3.name;
-        if (cache2.indexOf(name) < 0) {
-          cache2.push(name);
-          var realName = parts.shift().replace(
-            direct ? /^(?:|[\S\s]*?\s)(\S+?)\s*=\s*('|")?$/ : new RegExp(
-              "^(?:|[\\S\\s]*?\\s)(" + name + `)\\s*=\\s*('|")[\\S\\s]*`,
-              "i"
-            ),
-            "$1"
-          );
-          var value = attributes2[realName] || // the following ignore is covered by browsers
-          // while basicHTML is already case-sensitive
-          /* istanbul ignore next */
-          attributes2[realName.toLowerCase()];
-          if (direct)
-            holes.push(Attr(value, path, realName, null));
-          else {
-            var skip2 = sparse.length - 2;
-            while (skip2--)
-              parts.shift();
-            holes.push(Attr(value, path, realName, sparse));
-          }
-        }
-        remove2.push(attribute3);
-      }
-    }
-    length = remove2.length;
-    i2 = 0;
-    var cleanValue = 0 < length && UID_IE && !("ownerSVGElement" in node);
-    while (i2 < length) {
-      var attr2 = remove2[i2++];
-      if (cleanValue)
-        attr2.value = "";
-      node.removeAttribute(attr2.name);
-    }
-    var nodeName = node.nodeName;
-    if (/^script$/i.test(nodeName)) {
-      var script = document.createElement(nodeName);
-      length = attributes2.length;
-      i2 = 0;
-      while (i2 < length)
-        script.setAttributeNode(attributes2[i2++].cloneNode(true));
-      script.textContent = node.textContent;
-      node.parentNode.replaceChild(script, node);
-    }
-  }
-  function Any(node, path) {
-    return {
-      type: "any",
-      node,
-      path
-    };
-  }
-  function Attr(node, path, name, sparse) {
-    return {
-      type: "attr",
-      node,
-      path,
-      name,
-      sparse
-    };
-  }
-  function Text2(node, path) {
-    return {
-      type: "text",
-      node,
-      path
-    };
-  }
-
-  // node_modules/.pnpm/domtagger@0.7.2/node_modules/domtagger/esm/index.js
-  var esm_default8 = domtagger;
-  var parsed = esm_default3(new esm_default());
-  function createInfo(options, template) {
-    var markup = (options.convert || esm_default2)(template);
-    var transform3 = options.transform;
-    if (transform3)
-      markup = transform3(markup);
-    var content2 = esm_default4(markup, options.type);
-    cleanContent(content2);
-    var holes = [];
-    parse(content2, holes, template.slice(0), []);
-    return {
-      content: content2,
-      updates: function(content3) {
-        var updates = [];
-        var len = holes.length;
-        var i2 = 0;
-        var off2 = 0;
-        while (i2 < len) {
-          var info = holes[i2++];
-          var node = find(content3, info.path);
-          switch (info.type) {
-            case "any":
-              updates.push({ fn: options.any(node, []), sparse: false });
-              break;
-            case "attr":
-              var sparse = info.sparse;
-              var fn6 = options.attribute(node, info.name, info.node);
-              if (sparse === null)
-                updates.push({ fn: fn6, sparse: false });
-              else {
-                off2 += sparse.length - 2;
-                updates.push({ fn: fn6, sparse: true, values: sparse });
-              }
-              break;
-            case "text":
-              updates.push({ fn: options.text(node), sparse: false });
-              node.textContent = "";
-              break;
-          }
-        }
-        len += off2;
-        return function() {
-          var length = arguments.length;
-          if (len !== length - 1) {
-            throw new Error(
-              length - 1 + " values instead of " + len + "\n" + template.join("${value}")
-            );
-          }
-          var i3 = 1;
-          var off3 = 1;
-          while (i3 < length) {
-            var update = updates[i3 - off3];
-            if (update.sparse) {
-              var values = update.values;
-              var value = values[0];
-              var j = 1;
-              var l2 = values.length;
-              off3 += l2 - 2;
-              while (j < l2)
-                value += arguments[i3++] + values[j++];
-              update.fn(value);
-            } else
-              update.fn(arguments[i3++]);
-          }
-          return content3;
-        };
-      }
-    };
-  }
-  function createDetails(options, template) {
-    var info = parsed.get(template) || parsed.set(template, createInfo(options, template));
-    return info.updates(esm_default6.call(document, info.content, true));
-  }
-  var empty = [];
-  function domtagger(options) {
-    var previous = empty;
-    var updates = cleanContent;
-    return function(template) {
-      if (previous !== template)
-        updates = createDetails(options, previous = template);
-      return updates.apply(null, arguments);
-    };
-  }
-  function cleanContent(fragment) {
-    var childNodes = fragment.childNodes;
-    var i2 = childNodes.length;
-    while (i2--) {
-      var child = childNodes[i2];
-      if (child.nodeType !== 1 && esm_default7.call(child.textContent).length === 0) {
-        fragment.removeChild(child);
-      }
-    }
-  }
-
-  // node_modules/.pnpm/hyperhtml-style@0.1.3/node_modules/hyperhtml-style/esm/index.js
-  var hyperStyle = (function() {
-    "use strict";
-    var IS_NON_DIMENSIONAL = /acit|ex(?:s|g|n|p|$)|rph|ows|mnc|ntw|ine[ch]|zoo|^ord/i;
-    var hyphen = /([^A-Z])([A-Z]+)/g;
-    return function hyperStyle2(node, original) {
-      return "ownerSVGElement" in node ? svg4(node, original) : update(node.style, false);
-    };
-    function ized($0, $1, $2) {
-      return $1 + "-" + $2.toLowerCase();
-    }
-    function svg4(node, original) {
-      var style2;
-      if (original)
-        style2 = original.cloneNode(true);
-      else {
-        node.setAttribute("style", "--hyper:style;");
-        style2 = node.getAttributeNode("style");
-      }
-      style2.value = "";
-      node.setAttributeNode(style2);
-      return update(style2, true);
-    }
-    function toStyle(object) {
-      var key, css2 = [];
-      for (key in object)
-        css2.push(key.replace(hyphen, ized), ":", object[key], ";");
-      return css2.join("");
-    }
-    function update(style2, isSVG2) {
-      var oldType, oldValue;
-      return function(newValue) {
-        var info, key, styleValue, value;
-        switch (typeof newValue) {
-          case "object":
-            if (newValue) {
-              if (oldType === "object") {
-                if (!isSVG2) {
-                  if (oldValue !== newValue) {
-                    for (key in oldValue) {
-                      if (!(key in newValue)) {
-                        style2[key] = "";
-                      }
-                    }
-                  }
-                }
-              } else {
-                if (isSVG2)
-                  style2.value = "";
-                else
-                  style2.cssText = "";
-              }
-              info = isSVG2 ? {} : style2;
-              for (key in newValue) {
-                value = newValue[key];
-                styleValue = typeof value === "number" && !IS_NON_DIMENSIONAL.test(key) ? value + "px" : value;
-                if (!isSVG2 && /^--/.test(key))
-                  info.setProperty(key, styleValue);
-                else
-                  info[key] = styleValue;
-              }
-              oldType = "object";
-              if (isSVG2)
-                style2.value = toStyle(oldValue = info);
-              else
-                oldValue = newValue;
-              break;
-            }
-          default:
-            if (oldValue != newValue) {
-              oldType = "string";
-              oldValue = newValue;
-              if (isSVG2)
-                style2.value = newValue || "";
-              else
-                style2.cssText = newValue || "";
-            }
-            break;
-        }
-      };
-    }
-  })();
-  var esm_default9 = hyperStyle;
-
-  // node_modules/.pnpm/uhandlers@0.4.2/node_modules/uhandlers/esm/index.js
-  var aria = (node) => (values) => {
-    for (const key in values) {
-      const name = key === "role" ? key : `aria-${key}`;
-      const value = values[key];
-      if (value == null)
-        node.removeAttribute(name);
-      else
-        node.setAttribute(name, value);
-    }
-  };
-  var attribute = (node, name) => {
-    let oldValue, orphan = true;
-    const attributeNode = document.createAttributeNS(null, name);
-    return (newValue) => {
-      if (oldValue !== newValue) {
-        oldValue = newValue;
-        if (oldValue == null) {
-          if (!orphan) {
-            node.removeAttributeNode(attributeNode);
-            orphan = true;
-          }
-        } else {
-          attributeNode.value = newValue;
-          if (orphan) {
-            node.setAttributeNodeNS(attributeNode);
-            orphan = false;
-          }
-        }
-      }
-    };
-  };
-  var boolean = (node, key, oldValue) => (newValue) => {
-    if (oldValue !== !!newValue) {
-      if (oldValue = !!newValue)
-        node.setAttribute(key, "");
-      else
-        node.removeAttribute(key);
-    }
-  };
-  var data = ({ dataset }) => (values) => {
-    for (const key in values) {
-      const value = values[key];
-      if (value == null)
-        delete dataset[key];
-      else
-        dataset[key] = value;
-    }
-  };
-  var event2 = (node, name) => {
-    let oldValue, type = name.slice(2);
-    if (!(name in node) && name.toLowerCase() in node)
-      type = type.toLowerCase();
-    return (newValue) => {
-      const info = isArray(newValue) ? newValue : [newValue, false];
-      if (oldValue !== info[0]) {
-        if (oldValue)
-          node.removeEventListener(type, oldValue, info[1]);
-        if (oldValue = info[0])
-          node.addEventListener(type, oldValue, info[1]);
-      }
-    };
-  };
-  var ref = (node) => (value) => {
-    if (typeof value === "function")
-      value(node);
-    else
-      value.current = node;
-  };
-  var setter = (node, key) => key === "dataset" ? data(node) : (value) => {
-    node[key] = value;
-  };
-
-  // node_modules/.pnpm/lighterhtml@4.2.0/node_modules/lighterhtml/esm/tagger.js
-  var hyperProperty = (node, name) => {
-    let oldValue;
-    return (newValue) => {
-      if (oldValue !== newValue) {
-        oldValue = newValue;
-        if (node[name] !== newValue) {
-          if (newValue == null) {
-            node[name] = "";
-            node.removeAttribute(name);
-          } else
-            node[name] = newValue;
-        }
-      }
-    };
-  };
-  var readOnly = /^(?:form|list)$/i;
-  var text2 = (node, text4) => node.ownerDocument.createTextNode(text4);
-  function Tagger(type) {
-    this.type = type;
-    return esm_default8(this);
-  }
-  Tagger.prototype = {
-    // there are four kind of attributes, and related behavior:
-    //  * events, with a name starting with `on`, to add/remove event listeners
-    //  * special, with a name present in their inherited prototype, accessed directly
-    //  * regular, accessed through get/setAttribute standard DOM methods
-    //  * style, the only regular attribute that also accepts an object as value
-    //    so that you can style=${{width: 120}}. In this case, the behavior has been
-    //    fully inspired by Preact library and its simplicity.
-    attribute(node, name, original) {
-      const isSVG2 = this.type === "svg";
-      switch (name) {
-        case "class":
-          if (isSVG2)
-            return attribute(node, name, isSVG2);
-          name = "className";
-        case "props":
-          return setter(node, name);
-        case "aria":
-          return aria(node);
-        case "style":
-          return esm_default9(node, original, isSVG2);
-        case "ref":
-          return ref(node);
-        case ".dataset":
-          return data(node);
-        default:
-          if (name.slice(0, 1) === ".")
-            return setter(node, name.slice(1));
-          if (name.slice(0, 1) === "?")
-            return boolean(node, name.slice(1));
-          if (name.slice(0, 2) === "on")
-            return event2(node, name);
-          if (name in node && !(isSVG2 || readOnly.test(name)))
-            return hyperProperty(node, name);
-          return attribute(node, name, isSVG2);
-      }
-    },
-    // in a hyper(node)`<div>${content}</div>` case
-    // everything could happen:
-    //  * it's a JS primitive, stored as text
-    //  * it's null or undefined, the node should be cleaned
-    //  * it's a promise, update the content once resolved
-    //  * it's an explicit intent, perform the desired operation
-    //  * it's an Array, resolve all values if Promises and/or
-    //    update the node with the resulting list of content
-    any(node, childNodes) {
-      const { type } = this;
-      let fastPath = false;
-      let oldValue;
-      const anyContent = (value) => {
-        switch (typeof value) {
-          case "string":
-          case "number":
-          case "boolean":
-            if (fastPath) {
-              if (oldValue !== value) {
-                oldValue = value;
-                childNodes[0].textContent = value;
-              }
-            } else {
-              fastPath = true;
-              oldValue = value;
-              childNodes = esm_default5(
-                node.parentNode,
-                childNodes,
-                [text2(node, value)],
-                diffable,
-                node
-              );
-            }
-            break;
-          case "function":
-            anyContent(value(node));
-            break;
-          case "object":
-          case "undefined":
-            if (value == null) {
-              fastPath = false;
-              childNodes = esm_default5(
-                node.parentNode,
-                childNodes,
-                [],
-                diffable,
-                node
-              );
-              break;
-            }
-          default:
-            fastPath = false;
-            oldValue = value;
-            if (isArray(value)) {
-              if (value.length === 0) {
-                if (childNodes.length) {
-                  childNodes = esm_default5(
-                    node.parentNode,
-                    childNodes,
-                    [],
-                    diffable,
-                    node
-                  );
-                }
-              } else {
-                switch (typeof value[0]) {
-                  case "string":
-                  case "number":
-                  case "boolean":
-                    anyContent(String(value));
-                    break;
-                  case "function":
-                    anyContent(value.map(invoke, node));
-                    break;
-                  case "object":
-                    if (isArray(value[0])) {
-                      value = value.concat.apply([], value);
-                    }
-                  default:
-                    childNodes = esm_default5(
-                      node.parentNode,
-                      childNodes,
-                      value,
-                      diffable,
-                      node
-                    );
-                    break;
-                }
-              }
-            } else if ("ELEMENT_NODE" in value) {
-              childNodes = esm_default5(
-                node.parentNode,
-                childNodes,
-                value.nodeType === 11 ? slice.call(value.childNodes) : [value],
-                diffable,
-                node
-              );
-            } else if ("text" in value) {
-              anyContent(String(value.text));
-            } else if ("any" in value) {
-              anyContent(value.any);
-            } else if ("html" in value) {
-              childNodes = esm_default5(
-                node.parentNode,
-                childNodes,
-                slice.call(
-                  esm_default4(
-                    [].concat(value.html).join(""),
-                    type
-                  ).childNodes
-                ),
-                diffable,
-                node
-              );
-            } else if ("length" in value) {
-              anyContent(slice.call(value));
-            }
-            break;
-        }
-      };
-      return anyContent;
-    },
-    // style or textareas don't accept HTML as content
-    // it's pointless to transform or analyze anything
-    // different from text there but it's worth checking
-    // for possible defined intents.
-    text(node) {
-      let oldValue;
-      const textContent = (value) => {
-        if (oldValue !== value) {
-          oldValue = value;
-          const type = typeof value;
-          if (type === "object" && value) {
-            if ("text" in value) {
-              textContent(String(value.text));
-            } else if ("any" in value) {
-              textContent(value.any);
-            } else if ("html" in value) {
-              textContent([].concat(value.html).join(""));
-            } else if ("length" in value) {
-              textContent(slice.call(value).join(""));
-            }
-          } else if (type === "function") {
-            textContent(value(node));
-          } else {
-            node.textContent = value == null ? "" : value;
-          }
-        }
-      };
-      return textContent;
-    }
-  };
-  function invoke(callback2) {
-    return callback2(this);
-  }
-
-  // node_modules/.pnpm/lighterhtml@4.2.0/node_modules/lighterhtml/esm/index.js
-  var { create, freeze, keys } = Object;
-  var tProto = Tagger.prototype;
-  var cache = esm_default3(new esm_default());
-  var createRender = (Tagger2) => ({
-    html: outer("html", Tagger2),
-    svg: outer("svg", Tagger2),
-    render(where, what) {
-      const hole = typeof what === "function" ? what() : what;
-      const info = cache.get(where) || cache.set(where, createCache());
-      const wire = hole instanceof LighterHole ? unroll(Tagger2, info, hole) : hole;
-      if (wire !== info.wire) {
-        info.wire = wire;
-        where.textContent = "";
-        where.appendChild(wire.valueOf());
-      }
-      return where;
-    }
-  });
-  var createCache = () => ({ stack: [], entry: null, wire: null });
-  var outer = (type, Tagger2) => {
-    const cache2 = esm_default3(new esm_default());
-    const fixed = (info) => function() {
-      return unroll(Tagger2, info, hole.apply(null, arguments));
-    };
-    hole.for = (ref2, id) => {
-      const memo = cache2.get(ref2) || cache2.set(ref2, create(null));
-      return memo[id] || (memo[id] = fixed(createCache()));
-    };
-    hole.node = function() {
-      return unroll(
-        Tagger2,
-        createCache(),
-        hole.apply(null, arguments)
-      ).valueOf();
-    };
-    return hole;
-    function hole() {
-      return new LighterHole(type, tta.apply(null, arguments));
-    }
-  };
-  var unroll = (Tagger2, info, { type, template, values }) => {
-    const { length } = values;
-    unrollValues(Tagger2, info, values, length);
-    let { entry } = info;
-    if (!entry || (entry.template !== template || entry.type !== type)) {
-      const tag = new Tagger2(type);
-      info.entry = entry = {
-        type,
-        template,
-        tag,
-        wire: persistent(tag(template, ...values))
-      };
-    } else
-      entry.tag(template, ...values);
-    return entry.wire;
-  };
-  var unrollValues = (Tagger2, { stack }, values, length) => {
-    for (let i2 = 0; i2 < length; i2++) {
-      const hole = values[i2];
-      if (hole instanceof Hole)
-        values[i2] = unroll(
-          Tagger2,
-          stack[i2] || (stack[i2] = createCache()),
-          hole
-        );
-      else if (isArray(hole))
-        unrollValues(
-          Tagger2,
-          stack[i2] || (stack[i2] = createCache()),
-          hole,
-          hole.length
-        );
-      else
-        stack[i2] = null;
-    }
-    if (length < stack.length)
-      stack.splice(length);
-  };
-  freeze(LighterHole);
-  function LighterHole(type, args) {
-    this.type = type;
-    this.template = args.shift();
-    this.values = args;
-  }
-  var Hole = LighterHole;
-  var { render, html, svg } = createRender(Tagger);
-  function tta() {
-    let out = [], i2 = 0, { length } = arguments;
-    while (i2 < length)
-      out.push(arguments[i2++]);
-    return out;
   }
 
   // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/enums.js
@@ -24490,7 +23561,7 @@ var bleh = (() => {
       })
     };
   }
-  function render2(instance) {
+  function render(instance) {
     var popper2 = div();
     var box = div();
     box.className = BOX_CLASS;
@@ -24545,7 +23616,7 @@ var bleh = (() => {
       onUpdate
     };
   }
-  render2.$$tippy = true;
+  render.$$tippy = true;
   var idCounter = 1;
   var mouseMoveListeners = [];
   var mountedInstances = [];
@@ -25346,7 +24417,7 @@ var bleh = (() => {
     }
   });
   tippy.setDefaultProps({
-    render: render2
+    render
   });
   var tippy_esm_default = tippy;
 
@@ -27538,7 +26609,7 @@ var bleh = (() => {
       [{}, null, 1]
     ).slice(0, 2);
   }
-  function parse2(s2, ...patterns) {
+  function parse(s2, ...patterns) {
     if (s2 == null) {
       return [null, null];
     }
@@ -27717,7 +26788,7 @@ var bleh = (() => {
     extractIANAZone
   );
   function parseISODate(s2) {
-    return parse2(
+    return parse(
       s2,
       [isoYmdWithTimeExtensionRegex, extractISOYmdTimeAndOffset],
       [isoWeekWithTimeExtensionRegex, extractISOWeekTimeAndOffset],
@@ -27726,10 +26797,10 @@ var bleh = (() => {
     );
   }
   function parseRFC2822Date(s2) {
-    return parse2(preprocessRFC2822(s2), [rfc2822, extractRFC2822]);
+    return parse(preprocessRFC2822(s2), [rfc2822, extractRFC2822]);
   }
   function parseHTTPDate(s2) {
-    return parse2(
+    return parse(
       s2,
       [rfc1123, extractRFC1123Or850],
       [rfc850, extractRFC1123Or850],
@@ -27737,11 +26808,11 @@ var bleh = (() => {
     );
   }
   function parseISODuration(s2) {
-    return parse2(s2, [isoDuration, extractISODuration]);
+    return parse(s2, [isoDuration, extractISODuration]);
   }
   var extractISOTimeOnly = combineExtractors(extractISOTime);
   function parseISOTimeOnly(s2) {
-    return parse2(s2, [isoTimeOnly, extractISOTimeOnly]);
+    return parse(s2, [isoTimeOnly, extractISOTimeOnly]);
   }
   var sqlYmdWithTimeExtensionRegex = combineRegexes(sqlYmdRegex, sqlTimeExtensionRegex);
   var sqlTimeCombinedRegex = combineRegexes(sqlTimeRegex);
@@ -27751,7 +26822,7 @@ var bleh = (() => {
     extractIANAZone
   );
   function parseSQL(s2) {
-    return parse2(
+    return parse(
       s2,
       [sqlYmdWithTimeExtensionRegex, extractISOYmdTimeAndOffset],
       [sqlTimeCombinedRegex, extractISOTimeOffsetAndIANAZone]
@@ -33385,65 +32456,6 @@ var bleh = (() => {
     }
   ];
   var gendered_pattern = /^(female|male|nonbinary) vocalists?$/i;
-
-  // src/build/log.ts
-  function log(text4, system, type = "info", append = {}) {
-    if (!page.structure.logs) {
-      const logs = html.node`
-            <div class="logs" />
-        `;
-      document.documentElement.appendChild(logs);
-      page.structure.logs = logs;
-    }
-    let system_colour;
-    switch (system) {
-      case "load":
-        system_colour = "#8CB9D9";
-        break;
-      case "lotus":
-        system_colour = "#8CD9A6";
-        break;
-      case "season":
-        system_colour = "#65B6D8";
-        break;
-      case "page":
-        system_colour = "#E4B381";
-        break;
-      case "page structure":
-        system_colour = "#D88A69";
-        break;
-      case "style":
-        system_colour = "#C9C678";
-        break;
-      case "profile":
-        system_colour = "#D56854";
-        break;
-      case "settings":
-        system_colour = "#6D6977";
-        break;
-      case "sponsor":
-        system_colour = "#CE4E88";
-        break;
-      default:
-        system_colour = "#C8DD88";
-        break;
-    }
-    const has_append = Object.keys(append).length > 0;
-    if (has_append) {
-      console[type](
-        `%c${system}%c ${text4}`,
-        `background: ${system_colour}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`,
-        "color: unset",
-        append
-      );
-    } else {
-      console[type](
-        `%c${system}%c ${text4}`,
-        `background: ${system_colour}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`,
-        "color: unset"
-      );
-    }
-  }
 
   // src/build/trans.ts
   var lang = "en";
@@ -46906,7 +45918,7 @@ var bleh = (() => {
   };
 
   // node_modules/.pnpm/jsx-dom@8.1.6/node_modules/jsx-dom/index.js
-  var keys2 = Object.keys;
+  var keys = Object.keys;
   function isBoolean(val) {
     return typeof val === "boolean";
   }
@@ -46933,7 +45945,7 @@ var bleh = (() => {
   }
   function forEach(value, fn6) {
     if (!value) return;
-    for (const key of keys2(value)) {
+    for (const key of keys(value)) {
       fn6(value[key], key);
     }
   }
@@ -46994,7 +46006,7 @@ var bleh = (() => {
     return prefix + key.charAt(0).toUpperCase() + key.substring(1);
   }
   var prefixes = ["Webkit", "ms", "Moz", "O"];
-  keys2(isUnitlessNumber).forEach((prop) => {
+  keys(isUnitlessNumber).forEach((prop) => {
     prefixes.forEach((prefix) => {
       isUnitlessNumber[prefixKey(prefix, prop)] = 0;
     });
@@ -47020,14 +46032,14 @@ var bleh = (() => {
       if (Symbol.iterator in value) {
         return className(Array.from(value));
       }
-      return keys2(value).filter((k4) => value[k4]).join(" ");
+      return keys(value).filter((k4) => value[k4]).join(" ");
     } else if (isVisibleChild(value)) {
       return "" + value;
     } else {
       return "";
     }
   }
-  var svg2 = {
+  var svg = {
     animate: 0,
     circle: 0,
     clipPath: 0,
@@ -47103,7 +46115,7 @@ var bleh = (() => {
   }
   function jsx(tag, _ref2) {
     let { children, ...attr2 } = _ref2;
-    if (!attr2.namespaceURI && svg2[tag] === 0) {
+    if (!attr2.namespaceURI && svg[tag] === 0) {
       attr2 = {
         ...attr2,
         namespaceURI: SVGNamespace
@@ -47197,7 +46209,7 @@ var bleh = (() => {
       });
     }
   }
-  function attribute2(key, value, node) {
+  function attribute(key, value, node) {
     switch (key) {
       case "xlinkActuate":
       case "xlinkArcrole":
@@ -47320,8 +46332,8 @@ var bleh = (() => {
     node.setAttributeNS(namespace, key, value);
   }
   function attributes(attr2, node) {
-    for (const key of keys2(attr2)) {
-      attribute2(key, attr2[key], node);
+    for (const key of keys(attr2)) {
+      attribute(key, attr2[key], node);
     }
     return node;
   }
@@ -51066,6 +50078,984 @@ var bleh = (() => {
       new_release: true
     }
   };
+
+  // node_modules/.pnpm/@ungap+weakmap@0.2.1/node_modules/@ungap/weakmap/esm/index.js
+  var self2 = {};
+  try {
+    self2.WeakMap = WeakMap;
+  } catch (WeakMap2) {
+    self2.WeakMap = (function(id, Object2) {
+      "use strict";
+      var dP = Object2.defineProperty;
+      var hOP = Object2.hasOwnProperty;
+      var proto = WeakMap3.prototype;
+      proto.delete = function(key) {
+        return this.has(key) && delete key[this._];
+      };
+      proto.get = function(key) {
+        return this.has(key) ? key[this._] : void 0;
+      };
+      proto.has = function(key) {
+        return hOP.call(key, this._);
+      };
+      proto.set = function(key, value) {
+        dP(key, this._, { configurable: true, value });
+        return this;
+      };
+      return WeakMap3;
+      function WeakMap3(iterable) {
+        dP(this, "_", { value: "_@ungap/weakmap" + id++ });
+        if (iterable)
+          iterable.forEach(add, this);
+      }
+      function add(pair) {
+        this.set(pair[0], pair[1]);
+      }
+    })(Math.random(), Object);
+  }
+  var esm_default = self2.WeakMap;
+
+  // node_modules/.pnpm/domconstants@0.1.2/node_modules/domconstants/esm/index.js
+  var UID = "-" + Math.random().toFixed(6) + "%";
+  var UID_IE = false;
+  try {
+    if (!(function(template, content2, tabindex) {
+      return content2 in template && (template.innerHTML = "<p " + tabindex + '="' + UID + '"></p>', template[content2].childNodes[0].getAttribute(tabindex) == UID);
+    })(document.createElement("template"), "content", "tabindex")) {
+      UID = "_dt: " + UID.slice(1, -1) + ";";
+      UID_IE = true;
+    }
+  } catch (meh) {
+  }
+  var UIDC = "<!--" + UID + "-->";
+  var COMMENT_NODE = 8;
+  var ELEMENT_NODE = 1;
+  var TEXT_NODE = 3;
+  var SHOULD_USE_TEXT_CONTENT = /^(?:plaintext|script|style|textarea|title|xmp)$/i;
+  var VOID_ELEMENTS = /^(?:area|base|br|col|embed|hr|img|input|keygen|link|menuitem|meta|param|source|track|wbr)$/i;
+
+  // node_modules/.pnpm/domsanitizer@0.2.3/node_modules/domsanitizer/esm/index.js
+  function esm_default2(template) {
+    return template.join(UIDC).replace(selfClosing, fullClosing).replace(attrSeeker, attrReplacer);
+  }
+  var spaces = " \\f\\n\\r\\t";
+  var almostEverything = "[^" + spaces + `\\/>"'=]+`;
+  var attrName = "[" + spaces + "]+" + almostEverything;
+  var tagName = "<([A-Za-z]+[A-Za-z0-9:._-]*)((?:";
+  var attrPartials = `(?:\\s*=\\s*(?:'[^']*?'|"[^"]*?"|<[^>]*?>|` + almostEverything.replace("\\/", "") + "))?)";
+  var attrSeeker = new RegExp(tagName + attrName + attrPartials + "+)([" + spaces + "]*/?>)", "g");
+  var selfClosing = new RegExp(tagName + attrName + attrPartials + "*)([" + spaces + "]*/>)", "g");
+  var findAttributes = new RegExp("(" + attrName + `\\s*=\\s*)(['"]?)` + UIDC + "\\2", "gi");
+  function attrReplacer($0, $1, $2, $3) {
+    return "<" + $1 + $2.replace(findAttributes, replaceAttributes) + $3;
+  }
+  function replaceAttributes($0, $1, $2) {
+    return $1 + ($2 || '"') + UID + ($2 || '"');
+  }
+  function fullClosing($0, $1, $2) {
+    return VOID_ELEMENTS.test($1) ? $0 : "<" + $1 + $2 + "></" + $1 + ">";
+  }
+
+  // node_modules/.pnpm/uarray@1.0.0/node_modules/uarray/esm/index.js
+  var { isArray } = Array;
+  var { indexOf, slice } = [];
+
+  // node_modules/.pnpm/umap@1.0.2/node_modules/umap/esm/index.js
+  var esm_default3 = (_) => ({
+    // About: get: _.get.bind(_)
+    // It looks like WebKit/Safari didn't optimize bind at all,
+    // so that using bind slows it down by 60%.
+    // Firefox and Chrome are just fine in both cases,
+    // so let's use the approach that works fast everywhere 👍
+    get: (key) => _.get(key),
+    set: (key, value) => (_.set(key, value), value)
+  });
+
+  // node_modules/.pnpm/uwire@1.1.0/node_modules/uwire/esm/index.js
+  var ELEMENT_NODE2 = 1;
+  var nodeType = 111;
+  var remove = ({ firstChild, lastChild: lastChild2 }) => {
+    const range = document.createRange();
+    range.setStartAfter(firstChild);
+    range.setEndAfter(lastChild2);
+    range.deleteContents();
+    return firstChild;
+  };
+  var diffable = (node, operation) => node.nodeType === nodeType ? 1 / operation < 0 ? operation ? remove(node) : node.lastChild : operation ? node.valueOf() : node.firstChild : node;
+  var persistent = (fragment) => {
+    const { childNodes } = fragment;
+    const { length } = childNodes;
+    if (length < 2)
+      return length ? childNodes[0] : fragment;
+    const nodes = slice.call(childNodes, 0);
+    const firstChild = nodes[0];
+    const lastChild2 = nodes[length - 1];
+    return {
+      ELEMENT_NODE: ELEMENT_NODE2,
+      nodeType,
+      firstChild,
+      lastChild: lastChild2,
+      valueOf() {
+        if (childNodes.length !== length) {
+          let i2 = 0;
+          while (i2 < length)
+            fragment.appendChild(nodes[i2++]);
+        }
+        return fragment;
+      }
+    };
+  };
+
+  // node_modules/.pnpm/@ungap+create-content@0.2.0/node_modules/@ungap/create-content/esm/index.js
+  var createContent = (function(document2) {
+    "use strict";
+    var FRAGMENT = "fragment";
+    var TEMPLATE = "template";
+    var HAS_CONTENT = "content" in create3(TEMPLATE);
+    var createHTML = HAS_CONTENT ? function(html3) {
+      var template = create3(TEMPLATE);
+      template.innerHTML = html3;
+      return template.content;
+    } : function(html3) {
+      var content2 = create3(FRAGMENT);
+      var template = create3(TEMPLATE);
+      var childNodes = null;
+      if (/^[^\S]*?<(col(?:group)?|t(?:head|body|foot|r|d|h))/i.test(html3)) {
+        var selector = RegExp.$1;
+        template.innerHTML = "<table>" + html3 + "</table>";
+        childNodes = template.querySelectorAll(selector);
+      } else {
+        template.innerHTML = html3;
+        childNodes = template.childNodes;
+      }
+      append(content2, childNodes);
+      return content2;
+    };
+    return function createContent2(markup, type) {
+      return (type === "svg" ? createSVG : createHTML)(markup);
+    };
+    function append(root2, childNodes) {
+      var length = childNodes.length;
+      while (length--)
+        root2.appendChild(childNodes[0]);
+    }
+    function create3(element) {
+      return element === FRAGMENT ? document2.createDocumentFragment() : document2.createElementNS("http://www.w3.org/1999/xhtml", element);
+    }
+    function createSVG(svg4) {
+      var content2 = create3(FRAGMENT);
+      var template = create3("div");
+      template.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + svg4 + "</svg>";
+      append(content2, template.firstChild.childNodes);
+      return content2;
+    }
+  })(document);
+  var esm_default4 = createContent;
+
+  // node_modules/.pnpm/udomdiff@1.1.2/node_modules/udomdiff/esm/index.js
+  var esm_default5 = (parentNode, a, b, get, before) => {
+    const bLength = b.length;
+    let aEnd = a.length;
+    let bEnd = bLength;
+    let aStart = 0;
+    let bStart = 0;
+    let map3 = null;
+    while (aStart < aEnd || bStart < bEnd) {
+      if (aEnd === aStart) {
+        const node = bEnd < bLength ? bStart ? get(b[bStart - 1], -0).nextSibling : get(b[bEnd], 0) : before;
+        while (bStart < bEnd)
+          parentNode.insertBefore(get(b[bStart++], 1), node);
+      } else if (bEnd === bStart) {
+        while (aStart < aEnd) {
+          if (!map3 || !map3.has(a[aStart]))
+            parentNode.removeChild(get(a[aStart], -1));
+          aStart++;
+        }
+      } else if (a[aStart] === b[bStart]) {
+        aStart++;
+        bStart++;
+      } else if (a[aEnd - 1] === b[bEnd - 1]) {
+        aEnd--;
+        bEnd--;
+      } else if (a[aStart] === b[bEnd - 1] && b[bStart] === a[aEnd - 1]) {
+        const node = get(a[--aEnd], -0).nextSibling;
+        parentNode.insertBefore(
+          get(b[bStart++], 1),
+          get(a[aStart++], -0).nextSibling
+        );
+        parentNode.insertBefore(get(b[--bEnd], 1), node);
+        a[aEnd] = b[bEnd];
+      } else {
+        if (!map3) {
+          map3 = /* @__PURE__ */ new Map();
+          let i2 = bStart;
+          while (i2 < bEnd)
+            map3.set(b[i2], i2++);
+        }
+        if (map3.has(a[aStart])) {
+          const index3 = map3.get(a[aStart]);
+          if (bStart < index3 && index3 < bEnd) {
+            let i2 = aStart;
+            let sequence = 1;
+            while (++i2 < aEnd && i2 < bEnd && map3.get(a[i2]) === index3 + sequence)
+              sequence++;
+            if (sequence > index3 - bStart) {
+              const node = get(a[aStart], 0);
+              while (bStart < index3)
+                parentNode.insertBefore(get(b[bStart++], 1), node);
+            } else {
+              parentNode.replaceChild(
+                get(b[bStart++], 1),
+                get(a[aStart++], -1)
+              );
+            }
+          } else
+            aStart++;
+        } else
+          parentNode.removeChild(get(a[aStart++], -1));
+      }
+    }
+    return b;
+  };
+
+  // node_modules/.pnpm/@ungap+import-node@0.2.0/node_modules/@ungap/import-node/esm/index.js
+  var importNode = (function(document2, appendChild2, cloneNode, createTextNode, importNode2) {
+    var native = importNode2 in document2;
+    var fragment = document2.createDocumentFragment();
+    fragment[appendChild2](document2[createTextNode]("g"));
+    fragment[appendChild2](document2[createTextNode](""));
+    var content2 = native ? document2[importNode2](fragment, true) : fragment[cloneNode](true);
+    return content2.childNodes.length < 2 ? function importNode3(node, deep) {
+      var clone6 = node[cloneNode]();
+      for (var childNodes = node.childNodes || [], length = childNodes.length, i2 = 0; deep && i2 < length; i2++) {
+        clone6[appendChild2](importNode3(childNodes[i2], deep));
+      }
+      return clone6;
+    } : (
+      /* istanbul ignore next */
+      native ? document2[importNode2] : function(node, deep) {
+        return node[cloneNode](!!deep);
+      }
+    );
+  })(
+    document,
+    "appendChild",
+    "cloneNode",
+    "createTextNode",
+    "importNode"
+  );
+  var esm_default6 = importNode;
+
+  // node_modules/.pnpm/@ungap+trim@0.2.0/node_modules/@ungap/trim/esm/index.js
+  var trim = "".trim || /* istanbul ignore next */
+  function() {
+    return String(this).replace(/^\s+|\s+/g, "");
+  };
+  var esm_default7 = trim;
+
+  // node_modules/.pnpm/domtagger@0.7.2/node_modules/domtagger/esm/walker.js
+  var normalizeAttributes = UID_IE ? function(attributes2, parts) {
+    var html3 = parts.join(" ");
+    return parts.slice.call(attributes2, 0).sort(function(left2, right2) {
+      return html3.indexOf(left2.name) <= html3.indexOf(right2.name) ? -1 : 1;
+    });
+  } : function(attributes2, parts) {
+    return parts.slice.call(attributes2, 0);
+  };
+  function find(node, path) {
+    var length = path.length;
+    var i2 = 0;
+    while (i2 < length)
+      node = node.childNodes[path[i2++]];
+    return node;
+  }
+  function parse2(node, holes, parts, path) {
+    var childNodes = node.childNodes;
+    var length = childNodes.length;
+    var i2 = 0;
+    while (i2 < length) {
+      var child = childNodes[i2];
+      switch (child.nodeType) {
+        case ELEMENT_NODE:
+          var childPath = path.concat(i2);
+          parseAttributes(child, holes, parts, childPath);
+          parse2(child, holes, parts, childPath);
+          break;
+        case COMMENT_NODE:
+          var textContent = child.textContent;
+          if (textContent === UID) {
+            parts.shift();
+            holes.push(
+              // basicHTML or other non standard engines
+              // might end up having comments in nodes
+              // where they shouldn't, hence this check.
+              SHOULD_USE_TEXT_CONTENT.test(node.nodeName) ? Text2(node, path) : Any(child, path.concat(i2))
+            );
+          } else {
+            switch (textContent.slice(0, 2)) {
+              case "/*":
+                if (textContent.slice(-2) !== "*/")
+                  break;
+              case "\u{1F47B}":
+                node.removeChild(child);
+                i2--;
+                length--;
+            }
+          }
+          break;
+        case TEXT_NODE:
+          if (SHOULD_USE_TEXT_CONTENT.test(node.nodeName) && esm_default7.call(child.textContent) === UIDC) {
+            parts.shift();
+            holes.push(Text2(node, path));
+          }
+          break;
+      }
+      i2++;
+    }
+  }
+  function parseAttributes(node, holes, parts, path) {
+    var attributes2 = node.attributes;
+    var cache2 = [];
+    var remove2 = [];
+    var array = normalizeAttributes(attributes2, parts);
+    var length = array.length;
+    var i2 = 0;
+    while (i2 < length) {
+      var attribute3 = array[i2++];
+      var direct = attribute3.value === UID;
+      var sparse;
+      if (direct || 1 < (sparse = attribute3.value.split(UIDC)).length) {
+        var name = attribute3.name;
+        if (cache2.indexOf(name) < 0) {
+          cache2.push(name);
+          var realName = parts.shift().replace(
+            direct ? /^(?:|[\S\s]*?\s)(\S+?)\s*=\s*('|")?$/ : new RegExp(
+              "^(?:|[\\S\\s]*?\\s)(" + name + `)\\s*=\\s*('|")[\\S\\s]*`,
+              "i"
+            ),
+            "$1"
+          );
+          var value = attributes2[realName] || // the following ignore is covered by browsers
+          // while basicHTML is already case-sensitive
+          /* istanbul ignore next */
+          attributes2[realName.toLowerCase()];
+          if (direct)
+            holes.push(Attr(value, path, realName, null));
+          else {
+            var skip2 = sparse.length - 2;
+            while (skip2--)
+              parts.shift();
+            holes.push(Attr(value, path, realName, sparse));
+          }
+        }
+        remove2.push(attribute3);
+      }
+    }
+    length = remove2.length;
+    i2 = 0;
+    var cleanValue = 0 < length && UID_IE && !("ownerSVGElement" in node);
+    while (i2 < length) {
+      var attr2 = remove2[i2++];
+      if (cleanValue)
+        attr2.value = "";
+      node.removeAttribute(attr2.name);
+    }
+    var nodeName = node.nodeName;
+    if (/^script$/i.test(nodeName)) {
+      var script = document.createElement(nodeName);
+      length = attributes2.length;
+      i2 = 0;
+      while (i2 < length)
+        script.setAttributeNode(attributes2[i2++].cloneNode(true));
+      script.textContent = node.textContent;
+      node.parentNode.replaceChild(script, node);
+    }
+  }
+  function Any(node, path) {
+    return {
+      type: "any",
+      node,
+      path
+    };
+  }
+  function Attr(node, path, name, sparse) {
+    return {
+      type: "attr",
+      node,
+      path,
+      name,
+      sparse
+    };
+  }
+  function Text2(node, path) {
+    return {
+      type: "text",
+      node,
+      path
+    };
+  }
+
+  // node_modules/.pnpm/domtagger@0.7.2/node_modules/domtagger/esm/index.js
+  var esm_default8 = domtagger;
+  var parsed = esm_default3(new esm_default());
+  function createInfo(options, template) {
+    var markup = (options.convert || esm_default2)(template);
+    var transform3 = options.transform;
+    if (transform3)
+      markup = transform3(markup);
+    var content2 = esm_default4(markup, options.type);
+    cleanContent(content2);
+    var holes = [];
+    parse2(content2, holes, template.slice(0), []);
+    return {
+      content: content2,
+      updates: function(content3) {
+        var updates = [];
+        var len = holes.length;
+        var i2 = 0;
+        var off2 = 0;
+        while (i2 < len) {
+          var info = holes[i2++];
+          var node = find(content3, info.path);
+          switch (info.type) {
+            case "any":
+              updates.push({ fn: options.any(node, []), sparse: false });
+              break;
+            case "attr":
+              var sparse = info.sparse;
+              var fn6 = options.attribute(node, info.name, info.node);
+              if (sparse === null)
+                updates.push({ fn: fn6, sparse: false });
+              else {
+                off2 += sparse.length - 2;
+                updates.push({ fn: fn6, sparse: true, values: sparse });
+              }
+              break;
+            case "text":
+              updates.push({ fn: options.text(node), sparse: false });
+              node.textContent = "";
+              break;
+          }
+        }
+        len += off2;
+        return function() {
+          var length = arguments.length;
+          if (len !== length - 1) {
+            throw new Error(
+              length - 1 + " values instead of " + len + "\n" + template.join("${value}")
+            );
+          }
+          var i3 = 1;
+          var off3 = 1;
+          while (i3 < length) {
+            var update = updates[i3 - off3];
+            if (update.sparse) {
+              var values = update.values;
+              var value = values[0];
+              var j = 1;
+              var l2 = values.length;
+              off3 += l2 - 2;
+              while (j < l2)
+                value += arguments[i3++] + values[j++];
+              update.fn(value);
+            } else
+              update.fn(arguments[i3++]);
+          }
+          return content3;
+        };
+      }
+    };
+  }
+  function createDetails(options, template) {
+    var info = parsed.get(template) || parsed.set(template, createInfo(options, template));
+    return info.updates(esm_default6.call(document, info.content, true));
+  }
+  var empty = [];
+  function domtagger(options) {
+    var previous = empty;
+    var updates = cleanContent;
+    return function(template) {
+      if (previous !== template)
+        updates = createDetails(options, previous = template);
+      return updates.apply(null, arguments);
+    };
+  }
+  function cleanContent(fragment) {
+    var childNodes = fragment.childNodes;
+    var i2 = childNodes.length;
+    while (i2--) {
+      var child = childNodes[i2];
+      if (child.nodeType !== 1 && esm_default7.call(child.textContent).length === 0) {
+        fragment.removeChild(child);
+      }
+    }
+  }
+
+  // node_modules/.pnpm/hyperhtml-style@0.1.3/node_modules/hyperhtml-style/esm/index.js
+  var hyperStyle = (function() {
+    "use strict";
+    var IS_NON_DIMENSIONAL = /acit|ex(?:s|g|n|p|$)|rph|ows|mnc|ntw|ine[ch]|zoo|^ord/i;
+    var hyphen = /([^A-Z])([A-Z]+)/g;
+    return function hyperStyle2(node, original) {
+      return "ownerSVGElement" in node ? svg4(node, original) : update(node.style, false);
+    };
+    function ized($0, $1, $2) {
+      return $1 + "-" + $2.toLowerCase();
+    }
+    function svg4(node, original) {
+      var style2;
+      if (original)
+        style2 = original.cloneNode(true);
+      else {
+        node.setAttribute("style", "--hyper:style;");
+        style2 = node.getAttributeNode("style");
+      }
+      style2.value = "";
+      node.setAttributeNode(style2);
+      return update(style2, true);
+    }
+    function toStyle(object) {
+      var key, css2 = [];
+      for (key in object)
+        css2.push(key.replace(hyphen, ized), ":", object[key], ";");
+      return css2.join("");
+    }
+    function update(style2, isSVG2) {
+      var oldType, oldValue;
+      return function(newValue) {
+        var info, key, styleValue, value;
+        switch (typeof newValue) {
+          case "object":
+            if (newValue) {
+              if (oldType === "object") {
+                if (!isSVG2) {
+                  if (oldValue !== newValue) {
+                    for (key in oldValue) {
+                      if (!(key in newValue)) {
+                        style2[key] = "";
+                      }
+                    }
+                  }
+                }
+              } else {
+                if (isSVG2)
+                  style2.value = "";
+                else
+                  style2.cssText = "";
+              }
+              info = isSVG2 ? {} : style2;
+              for (key in newValue) {
+                value = newValue[key];
+                styleValue = typeof value === "number" && !IS_NON_DIMENSIONAL.test(key) ? value + "px" : value;
+                if (!isSVG2 && /^--/.test(key))
+                  info.setProperty(key, styleValue);
+                else
+                  info[key] = styleValue;
+              }
+              oldType = "object";
+              if (isSVG2)
+                style2.value = toStyle(oldValue = info);
+              else
+                oldValue = newValue;
+              break;
+            }
+          default:
+            if (oldValue != newValue) {
+              oldType = "string";
+              oldValue = newValue;
+              if (isSVG2)
+                style2.value = newValue || "";
+              else
+                style2.cssText = newValue || "";
+            }
+            break;
+        }
+      };
+    }
+  })();
+  var esm_default9 = hyperStyle;
+
+  // node_modules/.pnpm/uhandlers@0.4.2/node_modules/uhandlers/esm/index.js
+  var aria = (node) => (values) => {
+    for (const key in values) {
+      const name = key === "role" ? key : `aria-${key}`;
+      const value = values[key];
+      if (value == null)
+        node.removeAttribute(name);
+      else
+        node.setAttribute(name, value);
+    }
+  };
+  var attribute2 = (node, name) => {
+    let oldValue, orphan = true;
+    const attributeNode = document.createAttributeNS(null, name);
+    return (newValue) => {
+      if (oldValue !== newValue) {
+        oldValue = newValue;
+        if (oldValue == null) {
+          if (!orphan) {
+            node.removeAttributeNode(attributeNode);
+            orphan = true;
+          }
+        } else {
+          attributeNode.value = newValue;
+          if (orphan) {
+            node.setAttributeNodeNS(attributeNode);
+            orphan = false;
+          }
+        }
+      }
+    };
+  };
+  var boolean = (node, key, oldValue) => (newValue) => {
+    if (oldValue !== !!newValue) {
+      if (oldValue = !!newValue)
+        node.setAttribute(key, "");
+      else
+        node.removeAttribute(key);
+    }
+  };
+  var data = ({ dataset }) => (values) => {
+    for (const key in values) {
+      const value = values[key];
+      if (value == null)
+        delete dataset[key];
+      else
+        dataset[key] = value;
+    }
+  };
+  var event2 = (node, name) => {
+    let oldValue, type = name.slice(2);
+    if (!(name in node) && name.toLowerCase() in node)
+      type = type.toLowerCase();
+    return (newValue) => {
+      const info = isArray(newValue) ? newValue : [newValue, false];
+      if (oldValue !== info[0]) {
+        if (oldValue)
+          node.removeEventListener(type, oldValue, info[1]);
+        if (oldValue = info[0])
+          node.addEventListener(type, oldValue, info[1]);
+      }
+    };
+  };
+  var ref = (node) => (value) => {
+    if (typeof value === "function")
+      value(node);
+    else
+      value.current = node;
+  };
+  var setter = (node, key) => key === "dataset" ? data(node) : (value) => {
+    node[key] = value;
+  };
+
+  // node_modules/.pnpm/lighterhtml@4.2.0/node_modules/lighterhtml/esm/tagger.js
+  var hyperProperty = (node, name) => {
+    let oldValue;
+    return (newValue) => {
+      if (oldValue !== newValue) {
+        oldValue = newValue;
+        if (node[name] !== newValue) {
+          if (newValue == null) {
+            node[name] = "";
+            node.removeAttribute(name);
+          } else
+            node[name] = newValue;
+        }
+      }
+    };
+  };
+  var readOnly = /^(?:form|list)$/i;
+  var text2 = (node, text4) => node.ownerDocument.createTextNode(text4);
+  function Tagger(type) {
+    this.type = type;
+    return esm_default8(this);
+  }
+  Tagger.prototype = {
+    // there are four kind of attributes, and related behavior:
+    //  * events, with a name starting with `on`, to add/remove event listeners
+    //  * special, with a name present in their inherited prototype, accessed directly
+    //  * regular, accessed through get/setAttribute standard DOM methods
+    //  * style, the only regular attribute that also accepts an object as value
+    //    so that you can style=${{width: 120}}. In this case, the behavior has been
+    //    fully inspired by Preact library and its simplicity.
+    attribute(node, name, original) {
+      const isSVG2 = this.type === "svg";
+      switch (name) {
+        case "class":
+          if (isSVG2)
+            return attribute2(node, name, isSVG2);
+          name = "className";
+        case "props":
+          return setter(node, name);
+        case "aria":
+          return aria(node);
+        case "style":
+          return esm_default9(node, original, isSVG2);
+        case "ref":
+          return ref(node);
+        case ".dataset":
+          return data(node);
+        default:
+          if (name.slice(0, 1) === ".")
+            return setter(node, name.slice(1));
+          if (name.slice(0, 1) === "?")
+            return boolean(node, name.slice(1));
+          if (name.slice(0, 2) === "on")
+            return event2(node, name);
+          if (name in node && !(isSVG2 || readOnly.test(name)))
+            return hyperProperty(node, name);
+          return attribute2(node, name, isSVG2);
+      }
+    },
+    // in a hyper(node)`<div>${content}</div>` case
+    // everything could happen:
+    //  * it's a JS primitive, stored as text
+    //  * it's null or undefined, the node should be cleaned
+    //  * it's a promise, update the content once resolved
+    //  * it's an explicit intent, perform the desired operation
+    //  * it's an Array, resolve all values if Promises and/or
+    //    update the node with the resulting list of content
+    any(node, childNodes) {
+      const { type } = this;
+      let fastPath = false;
+      let oldValue;
+      const anyContent = (value) => {
+        switch (typeof value) {
+          case "string":
+          case "number":
+          case "boolean":
+            if (fastPath) {
+              if (oldValue !== value) {
+                oldValue = value;
+                childNodes[0].textContent = value;
+              }
+            } else {
+              fastPath = true;
+              oldValue = value;
+              childNodes = esm_default5(
+                node.parentNode,
+                childNodes,
+                [text2(node, value)],
+                diffable,
+                node
+              );
+            }
+            break;
+          case "function":
+            anyContent(value(node));
+            break;
+          case "object":
+          case "undefined":
+            if (value == null) {
+              fastPath = false;
+              childNodes = esm_default5(
+                node.parentNode,
+                childNodes,
+                [],
+                diffable,
+                node
+              );
+              break;
+            }
+          default:
+            fastPath = false;
+            oldValue = value;
+            if (isArray(value)) {
+              if (value.length === 0) {
+                if (childNodes.length) {
+                  childNodes = esm_default5(
+                    node.parentNode,
+                    childNodes,
+                    [],
+                    diffable,
+                    node
+                  );
+                }
+              } else {
+                switch (typeof value[0]) {
+                  case "string":
+                  case "number":
+                  case "boolean":
+                    anyContent(String(value));
+                    break;
+                  case "function":
+                    anyContent(value.map(invoke, node));
+                    break;
+                  case "object":
+                    if (isArray(value[0])) {
+                      value = value.concat.apply([], value);
+                    }
+                  default:
+                    childNodes = esm_default5(
+                      node.parentNode,
+                      childNodes,
+                      value,
+                      diffable,
+                      node
+                    );
+                    break;
+                }
+              }
+            } else if ("ELEMENT_NODE" in value) {
+              childNodes = esm_default5(
+                node.parentNode,
+                childNodes,
+                value.nodeType === 11 ? slice.call(value.childNodes) : [value],
+                diffable,
+                node
+              );
+            } else if ("text" in value) {
+              anyContent(String(value.text));
+            } else if ("any" in value) {
+              anyContent(value.any);
+            } else if ("html" in value) {
+              childNodes = esm_default5(
+                node.parentNode,
+                childNodes,
+                slice.call(
+                  esm_default4(
+                    [].concat(value.html).join(""),
+                    type
+                  ).childNodes
+                ),
+                diffable,
+                node
+              );
+            } else if ("length" in value) {
+              anyContent(slice.call(value));
+            }
+            break;
+        }
+      };
+      return anyContent;
+    },
+    // style or textareas don't accept HTML as content
+    // it's pointless to transform or analyze anything
+    // different from text there but it's worth checking
+    // for possible defined intents.
+    text(node) {
+      let oldValue;
+      const textContent = (value) => {
+        if (oldValue !== value) {
+          oldValue = value;
+          const type = typeof value;
+          if (type === "object" && value) {
+            if ("text" in value) {
+              textContent(String(value.text));
+            } else if ("any" in value) {
+              textContent(value.any);
+            } else if ("html" in value) {
+              textContent([].concat(value.html).join(""));
+            } else if ("length" in value) {
+              textContent(slice.call(value).join(""));
+            }
+          } else if (type === "function") {
+            textContent(value(node));
+          } else {
+            node.textContent = value == null ? "" : value;
+          }
+        }
+      };
+      return textContent;
+    }
+  };
+  function invoke(callback2) {
+    return callback2(this);
+  }
+
+  // node_modules/.pnpm/lighterhtml@4.2.0/node_modules/lighterhtml/esm/index.js
+  var { create, freeze, keys: keys2 } = Object;
+  var tProto = Tagger.prototype;
+  var cache = esm_default3(new esm_default());
+  var createRender = (Tagger2) => ({
+    html: outer("html", Tagger2),
+    svg: outer("svg", Tagger2),
+    render(where, what) {
+      const hole = typeof what === "function" ? what() : what;
+      const info = cache.get(where) || cache.set(where, createCache());
+      const wire = hole instanceof LighterHole ? unroll(Tagger2, info, hole) : hole;
+      if (wire !== info.wire) {
+        info.wire = wire;
+        where.textContent = "";
+        where.appendChild(wire.valueOf());
+      }
+      return where;
+    }
+  });
+  var createCache = () => ({ stack: [], entry: null, wire: null });
+  var outer = (type, Tagger2) => {
+    const cache2 = esm_default3(new esm_default());
+    const fixed = (info) => function() {
+      return unroll(Tagger2, info, hole.apply(null, arguments));
+    };
+    hole.for = (ref2, id) => {
+      const memo = cache2.get(ref2) || cache2.set(ref2, create(null));
+      return memo[id] || (memo[id] = fixed(createCache()));
+    };
+    hole.node = function() {
+      return unroll(
+        Tagger2,
+        createCache(),
+        hole.apply(null, arguments)
+      ).valueOf();
+    };
+    return hole;
+    function hole() {
+      return new LighterHole(type, tta.apply(null, arguments));
+    }
+  };
+  var unroll = (Tagger2, info, { type, template, values }) => {
+    const { length } = values;
+    unrollValues(Tagger2, info, values, length);
+    let { entry } = info;
+    if (!entry || (entry.template !== template || entry.type !== type)) {
+      const tag = new Tagger2(type);
+      info.entry = entry = {
+        type,
+        template,
+        tag,
+        wire: persistent(tag(template, ...values))
+      };
+    } else
+      entry.tag(template, ...values);
+    return entry.wire;
+  };
+  var unrollValues = (Tagger2, { stack }, values, length) => {
+    for (let i2 = 0; i2 < length; i2++) {
+      const hole = values[i2];
+      if (hole instanceof Hole)
+        values[i2] = unroll(
+          Tagger2,
+          stack[i2] || (stack[i2] = createCache()),
+          hole
+        );
+      else if (isArray(hole))
+        unrollValues(
+          Tagger2,
+          stack[i2] || (stack[i2] = createCache()),
+          hole,
+          hole.length
+        );
+      else
+        stack[i2] = null;
+    }
+    if (length < stack.length)
+      stack.splice(length);
+  };
+  freeze(LighterHole);
+  function LighterHole(type, args) {
+    this.type = type;
+    this.template = args.shift();
+    this.values = args;
+  }
+  var Hole = LighterHole;
+  var { render: render2, html, svg: svg2 } = createRender(Tagger);
+  function tta() {
+    let out = [], i2 = 0, { length } = arguments;
+    while (i2 < length)
+      out.push(arguments[i2++]);
+    return out;
+  }
 
   // node_modules/.pnpm/wanakana@5.3.1/node_modules/wanakana/esm/index.js
   function typeOf(value) {
@@ -64946,7 +64936,7 @@ var bleh = (() => {
           }
         );
       }
-      render(overlay, html` ${{ html: val }} `);
+      render2(overlay, html` ${{ html: val }} `);
     }
     setTimeout(() => {
       queue_popup("markdown", actions, "top");
@@ -66169,7 +66159,7 @@ var bleh = (() => {
             const side_actions = /* @__PURE__ */ jsx(SideActions, { children: radio2 });
             radio2.classList = "btn stationlink js-playlink-station radio-button side-action icon-mask";
             const type = radio2.getAttribute("data-analytics-label");
-            render(
+            render2(
               radio2,
               html`
 							<h3 class="sub-text">${tl2(trans.radio)}</h3>
@@ -83660,16 +83650,16 @@ var bleh = (() => {
     return container;
     function set_select(selected, bubble = true) {
       console.info("button values", values, selected);
-      render(
+      render2(
         button2,
         html`${structuredClone(values[0]?.text) || tl2(trans.unavailable)}`
       );
       values.some((value) => {
         if (value.value == selected) {
           if (!title_func) {
-            render(button2, html`${value.text}`);
+            render2(button2, html`${value.text}`);
           } else {
-            render(button2, title_func(value));
+            render2(button2, title_func(value));
           }
           return true;
         }
@@ -83856,7 +83846,7 @@ var bleh = (() => {
         involved_text = html.node`${involved_text}<a class="wiki-link icon wiki-link-smart-title" data-link-type=${involved.type} href="${involved_link}">${name}</a>`;
       }
     });
-    render(
+    render2(
       activity_item,
       html`
 			<div class="type">
@@ -99524,7 +99514,7 @@ var bleh = (() => {
           },
           (_, i2) => 2003 + i2
         ).reverse();
-        render(
+        render2(
           content2,
           html`
 					<div class="date-range-picker-presets-wrap">
@@ -99582,7 +99572,7 @@ var bleh = (() => {
         let from;
         let to;
         console.info("timeframe text - now", now2, date, time_from, time_to);
-        render(
+        render2(
           content2,
           html`
 					<div class="timeframe-picker-custom">
@@ -99627,7 +99617,7 @@ var bleh = (() => {
         if (!time_to) time_to = date_to_iso(to.value);
         return;
       }
-      render(content2, html``);
+      render2(content2, html``);
     }
     function render_timeframe_preset(type) {
       const current = type == value;
@@ -103360,7 +103350,7 @@ var bleh = (() => {
           if (item.hide) match3 = false;
           if (match3) matches2.push(item);
         });
-        render(
+        render2(
           rabbit_hole,
           html`
 					${matches2.length > 0 ? matches2.map((item, index3) => () => {
@@ -103430,7 +103420,7 @@ var bleh = (() => {
       input_box.querySelector("input").focus();
     }
     function rabbit_tip(text4) {
-      render(
+      render2(
         tip,
         html`
 				<div class="left">
@@ -103947,7 +103937,7 @@ var bleh = (() => {
       fake.style.removeProperty("display");
       input_box.setAttribute("data-showing-fake", true);
       if (searching.primary.type && searching.secondary.type) {
-        render(
+        render2(
           fake,
           html`
 					<label class="rabbit-label"
@@ -103959,7 +103949,7 @@ var bleh = (() => {
 				`
         );
       } else if (searching.primary.type) {
-        render(
+        render2(
           fake,
           html`
 					<label class="rabbit-label"
@@ -103969,7 +103959,7 @@ var bleh = (() => {
 				`
         );
       } else {
-        render(
+        render2(
           fake,
           html`
 					<i class="rabbit-hint">${tl2(trans.choose_a_search_type)}</i>
@@ -104588,7 +104578,7 @@ var bleh = (() => {
       if (valentine) message.classList.add("valentine", "colourful");
       patch_avatar(avatar4, author);
       let checkbox;
-      render(
+      render2(
         message,
         html`
 				${!mini ? html.node`
@@ -104765,7 +104755,7 @@ var bleh = (() => {
         });
         patch_avatar(avatar4, involved[0]);
       }
-      render(
+      render2(
         notification,
         html`
 				<div class="notification-avatar">${avatar4}</div>
@@ -105611,7 +105601,7 @@ var bleh = (() => {
     const links = masthead.querySelector(
       ".masthead-nav:not(.masthead-nav-top) .navlist-items"
     );
-    render(links, html``);
+    render2(links, html``);
     const auth_link = masthead.querySelector(
       ".masthead-nav-wrap > .site-auth .auth-link"
     );
@@ -105629,7 +105619,7 @@ var bleh = (() => {
     update();
     useSettings.on("theme", update);
     if (!auth_link) {
-      render(
+      render2(
         links,
         html`
 				${() => {
@@ -105977,7 +105967,7 @@ var bleh = (() => {
         appendTo: document.body,
         onShow(instance) {
           page.state.notifications_content = instance.popper.querySelector(".window-content");
-          render(
+          render2(
             page.state.notifications_content,
             html`
 						<div class="mini-notifications content-loading">
@@ -106028,7 +106018,7 @@ var bleh = (() => {
         appendTo: document.body,
         onShow(instance) {
           page.state.messages_content = instance.popper.querySelector(".window-content");
-          render(
+          render2(
             page.state.messages_content,
             html`
 						<div class="mini-notifications content-loading">
@@ -106053,7 +106043,7 @@ var bleh = (() => {
     function render_notifications(notifications, bypass = false) {
       if (settings.inbox_view != "notifications" && !bypass) return;
       bleh_notification_list(notifications, true);
-      render(
+      render2(
         page.state.notifications_content,
         html`
 				<div class="mini-notifications">
@@ -106070,7 +106060,7 @@ var bleh = (() => {
     function render_messages(messages, bypass = false) {
       if (settings.inbox_view != "messages" && !bypass) return;
       bleh_message_list(messages, true);
-      render(
+      render2(
         page.state.messages_content,
         html`
 				<div class="mini-notifications">
@@ -106089,7 +106079,7 @@ var bleh = (() => {
       const content2 = page.state.inbox_content;
       log(`rendering view ${view}`, "navigation", "info", { content: content2 });
       if (!content2) return;
-      render(
+      render2(
         content2,
         html`
 				<div class="mini-notifications content-loading">
@@ -106471,7 +106461,7 @@ var bleh = (() => {
             elem = html.node`<button onclick=${formal.action} />`;
           }
           elem.classList = "btn window-menu-item icon-r";
-          render(
+          render2(
             elem,
             html`
 										${icon({ name: formal.icon })}
@@ -106483,7 +106473,7 @@ var bleh = (() => {
           else if (val == "messages")
             count2 = messages_count;
           if (count2) {
-            render(
+            render2(
               elem,
               html`
 											${icon({ name: formal.icon })}
@@ -107946,7 +107936,7 @@ var bleh = (() => {
         <div class="setting" data-type="action" id="setting_update" />
     `;
     if (!update_required) {
-      render(
+      render2(
         cont,
         html`
 				<div class="setting-v2-icon update-center-icon">
@@ -108007,7 +107997,7 @@ var bleh = (() => {
 			`
       );
     } else {
-      render(
+      render2(
         cont,
         html`
 				<div class="setting-v2-icon update-center-icon">
@@ -109560,7 +109550,7 @@ var bleh = (() => {
           );
           if (!tracklist) return;
           tracklist.classList.remove("chartlist--with-image");
-          render(tracklist_own, html` ${tracklist} `);
+          render2(tracklist_own, html` ${tracklist} `);
           tracklist_own_loaded = true;
         });
       };
@@ -110302,7 +110292,7 @@ var bleh = (() => {
     function oracle_album(data2) {
       if (data2.offset != null) {
         log("detected no results", "oracle");
-        render(
+        render2(
           tracklist_oracle,
           html`
 					<div class="loading-data-container">
@@ -110337,7 +110327,7 @@ var bleh = (() => {
           seen.add(name);
           return true;
         });
-        render(
+        render2(
           label_panel,
           html`
 					©
@@ -110375,7 +110365,7 @@ var bleh = (() => {
       const m = Math.floor(total_s % 3600 / 60);
       const s2 = total_s % 60;
       const length = `${h > 0 ? `${h}:` : ""}${pad2(m)}:${pad2(s2)}`;
-      render(
+      render2(
         metadata,
         html`
 				<div class="metadata-group">
@@ -110413,7 +110403,7 @@ var bleh = (() => {
       };
       log("entry", "oracle", "info", { oracle_entry });
       if (discs.length == 0) {
-        render(
+        render2(
           tracklist_oracle,
           html`
 					<div class="loading-data-container">
@@ -110425,7 +110415,7 @@ var bleh = (() => {
         );
         return;
       }
-      render(
+      render2(
         tracklist_oracle,
         html`
 				${discs.map(
@@ -111043,7 +111033,7 @@ var bleh = (() => {
     function load_cover_art(parent, title, artist2, stats = null, type = null, index3 = 1) {
       const entry = load_hoshino_artwork(title, artist2);
       if (entry && entry.artwork && entry.listeners) {
-        render(
+        render2(
           parent,
           html`
 					<span class="cover-art">
@@ -111058,7 +111048,7 @@ var bleh = (() => {
             page.state.avatar_side_override
           );
         }
-        render(
+        render2(
           stats,
           html`
 					${type}
@@ -111070,7 +111060,7 @@ var bleh = (() => {
         );
         return;
       }
-      render(
+      render2(
         parent,
         html`
 				<span class="cover-art oracle-loading">
@@ -111086,7 +111076,7 @@ var bleh = (() => {
       fetch(`${root}music/${sanitise(artist2)}/${sanitise(title)}/`).then((res) => {
         if (!res.ok) {
           log("error fetching cover art", "oracle", "error", { res });
-          render(
+          render2(
             parent,
             html`
 							<span class="cover-art">
@@ -111104,7 +111094,7 @@ var bleh = (() => {
         );
         let artwork = null;
         if (!background_image) {
-          render(
+          render2(
             parent,
             html`
 							<span class="cover-art">
@@ -111114,7 +111104,7 @@ var bleh = (() => {
           );
         } else {
           artwork = background_image.getAttribute("content").replace("/ar0/", "/300x300/");
-          render(
+          render2(
             parent,
             html`
 							<span class="cover-art">
@@ -111126,7 +111116,7 @@ var bleh = (() => {
         const listeners = doc.querySelector(
           ".header-new-info-desktop .header-metadata-tnew-display > p > abbr"
         );
-        render(
+        render2(
           stats,
           html`
 						${type}
@@ -111263,7 +111253,7 @@ var bleh = (() => {
           (relation) => relation["target-type"] == "label"
         )
       );
-      render(
+      render2(
         metadata,
         html`
 				<div class="metadata-column">
@@ -111406,7 +111396,7 @@ var bleh = (() => {
 			`
       );
       if (labels.length) {
-        render(
+        render2(
           label_panel,
           html`
 					©
@@ -111607,7 +111597,7 @@ var bleh = (() => {
                         </tr>
                     `;
         if (item == "artist") {
-          render(
+          render2(
             va,
             html`
 								<p>type: ${val.type}</p>
@@ -111623,7 +111613,7 @@ var bleh = (() => {
 							`
           );
         } else if (item == "release_id") {
-          render(
+          render2(
             va,
             html`
 								<p>${val}</p>
@@ -111636,7 +111626,7 @@ var bleh = (() => {
 							`
           );
         } else if (item == "recording_id") {
-          render(
+          render2(
             va,
             html`
 								<p>${val}</p>
@@ -111649,7 +111639,7 @@ var bleh = (() => {
 							`
           );
         } else if (item == "artist_id") {
-          render(
+          render2(
             va,
             html`
 								<p>${val}</p>
@@ -113905,7 +113895,7 @@ var bleh = (() => {
     return results;
   }
   function search_results(tabs, query, results) {
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="search-result-container">
@@ -114383,7 +114373,7 @@ var bleh = (() => {
   }
   function page_error(e4) {
     console.error(e4);
-    render(
+    render2(
       page.structure.main,
       html`
 			<div class="bleh--panel">
@@ -114481,7 +114471,7 @@ var bleh = (() => {
     } else if (page_id == "translate") {
       let translation_view = function(lang2) {
         const language2 = lang_info[lang2];
-        render(
+        render2(
           translation_view_container,
           html`
 					<div class="language-sub">
@@ -114538,7 +114528,7 @@ var bleh = (() => {
         );
       };
       let translation_view_container;
-      render(
+      render2(
         page.structure.main,
         html`
 				<section class="bleh--panel">
@@ -114605,7 +114595,7 @@ var bleh = (() => {
     try {
       render_setting_page(page_id);
     } catch (e4) {
-      render(
+      render2(
         page.structure.main,
         html`
 				<div class="bleh--panel">
@@ -115764,7 +115754,7 @@ var bleh = (() => {
               )
             );
           }
-          render(
+          render2(
             lists,
             html`
 						${current.map((val, i2) => {
@@ -115938,7 +115928,7 @@ var bleh = (() => {
         return elem;
       } else if (type == "select") {
         let render_select = function(use_list = list, use_value = value) {
-          render(
+          render2(
             select_hook,
             html`
 						${menu = select({
@@ -116250,7 +116240,7 @@ var bleh = (() => {
       const valid = is_sponsor(name_text);
       if (cache2[name_text]?.username && valid) {
         name.classList.add("username-combo", "username-combo-vertical");
-        render(
+        render2(
           name,
           html`
 					<span class="username-custom"
@@ -116271,7 +116261,7 @@ var bleh = (() => {
     if (md) {
       md.textContent = md.textContent.replace(/(?<!\!)\[[^\]]*\]/g, "");
       md.textContent = md.textContent.replace(/^!\[[\s\S]*?…$/gm, "\u2026");
-      render(
+      render2(
         md,
         markdown(md.textContent, {
           allow_headers: false,
@@ -118831,7 +118821,7 @@ var bleh = (() => {
             if (action == "create") {
               button2.setAttribute("data-type", "add");
               button2.classList.add("primary");
-              render(
+              render2(
                 button2,
                 html` ${tl2(trans.new)}${beta_indicator()} `
               );
@@ -122533,7 +122523,7 @@ var bleh = (() => {
       options: page.state.chart_line_options
     });
     scrobble_canvas_container.appendChild(scrobble_canvas);
-    render(aside, html` ${scrobble_canvas_container} `);
+    render2(aside, html` ${scrobble_canvas_container} `);
   }
   function fill_graph_blocks(labels, values) {
     const graph_blocks = page.state.graph_blocks;
@@ -123039,7 +123029,7 @@ var bleh = (() => {
     if (no_info) {
       console.info("no info", no_info.classList);
       no_info.classList = "loading-data-container";
-      render(
+      render2(
         no_info,
         html`
 				<div class="loading-data-text info">
@@ -123240,7 +123230,7 @@ var bleh = (() => {
           page.sister
         );
         track_link.classList.add("smart-title");
-        render(
+        render2(
           track_link,
           smart_title(formatted.song_title, formatted.song_tags)
         );
@@ -123410,7 +123400,7 @@ var bleh = (() => {
     if (albums) {
       albums.classList = "albums-like";
       const head = albums.querySelector("h3");
-      render(
+      render2(
         head,
         html`
 				${{
@@ -123429,7 +123419,7 @@ var bleh = (() => {
     if (tracks) {
       tracks.classList = "tracks-like";
       const head = tracks.querySelector("h3");
-      render(
+      render2(
         head,
         html`
 				${{
@@ -123942,7 +123932,7 @@ var bleh = (() => {
       );
     }
     if (brat && in_header) {
-      render(elem, html` <span class="brat">${song_title}</span> `);
+      render2(elem, html` <span class="brat">${song_title}</span> `);
     }
     return elem;
   }
@@ -124777,8 +124767,8 @@ var bleh = (() => {
       "info",
       { item, new_run }
     );
-    render(scrobble_insights_panel, html``);
-    render(scrobble_insights_panel, html` <h2>${tl2(trans[`${type}s`])}</h2> `);
+    render2(scrobble_insights_panel, html``);
+    render2(scrobble_insights_panel, html` <h2>${tl2(trans[`${type}s`])}</h2> `);
     const scrobble_canvas_container = document.createElement("div");
     scrobble_canvas_container.classList.add(
       "scrobble-insights-canvas-container"
@@ -126321,7 +126311,7 @@ var bleh = (() => {
       if (form.action && form.action.endsWith("+bookmarks/modal/added")) {
         title.textContent = tl2(trans.saved_to_bookmarks);
         let new_form;
-        render(
+        render2(
           contents,
           html`
 					<div class="big-modal-alert">
@@ -126391,7 +126381,7 @@ var bleh = (() => {
           const name = input_el.getAttribute("name");
           const text4 = checkbox.textContent.trim();
           const disabled = input_el.disabled;
-          render(
+          render2(
             checkbox.parentElement,
             html`
 						${toggle({
@@ -126425,7 +126415,7 @@ var bleh = (() => {
         submit_button.classList = "btn primary icon";
         submit_button.setAttribute("data-type", "item-edit");
         submit_button.textContent = tl2(trans.edit);
-        render(
+        render2(
           submit,
           html`
 					<button
@@ -126502,7 +126492,7 @@ var bleh = (() => {
             item_artist
           );
           const item_scrobbles = checkbox.querySelector("small").textContent.trim();
-          render(
+          render2(
             checkbox.parentElement,
             html`
 						${toggle({
@@ -126520,7 +126510,7 @@ var bleh = (() => {
         checks = list.querySelectorAll(".setting");
         const footer = body2.querySelector(".form-group--submit");
         footer.classList = "modal-footer";
-        render(
+        render2(
           footer,
           html`
 					<button class="see-more cancel left-icon" type="reset">
@@ -126749,7 +126739,7 @@ var bleh = (() => {
     }
     let rain_main;
     let rain_back;
-    render(
+    render2(
       rain_container,
       html`
 			<div class="rain" ref=${(el) => rain_main = el} />
@@ -127166,7 +127156,7 @@ var bleh = (() => {
     );
     const next = container.querySelector(".gallery-next");
     const prev = container.querySelector(".gallery-previous");
-    render(
+    render2(
       next,
       html`
 			<button class="btn gallery-pagination icon-r" data-type="next">
@@ -127174,7 +127164,7 @@ var bleh = (() => {
 			</button>
 		`
     );
-    render(
+    render2(
       prev,
       html`
 			<button class="btn gallery-pagination icon" data-type="prev">
@@ -127515,7 +127505,7 @@ var bleh = (() => {
         }
       });
     } else {
-      render(
+      render2(
         bookmarks_panel,
         html`
 				<div class="loading-data-container">
@@ -128265,7 +128255,7 @@ var bleh = (() => {
         );
         listeners_section.classList = "user-list top-listeners-list small";
         listeners_section.setAttribute("data-list-view", "grid");
-        render(listeners_section, html``);
+        render2(listeners_section, html``);
         listeners.forEach((listener, index3) => {
           const link = listener.querySelector(
             ".listeners-section-track a"
@@ -128479,7 +128469,7 @@ var bleh = (() => {
     if (!similar) return;
     const artists = similar.querySelectorAll(".similar-artists-item-wrap");
     const pagination = page.structure.main.querySelector(".pagination");
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="similar-panel">
@@ -128522,7 +128512,7 @@ var bleh = (() => {
         buffer.firstElementChild
       );
     } else {
-      render(
+      render2(
         buffer,
         html`
 				<h2>${tl2(trans.no_mutual_listeners)}</h2>
@@ -128548,7 +128538,7 @@ var bleh = (() => {
       const friends = settings.friends.filter(
         (friend) => friend != useSettings.get("starred_friend")
       );
-      render(
+      render2(
         friends_panel,
         html`
 				<a
@@ -128897,7 +128887,7 @@ var bleh = (() => {
           album_url,
           `${url_split[url_split.length - 2]}/_/${url_split[url_split.length - 1]}`
         );
-        render(
+        render2(
           tracklist,
           html`
 					${top2}
@@ -128930,7 +128920,7 @@ var bleh = (() => {
             album_url,
             `${url_split[url_split.length - 2]}/_/${url_split[url_split.length - 1]}`
           );
-          render(
+          render2(
             tracklist,
             html`
 							${top2}
@@ -128947,7 +128937,7 @@ var bleh = (() => {
           return;
         }
         inner_tracklist.classList.remove("chartlist--with-image");
-        render(
+        render2(
           tracklist,
           html`
 						${top2}
@@ -129454,7 +129444,7 @@ var bleh = (() => {
       error_404(page_content);
       return;
     }
-    render(
+    render2(
       page_content,
       html`
 			<div class="row">
@@ -130541,7 +130531,7 @@ var bleh = (() => {
       }
       return render_track_preview(false, true, true);
     }
-    render(
+    render2(
       charts_panel2,
       html`
 			<h4>${tl2(trans.recents)}</h4>
@@ -130586,7 +130576,7 @@ var bleh = (() => {
         name: original_chart_settings.recent.recent_artwork.name,
         standalone: false,
         func: (val) => {
-          render(
+          render2(
             recent_listening_preview,
             render_track_preview(false, false, val)
           );
@@ -130636,7 +130626,7 @@ var bleh = (() => {
         name: original_chart_settings.artists.style.name,
         in_settings: true,
         func: (val) => {
-          render(
+          render2(
             top_artists_preview,
             render_chart("artist", val)
           );
@@ -130680,7 +130670,7 @@ var bleh = (() => {
         name: original_chart_settings.albums.style.name,
         in_settings: true,
         func: (val) => {
-          render(
+          render2(
             top_albums_preview,
             render_chart("album", val)
           );
@@ -131311,7 +131301,7 @@ var bleh = (() => {
     if (page.token == "") {
       page.token = form.querySelector('[name="csrfmiddlewaretoken"]').getAttribute("value");
     }
-    render(
+    render2(
       panel,
       html`
 			<h4>${tl2(trans.block_list)}</h4>
@@ -131407,7 +131397,7 @@ var bleh = (() => {
     };
     let recent_listening_preview;
     let shoutbox_preview;
-    render(
+    render2(
       privacy_panel,
       html`
 			<h4>${tl2(trans.privacy)}</h4>
@@ -131436,7 +131426,7 @@ var bleh = (() => {
         body: tl2(trans.recent_listening.body),
         standalone: false,
         func: (val) => {
-          render(
+          render2(
             recent_listening_preview,
             render_track_preview(val, false, true, true)
           );
@@ -131472,7 +131462,7 @@ var bleh = (() => {
         body: tl2(trans.close_shouts.body),
         standalone: false,
         func: (val) => {
-          render(
+          render2(
             shoutbox_preview,
             render_shoutbox_preview(val)
           );
@@ -132186,7 +132176,7 @@ var bleh = (() => {
     `;
     lazy(elem, () => {
       load_profile_cache_externally(friend).then((cache2) => {
-        render(
+        render2(
           user_avatar,
           html`
 					<img
@@ -132221,7 +132211,7 @@ var bleh = (() => {
             }
             const valid = is_sponsor(friend);
             if (cache2.username && valid) {
-              render(
+              render2(
                 user_name,
                 html`
 								<strong class="username-combo">
@@ -132235,7 +132225,7 @@ var bleh = (() => {
 							`
               );
             } else {
-              render(
+              render2(
                 user_name,
                 html`
 								<strong
@@ -132254,7 +132244,7 @@ var bleh = (() => {
               track_time.setAttribute("data-live", "true");
               elem.setAttribute("data-live", "true");
             }
-            render(
+            render2(
               track_info,
               html`
 							<div class="status">
@@ -132341,7 +132331,7 @@ var bleh = (() => {
   // src/pages/home/suggested.ts
   function bleh_suggested() {
     const items = page.structure.main.children;
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="suggested-panel">
@@ -132637,7 +132627,7 @@ var bleh = (() => {
       content2.forEach((element) => {
         panel.appendChild(element);
       });
-      render(page.structure.main, panel);
+      render2(page.structure.main, panel);
     } else if (page.type == "recommended") {
       bleh_suggested();
     }
@@ -132647,7 +132637,7 @@ var bleh = (() => {
       ".adaptive-skin-container"
     );
     if (!main_content) return;
-    render(main_content, html``);
+    render2(main_content, html``);
     window.location.href = `${root}music`;
   }
   function load_recent_tracks(name) {
@@ -133059,7 +133049,7 @@ var bleh = (() => {
       let description = old.querySelector(".api-app-description").textContent.trim();
       let token = old.querySelector('form [name="csrfmiddlewaretoken"]').value;
       let cancel = old.querySelector(".form-submit a").getAttribute("href");
-      render(
+      render2(
         page.structure.main,
         html`
 				<section class="api-connector sour">
@@ -133105,7 +133095,7 @@ var bleh = (() => {
       );
     } else {
       page.name = success.querySelector("strong").textContent;
-      render(
+      render2(
         page.structure.main,
         html`
 				<section class="api-connector sour">
@@ -133163,7 +133153,7 @@ var bleh = (() => {
     page.structure.container.classList.add("has-cards-view");
     page.structure.content.classList.add("cards-view");
     if (!page.requested.token) {
-      render(
+      render2(
         page.structure.main,
         html`
 				<section class="api-connector sour">
@@ -133177,7 +133167,7 @@ var bleh = (() => {
       );
       return;
     }
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="api-connector sour">
@@ -133198,7 +133188,7 @@ var bleh = (() => {
     const json = await res.json();
     if (json.error) {
       log("error", "auth", "error", json);
-      render(
+      render2(
         page.structure.main,
         html`
 				<section class="api-connector sour">
@@ -133216,7 +133206,7 @@ var bleh = (() => {
     log(`authorised as ${name}`, "auth", "info", json.session);
     set_storage("bleh_auth", key);
     set_storage("bleh_auth_valid", "true");
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="api-connector sour">
@@ -133276,7 +133266,7 @@ var bleh = (() => {
   } = {}) {
     if (!host || !sidebar) return;
     let user_albums = [];
-    render(
+    render2(
       sidebar,
       html`
 			<h2>${tl2(trans.settings)}</h2>
@@ -133327,7 +133317,7 @@ var bleh = (() => {
     );
     pixel_home();
     function pixel_home() {
-      render(
+      render2(
         host,
         html`
 				<div class="pixel-home">
@@ -133343,7 +133333,7 @@ var bleh = (() => {
     }
     function pixel_prepare() {
       user_albums = [];
-      render(
+      render2(
         host,
         html`
 				<div class="pixel-home">
@@ -133436,8 +133426,8 @@ var bleh = (() => {
       let image_interval;
       let title_elem;
       let hints_container;
-      render(host, html``);
-      render(
+      render2(host, html``);
+      render2(
         host,
         html`
 				<div class="pixel-artwork">
@@ -133495,7 +133485,7 @@ var bleh = (() => {
 				</div>
 			`
       );
-      render(
+      render2(
         hints_container,
         html`
 				sister: ${sister}<br>
@@ -133523,7 +133513,7 @@ var bleh = (() => {
           }
           const s2 = Math.floor(remain / 1e3);
           const ms = remain % 1e3;
-          render(
+          render2(
             timer,
             html`
 						<span class="bleh-icon" />
@@ -133537,7 +133527,7 @@ var bleh = (() => {
       function timer_end(keep = false) {
         clearInterval(interval);
         if (keep) return;
-        render(
+        render2(
           timer,
           html`
 					<span class="bleh-icon" />
@@ -133602,7 +133592,7 @@ var bleh = (() => {
         title_elem.textContent = name;
         guess_input.disabled(true);
         guess_btn.disabled = true;
-        render(
+        render2(
           actions,
           html`
 					<button class="icon" data-type="pixel" onclick=${() => pixel_random()}>
@@ -133666,7 +133656,7 @@ var bleh = (() => {
     let fixing_timeframe = false;
     let alert2;
     let chart_bucket;
-    render(
+    render2(
       host,
       html`
 			<div class="plot-header">
@@ -133917,7 +133907,7 @@ var bleh = (() => {
           });
         });
       }
-      render(
+      render2(
         plot_header_options,
         html`
 				${data_source = select({
@@ -133952,7 +133942,7 @@ var bleh = (() => {
       check_if_allow();
     }
     async function plot_footer() {
-      render(footer, html``);
+      render2(footer, html``);
       const nodes = await Promise.all(
         data_points.map(async (point, index3) => {
           const cache2 = await load_profile_cache_externally(point.user);
@@ -133961,7 +133951,7 @@ var bleh = (() => {
                 `;
           const valid = is_sponsor(point.user);
           if (cache2.username && valid) {
-            render(
+            render2(
               user_name,
               html`
 							<strong class="username-combo">
@@ -133975,7 +133965,7 @@ var bleh = (() => {
 						`
             );
           } else {
-            render(
+            render2(
               user_name,
               html`
 							<strong
@@ -134034,7 +134024,7 @@ var bleh = (() => {
           return elem;
         })
       );
-      render(footer, html` ${nodes} `);
+      render2(footer, html` ${nodes} `);
     }
     prep_chart_colours();
     const scrobble_canvas_container = document.createElement("div");
@@ -134239,7 +134229,7 @@ var bleh = (() => {
         add_data_point_btn.disabled = true;
         if (!timeframe_matches) {
           alert2.setAttribute("data-hidden", false);
-          render(
+          render2(
             alert2,
             html`
 						<div class="alert alert-warning">
@@ -134677,7 +134667,7 @@ var bleh = (() => {
       }
     };
     if (mini && (!valid_minis[mini] || valid_minis[mini].hide_if)) {
-      render(
+      render2(
         page.structure.main,
         html`
 				<section class="minis">
@@ -134692,7 +134682,7 @@ var bleh = (() => {
       );
       return;
     }
-    render(page.structure.side, html``);
+    render2(page.structure.side, html``);
     page.avatar = "";
     page.name = page.requested.profile;
     if (page.name == auth.name) page.avatar = auth.avatar;
@@ -134706,7 +134696,7 @@ var bleh = (() => {
     }
     page.structure.content.classList.add("single-column");
     page.structure.main.classList.add("in-content-view");
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="minis">
@@ -134736,7 +134726,7 @@ var bleh = (() => {
             id
           );
           page.mini = id;
-          render(page.structure.main, html``);
+          render2(page.structure.main, html``);
           valid_minis[id].func();
         }}>
                                 <div class="mini-icon colourful">
@@ -134783,7 +134773,7 @@ var bleh = (() => {
   function bleh_minis_collage() {
     let content2;
     let mini_settings;
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="minis">
@@ -134792,7 +134782,7 @@ var bleh = (() => {
 			</section>
 		`
     );
-    render(
+    render2(
       page.structure.side,
       html`
 			<section
@@ -134817,7 +134807,7 @@ var bleh = (() => {
   function bleh_minis_compare() {
     let content2;
     let mini_settings;
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="minis">
@@ -134826,7 +134816,7 @@ var bleh = (() => {
 			</section>
 		`
     );
-    render(
+    render2(
       page.structure.side,
       html`
 			<section
@@ -134851,7 +134841,7 @@ var bleh = (() => {
   function bleh_minis_plot() {
     let content2;
     let mini_settings;
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="minis">
@@ -134860,7 +134850,7 @@ var bleh = (() => {
 			</section>
 		`
     );
-    render(
+    render2(
       page.structure.side,
       html`
 			<section class="summary">
@@ -134898,7 +134888,7 @@ var bleh = (() => {
   function bleh_minis_card() {
     let content2;
     let mini_settings;
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="minis">
@@ -134907,7 +134897,7 @@ var bleh = (() => {
 			</section>
 		`
     );
-    render(
+    render2(
       page.structure.side,
       html`
 			<section
@@ -134932,7 +134922,7 @@ var bleh = (() => {
   function bleh_minis_pixel() {
     let content2;
     let mini_settings;
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="minis">
@@ -134944,7 +134934,7 @@ var bleh = (() => {
 			</section>
 		`
     );
-    render(
+    render2(
       page.structure.side,
       html`
 			<section
@@ -134967,7 +134957,7 @@ var bleh = (() => {
     });
   }
   function bleh_minis_lyrics() {
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="minis">${return_to_minis("lyrics")}</section>
@@ -134975,7 +134965,7 @@ var bleh = (() => {
     );
   }
   function bleh_minis_rainbow() {
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="minis">${return_to_minis("rainbow")}</section>
@@ -134983,7 +134973,7 @@ var bleh = (() => {
     );
   }
   function bleh_minis_atlas() {
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="minis">${return_to_minis("atlas")}</section>
@@ -134991,7 +134981,7 @@ var bleh = (() => {
     );
   }
   function bleh_minis_receipt() {
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="minis">${return_to_minis("receipt")}</section>
@@ -136923,7 +136913,7 @@ Either way, you've had one hell of a night, are you feeling alright?
     })}
 	`);
     return;
-    render(
+    render2(
       page.structure.main,
       html`
 			<section class="flexy">
@@ -137039,7 +137029,7 @@ Either way, you've had one hell of a night, are you feeling alright?
 			<section class="flexy">
 				<h2>Markdown (with bio settings)</h2>
 				${markdown_field((val) => {
-        render(md_body, markdown(val, md_options));
+        render2(md_body, markdown(val, md_options));
       }, md_options)}
 				<div class="sep" />
 				<div class="markdown-body" ref=${(el) => md_body = el} />
@@ -137047,7 +137037,7 @@ Either way, you've had one hell of a night, are you feeling alright?
 			<section class="flexy">
 				<h2>Markdown (with defaults)</h2>
 				${markdown_field((val) => {
-        render(md_body_default, markdown(val));
+        render2(md_body_default, markdown(val));
       })}
 				<div class="sep" />
 				<div
@@ -137535,7 +137525,7 @@ Either way, you've had one hell of a night, are you feeling alright?
       });
       inbox.insertBefore(message_buttons, message);
       let sender_panel;
-      render(
+      render2(
         message,
         html`
 				<div class="message-sender colourful" ref=${(el) => sender_panel = el}>
@@ -137595,7 +137585,7 @@ Either way, you've had one hell of a night, are you feeling alright?
       const alert2 = form.querySelector(":scope > .alert");
       content_form.classList = "message-reply-section inbox-message";
       let sender_panel_own;
-      render(
+      render2(
         content_form,
         html`
 				<div class="message-sender colourful" ref=${(el) => sender_panel_own = el}>
@@ -137708,7 +137698,7 @@ Either way, you've had one hell of a night, are you feeling alright?
     let now_header;
     let now_content;
     page.structure.main.classList.add("now-container");
-    render(
+    render2(
       page.structure.main,
       html`
 			<header class="now-header" ref=${(el) => now_header = el} />
@@ -137770,7 +137760,7 @@ Either way, you've had one hell of a night, are you feeling alright?
       if (useSettings.get("format_guest_features")) {
         const formatted = name_includes(now2.name, now2.artist);
         song_link.classList.add("smart-title");
-        render(
+        render2(
           song_link,
           smart_title(formatted.song_title, formatted.song_tags)
         );
@@ -137782,8 +137772,8 @@ Either way, you've had one hell of a night, are you feeling alright?
         song_link.textContent = name;
       }
       let now_image;
-      render(now_header, html``);
-      render(
+      render2(now_header, html``);
+      render2(
         now_header,
         html`
 				<div class="now-header-image-container">
@@ -137910,7 +137900,7 @@ Either way, you've had one hell of a night, are you feeling alright?
     if (page.structure.indicator) page_indicator();
   }
   function page_indicator() {
-    render(
+    render2(
       page.structure.indicator,
       html`
 			<div class="page-indicator-elem bleh">
@@ -138151,9 +138141,9 @@ Either way, you've had one hell of a night, are you feeling alright?
       setTimeout(() => {
         linkPreloader();
       }, 500);
+      register_rabbit();
     });
     load_dialogs();
-    register_rabbit();
     notices();
     update_check(false, null);
     load_notifications();
