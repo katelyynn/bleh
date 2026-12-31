@@ -128,8 +128,8 @@ export function linkPreloader() {
 						url,
 					});
 				}
-			}, 100);
-		}, 40);
+			}, 110);
+		}, 20);
 
 		hovers.set(link, timer);
 	});

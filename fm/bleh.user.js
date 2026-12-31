@@ -127751,8 +127751,8 @@ var bleh = (() => {
               url
             });
           }
-        }, 100);
-      }, 40);
+        }, 110);
+      }, 20);
       hovers.set(link, timer);
     });
     $(document.body).on("mouseleave.bleh", "a[href]", (event3) => {
