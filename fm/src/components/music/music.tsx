@@ -307,7 +307,7 @@ export function show_your_scrobbles() {
 
 	const is_artist = page.type == 'artist';
 
-	console.error(starred, friends);
+	//console.error(starred, friends);
 
 	main.insertBefore(
 		<ListenBoard

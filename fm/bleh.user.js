@@ -21613,55 +21613,6 @@ var bleh = (() => {
     version: () => version
   });
 
-  // src/build/log.ts
-  function log(text4, identifier, type = "info", append = {}) {
-    let identifierColour = "#C8DD88";
-    switch (identifier) {
-      case "load":
-        identifierColour = "#8CB9D9";
-        break;
-      case "lotus":
-        identifierColour = "#8CD9A6";
-        break;
-      case "season":
-        identifierColour = "#65B6D8";
-        break;
-      case "page":
-        identifierColour = "#E4B381";
-        break;
-      case "page structure":
-        identifierColour = "#D88A69";
-        break;
-      case "style":
-        identifierColour = "#C9C678";
-        break;
-      case "profile":
-        identifierColour = "#D56854";
-        break;
-      case "settings":
-        identifierColour = "#6D6977";
-        break;
-      case "sponsor":
-        identifierColour = "#CE4E88";
-        break;
-    }
-    const appending = Object.keys(append).length > 0;
-    if (appending) {
-      console[type](
-        `%c${identifier}%c ${text4}`,
-        `background: ${identifierColour}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`,
-        "color: unset",
-        append
-      );
-    } else {
-      console[type](
-        `%c${identifier}%c ${text4}`,
-        `background: ${identifierColour}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`,
-        "color: unset"
-      );
-    }
-  }
-
   // node_modules/.pnpm/luxon@3.7.2/node_modules/luxon/build/es6/luxon.mjs
   var LuxonError = class extends Error {
   };
@@ -28164,6 +28115,60 @@ var bleh = (() => {
     } else {
       throw new InvalidArgumentError(
         `Unknown datetime argument: ${dateTimeish}, of type ${typeof dateTimeish}`
+      );
+    }
+  }
+
+  // src/build/log.ts
+  function log(text4, identifier, type = "info", append = {}) {
+    let identifierColour = "#C8DD88";
+    if (identifier == "page structure") identifier = "structure";
+    switch (identifier) {
+      case "load":
+        identifierColour = "#8CB9D9";
+        break;
+      case "lotus":
+        identifierColour = "#8CD9A6";
+        break;
+      case "season":
+        identifierColour = "#65B6D8";
+        break;
+      case "page":
+        identifierColour = "#E4B381";
+        break;
+      case "structure":
+        identifierColour = "#D88A69";
+        break;
+      case "style":
+        identifierColour = "#C9C678";
+        break;
+      case "profile":
+        identifierColour = "#D56854";
+        break;
+      case "settings":
+        identifierColour = "#6D6977";
+        break;
+      case "sponsor":
+        identifierColour = "#CE4E88";
+        break;
+    }
+    const date = DateTime.now();
+    const time3 = `${String(date.hour).padStart(2, "0")}:${String(date.minute).padStart(2, "0")}:${String(date.second).padStart(2, "0")}:${String(date.millisecond).padStart(3, "0")}`;
+    const appending = Object.keys(append).length > 0;
+    if (appending) {
+      console[type](
+        `%c[${time3}] %c${identifier}%c ${text4}`,
+        "color: #777",
+        `background: ${identifierColour}; display: inline-block; min-width: 70px; text-align: center; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`,
+        "color: unset",
+        append
+      );
+    } else {
+      console[type](
+        `%c[${time3}] %c${identifier}%c ${text4}`,
+        "color: #777",
+        `background: ${identifierColour}; display: inline-block; min-width: 70px; text-align: center; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`,
+        "color: unset"
       );
     }
   }
@@ -48824,7 +48829,6 @@ var bleh = (() => {
     if (progress && persist) persist = false;
     const information = createRef();
     const bar = createRef();
-    console.error(actions);
     const notif = /* @__PURE__ */ jsx("div", { class: ["bleh-notification"], "data-notification-type": type, children: [
       /* @__PURE__ */ jsx(
         "div",
@@ -83445,7 +83449,6 @@ var bleh = (() => {
       }
       const val = values.find((v) => v.value == value) || { text: value };
       if (val?.text) indicator.current.replaceChildren(select_text(val.text));
-      console.error(value, val);
       select2.current.value = value;
       if (onChange && !initial) onChange(value);
       menu.hide();
@@ -107508,14 +107511,6 @@ var bleh = (() => {
     const elem = /* @__PURE__ */ jsx(Icon, { name: icons.spinner });
     const check = () => {
       if (value() != void 0 && value() != null) {
-        console.error(
-          "attempting to replace",
-          elem,
-          "with",
-          children(),
-          "value is",
-          value()
-        );
         clearInterval(interval);
         elem.replaceWith(children());
       }
@@ -121740,8 +121735,6 @@ var bleh = (() => {
     function update() {
       select2();
       let val2 = (elem.value + "\xA0").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      console.error(val2);
-      console.error(elem.value);
       if (use_md) {
         val2 = val2.replace(
           /\[(left|center|right|links)\]/gi,
@@ -122863,7 +122856,6 @@ var bleh = (() => {
       (friend) => friend != starred
     );
     const is_artist = page.type == "artist";
-    console.error(starred, friends);
     main2.insertBefore(
       /* @__PURE__ */ jsx(
         ListenBoard,
@@ -126143,7 +126135,6 @@ var bleh = (() => {
       });
       const last_season_seen = localStorage.getItem(keys3.last_season_seen) || "";
       if (!this.current) return;
-      console.error(this.current, this.current.id, last_season_seen);
       if (this.current.id != last_season_seen) {
         new_season(this.current, this.now);
       }
@@ -128652,7 +128643,6 @@ var bleh = (() => {
             url,
             responseType: "blob"
           });
-          console.error(res, res.response);
           const blob = URL.createObjectURL(res.response);
           const img = /* @__PURE__ */ jsx("img", { src: blob, crossOrigin: "anonymous" });
           await img.decode();
@@ -132062,7 +132052,6 @@ var bleh = (() => {
           (e4) => {
             e4.preventDefault();
             if (timeout) return;
-            console.error("wheel", e4);
             timeout = setTimeout(() => {
               timeout = null;
             }, 20);

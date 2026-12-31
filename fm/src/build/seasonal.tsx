@@ -221,7 +221,7 @@ export class Seasons {
 
 		if (!this.current) return;
 
-		console.error(this.current, this.current.id, last_season_seen);
+		//console.error(this.current, this.current.id, last_season_seen);
 
 		if (this.current.id != last_season_seen) {
 			new_season(this.current, this.now);

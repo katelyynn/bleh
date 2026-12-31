@@ -400,7 +400,7 @@ export function Select({
 		const val = values.find((v) => v.value == value) || { text: value };
 		if (val?.text) indicator.current.replaceChildren(select_text(val.text));
 
-		console.error(value, val);
+		//console.error(value, val);
 
 		select.current.value = value;
 

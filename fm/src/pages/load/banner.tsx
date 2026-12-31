@@ -16,7 +16,7 @@ export async function processBackground(url: string): Promise<string> {
 					responseType: 'blob',
 				});
 
-				console.error(res, res.response);
+				//console.error(res, res.response);
 				const blob = URL.createObjectURL(res.response);
 
 				const img = (

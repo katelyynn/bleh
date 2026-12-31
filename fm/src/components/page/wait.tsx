@@ -42,14 +42,14 @@ export function Wait({ for: value, children }: WaitProps) {
 
 	const check = () => {
 		if (value() != undefined && value() != null) {
-			console.error(
+			/*console.error(
 				'attempting to replace',
 				elem,
 				'with',
 				children(),
 				'value is',
 				value(),
-			);
+			);*/
 			clearInterval(interval);
 			elem.replaceWith(children() as Element);
 		}

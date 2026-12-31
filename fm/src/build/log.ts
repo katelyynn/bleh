@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { DateTime } from 'luxon';
+
 export type LogIdentifier =
 	| 'load'
 	| 'lotus'
@@ -30,6 +32,8 @@ export function log(
 ) {
 	let identifierColour = '#C8DD88';
 
+	if (identifier == 'page structure') identifier = 'structure';
+
 	switch (identifier) {
 		case 'load':
 			identifierColour = '#8CB9D9';
@@ -43,7 +47,7 @@ export function log(
 		case 'page':
 			identifierColour = '#E4B381';
 			break;
-		case 'page structure':
+		case 'structure':
 			identifierColour = '#D88A69';
 			break;
 		case 'style':
@@ -60,19 +64,24 @@ export function log(
 			break;
 	}
 
+	const date = DateTime.now();
+	const time = `${String(date.hour).padStart(2, '0')}:${String(date.minute).padStart(2, '0')}:${String(date.second).padStart(2, '0')}:${String(date.millisecond).padStart(3, '0')}`;
+
 	const appending = Object.keys(append).length > 0;
 
 	if (appending) {
 		console[type](
-			`%c${identifier}%c ${text}`,
-			`background: ${identifierColour}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`,
+			`%c[${time}] %c${identifier}%c ${text}`,
+			'color: #777',
+			`background: ${identifierColour}; display: inline-block; min-width: 70px; text-align: center; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`,
 			'color: unset',
 			append,
 		);
 	} else {
 		console[type](
-			`%c${identifier}%c ${text}`,
-			`background: ${identifierColour}; display: block; width: fit-content; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`,
+			`%c[${time}] %c${identifier}%c ${text}`,
+			'color: #777',
+			`background: ${identifierColour}; display: inline-block; min-width: 70px; text-align: center; font-weight: bold; color: #000; padding: 0 4px; border-radius: 4px`,
 			'color: unset',
 		);
 	}

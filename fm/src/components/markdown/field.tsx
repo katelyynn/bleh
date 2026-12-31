@@ -606,8 +606,8 @@ export function MarkdownField({
 			.replace(/</g, '&lt;')
 			.replace(/>/g, '&gt;');
 
-		console.error(val);
-		console.error(elem.value);
+		//console.error(val);
+		//console.error(elem.value);
 
 		if (use_md) {
 			val = val.replace(

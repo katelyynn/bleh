@@ -111,7 +111,7 @@ export function notify({
 	const information = createRef();
 	const bar = createRef();
 
-	console.error(actions);
+	//console.error(actions);
 
 	const notif = (
 		<div class={['bleh-notification']} data-notification-type={type}>
