@@ -7,7 +7,8 @@ export function isPreloadCandidate(link: HTMLAnchorElement) {
 	if (
 		link.hasAttribute('download') ||
 		link.hasAttribute('data-no-preload') ||
-		link.hasAttribute('data-partial-href')
+		link.hasAttribute('data-partial-href') ||
+		link.hasAttribute('data-date-picker-button')
 	)
 		return false;
 
