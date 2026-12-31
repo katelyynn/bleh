@@ -121117,6 +121117,7 @@ var bleh = (() => {
             );
           }
         }
+        elem.removeAttribute("data-no-preload");
       } else {
         if (waitForHover) {
           item_plays.current.classList.add("waiting-for-hover");
@@ -121131,6 +121132,7 @@ var bleh = (() => {
             /* @__PURE__ */ jsx(Icon, { name: icons.spinner })
           );
         }
+        elem.setAttribute("data-no-preload", "");
       }
     }
     update();

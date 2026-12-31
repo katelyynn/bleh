@@ -272,6 +272,8 @@ export function Listen({
 					);
 				}
 			}
+
+			elem.removeAttribute('data-no-preload');
 		} else {
 			if (waitForHover) {
 				item_plays.current.classList.add('waiting-for-hover');
@@ -286,6 +288,8 @@ export function Listen({
 					<Icon name={icons.spinner} />,
 				);
 			}
+
+			elem.setAttribute('data-no-preload', '');
 		}
 	}
 
