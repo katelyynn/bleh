@@ -162,6 +162,8 @@
 	--see-more-pad: 5px;
 	--see-more-pad-v: 1px;
 
+	background-image: unset !important;
+
 	&:after {
 		content: unset !important;
 		display: none !important;
