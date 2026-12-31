@@ -17,7 +17,7 @@ import { hover_tooltip } from '@/components/shared/tooltips.tsx';
 import { Breadcrumb } from '@/components/text/breadcrumb';
 import { PanelHead } from '@/components/text/head';
 import { LinkTooltip } from '@/components/text/link.tsx';
-import { SeeMore } from '@/components/text/see_more.tsx';
+import { PanelTop, SeeMore } from '@/components/text/see_more.tsx';
 import { SubText } from '@/components/text/sub.tsx';
 import { useSettings } from '@/page.tsx';
 import { SymbolPresets } from '@/pages/music/presets.tsx';
@@ -90,7 +90,12 @@ export function bleh_wiki() {
 		}
 
 		wiki_panel.insertBefore(
-			<PanelHead icon={icons.wiki}>{h2.textContent.trim()}</PanelHead>,
+			<PanelTop>
+				<PanelHead icon={icons.wiki} top>
+					{h2.textContent.trim()}
+				</PanelHead>
+				<SubText flex={false}>{wiki_author.childNodes}</SubText>
+			</PanelTop>,
 			wiki_panel.firstElementChild,
 		);
 	}

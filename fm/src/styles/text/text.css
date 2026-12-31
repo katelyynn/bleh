@@ -12,9 +12,11 @@
 		margin: unset;
 	}
 
-	display: flex;
-	justify-content: space-between;
-	width: 100%;
+	&.flex {
+		display: flex;
+		justify-content: space-between;
+		width: 100%;
+	}
 
 	&.normal {
 		flex-direction: row !important;
