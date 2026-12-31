@@ -72,6 +72,7 @@
 				border-top-left-radius: 0;
 				border-top-right-radius: 0;
 				--c3: 0.8 0 0;
+				--l3-c: 0.8 0 0;
 
 				& > .grid-items-item-main-text {
 					color: #fff;
