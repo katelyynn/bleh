@@ -129840,7 +129840,7 @@ var bleh = (() => {
               {
                 id: "hue",
                 name: tl2(trans.hue),
-                value: value.hue || settings_store.hue.default,
+                value: value.hue ?? settings_store.hue.default,
                 min: settings_store.hue.min,
                 max: settings_store.hue.max,
                 step: settings_store.hue.step,
@@ -129853,7 +129853,7 @@ var bleh = (() => {
               SettingRange,
               {
                 name: tl2(trans.sat),
-                value: value.sat || settings_store.sat.default,
+                value: value.sat ?? settings_store.sat.default,
                 min: settings_store.sat.min,
                 max: settings_store.sat.max,
                 step: settings_store.sat.step,
@@ -129866,7 +129866,7 @@ var bleh = (() => {
               SettingRange,
               {
                 name: tl2(trans.lit),
-                value: value.lit || settings_store.lit.default,
+                value: value.lit ?? settings_store.lit.default,
                 min: settings_store.lit.min,
                 max: settings_store.lit.max,
                 step: settings_store.lit.step,

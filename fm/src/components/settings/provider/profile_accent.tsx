@@ -130,7 +130,7 @@ export function ProfileAccent({
 							id='hue'
 							name={tl(trans.hue)}
 							value={
-								value.hue ||
+								value.hue ??
 								(settings_store.hue.default as number)
 							}
 							min={settings_store.hue.min}
@@ -143,7 +143,7 @@ export function ProfileAccent({
 						<SettingRange
 							name={tl(trans.sat)}
 							value={
-								value.sat ||
+								value.sat ??
 								(settings_store.sat.default as number)
 							}
 							min={settings_store.sat.min}
@@ -156,7 +156,7 @@ export function ProfileAccent({
 						<SettingRange
 							name={tl(trans.lit)}
 							value={
-								value.lit ||
+								value.lit ??
 								(settings_store.lit.default as number)
 							}
 							min={settings_store.lit.min}
