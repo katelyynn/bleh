@@ -100766,10 +100766,7 @@ var bleh = (() => {
 
   // src/components/lyrics/lyrics.tsx
   function LyricsSnippetPlaceholder({ children, ref: ref2 }) {
-    return /* @__PURE__ */ jsx("div", { class: "lyrics-snippet-btn", ref: ref2, children: /* @__PURE__ */ jsx("div", { class: "lyrics-snippet-placeholder", children: !children ? /* @__PURE__ */ jsx(Fragment, { children: [
-      /* @__PURE__ */ jsx(Icon, { name: icons.spinner }),
-      tl2(trans.loading_lyrics)
-    ] }) : children }) });
+    return /* @__PURE__ */ jsx("div", { class: "lyrics-snippet-btn", ref: ref2, children: /* @__PURE__ */ jsx("div", { class: "lyrics-snippet-placeholder", children: !children ? /* @__PURE__ */ jsx(LoadingState, { children: tl2(trans.loading_lyrics) }) : children }) });
   }
   function handleLyrics(lyrics) {
     lyrics = lyrics.replace(/^\[offset:-?\d+\]\s*/, "").trim();

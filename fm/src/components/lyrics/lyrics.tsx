@@ -13,6 +13,7 @@ import { WithChildren } from '@/types/generic';
 import { createRef, Ref } from 'jsx-dom';
 import { modal } from '../dialog/dialog';
 import { Input } from '../input/input';
+import { LoadingState } from '../loading/loading';
 import { correct_item_by_artist } from '../music/lotus';
 import { SettingCheckbox } from '../settings/provider/checkbox';
 import { Icon, icons } from '../shared/icon';
@@ -31,10 +32,7 @@ export function LyricsSnippetPlaceholder({ children, ref }: WithChildren) {
 		<div class='lyrics-snippet-btn' ref={ref as Ref<HTMLDivElement>}>
 			<div class='lyrics-snippet-placeholder'>
 				{!children ? (
-					<>
-						<Icon name={icons.spinner} />
-						{tl(trans.loading_lyrics)}
-					</>
+					<LoadingState>{tl(trans.loading_lyrics)}</LoadingState>
 				) : (
 					children
 				)}
