@@ -30,12 +30,13 @@ import { Icon, icons, SaveIcon } from '@/components/shared/icon.tsx';
 import { PanelHead } from '@/components/text/head.tsx';
 import { IconLabel } from '@/components/text/text.tsx';
 import { useSettings } from '@/page.tsx';
+import { MiniElements } from '@/pages/home/minis';
 import { createRef } from 'jsx-dom';
 import { html } from 'lighterhtml';
 import { avatar } from '../shared/avatar';
 
-export function compare({ host, sidebar } = {}) {
-	if (!host || !sidebar) return;
+export function compare({ content, settings }: MiniElements) {
+	if (!content || !settings) return;
 
 	const pages = createRef();
 	const timeframe = createRef();
@@ -68,7 +69,7 @@ export function compare({ host, sidebar } = {}) {
 		page.requested.profile = candidate;
 	}
 
-	host.replaceChildren(
+	content.replaceChildren(
 		<>
 			<CompareBody ref={body} data-filled='false'>
 				<Placeholder face='(๑>◡<๑)'>
@@ -80,7 +81,7 @@ export function compare({ host, sidebar } = {}) {
 
 	const group = createRef();
 
-	sidebar.replaceChildren(
+	settings.replaceChildren(
 		<>
 			<PanelHead icon={icons.settings}>{tl(trans.settings)}</PanelHead>
 			<div class='inner-preview'>

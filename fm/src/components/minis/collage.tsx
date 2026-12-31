@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { settings } from '@/build/config';
 import { log } from '@/build/log.ts';
 import { auth, page, root } from '@/build/page';
 import { clean_number, pad2, sanitise } from '@/build/tools';
@@ -33,6 +32,7 @@ import { IconLabel } from '@/components/text/text.tsx';
 import { CardTip } from '@/components/text/tip.tsx';
 import { version } from '@/main';
 import { useSettings } from '@/page.tsx';
+import { MiniElements } from '@/pages/home/minis';
 import { load_profile_cache_externally } from '@/pages/profile/profile.tsx';
 import { formatHex } from 'culori';
 import html2canvas from 'html2canvas-pro';
@@ -49,8 +49,8 @@ interface collage_item {
 	plays: number;
 }
 
-export function collage({ host, sidebar } = {}) {
-	if (!host || !sidebar) return;
+export function collage({ content, settings }: MiniElements) {
+	if (!content || !settings) return;
 
 	let collage_items: collage_item[] = [];
 	let last_collage = '';
@@ -160,7 +160,7 @@ export function collage({ host, sidebar } = {}) {
 		</InputGroup>
 	);
 
-	host.replaceChildren(
+	content.replaceChildren(
 		<>
 			<CompareBody ref={body} data-filled='false'>
 				<Placeholder face='(๑>◡<๑)'>
@@ -173,7 +173,7 @@ export function collage({ host, sidebar } = {}) {
 	const group1 = createRef();
 	const group2 = createRef();
 
-	sidebar.replaceChildren(
+	settings.replaceChildren(
 		<>
 			<PanelHead icon={icons.preview}>{tl(trans.preview)}</PanelHead>
 			<div class='collage-grid-preview-stack'>

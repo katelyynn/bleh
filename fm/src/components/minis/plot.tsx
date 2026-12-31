@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { settings } from '@/build/config';
 import { log } from '@/build/log';
 import { auth, page, random_list, root } from '@/build/page';
 import { romanise, sanitise } from '@/build/tools';
@@ -12,6 +11,7 @@ import { tl, trans } from '@/build/trans';
 import { dialog, dialog_rm } from '@/components/dialog/dialog';
 import { input } from '@/components/settings/input';
 import { useSettings } from '@/page.tsx';
+import { MiniElements } from '@/pages/home/minis';
 import { load_profile_cache_externally } from '@/pages/profile/profile';
 import { chart_bucket } from '@/types/library';
 import { Chart } from 'chart.js';
@@ -21,6 +21,8 @@ import { DateTime } from 'luxon';
 import tippy from 'tippy.js';
 import { hybrid_timeframe_picker } from '../date/timeframe';
 import { notify } from '../dialog/notify';
+import { Div } from '../jsx/elements';
+import { Section } from '../jsx/page';
 import { load_chart_colours, prep_chart_colours } from '../music/chart';
 import { correct_artist, correct_item_by_artist } from '../music/lotus';
 import { redirect } from '../music/music';
@@ -31,8 +33,8 @@ import { toggle } from '../settings/toggle';
 import { icon, icons } from '../shared/icon';
 import { is_sponsor } from '../sponsor';
 
-export function plot({ host, sidebar } = {}) {
-	if (!host || !sidebar) return;
+export function plot({ content, settings }: MiniElements) {
+	if (!content || !settings) return;
 
 	const data_points = [];
 
@@ -76,7 +78,7 @@ export function plot({ host, sidebar } = {}) {
 	let chart_bucket: chart_bucket;
 
 	render(
-		host,
+		content,
 		html`
 			<div class="plot-header">
 				<div class="plot-header-side plot-header-side-main">
@@ -163,6 +165,21 @@ export function plot({ host, sidebar } = {}) {
 			</div>
 			<div class="plot-footer" ref=${(el) => (footer = el)} />
 		`,
+	);
+
+	page.structure.side!.insertBefore(
+		<Section class='summary'>
+			<h2>{tl(trans.how_to_plot)}</h2>
+			<Div class='step-list'>
+				{Array.from({ length: 4 }, (_, i) => (
+					<Div class='step'>
+						<Div class='step-number'>{i + 1}</Div>
+						<Div class='step-text'>{tl(trans.plot_explain[i])}</Div>
+					</Div>
+				))}
+			</Div>
+		</Section>,
+		settings,
 	);
 
 	const refresh_tooltip = tippy(refresh_graph_btn, {

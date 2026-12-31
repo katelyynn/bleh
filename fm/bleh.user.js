@@ -21662,2765 +21662,6 @@ var bleh = (() => {
     }
   }
 
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/enums.js
-  var top = "top";
-  var bottom = "bottom";
-  var right = "right";
-  var left = "left";
-  var auto = "auto";
-  var basePlacements = [top, bottom, right, left];
-  var start = "start";
-  var end = "end";
-  var clippingParents = "clippingParents";
-  var viewport = "viewport";
-  var popper = "popper";
-  var reference = "reference";
-  var variationPlacements = /* @__PURE__ */ basePlacements.reduce(function(acc, placement) {
-    return acc.concat([placement + "-" + start, placement + "-" + end]);
-  }, []);
-  var placements = /* @__PURE__ */ [].concat(basePlacements, [auto]).reduce(function(acc, placement) {
-    return acc.concat([placement, placement + "-" + start, placement + "-" + end]);
-  }, []);
-  var beforeRead = "beforeRead";
-  var read = "read";
-  var afterRead = "afterRead";
-  var beforeMain = "beforeMain";
-  var main = "main";
-  var afterMain = "afterMain";
-  var beforeWrite = "beforeWrite";
-  var write = "write";
-  var afterWrite = "afterWrite";
-  var modifierPhases = [beforeRead, read, afterRead, beforeMain, main, afterMain, beforeWrite, write, afterWrite];
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getNodeName.js
-  function getNodeName(element) {
-    return element ? (element.nodeName || "").toLowerCase() : null;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getWindow.js
-  function getWindow(node) {
-    if (node == null) {
-      return window;
-    }
-    if (node.toString() !== "[object Window]") {
-      var ownerDocument = node.ownerDocument;
-      return ownerDocument ? ownerDocument.defaultView || window : window;
-    }
-    return node;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/instanceOf.js
-  function isElement(node) {
-    var OwnElement = getWindow(node).Element;
-    return node instanceof OwnElement || node instanceof Element;
-  }
-  function isHTMLElement(node) {
-    var OwnElement = getWindow(node).HTMLElement;
-    return node instanceof OwnElement || node instanceof HTMLElement;
-  }
-  function isShadowRoot(node) {
-    if (typeof ShadowRoot === "undefined") {
-      return false;
-    }
-    var OwnElement = getWindow(node).ShadowRoot;
-    return node instanceof OwnElement || node instanceof ShadowRoot;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/applyStyles.js
-  function applyStyles(_ref2) {
-    var state = _ref2.state;
-    Object.keys(state.elements).forEach(function(name) {
-      var style2 = state.styles[name] || {};
-      var attributes2 = state.attributes[name] || {};
-      var element = state.elements[name];
-      if (!isHTMLElement(element) || !getNodeName(element)) {
-        return;
-      }
-      Object.assign(element.style, style2);
-      Object.keys(attributes2).forEach(function(name2) {
-        var value = attributes2[name2];
-        if (value === false) {
-          element.removeAttribute(name2);
-        } else {
-          element.setAttribute(name2, value === true ? "" : value);
-        }
-      });
-    });
-  }
-  function effect(_ref2) {
-    var state = _ref2.state;
-    var initialStyles = {
-      popper: {
-        position: state.options.strategy,
-        left: "0",
-        top: "0",
-        margin: "0"
-      },
-      arrow: {
-        position: "absolute"
-      },
-      reference: {}
-    };
-    Object.assign(state.elements.popper.style, initialStyles.popper);
-    state.styles = initialStyles;
-    if (state.elements.arrow) {
-      Object.assign(state.elements.arrow.style, initialStyles.arrow);
-    }
-    return function() {
-      Object.keys(state.elements).forEach(function(name) {
-        var element = state.elements[name];
-        var attributes2 = state.attributes[name] || {};
-        var styleProperties = Object.keys(state.styles.hasOwnProperty(name) ? state.styles[name] : initialStyles[name]);
-        var style2 = styleProperties.reduce(function(style3, property) {
-          style3[property] = "";
-          return style3;
-        }, {});
-        if (!isHTMLElement(element) || !getNodeName(element)) {
-          return;
-        }
-        Object.assign(element.style, style2);
-        Object.keys(attributes2).forEach(function(attribute3) {
-          element.removeAttribute(attribute3);
-        });
-      });
-    };
-  }
-  var applyStyles_default = {
-    name: "applyStyles",
-    enabled: true,
-    phase: "write",
-    fn: applyStyles,
-    effect,
-    requires: ["computeStyles"]
-  };
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getBasePlacement.js
-  function getBasePlacement(placement) {
-    return placement.split("-")[0];
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/math.js
-  var max = Math.max;
-  var min = Math.min;
-  var round = Math.round;
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/userAgent.js
-  function getUAString() {
-    var uaData = navigator.userAgentData;
-    if (uaData != null && uaData.brands && Array.isArray(uaData.brands)) {
-      return uaData.brands.map(function(item) {
-        return item.brand + "/" + item.version;
-      }).join(" ");
-    }
-    return navigator.userAgent;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/isLayoutViewport.js
-  function isLayoutViewport() {
-    return !/^((?!chrome|android).)*safari/i.test(getUAString());
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getBoundingClientRect.js
-  function getBoundingClientRect(element, includeScale, isFixedStrategy) {
-    if (includeScale === void 0) {
-      includeScale = false;
-    }
-    if (isFixedStrategy === void 0) {
-      isFixedStrategy = false;
-    }
-    var clientRect = element.getBoundingClientRect();
-    var scaleX = 1;
-    var scaleY = 1;
-    if (includeScale && isHTMLElement(element)) {
-      scaleX = element.offsetWidth > 0 ? round(clientRect.width) / element.offsetWidth || 1 : 1;
-      scaleY = element.offsetHeight > 0 ? round(clientRect.height) / element.offsetHeight || 1 : 1;
-    }
-    var _ref2 = isElement(element) ? getWindow(element) : window, visualViewport = _ref2.visualViewport;
-    var addVisualOffsets = !isLayoutViewport() && isFixedStrategy;
-    var x = (clientRect.left + (addVisualOffsets && visualViewport ? visualViewport.offsetLeft : 0)) / scaleX;
-    var y = (clientRect.top + (addVisualOffsets && visualViewport ? visualViewport.offsetTop : 0)) / scaleY;
-    var width = clientRect.width / scaleX;
-    var height = clientRect.height / scaleY;
-    return {
-      width,
-      height,
-      top: y,
-      right: x + width,
-      bottom: y + height,
-      left: x,
-      x,
-      y
-    };
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getLayoutRect.js
-  function getLayoutRect(element) {
-    var clientRect = getBoundingClientRect(element);
-    var width = element.offsetWidth;
-    var height = element.offsetHeight;
-    if (Math.abs(clientRect.width - width) <= 1) {
-      width = clientRect.width;
-    }
-    if (Math.abs(clientRect.height - height) <= 1) {
-      height = clientRect.height;
-    }
-    return {
-      x: element.offsetLeft,
-      y: element.offsetTop,
-      width,
-      height
-    };
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/contains.js
-  function contains(parent, child) {
-    var rootNode = child.getRootNode && child.getRootNode();
-    if (parent.contains(child)) {
-      return true;
-    } else if (rootNode && isShadowRoot(rootNode)) {
-      var next = child;
-      do {
-        if (next && parent.isSameNode(next)) {
-          return true;
-        }
-        next = next.parentNode || next.host;
-      } while (next);
-    }
-    return false;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getComputedStyle.js
-  function getComputedStyle2(element) {
-    return getWindow(element).getComputedStyle(element);
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/isTableElement.js
-  function isTableElement(element) {
-    return ["table", "td", "th"].indexOf(getNodeName(element)) >= 0;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getDocumentElement.js
-  function getDocumentElement(element) {
-    return ((isElement(element) ? element.ownerDocument : (
-      // $FlowFixMe[prop-missing]
-      element.document
-    )) || window.document).documentElement;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getParentNode.js
-  function getParentNode(element) {
-    if (getNodeName(element) === "html") {
-      return element;
-    }
-    return (
-      // this is a quicker (but less type safe) way to save quite some bytes from the bundle
-      // $FlowFixMe[incompatible-return]
-      // $FlowFixMe[prop-missing]
-      element.assignedSlot || // step into the shadow DOM of the parent of a slotted node
-      element.parentNode || // DOM Element detected
-      (isShadowRoot(element) ? element.host : null) || // ShadowRoot detected
-      // $FlowFixMe[incompatible-call]: HTMLElement is a Node
-      getDocumentElement(element)
-    );
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getOffsetParent.js
-  function getTrueOffsetParent(element) {
-    if (!isHTMLElement(element) || // https://github.com/popperjs/popper-core/issues/837
-    getComputedStyle2(element).position === "fixed") {
-      return null;
-    }
-    return element.offsetParent;
-  }
-  function getContainingBlock(element) {
-    var isFirefox = /firefox/i.test(getUAString());
-    var isIE = /Trident/i.test(getUAString());
-    if (isIE && isHTMLElement(element)) {
-      var elementCss = getComputedStyle2(element);
-      if (elementCss.position === "fixed") {
-        return null;
-      }
-    }
-    var currentNode = getParentNode(element);
-    if (isShadowRoot(currentNode)) {
-      currentNode = currentNode.host;
-    }
-    while (isHTMLElement(currentNode) && ["html", "body"].indexOf(getNodeName(currentNode)) < 0) {
-      var css2 = getComputedStyle2(currentNode);
-      if (css2.transform !== "none" || css2.perspective !== "none" || css2.contain === "paint" || ["transform", "perspective"].indexOf(css2.willChange) !== -1 || isFirefox && css2.willChange === "filter" || isFirefox && css2.filter && css2.filter !== "none") {
-        return currentNode;
-      } else {
-        currentNode = currentNode.parentNode;
-      }
-    }
-    return null;
-  }
-  function getOffsetParent(element) {
-    var window2 = getWindow(element);
-    var offsetParent = getTrueOffsetParent(element);
-    while (offsetParent && isTableElement(offsetParent) && getComputedStyle2(offsetParent).position === "static") {
-      offsetParent = getTrueOffsetParent(offsetParent);
-    }
-    if (offsetParent && (getNodeName(offsetParent) === "html" || getNodeName(offsetParent) === "body" && getComputedStyle2(offsetParent).position === "static")) {
-      return window2;
-    }
-    return offsetParent || getContainingBlock(element) || window2;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getMainAxisFromPlacement.js
-  function getMainAxisFromPlacement(placement) {
-    return ["top", "bottom"].indexOf(placement) >= 0 ? "x" : "y";
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/within.js
-  function within(min3, value, max3) {
-    return max(min3, min(value, max3));
-  }
-  function withinMaxClamp(min3, value, max3) {
-    var v = within(min3, value, max3);
-    return v > max3 ? max3 : v;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getFreshSideObject.js
-  function getFreshSideObject() {
-    return {
-      top: 0,
-      right: 0,
-      bottom: 0,
-      left: 0
-    };
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/mergePaddingObject.js
-  function mergePaddingObject(paddingObject) {
-    return Object.assign({}, getFreshSideObject(), paddingObject);
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/expandToHashMap.js
-  function expandToHashMap(value, keys4) {
-    return keys4.reduce(function(hashMap, key) {
-      hashMap[key] = value;
-      return hashMap;
-    }, {});
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/arrow.js
-  var toPaddingObject = function toPaddingObject2(padding, state) {
-    padding = typeof padding === "function" ? padding(Object.assign({}, state.rects, {
-      placement: state.placement
-    })) : padding;
-    return mergePaddingObject(typeof padding !== "number" ? padding : expandToHashMap(padding, basePlacements));
-  };
-  function arrow(_ref2) {
-    var _state$modifiersData$;
-    var state = _ref2.state, name = _ref2.name, options = _ref2.options;
-    var arrowElement = state.elements.arrow;
-    var popperOffsets2 = state.modifiersData.popperOffsets;
-    var basePlacement = getBasePlacement(state.placement);
-    var axis = getMainAxisFromPlacement(basePlacement);
-    var isVertical = [left, right].indexOf(basePlacement) >= 0;
-    var len = isVertical ? "height" : "width";
-    if (!arrowElement || !popperOffsets2) {
-      return;
-    }
-    var paddingObject = toPaddingObject(options.padding, state);
-    var arrowRect = getLayoutRect(arrowElement);
-    var minProp = axis === "y" ? top : left;
-    var maxProp = axis === "y" ? bottom : right;
-    var endDiff = state.rects.reference[len] + state.rects.reference[axis] - popperOffsets2[axis] - state.rects.popper[len];
-    var startDiff = popperOffsets2[axis] - state.rects.reference[axis];
-    var arrowOffsetParent = getOffsetParent(arrowElement);
-    var clientSize = arrowOffsetParent ? axis === "y" ? arrowOffsetParent.clientHeight || 0 : arrowOffsetParent.clientWidth || 0 : 0;
-    var centerToReference = endDiff / 2 - startDiff / 2;
-    var min3 = paddingObject[minProp];
-    var max3 = clientSize - arrowRect[len] - paddingObject[maxProp];
-    var center = clientSize / 2 - arrowRect[len] / 2 + centerToReference;
-    var offset5 = within(min3, center, max3);
-    var axisProp = axis;
-    state.modifiersData[name] = (_state$modifiersData$ = {}, _state$modifiersData$[axisProp] = offset5, _state$modifiersData$.centerOffset = offset5 - center, _state$modifiersData$);
-  }
-  function effect2(_ref2) {
-    var state = _ref2.state, options = _ref2.options;
-    var _options$element = options.element, arrowElement = _options$element === void 0 ? "[data-popper-arrow]" : _options$element;
-    if (arrowElement == null) {
-      return;
-    }
-    if (typeof arrowElement === "string") {
-      arrowElement = state.elements.popper.querySelector(arrowElement);
-      if (!arrowElement) {
-        return;
-      }
-    }
-    if (!contains(state.elements.popper, arrowElement)) {
-      return;
-    }
-    state.elements.arrow = arrowElement;
-  }
-  var arrow_default = {
-    name: "arrow",
-    enabled: true,
-    phase: "main",
-    fn: arrow,
-    effect: effect2,
-    requires: ["popperOffsets"],
-    requiresIfExists: ["preventOverflow"]
-  };
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getVariation.js
-  function getVariation(placement) {
-    return placement.split("-")[1];
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/computeStyles.js
-  var unsetSides = {
-    top: "auto",
-    right: "auto",
-    bottom: "auto",
-    left: "auto"
-  };
-  function roundOffsetsByDPR(_ref2, win) {
-    var x = _ref2.x, y = _ref2.y;
-    var dpr = win.devicePixelRatio || 1;
-    return {
-      x: round(x * dpr) / dpr || 0,
-      y: round(y * dpr) / dpr || 0
-    };
-  }
-  function mapToStyles(_ref2) {
-    var _Object$assign2;
-    var popper2 = _ref2.popper, popperRect = _ref2.popperRect, placement = _ref2.placement, variation = _ref2.variation, offsets = _ref2.offsets, position2 = _ref2.position, gpuAcceleration = _ref2.gpuAcceleration, adaptive = _ref2.adaptive, roundOffsets = _ref2.roundOffsets, isFixed = _ref2.isFixed;
-    var _offsets$x = offsets.x, x = _offsets$x === void 0 ? 0 : _offsets$x, _offsets$y = offsets.y, y = _offsets$y === void 0 ? 0 : _offsets$y;
-    var _ref3 = typeof roundOffsets === "function" ? roundOffsets({
-      x,
-      y
-    }) : {
-      x,
-      y
-    };
-    x = _ref3.x;
-    y = _ref3.y;
-    var hasX = offsets.hasOwnProperty("x");
-    var hasY = offsets.hasOwnProperty("y");
-    var sideX = left;
-    var sideY = top;
-    var win = window;
-    if (adaptive) {
-      var offsetParent = getOffsetParent(popper2);
-      var heightProp = "clientHeight";
-      var widthProp = "clientWidth";
-      if (offsetParent === getWindow(popper2)) {
-        offsetParent = getDocumentElement(popper2);
-        if (getComputedStyle2(offsetParent).position !== "static" && position2 === "absolute") {
-          heightProp = "scrollHeight";
-          widthProp = "scrollWidth";
-        }
-      }
-      offsetParent = offsetParent;
-      if (placement === top || (placement === left || placement === right) && variation === end) {
-        sideY = bottom;
-        var offsetY = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.height : (
-          // $FlowFixMe[prop-missing]
-          offsetParent[heightProp]
-        );
-        y -= offsetY - popperRect.height;
-        y *= gpuAcceleration ? 1 : -1;
-      }
-      if (placement === left || (placement === top || placement === bottom) && variation === end) {
-        sideX = right;
-        var offsetX = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.width : (
-          // $FlowFixMe[prop-missing]
-          offsetParent[widthProp]
-        );
-        x -= offsetX - popperRect.width;
-        x *= gpuAcceleration ? 1 : -1;
-      }
-    }
-    var commonStyles = Object.assign({
-      position: position2
-    }, adaptive && unsetSides);
-    var _ref4 = roundOffsets === true ? roundOffsetsByDPR({
-      x,
-      y
-    }, getWindow(popper2)) : {
-      x,
-      y
-    };
-    x = _ref4.x;
-    y = _ref4.y;
-    if (gpuAcceleration) {
-      var _Object$assign;
-      return Object.assign({}, commonStyles, (_Object$assign = {}, _Object$assign[sideY] = hasY ? "0" : "", _Object$assign[sideX] = hasX ? "0" : "", _Object$assign.transform = (win.devicePixelRatio || 1) <= 1 ? "translate(" + x + "px, " + y + "px)" : "translate3d(" + x + "px, " + y + "px, 0)", _Object$assign));
-    }
-    return Object.assign({}, commonStyles, (_Object$assign2 = {}, _Object$assign2[sideY] = hasY ? y + "px" : "", _Object$assign2[sideX] = hasX ? x + "px" : "", _Object$assign2.transform = "", _Object$assign2));
-  }
-  function computeStyles(_ref5) {
-    var state = _ref5.state, options = _ref5.options;
-    var _options$gpuAccelerat = options.gpuAcceleration, gpuAcceleration = _options$gpuAccelerat === void 0 ? true : _options$gpuAccelerat, _options$adaptive = options.adaptive, adaptive = _options$adaptive === void 0 ? true : _options$adaptive, _options$roundOffsets = options.roundOffsets, roundOffsets = _options$roundOffsets === void 0 ? true : _options$roundOffsets;
-    var commonStyles = {
-      placement: getBasePlacement(state.placement),
-      variation: getVariation(state.placement),
-      popper: state.elements.popper,
-      popperRect: state.rects.popper,
-      gpuAcceleration,
-      isFixed: state.options.strategy === "fixed"
-    };
-    if (state.modifiersData.popperOffsets != null) {
-      state.styles.popper = Object.assign({}, state.styles.popper, mapToStyles(Object.assign({}, commonStyles, {
-        offsets: state.modifiersData.popperOffsets,
-        position: state.options.strategy,
-        adaptive,
-        roundOffsets
-      })));
-    }
-    if (state.modifiersData.arrow != null) {
-      state.styles.arrow = Object.assign({}, state.styles.arrow, mapToStyles(Object.assign({}, commonStyles, {
-        offsets: state.modifiersData.arrow,
-        position: "absolute",
-        adaptive: false,
-        roundOffsets
-      })));
-    }
-    state.attributes.popper = Object.assign({}, state.attributes.popper, {
-      "data-popper-placement": state.placement
-    });
-  }
-  var computeStyles_default = {
-    name: "computeStyles",
-    enabled: true,
-    phase: "beforeWrite",
-    fn: computeStyles,
-    data: {}
-  };
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/eventListeners.js
-  var passive = {
-    passive: true
-  };
-  function effect3(_ref2) {
-    var state = _ref2.state, instance = _ref2.instance, options = _ref2.options;
-    var _options$scroll = options.scroll, scroll = _options$scroll === void 0 ? true : _options$scroll, _options$resize = options.resize, resize = _options$resize === void 0 ? true : _options$resize;
-    var window2 = getWindow(state.elements.popper);
-    var scrollParents = [].concat(state.scrollParents.reference, state.scrollParents.popper);
-    if (scroll) {
-      scrollParents.forEach(function(scrollParent) {
-        scrollParent.addEventListener("scroll", instance.update, passive);
-      });
-    }
-    if (resize) {
-      window2.addEventListener("resize", instance.update, passive);
-    }
-    return function() {
-      if (scroll) {
-        scrollParents.forEach(function(scrollParent) {
-          scrollParent.removeEventListener("scroll", instance.update, passive);
-        });
-      }
-      if (resize) {
-        window2.removeEventListener("resize", instance.update, passive);
-      }
-    };
-  }
-  var eventListeners_default = {
-    name: "eventListeners",
-    enabled: true,
-    phase: "write",
-    fn: function fn() {
-    },
-    effect: effect3,
-    data: {}
-  };
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getOppositePlacement.js
-  var hash = {
-    left: "right",
-    right: "left",
-    bottom: "top",
-    top: "bottom"
-  };
-  function getOppositePlacement(placement) {
-    return placement.replace(/left|right|bottom|top/g, function(matched) {
-      return hash[matched];
-    });
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getOppositeVariationPlacement.js
-  var hash2 = {
-    start: "end",
-    end: "start"
-  };
-  function getOppositeVariationPlacement(placement) {
-    return placement.replace(/start|end/g, function(matched) {
-      return hash2[matched];
-    });
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getWindowScroll.js
-  function getWindowScroll(node) {
-    var win = getWindow(node);
-    var scrollLeft = win.pageXOffset;
-    var scrollTop = win.pageYOffset;
-    return {
-      scrollLeft,
-      scrollTop
-    };
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js
-  function getWindowScrollBarX(element) {
-    return getBoundingClientRect(getDocumentElement(element)).left + getWindowScroll(element).scrollLeft;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getViewportRect.js
-  function getViewportRect(element, strategy) {
-    var win = getWindow(element);
-    var html3 = getDocumentElement(element);
-    var visualViewport = win.visualViewport;
-    var width = html3.clientWidth;
-    var height = html3.clientHeight;
-    var x = 0;
-    var y = 0;
-    if (visualViewport) {
-      width = visualViewport.width;
-      height = visualViewport.height;
-      var layoutViewport = isLayoutViewport();
-      if (layoutViewport || !layoutViewport && strategy === "fixed") {
-        x = visualViewport.offsetLeft;
-        y = visualViewport.offsetTop;
-      }
-    }
-    return {
-      width,
-      height,
-      x: x + getWindowScrollBarX(element),
-      y
-    };
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getDocumentRect.js
-  function getDocumentRect(element) {
-    var _element$ownerDocumen;
-    var html3 = getDocumentElement(element);
-    var winScroll = getWindowScroll(element);
-    var body2 = (_element$ownerDocumen = element.ownerDocument) == null ? void 0 : _element$ownerDocumen.body;
-    var width = max(html3.scrollWidth, html3.clientWidth, body2 ? body2.scrollWidth : 0, body2 ? body2.clientWidth : 0);
-    var height = max(html3.scrollHeight, html3.clientHeight, body2 ? body2.scrollHeight : 0, body2 ? body2.clientHeight : 0);
-    var x = -winScroll.scrollLeft + getWindowScrollBarX(element);
-    var y = -winScroll.scrollTop;
-    if (getComputedStyle2(body2 || html3).direction === "rtl") {
-      x += max(html3.clientWidth, body2 ? body2.clientWidth : 0) - width;
-    }
-    return {
-      width,
-      height,
-      x,
-      y
-    };
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/isScrollParent.js
-  function isScrollParent(element) {
-    var _getComputedStyle = getComputedStyle2(element), overflow2 = _getComputedStyle.overflow, overflowX = _getComputedStyle.overflowX, overflowY = _getComputedStyle.overflowY;
-    return /auto|scroll|overlay|hidden/.test(overflow2 + overflowY + overflowX);
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getScrollParent.js
-  function getScrollParent(node) {
-    if (["html", "body", "#document"].indexOf(getNodeName(node)) >= 0) {
-      return node.ownerDocument.body;
-    }
-    if (isHTMLElement(node) && isScrollParent(node)) {
-      return node;
-    }
-    return getScrollParent(getParentNode(node));
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/listScrollParents.js
-  function listScrollParents(element, list) {
-    var _element$ownerDocumen;
-    if (list === void 0) {
-      list = [];
-    }
-    var scrollParent = getScrollParent(element);
-    var isBody = scrollParent === ((_element$ownerDocumen = element.ownerDocument) == null ? void 0 : _element$ownerDocumen.body);
-    var win = getWindow(scrollParent);
-    var target = isBody ? [win].concat(win.visualViewport || [], isScrollParent(scrollParent) ? scrollParent : []) : scrollParent;
-    var updatedList = list.concat(target);
-    return isBody ? updatedList : (
-      // $FlowFixMe[incompatible-call]: isBody tells us target will be an HTMLElement here
-      updatedList.concat(listScrollParents(getParentNode(target)))
-    );
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/rectToClientRect.js
-  function rectToClientRect(rect) {
-    return Object.assign({}, rect, {
-      left: rect.x,
-      top: rect.y,
-      right: rect.x + rect.width,
-      bottom: rect.y + rect.height
-    });
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getClippingRect.js
-  function getInnerBoundingClientRect(element, strategy) {
-    var rect = getBoundingClientRect(element, false, strategy === "fixed");
-    rect.top = rect.top + element.clientTop;
-    rect.left = rect.left + element.clientLeft;
-    rect.bottom = rect.top + element.clientHeight;
-    rect.right = rect.left + element.clientWidth;
-    rect.width = element.clientWidth;
-    rect.height = element.clientHeight;
-    rect.x = rect.left;
-    rect.y = rect.top;
-    return rect;
-  }
-  function getClientRectFromMixedType(element, clippingParent, strategy) {
-    return clippingParent === viewport ? rectToClientRect(getViewportRect(element, strategy)) : isElement(clippingParent) ? getInnerBoundingClientRect(clippingParent, strategy) : rectToClientRect(getDocumentRect(getDocumentElement(element)));
-  }
-  function getClippingParents(element) {
-    var clippingParents2 = listScrollParents(getParentNode(element));
-    var canEscapeClipping = ["absolute", "fixed"].indexOf(getComputedStyle2(element).position) >= 0;
-    var clipperElement = canEscapeClipping && isHTMLElement(element) ? getOffsetParent(element) : element;
-    if (!isElement(clipperElement)) {
-      return [];
-    }
-    return clippingParents2.filter(function(clippingParent) {
-      return isElement(clippingParent) && contains(clippingParent, clipperElement) && getNodeName(clippingParent) !== "body";
-    });
-  }
-  function getClippingRect(element, boundary, rootBoundary, strategy) {
-    var mainClippingParents = boundary === "clippingParents" ? getClippingParents(element) : [].concat(boundary);
-    var clippingParents2 = [].concat(mainClippingParents, [rootBoundary]);
-    var firstClippingParent = clippingParents2[0];
-    var clippingRect = clippingParents2.reduce(function(accRect, clippingParent) {
-      var rect = getClientRectFromMixedType(element, clippingParent, strategy);
-      accRect.top = max(rect.top, accRect.top);
-      accRect.right = min(rect.right, accRect.right);
-      accRect.bottom = min(rect.bottom, accRect.bottom);
-      accRect.left = max(rect.left, accRect.left);
-      return accRect;
-    }, getClientRectFromMixedType(element, firstClippingParent, strategy));
-    clippingRect.width = clippingRect.right - clippingRect.left;
-    clippingRect.height = clippingRect.bottom - clippingRect.top;
-    clippingRect.x = clippingRect.left;
-    clippingRect.y = clippingRect.top;
-    return clippingRect;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/computeOffsets.js
-  function computeOffsets(_ref2) {
-    var reference2 = _ref2.reference, element = _ref2.element, placement = _ref2.placement;
-    var basePlacement = placement ? getBasePlacement(placement) : null;
-    var variation = placement ? getVariation(placement) : null;
-    var commonX = reference2.x + reference2.width / 2 - element.width / 2;
-    var commonY = reference2.y + reference2.height / 2 - element.height / 2;
-    var offsets;
-    switch (basePlacement) {
-      case top:
-        offsets = {
-          x: commonX,
-          y: reference2.y - element.height
-        };
-        break;
-      case bottom:
-        offsets = {
-          x: commonX,
-          y: reference2.y + reference2.height
-        };
-        break;
-      case right:
-        offsets = {
-          x: reference2.x + reference2.width,
-          y: commonY
-        };
-        break;
-      case left:
-        offsets = {
-          x: reference2.x - element.width,
-          y: commonY
-        };
-        break;
-      default:
-        offsets = {
-          x: reference2.x,
-          y: reference2.y
-        };
-    }
-    var mainAxis = basePlacement ? getMainAxisFromPlacement(basePlacement) : null;
-    if (mainAxis != null) {
-      var len = mainAxis === "y" ? "height" : "width";
-      switch (variation) {
-        case start:
-          offsets[mainAxis] = offsets[mainAxis] - (reference2[len] / 2 - element[len] / 2);
-          break;
-        case end:
-          offsets[mainAxis] = offsets[mainAxis] + (reference2[len] / 2 - element[len] / 2);
-          break;
-        default:
-      }
-    }
-    return offsets;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/detectOverflow.js
-  function detectOverflow(state, options) {
-    if (options === void 0) {
-      options = {};
-    }
-    var _options = options, _options$placement = _options.placement, placement = _options$placement === void 0 ? state.placement : _options$placement, _options$strategy = _options.strategy, strategy = _options$strategy === void 0 ? state.strategy : _options$strategy, _options$boundary = _options.boundary, boundary = _options$boundary === void 0 ? clippingParents : _options$boundary, _options$rootBoundary = _options.rootBoundary, rootBoundary = _options$rootBoundary === void 0 ? viewport : _options$rootBoundary, _options$elementConte = _options.elementContext, elementContext = _options$elementConte === void 0 ? popper : _options$elementConte, _options$altBoundary = _options.altBoundary, altBoundary = _options$altBoundary === void 0 ? false : _options$altBoundary, _options$padding = _options.padding, padding = _options$padding === void 0 ? 0 : _options$padding;
-    var paddingObject = mergePaddingObject(typeof padding !== "number" ? padding : expandToHashMap(padding, basePlacements));
-    var altContext = elementContext === popper ? reference : popper;
-    var popperRect = state.rects.popper;
-    var element = state.elements[altBoundary ? altContext : elementContext];
-    var clippingClientRect = getClippingRect(isElement(element) ? element : element.contextElement || getDocumentElement(state.elements.popper), boundary, rootBoundary, strategy);
-    var referenceClientRect = getBoundingClientRect(state.elements.reference);
-    var popperOffsets2 = computeOffsets({
-      reference: referenceClientRect,
-      element: popperRect,
-      strategy: "absolute",
-      placement
-    });
-    var popperClientRect = rectToClientRect(Object.assign({}, popperRect, popperOffsets2));
-    var elementClientRect = elementContext === popper ? popperClientRect : referenceClientRect;
-    var overflowOffsets = {
-      top: clippingClientRect.top - elementClientRect.top + paddingObject.top,
-      bottom: elementClientRect.bottom - clippingClientRect.bottom + paddingObject.bottom,
-      left: clippingClientRect.left - elementClientRect.left + paddingObject.left,
-      right: elementClientRect.right - clippingClientRect.right + paddingObject.right
-    };
-    var offsetData = state.modifiersData.offset;
-    if (elementContext === popper && offsetData) {
-      var offset5 = offsetData[placement];
-      Object.keys(overflowOffsets).forEach(function(key) {
-        var multiply = [right, bottom].indexOf(key) >= 0 ? 1 : -1;
-        var axis = [top, bottom].indexOf(key) >= 0 ? "y" : "x";
-        overflowOffsets[key] += offset5[axis] * multiply;
-      });
-    }
-    return overflowOffsets;
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/computeAutoPlacement.js
-  function computeAutoPlacement(state, options) {
-    if (options === void 0) {
-      options = {};
-    }
-    var _options = options, placement = _options.placement, boundary = _options.boundary, rootBoundary = _options.rootBoundary, padding = _options.padding, flipVariations = _options.flipVariations, _options$allowedAutoP = _options.allowedAutoPlacements, allowedAutoPlacements = _options$allowedAutoP === void 0 ? placements : _options$allowedAutoP;
-    var variation = getVariation(placement);
-    var placements3 = variation ? flipVariations ? variationPlacements : variationPlacements.filter(function(placement2) {
-      return getVariation(placement2) === variation;
-    }) : basePlacements;
-    var allowedPlacements = placements3.filter(function(placement2) {
-      return allowedAutoPlacements.indexOf(placement2) >= 0;
-    });
-    if (allowedPlacements.length === 0) {
-      allowedPlacements = placements3;
-    }
-    var overflows = allowedPlacements.reduce(function(acc, placement2) {
-      acc[placement2] = detectOverflow(state, {
-        placement: placement2,
-        boundary,
-        rootBoundary,
-        padding
-      })[getBasePlacement(placement2)];
-      return acc;
-    }, {});
-    return Object.keys(overflows).sort(function(a, b) {
-      return overflows[a] - overflows[b];
-    });
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/flip.js
-  function getExpandedFallbackPlacements(placement) {
-    if (getBasePlacement(placement) === auto) {
-      return [];
-    }
-    var oppositePlacement = getOppositePlacement(placement);
-    return [getOppositeVariationPlacement(placement), oppositePlacement, getOppositeVariationPlacement(oppositePlacement)];
-  }
-  function flip(_ref2) {
-    var state = _ref2.state, options = _ref2.options, name = _ref2.name;
-    if (state.modifiersData[name]._skip) {
-      return;
-    }
-    var _options$mainAxis = options.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options.altAxis, checkAltAxis = _options$altAxis === void 0 ? true : _options$altAxis, specifiedFallbackPlacements = options.fallbackPlacements, padding = options.padding, boundary = options.boundary, rootBoundary = options.rootBoundary, altBoundary = options.altBoundary, _options$flipVariatio = options.flipVariations, flipVariations = _options$flipVariatio === void 0 ? true : _options$flipVariatio, allowedAutoPlacements = options.allowedAutoPlacements;
-    var preferredPlacement = state.options.placement;
-    var basePlacement = getBasePlacement(preferredPlacement);
-    var isBasePlacement = basePlacement === preferredPlacement;
-    var fallbackPlacements = specifiedFallbackPlacements || (isBasePlacement || !flipVariations ? [getOppositePlacement(preferredPlacement)] : getExpandedFallbackPlacements(preferredPlacement));
-    var placements3 = [preferredPlacement].concat(fallbackPlacements).reduce(function(acc, placement2) {
-      return acc.concat(getBasePlacement(placement2) === auto ? computeAutoPlacement(state, {
-        placement: placement2,
-        boundary,
-        rootBoundary,
-        padding,
-        flipVariations,
-        allowedAutoPlacements
-      }) : placement2);
-    }, []);
-    var referenceRect = state.rects.reference;
-    var popperRect = state.rects.popper;
-    var checksMap = /* @__PURE__ */ new Map();
-    var makeFallbackChecks = true;
-    var firstFittingPlacement = placements3[0];
-    for (var i2 = 0; i2 < placements3.length; i2++) {
-      var placement = placements3[i2];
-      var _basePlacement = getBasePlacement(placement);
-      var isStartVariation = getVariation(placement) === start;
-      var isVertical = [top, bottom].indexOf(_basePlacement) >= 0;
-      var len = isVertical ? "width" : "height";
-      var overflow2 = detectOverflow(state, {
-        placement,
-        boundary,
-        rootBoundary,
-        altBoundary,
-        padding
-      });
-      var mainVariationSide = isVertical ? isStartVariation ? right : left : isStartVariation ? bottom : top;
-      if (referenceRect[len] > popperRect[len]) {
-        mainVariationSide = getOppositePlacement(mainVariationSide);
-      }
-      var altVariationSide = getOppositePlacement(mainVariationSide);
-      var checks = [];
-      if (checkMainAxis) {
-        checks.push(overflow2[_basePlacement] <= 0);
-      }
-      if (checkAltAxis) {
-        checks.push(overflow2[mainVariationSide] <= 0, overflow2[altVariationSide] <= 0);
-      }
-      if (checks.every(function(check) {
-        return check;
-      })) {
-        firstFittingPlacement = placement;
-        makeFallbackChecks = false;
-        break;
-      }
-      checksMap.set(placement, checks);
-    }
-    if (makeFallbackChecks) {
-      var numberOfChecks = flipVariations ? 3 : 1;
-      var _loop = function _loop2(_i3) {
-        var fittingPlacement = placements3.find(function(placement2) {
-          var checks2 = checksMap.get(placement2);
-          if (checks2) {
-            return checks2.slice(0, _i3).every(function(check) {
-              return check;
-            });
-          }
-        });
-        if (fittingPlacement) {
-          firstFittingPlacement = fittingPlacement;
-          return "break";
-        }
-      };
-      for (var _i2 = numberOfChecks; _i2 > 0; _i2--) {
-        var _ret = _loop(_i2);
-        if (_ret === "break") break;
-      }
-    }
-    if (state.placement !== firstFittingPlacement) {
-      state.modifiersData[name]._skip = true;
-      state.placement = firstFittingPlacement;
-      state.reset = true;
-    }
-  }
-  var flip_default = {
-    name: "flip",
-    enabled: true,
-    phase: "main",
-    fn: flip,
-    requiresIfExists: ["offset"],
-    data: {
-      _skip: false
-    }
-  };
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/hide.js
-  function getSideOffsets(overflow2, rect, preventedOffsets) {
-    if (preventedOffsets === void 0) {
-      preventedOffsets = {
-        x: 0,
-        y: 0
-      };
-    }
-    return {
-      top: overflow2.top - rect.height - preventedOffsets.y,
-      right: overflow2.right - rect.width + preventedOffsets.x,
-      bottom: overflow2.bottom - rect.height + preventedOffsets.y,
-      left: overflow2.left - rect.width - preventedOffsets.x
-    };
-  }
-  function isAnySideFullyClipped(overflow2) {
-    return [top, right, bottom, left].some(function(side) {
-      return overflow2[side] >= 0;
-    });
-  }
-  function hide(_ref2) {
-    var state = _ref2.state, name = _ref2.name;
-    var referenceRect = state.rects.reference;
-    var popperRect = state.rects.popper;
-    var preventedOffsets = state.modifiersData.preventOverflow;
-    var referenceOverflow = detectOverflow(state, {
-      elementContext: "reference"
-    });
-    var popperAltOverflow = detectOverflow(state, {
-      altBoundary: true
-    });
-    var referenceClippingOffsets = getSideOffsets(referenceOverflow, referenceRect);
-    var popperEscapeOffsets = getSideOffsets(popperAltOverflow, popperRect, preventedOffsets);
-    var isReferenceHidden = isAnySideFullyClipped(referenceClippingOffsets);
-    var hasPopperEscaped = isAnySideFullyClipped(popperEscapeOffsets);
-    state.modifiersData[name] = {
-      referenceClippingOffsets,
-      popperEscapeOffsets,
-      isReferenceHidden,
-      hasPopperEscaped
-    };
-    state.attributes.popper = Object.assign({}, state.attributes.popper, {
-      "data-popper-reference-hidden": isReferenceHidden,
-      "data-popper-escaped": hasPopperEscaped
-    });
-  }
-  var hide_default = {
-    name: "hide",
-    enabled: true,
-    phase: "main",
-    requiresIfExists: ["preventOverflow"],
-    fn: hide
-  };
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/offset.js
-  function distanceAndSkiddingToXY(placement, rects, offset5) {
-    var basePlacement = getBasePlacement(placement);
-    var invertDistance = [left, top].indexOf(basePlacement) >= 0 ? -1 : 1;
-    var _ref2 = typeof offset5 === "function" ? offset5(Object.assign({}, rects, {
-      placement
-    })) : offset5, skidding = _ref2[0], distance2 = _ref2[1];
-    skidding = skidding || 0;
-    distance2 = (distance2 || 0) * invertDistance;
-    return [left, right].indexOf(basePlacement) >= 0 ? {
-      x: distance2,
-      y: skidding
-    } : {
-      x: skidding,
-      y: distance2
-    };
-  }
-  function offset(_ref2) {
-    var state = _ref2.state, options = _ref2.options, name = _ref2.name;
-    var _options$offset = options.offset, offset5 = _options$offset === void 0 ? [0, 0] : _options$offset;
-    var data2 = placements.reduce(function(acc, placement) {
-      acc[placement] = distanceAndSkiddingToXY(placement, state.rects, offset5);
-      return acc;
-    }, {});
-    var _data$state$placement = data2[state.placement], x = _data$state$placement.x, y = _data$state$placement.y;
-    if (state.modifiersData.popperOffsets != null) {
-      state.modifiersData.popperOffsets.x += x;
-      state.modifiersData.popperOffsets.y += y;
-    }
-    state.modifiersData[name] = data2;
-  }
-  var offset_default = {
-    name: "offset",
-    enabled: true,
-    phase: "main",
-    requires: ["popperOffsets"],
-    fn: offset
-  };
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/popperOffsets.js
-  function popperOffsets(_ref2) {
-    var state = _ref2.state, name = _ref2.name;
-    state.modifiersData[name] = computeOffsets({
-      reference: state.rects.reference,
-      element: state.rects.popper,
-      strategy: "absolute",
-      placement: state.placement
-    });
-  }
-  var popperOffsets_default = {
-    name: "popperOffsets",
-    enabled: true,
-    phase: "read",
-    fn: popperOffsets,
-    data: {}
-  };
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getAltAxis.js
-  function getAltAxis(axis) {
-    return axis === "x" ? "y" : "x";
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/preventOverflow.js
-  function preventOverflow(_ref2) {
-    var state = _ref2.state, options = _ref2.options, name = _ref2.name;
-    var _options$mainAxis = options.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options.altAxis, checkAltAxis = _options$altAxis === void 0 ? false : _options$altAxis, boundary = options.boundary, rootBoundary = options.rootBoundary, altBoundary = options.altBoundary, padding = options.padding, _options$tether = options.tether, tether = _options$tether === void 0 ? true : _options$tether, _options$tetherOffset = options.tetherOffset, tetherOffset = _options$tetherOffset === void 0 ? 0 : _options$tetherOffset;
-    var overflow2 = detectOverflow(state, {
-      boundary,
-      rootBoundary,
-      padding,
-      altBoundary
-    });
-    var basePlacement = getBasePlacement(state.placement);
-    var variation = getVariation(state.placement);
-    var isBasePlacement = !variation;
-    var mainAxis = getMainAxisFromPlacement(basePlacement);
-    var altAxis = getAltAxis(mainAxis);
-    var popperOffsets2 = state.modifiersData.popperOffsets;
-    var referenceRect = state.rects.reference;
-    var popperRect = state.rects.popper;
-    var tetherOffsetValue = typeof tetherOffset === "function" ? tetherOffset(Object.assign({}, state.rects, {
-      placement: state.placement
-    })) : tetherOffset;
-    var normalizedTetherOffsetValue = typeof tetherOffsetValue === "number" ? {
-      mainAxis: tetherOffsetValue,
-      altAxis: tetherOffsetValue
-    } : Object.assign({
-      mainAxis: 0,
-      altAxis: 0
-    }, tetherOffsetValue);
-    var offsetModifierState = state.modifiersData.offset ? state.modifiersData.offset[state.placement] : null;
-    var data2 = {
-      x: 0,
-      y: 0
-    };
-    if (!popperOffsets2) {
-      return;
-    }
-    if (checkMainAxis) {
-      var _offsetModifierState$;
-      var mainSide = mainAxis === "y" ? top : left;
-      var altSide = mainAxis === "y" ? bottom : right;
-      var len = mainAxis === "y" ? "height" : "width";
-      var offset5 = popperOffsets2[mainAxis];
-      var min3 = offset5 + overflow2[mainSide];
-      var max3 = offset5 - overflow2[altSide];
-      var additive = tether ? -popperRect[len] / 2 : 0;
-      var minLen = variation === start ? referenceRect[len] : popperRect[len];
-      var maxLen = variation === start ? -popperRect[len] : -referenceRect[len];
-      var arrowElement = state.elements.arrow;
-      var arrowRect = tether && arrowElement ? getLayoutRect(arrowElement) : {
-        width: 0,
-        height: 0
-      };
-      var arrowPaddingObject = state.modifiersData["arrow#persistent"] ? state.modifiersData["arrow#persistent"].padding : getFreshSideObject();
-      var arrowPaddingMin = arrowPaddingObject[mainSide];
-      var arrowPaddingMax = arrowPaddingObject[altSide];
-      var arrowLen = within(0, referenceRect[len], arrowRect[len]);
-      var minOffset = isBasePlacement ? referenceRect[len] / 2 - additive - arrowLen - arrowPaddingMin - normalizedTetherOffsetValue.mainAxis : minLen - arrowLen - arrowPaddingMin - normalizedTetherOffsetValue.mainAxis;
-      var maxOffset = isBasePlacement ? -referenceRect[len] / 2 + additive + arrowLen + arrowPaddingMax + normalizedTetherOffsetValue.mainAxis : maxLen + arrowLen + arrowPaddingMax + normalizedTetherOffsetValue.mainAxis;
-      var arrowOffsetParent = state.elements.arrow && getOffsetParent(state.elements.arrow);
-      var clientOffset = arrowOffsetParent ? mainAxis === "y" ? arrowOffsetParent.clientTop || 0 : arrowOffsetParent.clientLeft || 0 : 0;
-      var offsetModifierValue = (_offsetModifierState$ = offsetModifierState == null ? void 0 : offsetModifierState[mainAxis]) != null ? _offsetModifierState$ : 0;
-      var tetherMin = offset5 + minOffset - offsetModifierValue - clientOffset;
-      var tetherMax = offset5 + maxOffset - offsetModifierValue;
-      var preventedOffset = within(tether ? min(min3, tetherMin) : min3, offset5, tether ? max(max3, tetherMax) : max3);
-      popperOffsets2[mainAxis] = preventedOffset;
-      data2[mainAxis] = preventedOffset - offset5;
-    }
-    if (checkAltAxis) {
-      var _offsetModifierState$2;
-      var _mainSide = mainAxis === "x" ? top : left;
-      var _altSide = mainAxis === "x" ? bottom : right;
-      var _offset = popperOffsets2[altAxis];
-      var _len = altAxis === "y" ? "height" : "width";
-      var _min = _offset + overflow2[_mainSide];
-      var _max = _offset - overflow2[_altSide];
-      var isOriginSide = [top, left].indexOf(basePlacement) !== -1;
-      var _offsetModifierValue = (_offsetModifierState$2 = offsetModifierState == null ? void 0 : offsetModifierState[altAxis]) != null ? _offsetModifierState$2 : 0;
-      var _tetherMin = isOriginSide ? _min : _offset - referenceRect[_len] - popperRect[_len] - _offsetModifierValue + normalizedTetherOffsetValue.altAxis;
-      var _tetherMax = isOriginSide ? _offset + referenceRect[_len] + popperRect[_len] - _offsetModifierValue - normalizedTetherOffsetValue.altAxis : _max;
-      var _preventedOffset = tether && isOriginSide ? withinMaxClamp(_tetherMin, _offset, _tetherMax) : within(tether ? _tetherMin : _min, _offset, tether ? _tetherMax : _max);
-      popperOffsets2[altAxis] = _preventedOffset;
-      data2[altAxis] = _preventedOffset - _offset;
-    }
-    state.modifiersData[name] = data2;
-  }
-  var preventOverflow_default = {
-    name: "preventOverflow",
-    enabled: true,
-    phase: "main",
-    fn: preventOverflow,
-    requiresIfExists: ["offset"]
-  };
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getHTMLElementScroll.js
-  function getHTMLElementScroll(element) {
-    return {
-      scrollLeft: element.scrollLeft,
-      scrollTop: element.scrollTop
-    };
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getNodeScroll.js
-  function getNodeScroll(node) {
-    if (node === getWindow(node) || !isHTMLElement(node)) {
-      return getWindowScroll(node);
-    } else {
-      return getHTMLElementScroll(node);
-    }
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getCompositeRect.js
-  function isElementScaled(element) {
-    var rect = element.getBoundingClientRect();
-    var scaleX = round(rect.width) / element.offsetWidth || 1;
-    var scaleY = round(rect.height) / element.offsetHeight || 1;
-    return scaleX !== 1 || scaleY !== 1;
-  }
-  function getCompositeRect(elementOrVirtualElement, offsetParent, isFixed) {
-    if (isFixed === void 0) {
-      isFixed = false;
-    }
-    var isOffsetParentAnElement = isHTMLElement(offsetParent);
-    var offsetParentIsScaled = isHTMLElement(offsetParent) && isElementScaled(offsetParent);
-    var documentElement = getDocumentElement(offsetParent);
-    var rect = getBoundingClientRect(elementOrVirtualElement, offsetParentIsScaled, isFixed);
-    var scroll = {
-      scrollLeft: 0,
-      scrollTop: 0
-    };
-    var offsets = {
-      x: 0,
-      y: 0
-    };
-    if (isOffsetParentAnElement || !isOffsetParentAnElement && !isFixed) {
-      if (getNodeName(offsetParent) !== "body" || // https://github.com/popperjs/popper-core/issues/1078
-      isScrollParent(documentElement)) {
-        scroll = getNodeScroll(offsetParent);
-      }
-      if (isHTMLElement(offsetParent)) {
-        offsets = getBoundingClientRect(offsetParent, true);
-        offsets.x += offsetParent.clientLeft;
-        offsets.y += offsetParent.clientTop;
-      } else if (documentElement) {
-        offsets.x = getWindowScrollBarX(documentElement);
-      }
-    }
-    return {
-      x: rect.left + scroll.scrollLeft - offsets.x,
-      y: rect.top + scroll.scrollTop - offsets.y,
-      width: rect.width,
-      height: rect.height
-    };
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/orderModifiers.js
-  function order(modifiers) {
-    var map3 = /* @__PURE__ */ new Map();
-    var visited = /* @__PURE__ */ new Set();
-    var result = [];
-    modifiers.forEach(function(modifier) {
-      map3.set(modifier.name, modifier);
-    });
-    function sort2(modifier) {
-      visited.add(modifier.name);
-      var requires = [].concat(modifier.requires || [], modifier.requiresIfExists || []);
-      requires.forEach(function(dep) {
-        if (!visited.has(dep)) {
-          var depModifier = map3.get(dep);
-          if (depModifier) {
-            sort2(depModifier);
-          }
-        }
-      });
-      result.push(modifier);
-    }
-    modifiers.forEach(function(modifier) {
-      if (!visited.has(modifier.name)) {
-        sort2(modifier);
-      }
-    });
-    return result;
-  }
-  function orderModifiers(modifiers) {
-    var orderedModifiers = order(modifiers);
-    return modifierPhases.reduce(function(acc, phase) {
-      return acc.concat(orderedModifiers.filter(function(modifier) {
-        return modifier.phase === phase;
-      }));
-    }, []);
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/debounce.js
-  function debounce(fn6) {
-    var pending;
-    return function() {
-      if (!pending) {
-        pending = new Promise(function(resolve2) {
-          Promise.resolve().then(function() {
-            pending = void 0;
-            resolve2(fn6());
-          });
-        });
-      }
-      return pending;
-    };
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/mergeByName.js
-  function mergeByName(modifiers) {
-    var merged = modifiers.reduce(function(merged2, current) {
-      var existing = merged2[current.name];
-      merged2[current.name] = existing ? Object.assign({}, existing, current, {
-        options: Object.assign({}, existing.options, current.options),
-        data: Object.assign({}, existing.data, current.data)
-      }) : current;
-      return merged2;
-    }, {});
-    return Object.keys(merged).map(function(key) {
-      return merged[key];
-    });
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/createPopper.js
-  var DEFAULT_OPTIONS = {
-    placement: "bottom",
-    modifiers: [],
-    strategy: "absolute"
-  };
-  function areValidElements() {
-    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-      args[_key] = arguments[_key];
-    }
-    return !args.some(function(element) {
-      return !(element && typeof element.getBoundingClientRect === "function");
-    });
-  }
-  function popperGenerator(generatorOptions) {
-    if (generatorOptions === void 0) {
-      generatorOptions = {};
-    }
-    var _generatorOptions = generatorOptions, _generatorOptions$def = _generatorOptions.defaultModifiers, defaultModifiers2 = _generatorOptions$def === void 0 ? [] : _generatorOptions$def, _generatorOptions$def2 = _generatorOptions.defaultOptions, defaultOptions = _generatorOptions$def2 === void 0 ? DEFAULT_OPTIONS : _generatorOptions$def2;
-    return function createPopper2(reference2, popper2, options) {
-      if (options === void 0) {
-        options = defaultOptions;
-      }
-      var state = {
-        placement: "bottom",
-        orderedModifiers: [],
-        options: Object.assign({}, DEFAULT_OPTIONS, defaultOptions),
-        modifiersData: {},
-        elements: {
-          reference: reference2,
-          popper: popper2
-        },
-        attributes: {},
-        styles: {}
-      };
-      var effectCleanupFns = [];
-      var isDestroyed = false;
-      var instance = {
-        state,
-        setOptions: function setOptions(setOptionsAction) {
-          var options2 = typeof setOptionsAction === "function" ? setOptionsAction(state.options) : setOptionsAction;
-          cleanupModifierEffects();
-          state.options = Object.assign({}, defaultOptions, state.options, options2);
-          state.scrollParents = {
-            reference: isElement(reference2) ? listScrollParents(reference2) : reference2.contextElement ? listScrollParents(reference2.contextElement) : [],
-            popper: listScrollParents(popper2)
-          };
-          var orderedModifiers = orderModifiers(mergeByName([].concat(defaultModifiers2, state.options.modifiers)));
-          state.orderedModifiers = orderedModifiers.filter(function(m) {
-            return m.enabled;
-          });
-          runModifierEffects();
-          return instance.update();
-        },
-        // Sync update – it will always be executed, even if not necessary. This
-        // is useful for low frequency updates where sync behavior simplifies the
-        // logic.
-        // For high frequency updates (e.g. `resize` and `scroll` events), always
-        // prefer the async Popper#update method
-        forceUpdate: function forceUpdate() {
-          if (isDestroyed) {
-            return;
-          }
-          var _state$elements = state.elements, reference3 = _state$elements.reference, popper3 = _state$elements.popper;
-          if (!areValidElements(reference3, popper3)) {
-            return;
-          }
-          state.rects = {
-            reference: getCompositeRect(reference3, getOffsetParent(popper3), state.options.strategy === "fixed"),
-            popper: getLayoutRect(popper3)
-          };
-          state.reset = false;
-          state.placement = state.options.placement;
-          state.orderedModifiers.forEach(function(modifier) {
-            return state.modifiersData[modifier.name] = Object.assign({}, modifier.data);
-          });
-          for (var index3 = 0; index3 < state.orderedModifiers.length; index3++) {
-            if (state.reset === true) {
-              state.reset = false;
-              index3 = -1;
-              continue;
-            }
-            var _state$orderedModifie = state.orderedModifiers[index3], fn6 = _state$orderedModifie.fn, _state$orderedModifie2 = _state$orderedModifie.options, _options = _state$orderedModifie2 === void 0 ? {} : _state$orderedModifie2, name = _state$orderedModifie.name;
-            if (typeof fn6 === "function") {
-              state = fn6({
-                state,
-                options: _options,
-                name,
-                instance
-              }) || state;
-            }
-          }
-        },
-        // Async and optimistically optimized update – it will not be executed if
-        // not necessary (debounced to run at most once-per-tick)
-        update: debounce(function() {
-          return new Promise(function(resolve2) {
-            instance.forceUpdate();
-            resolve2(state);
-          });
-        }),
-        destroy: function destroy2() {
-          cleanupModifierEffects();
-          isDestroyed = true;
-        }
-      };
-      if (!areValidElements(reference2, popper2)) {
-        return instance;
-      }
-      instance.setOptions(options).then(function(state2) {
-        if (!isDestroyed && options.onFirstUpdate) {
-          options.onFirstUpdate(state2);
-        }
-      });
-      function runModifierEffects() {
-        state.orderedModifiers.forEach(function(_ref2) {
-          var name = _ref2.name, _ref$options = _ref2.options, options2 = _ref$options === void 0 ? {} : _ref$options, effect5 = _ref2.effect;
-          if (typeof effect5 === "function") {
-            var cleanupFn = effect5({
-              state,
-              name,
-              instance,
-              options: options2
-            });
-            var noopFn = function noopFn2() {
-            };
-            effectCleanupFns.push(cleanupFn || noopFn);
-          }
-        });
-      }
-      function cleanupModifierEffects() {
-        effectCleanupFns.forEach(function(fn6) {
-          return fn6();
-        });
-        effectCleanupFns = [];
-      }
-      return instance;
-    };
-  }
-
-  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/popper.js
-  var defaultModifiers = [eventListeners_default, popperOffsets_default, computeStyles_default, applyStyles_default, offset_default, flip_default, preventOverflow_default, arrow_default, hide_default];
-  var createPopper = /* @__PURE__ */ popperGenerator({
-    defaultModifiers
-  });
-
-  // node_modules/.pnpm/tippy.js@6.3.7/node_modules/tippy.js/dist/tippy.esm.js
-  var BOX_CLASS = "tippy-box";
-  var CONTENT_CLASS = "tippy-content";
-  var BACKDROP_CLASS = "tippy-backdrop";
-  var ARROW_CLASS = "tippy-arrow";
-  var SVG_ARROW_CLASS = "tippy-svg-arrow";
-  var TOUCH_OPTIONS = {
-    passive: true,
-    capture: true
-  };
-  var TIPPY_DEFAULT_APPEND_TO = function TIPPY_DEFAULT_APPEND_TO2() {
-    return document.body;
-  };
-  function hasOwnProperty2(obj, key) {
-    return {}.hasOwnProperty.call(obj, key);
-  }
-  function getValueAtIndexOrReturn(value, index3, defaultValue) {
-    if (Array.isArray(value)) {
-      var v = value[index3];
-      return v == null ? Array.isArray(defaultValue) ? defaultValue[index3] : defaultValue : v;
-    }
-    return value;
-  }
-  function isType(value, type) {
-    var str = {}.toString.call(value);
-    return str.indexOf("[object") === 0 && str.indexOf(type + "]") > -1;
-  }
-  function invokeWithArgsOrReturn(value, args) {
-    return typeof value === "function" ? value.apply(void 0, args) : value;
-  }
-  function debounce2(fn6, ms) {
-    if (ms === 0) {
-      return fn6;
-    }
-    var timeout;
-    return function(arg) {
-      clearTimeout(timeout);
-      timeout = setTimeout(function() {
-        fn6(arg);
-      }, ms);
-    };
-  }
-  function removeProperties(obj, keys4) {
-    var clone6 = Object.assign({}, obj);
-    keys4.forEach(function(key) {
-      delete clone6[key];
-    });
-    return clone6;
-  }
-  function splitBySpaces(value) {
-    return value.split(/\s+/).filter(Boolean);
-  }
-  function normalizeToArray(value) {
-    return [].concat(value);
-  }
-  function pushIfUnique(arr, value) {
-    if (arr.indexOf(value) === -1) {
-      arr.push(value);
-    }
-  }
-  function unique(arr) {
-    return arr.filter(function(item, index3) {
-      return arr.indexOf(item) === index3;
-    });
-  }
-  function getBasePlacement2(placement) {
-    return placement.split("-")[0];
-  }
-  function arrayFrom(value) {
-    return [].slice.call(value);
-  }
-  function removeUndefinedProps(obj) {
-    return Object.keys(obj).reduce(function(acc, key) {
-      if (obj[key] !== void 0) {
-        acc[key] = obj[key];
-      }
-      return acc;
-    }, {});
-  }
-  function div() {
-    return document.createElement("div");
-  }
-  function isElement2(value) {
-    return ["Element", "Fragment"].some(function(type) {
-      return isType(value, type);
-    });
-  }
-  function isNodeList(value) {
-    return isType(value, "NodeList");
-  }
-  function isMouseEvent(value) {
-    return isType(value, "MouseEvent");
-  }
-  function isReferenceElement(value) {
-    return !!(value && value._tippy && value._tippy.reference === value);
-  }
-  function getArrayOfElements(value) {
-    if (isElement2(value)) {
-      return [value];
-    }
-    if (isNodeList(value)) {
-      return arrayFrom(value);
-    }
-    if (Array.isArray(value)) {
-      return value;
-    }
-    return arrayFrom(document.querySelectorAll(value));
-  }
-  function setTransitionDuration(els, value) {
-    els.forEach(function(el) {
-      if (el) {
-        el.style.transitionDuration = value + "ms";
-      }
-    });
-  }
-  function setVisibilityState(els, state) {
-    els.forEach(function(el) {
-      if (el) {
-        el.setAttribute("data-state", state);
-      }
-    });
-  }
-  function getOwnerDocument(elementOrElements) {
-    var _element$ownerDocumen;
-    var _normalizeToArray = normalizeToArray(elementOrElements), element = _normalizeToArray[0];
-    return element != null && (_element$ownerDocumen = element.ownerDocument) != null && _element$ownerDocumen.body ? element.ownerDocument : document;
-  }
-  function isCursorOutsideInteractiveBorder(popperTreeData, event3) {
-    var clientX = event3.clientX, clientY = event3.clientY;
-    return popperTreeData.every(function(_ref2) {
-      var popperRect = _ref2.popperRect, popperState = _ref2.popperState, props = _ref2.props;
-      var interactiveBorder = props.interactiveBorder;
-      var basePlacement = getBasePlacement2(popperState.placement);
-      var offsetData = popperState.modifiersData.offset;
-      if (!offsetData) {
-        return true;
-      }
-      var topDistance = basePlacement === "bottom" ? offsetData.top.y : 0;
-      var bottomDistance = basePlacement === "top" ? offsetData.bottom.y : 0;
-      var leftDistance = basePlacement === "right" ? offsetData.left.x : 0;
-      var rightDistance = basePlacement === "left" ? offsetData.right.x : 0;
-      var exceedsTop = popperRect.top - clientY + topDistance > interactiveBorder;
-      var exceedsBottom = clientY - popperRect.bottom - bottomDistance > interactiveBorder;
-      var exceedsLeft = popperRect.left - clientX + leftDistance > interactiveBorder;
-      var exceedsRight = clientX - popperRect.right - rightDistance > interactiveBorder;
-      return exceedsTop || exceedsBottom || exceedsLeft || exceedsRight;
-    });
-  }
-  function updateTransitionEndListener(box, action, listener) {
-    var method = action + "EventListener";
-    ["transitionend", "webkitTransitionEnd"].forEach(function(event3) {
-      box[method](event3, listener);
-    });
-  }
-  function actualContains(parent, child) {
-    var target = child;
-    while (target) {
-      var _target$getRootNode;
-      if (parent.contains(target)) {
-        return true;
-      }
-      target = target.getRootNode == null ? void 0 : (_target$getRootNode = target.getRootNode()) == null ? void 0 : _target$getRootNode.host;
-    }
-    return false;
-  }
-  var currentInput = {
-    isTouch: false
-  };
-  var lastMouseMoveTime = 0;
-  function onDocumentTouchStart() {
-    if (currentInput.isTouch) {
-      return;
-    }
-    currentInput.isTouch = true;
-    if (window.performance) {
-      document.addEventListener("mousemove", onDocumentMouseMove);
-    }
-  }
-  function onDocumentMouseMove() {
-    var now2 = performance.now();
-    if (now2 - lastMouseMoveTime < 20) {
-      currentInput.isTouch = false;
-      document.removeEventListener("mousemove", onDocumentMouseMove);
-    }
-    lastMouseMoveTime = now2;
-  }
-  function onWindowBlur() {
-    var activeElement = document.activeElement;
-    if (isReferenceElement(activeElement)) {
-      var instance = activeElement._tippy;
-      if (activeElement.blur && !instance.state.isVisible) {
-        activeElement.blur();
-      }
-    }
-  }
-  function bindGlobalEventListeners() {
-    document.addEventListener("touchstart", onDocumentTouchStart, TOUCH_OPTIONS);
-    window.addEventListener("blur", onWindowBlur);
-  }
-  var isBrowser = typeof window !== "undefined" && typeof document !== "undefined";
-  var isIE11 = isBrowser ? (
-    // @ts-ignore
-    !!window.msCrypto
-  ) : false;
-  function createMemoryLeakWarning(method) {
-    var txt = method === "destroy" ? "n already-" : " ";
-    return [method + "() was called on a" + txt + "destroyed instance. This is a no-op but", "indicates a potential memory leak."].join(" ");
-  }
-  function clean(value) {
-    var spacesAndTabs = /[ \t]{2,}/g;
-    var lineStartWithSpaces = /^[ \t]*/gm;
-    return value.replace(spacesAndTabs, " ").replace(lineStartWithSpaces, "").trim();
-  }
-  function getDevMessage(message) {
-    return clean("\n  %ctippy.js\n\n  %c" + clean(message) + "\n\n  %c\u{1F477}\u200D This is a development-only message. It will be removed in production.\n  ");
-  }
-  function getFormattedMessage(message) {
-    return [
-      getDevMessage(message),
-      // title
-      "color: #00C584; font-size: 1.3em; font-weight: bold;",
-      // message
-      "line-height: 1.5",
-      // footer
-      "color: #a6a095;"
-    ];
-  }
-  var visitedMessages;
-  if (true) {
-    resetVisitedMessages();
-  }
-  function resetVisitedMessages() {
-    visitedMessages = /* @__PURE__ */ new Set();
-  }
-  function warnWhen(condition, message) {
-    if (condition && !visitedMessages.has(message)) {
-      var _console;
-      visitedMessages.add(message);
-      (_console = console).warn.apply(_console, getFormattedMessage(message));
-    }
-  }
-  function errorWhen(condition, message) {
-    if (condition && !visitedMessages.has(message)) {
-      var _console2;
-      visitedMessages.add(message);
-      (_console2 = console).error.apply(_console2, getFormattedMessage(message));
-    }
-  }
-  function validateTargets(targets) {
-    var didPassFalsyValue = !targets;
-    var didPassPlainObject = Object.prototype.toString.call(targets) === "[object Object]" && !targets.addEventListener;
-    errorWhen(didPassFalsyValue, ["tippy() was passed", "`" + String(targets) + "`", "as its targets (first) argument. Valid types are: String, Element,", "Element[], or NodeList."].join(" "));
-    errorWhen(didPassPlainObject, ["tippy() was passed a plain object which is not supported as an argument", "for virtual positioning. Use props.getReferenceClientRect instead."].join(" "));
-  }
-  var pluginProps = {
-    animateFill: false,
-    followCursor: false,
-    inlinePositioning: false,
-    sticky: false
-  };
-  var renderProps = {
-    allowHTML: false,
-    animation: "fade",
-    arrow: true,
-    content: "",
-    inertia: false,
-    maxWidth: 350,
-    role: "tooltip",
-    theme: "",
-    zIndex: 9999
-  };
-  var defaultProps = Object.assign({
-    appendTo: TIPPY_DEFAULT_APPEND_TO,
-    aria: {
-      content: "auto",
-      expanded: "auto"
-    },
-    delay: 0,
-    duration: [300, 250],
-    getReferenceClientRect: null,
-    hideOnClick: true,
-    ignoreAttributes: false,
-    interactive: false,
-    interactiveBorder: 2,
-    interactiveDebounce: 0,
-    moveTransition: "",
-    offset: [0, 10],
-    onAfterUpdate: function onAfterUpdate() {
-    },
-    onBeforeUpdate: function onBeforeUpdate() {
-    },
-    onCreate: function onCreate() {
-    },
-    onDestroy: function onDestroy() {
-    },
-    onHidden: function onHidden() {
-    },
-    onHide: function onHide() {
-    },
-    onMount: function onMount() {
-    },
-    onShow: function onShow() {
-    },
-    onShown: function onShown() {
-    },
-    onTrigger: function onTrigger() {
-    },
-    onUntrigger: function onUntrigger() {
-    },
-    onClickOutside: function onClickOutside() {
-    },
-    placement: "top",
-    plugins: [],
-    popperOptions: {},
-    render: null,
-    showOnCreate: false,
-    touch: true,
-    trigger: "mouseenter focus",
-    triggerTarget: null
-  }, pluginProps, renderProps);
-  var defaultKeys = Object.keys(defaultProps);
-  var setDefaultProps = function setDefaultProps2(partialProps) {
-    if (true) {
-      validateProps(partialProps, []);
-    }
-    var keys4 = Object.keys(partialProps);
-    keys4.forEach(function(key) {
-      defaultProps[key] = partialProps[key];
-    });
-  };
-  function getExtendedPassedProps(passedProps) {
-    var plugins3 = passedProps.plugins || [];
-    var pluginProps2 = plugins3.reduce(function(acc, plugin2) {
-      var name = plugin2.name, defaultValue = plugin2.defaultValue;
-      if (name) {
-        var _name;
-        acc[name] = passedProps[name] !== void 0 ? passedProps[name] : (_name = defaultProps[name]) != null ? _name : defaultValue;
-      }
-      return acc;
-    }, {});
-    return Object.assign({}, passedProps, pluginProps2);
-  }
-  function getDataAttributeProps(reference2, plugins3) {
-    var propKeys = plugins3 ? Object.keys(getExtendedPassedProps(Object.assign({}, defaultProps, {
-      plugins: plugins3
-    }))) : defaultKeys;
-    var props = propKeys.reduce(function(acc, key) {
-      var valueAsString = (reference2.getAttribute("data-tippy-" + key) || "").trim();
-      if (!valueAsString) {
-        return acc;
-      }
-      if (key === "content") {
-        acc[key] = valueAsString;
-      } else {
-        try {
-          acc[key] = JSON.parse(valueAsString);
-        } catch (e4) {
-          acc[key] = valueAsString;
-        }
-      }
-      return acc;
-    }, {});
-    return props;
-  }
-  function evaluateProps(reference2, props) {
-    var out = Object.assign({}, props, {
-      content: invokeWithArgsOrReturn(props.content, [reference2])
-    }, props.ignoreAttributes ? {} : getDataAttributeProps(reference2, props.plugins));
-    out.aria = Object.assign({}, defaultProps.aria, out.aria);
-    out.aria = {
-      expanded: out.aria.expanded === "auto" ? props.interactive : out.aria.expanded,
-      content: out.aria.content === "auto" ? props.interactive ? null : "describedby" : out.aria.content
-    };
-    return out;
-  }
-  function validateProps(partialProps, plugins3) {
-    if (partialProps === void 0) {
-      partialProps = {};
-    }
-    if (plugins3 === void 0) {
-      plugins3 = [];
-    }
-    var keys4 = Object.keys(partialProps);
-    keys4.forEach(function(prop) {
-      var nonPluginProps = removeProperties(defaultProps, Object.keys(pluginProps));
-      var didPassUnknownProp = !hasOwnProperty2(nonPluginProps, prop);
-      if (didPassUnknownProp) {
-        didPassUnknownProp = plugins3.filter(function(plugin2) {
-          return plugin2.name === prop;
-        }).length === 0;
-      }
-      warnWhen(didPassUnknownProp, ["`" + prop + "`", "is not a valid prop. You may have spelled it incorrectly, or if it's", "a plugin, forgot to pass it in an array as props.plugins.", "\n\n", "All props: https://atomiks.github.io/tippyjs/v6/all-props/\n", "Plugins: https://atomiks.github.io/tippyjs/v6/plugins/"].join(" "));
-    });
-  }
-  var innerHTML = function innerHTML2() {
-    return "innerHTML";
-  };
-  function dangerouslySetInnerHTML(element, html3) {
-    element[innerHTML()] = html3;
-  }
-  function createArrowElement(value) {
-    var arrow4 = div();
-    if (value === true) {
-      arrow4.className = ARROW_CLASS;
-    } else {
-      arrow4.className = SVG_ARROW_CLASS;
-      if (isElement2(value)) {
-        arrow4.appendChild(value);
-      } else {
-        dangerouslySetInnerHTML(arrow4, value);
-      }
-    }
-    return arrow4;
-  }
-  function setContent(content2, props) {
-    if (isElement2(props.content)) {
-      dangerouslySetInnerHTML(content2, "");
-      content2.appendChild(props.content);
-    } else if (typeof props.content !== "function") {
-      if (props.allowHTML) {
-        dangerouslySetInnerHTML(content2, props.content);
-      } else {
-        content2.textContent = props.content;
-      }
-    }
-  }
-  function getChildren(popper2) {
-    var box = popper2.firstElementChild;
-    var boxChildren = arrayFrom(box.children);
-    return {
-      box,
-      content: boxChildren.find(function(node) {
-        return node.classList.contains(CONTENT_CLASS);
-      }),
-      arrow: boxChildren.find(function(node) {
-        return node.classList.contains(ARROW_CLASS) || node.classList.contains(SVG_ARROW_CLASS);
-      }),
-      backdrop: boxChildren.find(function(node) {
-        return node.classList.contains(BACKDROP_CLASS);
-      })
-    };
-  }
-  function render(instance) {
-    var popper2 = div();
-    var box = div();
-    box.className = BOX_CLASS;
-    box.setAttribute("data-state", "hidden");
-    box.setAttribute("tabindex", "-1");
-    var content2 = div();
-    content2.className = CONTENT_CLASS;
-    content2.setAttribute("data-state", "hidden");
-    setContent(content2, instance.props);
-    popper2.appendChild(box);
-    box.appendChild(content2);
-    onUpdate(instance.props, instance.props);
-    function onUpdate(prevProps, nextProps) {
-      var _getChildren = getChildren(popper2), box2 = _getChildren.box, content3 = _getChildren.content, arrow4 = _getChildren.arrow;
-      if (nextProps.theme) {
-        box2.setAttribute("data-theme", nextProps.theme);
-      } else {
-        box2.removeAttribute("data-theme");
-      }
-      if (typeof nextProps.animation === "string") {
-        box2.setAttribute("data-animation", nextProps.animation);
-      } else {
-        box2.removeAttribute("data-animation");
-      }
-      if (nextProps.inertia) {
-        box2.setAttribute("data-inertia", "");
-      } else {
-        box2.removeAttribute("data-inertia");
-      }
-      box2.style.maxWidth = typeof nextProps.maxWidth === "number" ? nextProps.maxWidth + "px" : nextProps.maxWidth;
-      if (nextProps.role) {
-        box2.setAttribute("role", nextProps.role);
-      } else {
-        box2.removeAttribute("role");
-      }
-      if (prevProps.content !== nextProps.content || prevProps.allowHTML !== nextProps.allowHTML) {
-        setContent(content3, instance.props);
-      }
-      if (nextProps.arrow) {
-        if (!arrow4) {
-          box2.appendChild(createArrowElement(nextProps.arrow));
-        } else if (prevProps.arrow !== nextProps.arrow) {
-          box2.removeChild(arrow4);
-          box2.appendChild(createArrowElement(nextProps.arrow));
-        }
-      } else if (arrow4) {
-        box2.removeChild(arrow4);
-      }
-    }
-    return {
-      popper: popper2,
-      onUpdate
-    };
-  }
-  render.$$tippy = true;
-  var idCounter = 1;
-  var mouseMoveListeners = [];
-  var mountedInstances = [];
-  function createTippy(reference2, passedProps) {
-    var props = evaluateProps(reference2, Object.assign({}, defaultProps, getExtendedPassedProps(removeUndefinedProps(passedProps))));
-    var showTimeout;
-    var hideTimeout;
-    var scheduleHideAnimationFrame;
-    var isVisibleFromClick = false;
-    var didHideDueToDocumentMouseDown = false;
-    var didTouchMove = false;
-    var ignoreOnFirstUpdate = false;
-    var lastTriggerEvent;
-    var currentTransitionEndListener;
-    var onFirstUpdate;
-    var listeners = [];
-    var debouncedOnMouseMove = debounce2(onMouseMove, props.interactiveDebounce);
-    var currentTarget;
-    var id = idCounter++;
-    var popperInstance = null;
-    var plugins3 = unique(props.plugins);
-    var state = {
-      // Is the instance currently enabled?
-      isEnabled: true,
-      // Is the tippy currently showing and not transitioning out?
-      isVisible: false,
-      // Has the instance been destroyed?
-      isDestroyed: false,
-      // Is the tippy currently mounted to the DOM?
-      isMounted: false,
-      // Has the tippy finished transitioning in?
-      isShown: false
-    };
-    var instance = {
-      // properties
-      id,
-      reference: reference2,
-      popper: div(),
-      popperInstance,
-      props,
-      state,
-      plugins: plugins3,
-      // methods
-      clearDelayTimeouts,
-      setProps,
-      setContent: setContent2,
-      show,
-      hide: hide3,
-      hideWithInteractivity,
-      enable,
-      disable,
-      unmount,
-      destroy: destroy2
-    };
-    if (!props.render) {
-      if (true) {
-        errorWhen(true, "render() function has not been supplied.");
-      }
-      return instance;
-    }
-    var _props$render = props.render(instance), popper2 = _props$render.popper, onUpdate = _props$render.onUpdate;
-    popper2.setAttribute("data-tippy-root", "");
-    popper2.id = "tippy-" + instance.id;
-    instance.popper = popper2;
-    reference2._tippy = instance;
-    popper2._tippy = instance;
-    var pluginsHooks = plugins3.map(function(plugin2) {
-      return plugin2.fn(instance);
-    });
-    var hasAriaExpanded = reference2.hasAttribute("aria-expanded");
-    addListeners2();
-    handleAriaExpandedAttribute();
-    handleStyles();
-    invokeHook("onCreate", [instance]);
-    if (props.showOnCreate) {
-      scheduleShow();
-    }
-    popper2.addEventListener("mouseenter", function() {
-      if (instance.props.interactive && instance.state.isVisible) {
-        instance.clearDelayTimeouts();
-      }
-    });
-    popper2.addEventListener("mouseleave", function() {
-      if (instance.props.interactive && instance.props.trigger.indexOf("mouseenter") >= 0) {
-        getDocument().addEventListener("mousemove", debouncedOnMouseMove);
-      }
-    });
-    return instance;
-    function getNormalizedTouchSettings() {
-      var touch = instance.props.touch;
-      return Array.isArray(touch) ? touch : [touch, 0];
-    }
-    function getIsCustomTouchBehavior() {
-      return getNormalizedTouchSettings()[0] === "hold";
-    }
-    function getIsDefaultRenderFn() {
-      var _instance$props$rende;
-      return !!((_instance$props$rende = instance.props.render) != null && _instance$props$rende.$$tippy);
-    }
-    function getCurrentTarget() {
-      return currentTarget || reference2;
-    }
-    function getDocument() {
-      var parent = getCurrentTarget().parentNode;
-      return parent ? getOwnerDocument(parent) : document;
-    }
-    function getDefaultTemplateChildren() {
-      return getChildren(popper2);
-    }
-    function getDelay(isShow) {
-      if (instance.state.isMounted && !instance.state.isVisible || currentInput.isTouch || lastTriggerEvent && lastTriggerEvent.type === "focus") {
-        return 0;
-      }
-      return getValueAtIndexOrReturn(instance.props.delay, isShow ? 0 : 1, defaultProps.delay);
-    }
-    function handleStyles(fromHide) {
-      if (fromHide === void 0) {
-        fromHide = false;
-      }
-      popper2.style.pointerEvents = instance.props.interactive && !fromHide ? "" : "none";
-      popper2.style.zIndex = "" + instance.props.zIndex;
-    }
-    function invokeHook(hook, args, shouldInvokePropsHook) {
-      if (shouldInvokePropsHook === void 0) {
-        shouldInvokePropsHook = true;
-      }
-      pluginsHooks.forEach(function(pluginHooks) {
-        if (pluginHooks[hook]) {
-          pluginHooks[hook].apply(pluginHooks, args);
-        }
-      });
-      if (shouldInvokePropsHook) {
-        var _instance$props;
-        (_instance$props = instance.props)[hook].apply(_instance$props, args);
-      }
-    }
-    function handleAriaContentAttribute() {
-      var aria2 = instance.props.aria;
-      if (!aria2.content) {
-        return;
-      }
-      var attr2 = "aria-" + aria2.content;
-      var id2 = popper2.id;
-      var nodes = normalizeToArray(instance.props.triggerTarget || reference2);
-      nodes.forEach(function(node) {
-        var currentValue = node.getAttribute(attr2);
-        if (instance.state.isVisible) {
-          node.setAttribute(attr2, currentValue ? currentValue + " " + id2 : id2);
-        } else {
-          var nextValue = currentValue && currentValue.replace(id2, "").trim();
-          if (nextValue) {
-            node.setAttribute(attr2, nextValue);
-          } else {
-            node.removeAttribute(attr2);
-          }
-        }
-      });
-    }
-    function handleAriaExpandedAttribute() {
-      if (hasAriaExpanded || !instance.props.aria.expanded) {
-        return;
-      }
-      var nodes = normalizeToArray(instance.props.triggerTarget || reference2);
-      nodes.forEach(function(node) {
-        if (instance.props.interactive) {
-          node.setAttribute("aria-expanded", instance.state.isVisible && node === getCurrentTarget() ? "true" : "false");
-        } else {
-          node.removeAttribute("aria-expanded");
-        }
-      });
-    }
-    function cleanupInteractiveMouseListeners() {
-      getDocument().removeEventListener("mousemove", debouncedOnMouseMove);
-      mouseMoveListeners = mouseMoveListeners.filter(function(listener) {
-        return listener !== debouncedOnMouseMove;
-      });
-    }
-    function onDocumentPress(event3) {
-      if (currentInput.isTouch) {
-        if (didTouchMove || event3.type === "mousedown") {
-          return;
-        }
-      }
-      var actualTarget = event3.composedPath && event3.composedPath()[0] || event3.target;
-      if (instance.props.interactive && actualContains(popper2, actualTarget)) {
-        return;
-      }
-      if (normalizeToArray(instance.props.triggerTarget || reference2).some(function(el) {
-        return actualContains(el, actualTarget);
-      })) {
-        if (currentInput.isTouch) {
-          return;
-        }
-        if (instance.state.isVisible && instance.props.trigger.indexOf("click") >= 0) {
-          return;
-        }
-      } else {
-        invokeHook("onClickOutside", [instance, event3]);
-      }
-      if (instance.props.hideOnClick === true) {
-        instance.clearDelayTimeouts();
-        instance.hide();
-        didHideDueToDocumentMouseDown = true;
-        setTimeout(function() {
-          didHideDueToDocumentMouseDown = false;
-        });
-        if (!instance.state.isMounted) {
-          removeDocumentPress();
-        }
-      }
-    }
-    function onTouchMove() {
-      didTouchMove = true;
-    }
-    function onTouchStart() {
-      didTouchMove = false;
-    }
-    function addDocumentPress() {
-      var doc = getDocument();
-      doc.addEventListener("mousedown", onDocumentPress, true);
-      doc.addEventListener("touchend", onDocumentPress, TOUCH_OPTIONS);
-      doc.addEventListener("touchstart", onTouchStart, TOUCH_OPTIONS);
-      doc.addEventListener("touchmove", onTouchMove, TOUCH_OPTIONS);
-    }
-    function removeDocumentPress() {
-      var doc = getDocument();
-      doc.removeEventListener("mousedown", onDocumentPress, true);
-      doc.removeEventListener("touchend", onDocumentPress, TOUCH_OPTIONS);
-      doc.removeEventListener("touchstart", onTouchStart, TOUCH_OPTIONS);
-      doc.removeEventListener("touchmove", onTouchMove, TOUCH_OPTIONS);
-    }
-    function onTransitionedOut(duration, callback2) {
-      onTransitionEnd(duration, function() {
-        if (!instance.state.isVisible && popper2.parentNode && popper2.parentNode.contains(popper2)) {
-          callback2();
-        }
-      });
-    }
-    function onTransitionedIn(duration, callback2) {
-      onTransitionEnd(duration, callback2);
-    }
-    function onTransitionEnd(duration, callback2) {
-      var box = getDefaultTemplateChildren().box;
-      function listener(event3) {
-        if (event3.target === box) {
-          updateTransitionEndListener(box, "remove", listener);
-          callback2();
-        }
-      }
-      if (duration === 0) {
-        return callback2();
-      }
-      updateTransitionEndListener(box, "remove", currentTransitionEndListener);
-      updateTransitionEndListener(box, "add", listener);
-      currentTransitionEndListener = listener;
-    }
-    function on2(eventType, handler, options) {
-      if (options === void 0) {
-        options = false;
-      }
-      var nodes = normalizeToArray(instance.props.triggerTarget || reference2);
-      nodes.forEach(function(node) {
-        node.addEventListener(eventType, handler, options);
-        listeners.push({
-          node,
-          eventType,
-          handler,
-          options
-        });
-      });
-    }
-    function addListeners2() {
-      if (getIsCustomTouchBehavior()) {
-        on2("touchstart", onTrigger2, {
-          passive: true
-        });
-        on2("touchend", onMouseLeave, {
-          passive: true
-        });
-      }
-      splitBySpaces(instance.props.trigger).forEach(function(eventType) {
-        if (eventType === "manual") {
-          return;
-        }
-        on2(eventType, onTrigger2);
-        switch (eventType) {
-          case "mouseenter":
-            on2("mouseleave", onMouseLeave);
-            break;
-          case "focus":
-            on2(isIE11 ? "focusout" : "blur", onBlurOrFocusOut);
-            break;
-          case "focusin":
-            on2("focusout", onBlurOrFocusOut);
-            break;
-        }
-      });
-    }
-    function removeListeners2() {
-      listeners.forEach(function(_ref2) {
-        var node = _ref2.node, eventType = _ref2.eventType, handler = _ref2.handler, options = _ref2.options;
-        node.removeEventListener(eventType, handler, options);
-      });
-      listeners = [];
-    }
-    function onTrigger2(event3) {
-      var _lastTriggerEvent;
-      var shouldScheduleClickHide = false;
-      if (!instance.state.isEnabled || isEventListenerStopped(event3) || didHideDueToDocumentMouseDown) {
-        return;
-      }
-      var wasFocused = ((_lastTriggerEvent = lastTriggerEvent) == null ? void 0 : _lastTriggerEvent.type) === "focus";
-      lastTriggerEvent = event3;
-      currentTarget = event3.currentTarget;
-      handleAriaExpandedAttribute();
-      if (!instance.state.isVisible && isMouseEvent(event3)) {
-        mouseMoveListeners.forEach(function(listener) {
-          return listener(event3);
-        });
-      }
-      if (event3.type === "click" && (instance.props.trigger.indexOf("mouseenter") < 0 || isVisibleFromClick) && instance.props.hideOnClick !== false && instance.state.isVisible) {
-        shouldScheduleClickHide = true;
-      } else {
-        scheduleShow(event3);
-      }
-      if (event3.type === "click") {
-        isVisibleFromClick = !shouldScheduleClickHide;
-      }
-      if (shouldScheduleClickHide && !wasFocused) {
-        scheduleHide(event3);
-      }
-    }
-    function onMouseMove(event3) {
-      var target = event3.target;
-      var isCursorOverReferenceOrPopper = getCurrentTarget().contains(target) || popper2.contains(target);
-      if (event3.type === "mousemove" && isCursorOverReferenceOrPopper) {
-        return;
-      }
-      var popperTreeData = getNestedPopperTree().concat(popper2).map(function(popper3) {
-        var _instance$popperInsta;
-        var instance2 = popper3._tippy;
-        var state2 = (_instance$popperInsta = instance2.popperInstance) == null ? void 0 : _instance$popperInsta.state;
-        if (state2) {
-          return {
-            popperRect: popper3.getBoundingClientRect(),
-            popperState: state2,
-            props
-          };
-        }
-        return null;
-      }).filter(Boolean);
-      if (isCursorOutsideInteractiveBorder(popperTreeData, event3)) {
-        cleanupInteractiveMouseListeners();
-        scheduleHide(event3);
-      }
-    }
-    function onMouseLeave(event3) {
-      var shouldBail = isEventListenerStopped(event3) || instance.props.trigger.indexOf("click") >= 0 && isVisibleFromClick;
-      if (shouldBail) {
-        return;
-      }
-      if (instance.props.interactive) {
-        instance.hideWithInteractivity(event3);
-        return;
-      }
-      scheduleHide(event3);
-    }
-    function onBlurOrFocusOut(event3) {
-      if (instance.props.trigger.indexOf("focusin") < 0 && event3.target !== getCurrentTarget()) {
-        return;
-      }
-      if (instance.props.interactive && event3.relatedTarget && popper2.contains(event3.relatedTarget)) {
-        return;
-      }
-      scheduleHide(event3);
-    }
-    function isEventListenerStopped(event3) {
-      return currentInput.isTouch ? getIsCustomTouchBehavior() !== event3.type.indexOf("touch") >= 0 : false;
-    }
-    function createPopperInstance() {
-      destroyPopperInstance();
-      var _instance$props2 = instance.props, popperOptions = _instance$props2.popperOptions, placement = _instance$props2.placement, offset5 = _instance$props2.offset, getReferenceClientRect = _instance$props2.getReferenceClientRect, moveTransition = _instance$props2.moveTransition;
-      var arrow4 = getIsDefaultRenderFn() ? getChildren(popper2).arrow : null;
-      var computedReference = getReferenceClientRect ? {
-        getBoundingClientRect: getReferenceClientRect,
-        contextElement: getReferenceClientRect.contextElement || getCurrentTarget()
-      } : reference2;
-      var tippyModifier = {
-        name: "$$tippy",
-        enabled: true,
-        phase: "beforeWrite",
-        requires: ["computeStyles"],
-        fn: function fn6(_ref2) {
-          var state2 = _ref2.state;
-          if (getIsDefaultRenderFn()) {
-            var _getDefaultTemplateCh = getDefaultTemplateChildren(), box = _getDefaultTemplateCh.box;
-            ["placement", "reference-hidden", "escaped"].forEach(function(attr2) {
-              if (attr2 === "placement") {
-                box.setAttribute("data-placement", state2.placement);
-              } else {
-                if (state2.attributes.popper["data-popper-" + attr2]) {
-                  box.setAttribute("data-" + attr2, "");
-                } else {
-                  box.removeAttribute("data-" + attr2);
-                }
-              }
-            });
-            state2.attributes.popper = {};
-          }
-        }
-      };
-      var modifiers = [{
-        name: "offset",
-        options: {
-          offset: offset5
-        }
-      }, {
-        name: "preventOverflow",
-        options: {
-          padding: {
-            top: 2,
-            bottom: 2,
-            left: 5,
-            right: 5
-          }
-        }
-      }, {
-        name: "flip",
-        options: {
-          padding: 5
-        }
-      }, {
-        name: "computeStyles",
-        options: {
-          adaptive: !moveTransition
-        }
-      }, tippyModifier];
-      if (getIsDefaultRenderFn() && arrow4) {
-        modifiers.push({
-          name: "arrow",
-          options: {
-            element: arrow4,
-            padding: 3
-          }
-        });
-      }
-      modifiers.push.apply(modifiers, (popperOptions == null ? void 0 : popperOptions.modifiers) || []);
-      instance.popperInstance = createPopper(computedReference, popper2, Object.assign({}, popperOptions, {
-        placement,
-        onFirstUpdate,
-        modifiers
-      }));
-    }
-    function destroyPopperInstance() {
-      if (instance.popperInstance) {
-        instance.popperInstance.destroy();
-        instance.popperInstance = null;
-      }
-    }
-    function mount2() {
-      var appendTo = instance.props.appendTo;
-      var parentNode;
-      var node = getCurrentTarget();
-      if (instance.props.interactive && appendTo === TIPPY_DEFAULT_APPEND_TO || appendTo === "parent") {
-        parentNode = node.parentNode;
-      } else {
-        parentNode = invokeWithArgsOrReturn(appendTo, [node]);
-      }
-      if (!parentNode.contains(popper2)) {
-        parentNode.appendChild(popper2);
-      }
-      instance.state.isMounted = true;
-      createPopperInstance();
-      if (true) {
-        warnWhen(instance.props.interactive && appendTo === defaultProps.appendTo && node.nextElementSibling !== popper2, ["Interactive tippy element may not be accessible via keyboard", "navigation because it is not directly after the reference element", "in the DOM source order.", "\n\n", "Using a wrapper <div> or <span> tag around the reference element", "solves this by creating a new parentNode context.", "\n\n", "Specifying `appendTo: document.body` silences this warning, but it", "assumes you are using a focus management solution to handle", "keyboard navigation.", "\n\n", "See: https://atomiks.github.io/tippyjs/v6/accessibility/#interactivity"].join(" "));
-      }
-    }
-    function getNestedPopperTree() {
-      return arrayFrom(popper2.querySelectorAll("[data-tippy-root]"));
-    }
-    function scheduleShow(event3) {
-      instance.clearDelayTimeouts();
-      if (event3) {
-        invokeHook("onTrigger", [instance, event3]);
-      }
-      addDocumentPress();
-      var delay = getDelay(true);
-      var _getNormalizedTouchSe = getNormalizedTouchSettings(), touchValue = _getNormalizedTouchSe[0], touchDelay = _getNormalizedTouchSe[1];
-      if (currentInput.isTouch && touchValue === "hold" && touchDelay) {
-        delay = touchDelay;
-      }
-      if (delay) {
-        showTimeout = setTimeout(function() {
-          instance.show();
-        }, delay);
-      } else {
-        instance.show();
-      }
-    }
-    function scheduleHide(event3) {
-      instance.clearDelayTimeouts();
-      invokeHook("onUntrigger", [instance, event3]);
-      if (!instance.state.isVisible) {
-        removeDocumentPress();
-        return;
-      }
-      if (instance.props.trigger.indexOf("mouseenter") >= 0 && instance.props.trigger.indexOf("click") >= 0 && ["mouseleave", "mousemove"].indexOf(event3.type) >= 0 && isVisibleFromClick) {
-        return;
-      }
-      var delay = getDelay(false);
-      if (delay) {
-        hideTimeout = setTimeout(function() {
-          if (instance.state.isVisible) {
-            instance.hide();
-          }
-        }, delay);
-      } else {
-        scheduleHideAnimationFrame = requestAnimationFrame(function() {
-          instance.hide();
-        });
-      }
-    }
-    function enable() {
-      instance.state.isEnabled = true;
-    }
-    function disable() {
-      instance.hide();
-      instance.state.isEnabled = false;
-    }
-    function clearDelayTimeouts() {
-      clearTimeout(showTimeout);
-      clearTimeout(hideTimeout);
-      cancelAnimationFrame(scheduleHideAnimationFrame);
-    }
-    function setProps(partialProps) {
-      if (true) {
-        warnWhen(instance.state.isDestroyed, createMemoryLeakWarning("setProps"));
-      }
-      if (instance.state.isDestroyed) {
-        return;
-      }
-      invokeHook("onBeforeUpdate", [instance, partialProps]);
-      removeListeners2();
-      var prevProps = instance.props;
-      var nextProps = evaluateProps(reference2, Object.assign({}, prevProps, removeUndefinedProps(partialProps), {
-        ignoreAttributes: true
-      }));
-      instance.props = nextProps;
-      addListeners2();
-      if (prevProps.interactiveDebounce !== nextProps.interactiveDebounce) {
-        cleanupInteractiveMouseListeners();
-        debouncedOnMouseMove = debounce2(onMouseMove, nextProps.interactiveDebounce);
-      }
-      if (prevProps.triggerTarget && !nextProps.triggerTarget) {
-        normalizeToArray(prevProps.triggerTarget).forEach(function(node) {
-          node.removeAttribute("aria-expanded");
-        });
-      } else if (nextProps.triggerTarget) {
-        reference2.removeAttribute("aria-expanded");
-      }
-      handleAriaExpandedAttribute();
-      handleStyles();
-      if (onUpdate) {
-        onUpdate(prevProps, nextProps);
-      }
-      if (instance.popperInstance) {
-        createPopperInstance();
-        getNestedPopperTree().forEach(function(nestedPopper) {
-          requestAnimationFrame(nestedPopper._tippy.popperInstance.forceUpdate);
-        });
-      }
-      invokeHook("onAfterUpdate", [instance, partialProps]);
-    }
-    function setContent2(content2) {
-      instance.setProps({
-        content: content2
-      });
-    }
-    function show() {
-      if (true) {
-        warnWhen(instance.state.isDestroyed, createMemoryLeakWarning("show"));
-      }
-      var isAlreadyVisible = instance.state.isVisible;
-      var isDestroyed = instance.state.isDestroyed;
-      var isDisabled = !instance.state.isEnabled;
-      var isTouchAndTouchDisabled = currentInput.isTouch && !instance.props.touch;
-      var duration = getValueAtIndexOrReturn(instance.props.duration, 0, defaultProps.duration);
-      if (isAlreadyVisible || isDestroyed || isDisabled || isTouchAndTouchDisabled) {
-        return;
-      }
-      if (getCurrentTarget().hasAttribute("disabled")) {
-        return;
-      }
-      invokeHook("onShow", [instance], false);
-      if (instance.props.onShow(instance) === false) {
-        return;
-      }
-      instance.state.isVisible = true;
-      if (getIsDefaultRenderFn()) {
-        popper2.style.visibility = "visible";
-      }
-      handleStyles();
-      addDocumentPress();
-      if (!instance.state.isMounted) {
-        popper2.style.transition = "none";
-      }
-      if (getIsDefaultRenderFn()) {
-        var _getDefaultTemplateCh2 = getDefaultTemplateChildren(), box = _getDefaultTemplateCh2.box, content2 = _getDefaultTemplateCh2.content;
-        setTransitionDuration([box, content2], 0);
-      }
-      onFirstUpdate = function onFirstUpdate2() {
-        var _instance$popperInsta2;
-        if (!instance.state.isVisible || ignoreOnFirstUpdate) {
-          return;
-        }
-        ignoreOnFirstUpdate = true;
-        void popper2.offsetHeight;
-        popper2.style.transition = instance.props.moveTransition;
-        if (getIsDefaultRenderFn() && instance.props.animation) {
-          var _getDefaultTemplateCh3 = getDefaultTemplateChildren(), _box = _getDefaultTemplateCh3.box, _content = _getDefaultTemplateCh3.content;
-          setTransitionDuration([_box, _content], duration);
-          setVisibilityState([_box, _content], "visible");
-        }
-        handleAriaContentAttribute();
-        handleAriaExpandedAttribute();
-        pushIfUnique(mountedInstances, instance);
-        (_instance$popperInsta2 = instance.popperInstance) == null ? void 0 : _instance$popperInsta2.forceUpdate();
-        invokeHook("onMount", [instance]);
-        if (instance.props.animation && getIsDefaultRenderFn()) {
-          onTransitionedIn(duration, function() {
-            instance.state.isShown = true;
-            invokeHook("onShown", [instance]);
-          });
-        }
-      };
-      mount2();
-    }
-    function hide3() {
-      if (true) {
-        warnWhen(instance.state.isDestroyed, createMemoryLeakWarning("hide"));
-      }
-      var isAlreadyHidden = !instance.state.isVisible;
-      var isDestroyed = instance.state.isDestroyed;
-      var isDisabled = !instance.state.isEnabled;
-      var duration = getValueAtIndexOrReturn(instance.props.duration, 1, defaultProps.duration);
-      if (isAlreadyHidden || isDestroyed || isDisabled) {
-        return;
-      }
-      invokeHook("onHide", [instance], false);
-      if (instance.props.onHide(instance) === false) {
-        return;
-      }
-      instance.state.isVisible = false;
-      instance.state.isShown = false;
-      ignoreOnFirstUpdate = false;
-      isVisibleFromClick = false;
-      if (getIsDefaultRenderFn()) {
-        popper2.style.visibility = "hidden";
-      }
-      cleanupInteractiveMouseListeners();
-      removeDocumentPress();
-      handleStyles(true);
-      if (getIsDefaultRenderFn()) {
-        var _getDefaultTemplateCh4 = getDefaultTemplateChildren(), box = _getDefaultTemplateCh4.box, content2 = _getDefaultTemplateCh4.content;
-        if (instance.props.animation) {
-          setTransitionDuration([box, content2], duration);
-          setVisibilityState([box, content2], "hidden");
-        }
-      }
-      handleAriaContentAttribute();
-      handleAriaExpandedAttribute();
-      if (instance.props.animation) {
-        if (getIsDefaultRenderFn()) {
-          onTransitionedOut(duration, instance.unmount);
-        }
-      } else {
-        instance.unmount();
-      }
-    }
-    function hideWithInteractivity(event3) {
-      if (true) {
-        warnWhen(instance.state.isDestroyed, createMemoryLeakWarning("hideWithInteractivity"));
-      }
-      getDocument().addEventListener("mousemove", debouncedOnMouseMove);
-      pushIfUnique(mouseMoveListeners, debouncedOnMouseMove);
-      debouncedOnMouseMove(event3);
-    }
-    function unmount() {
-      if (true) {
-        warnWhen(instance.state.isDestroyed, createMemoryLeakWarning("unmount"));
-      }
-      if (instance.state.isVisible) {
-        instance.hide();
-      }
-      if (!instance.state.isMounted) {
-        return;
-      }
-      destroyPopperInstance();
-      getNestedPopperTree().forEach(function(nestedPopper) {
-        nestedPopper._tippy.unmount();
-      });
-      if (popper2.parentNode) {
-        popper2.parentNode.removeChild(popper2);
-      }
-      mountedInstances = mountedInstances.filter(function(i2) {
-        return i2 !== instance;
-      });
-      instance.state.isMounted = false;
-      invokeHook("onHidden", [instance]);
-    }
-    function destroy2() {
-      if (true) {
-        warnWhen(instance.state.isDestroyed, createMemoryLeakWarning("destroy"));
-      }
-      if (instance.state.isDestroyed) {
-        return;
-      }
-      instance.clearDelayTimeouts();
-      instance.unmount();
-      removeListeners2();
-      delete reference2._tippy;
-      instance.state.isDestroyed = true;
-      invokeHook("onDestroy", [instance]);
-    }
-  }
-  function tippy(targets, optionalProps) {
-    if (optionalProps === void 0) {
-      optionalProps = {};
-    }
-    var plugins3 = defaultProps.plugins.concat(optionalProps.plugins || []);
-    if (true) {
-      validateTargets(targets);
-      validateProps(optionalProps, plugins3);
-    }
-    bindGlobalEventListeners();
-    var passedProps = Object.assign({}, optionalProps, {
-      plugins: plugins3
-    });
-    var elements2 = getArrayOfElements(targets);
-    if (true) {
-      var isSingleContentElement = isElement2(passedProps.content);
-      var isMoreThanOneReferenceElement = elements2.length > 1;
-      warnWhen(isSingleContentElement && isMoreThanOneReferenceElement, ["tippy() was passed an Element as the `content` prop, but more than", "one tippy instance was created by this invocation. This means the", "content element will only be appended to the last tippy instance.", "\n\n", "Instead, pass the .innerHTML of the element, or use a function that", "returns a cloned version of the element instead.", "\n\n", "1) content: element.innerHTML\n", "2) content: () => element.cloneNode(true)"].join(" "));
-    }
-    var instances2 = elements2.reduce(function(acc, reference2) {
-      var instance = reference2 && createTippy(reference2, passedProps);
-      if (instance) {
-        acc.push(instance);
-      }
-      return acc;
-    }, []);
-    return isElement2(targets) ? instances2[0] : instances2;
-  }
-  tippy.defaultProps = defaultProps;
-  tippy.setDefaultProps = setDefaultProps;
-  tippy.currentInput = currentInput;
-  var hideAll = function hideAll2(_temp) {
-    var _ref2 = _temp === void 0 ? {} : _temp, excludedReferenceOrInstance = _ref2.exclude, duration = _ref2.duration;
-    mountedInstances.forEach(function(instance) {
-      var isExcluded = false;
-      if (excludedReferenceOrInstance) {
-        isExcluded = isReferenceElement(excludedReferenceOrInstance) ? instance.reference === excludedReferenceOrInstance : instance.popper === excludedReferenceOrInstance.popper;
-      }
-      if (!isExcluded) {
-        var originalDuration = instance.props.duration;
-        instance.setProps({
-          duration
-        });
-        instance.hide();
-        if (!instance.state.isDestroyed) {
-          instance.setProps({
-            duration: originalDuration
-          });
-        }
-      }
-    });
-  };
-  var applyStylesModifier = Object.assign({}, applyStyles_default, {
-    effect: function effect4(_ref2) {
-      var state = _ref2.state;
-      var initialStyles = {
-        popper: {
-          position: state.options.strategy,
-          left: "0",
-          top: "0",
-          margin: "0"
-        },
-        arrow: {
-          position: "absolute"
-        },
-        reference: {}
-      };
-      Object.assign(state.elements.popper.style, initialStyles.popper);
-      state.styles = initialStyles;
-      if (state.elements.arrow) {
-        Object.assign(state.elements.arrow.style, initialStyles.arrow);
-      }
-    }
-  });
-  tippy.setDefaultProps({
-    render
-  });
-  var tippy_esm_default = tippy;
-
   // node_modules/.pnpm/luxon@3.7.2/node_modules/luxon/build/es6/luxon.mjs
   var LuxonError = class extends Error {
   };
@@ -25971,7 +23212,7 @@ var bleh = (() => {
       return a;
     }, {});
   }
-  function hasOwnProperty3(obj, prop) {
+  function hasOwnProperty2(obj, prop) {
     return Object.prototype.hasOwnProperty.call(obj, prop);
   }
   function validateWeekSettings(settings2) {
@@ -26122,7 +23363,7 @@ var bleh = (() => {
   function normalizeObject(obj, normalizer) {
     const normalized = {};
     for (const u in obj) {
-      if (hasOwnProperty3(obj, u)) {
+      if (hasOwnProperty2(obj, u)) {
         const v = obj[u];
         if (v === void 0 || v === null) continue;
         normalized[normalizer(u)] = asNumber(v);
@@ -27351,7 +24592,7 @@ var bleh = (() => {
       if (!this.isValid) return this;
       const dur = _Duration.fromDurationLike(duration), result = {};
       for (const k4 of orderedUnits$1) {
-        if (hasOwnProperty3(dur.values, k4) || hasOwnProperty3(this.values, k4)) {
+        if (hasOwnProperty2(dur.values, k4) || hasOwnProperty2(this.values, k4)) {
           result[k4] = dur.get(k4) + this.get(k4);
         }
       }
@@ -28453,7 +25694,7 @@ var bleh = (() => {
       };
     }
   }
-  function offset2(regex, groups) {
+  function offset(regex, groups) {
     return { regex, deser: ([, h, m]) => signedOffset(h, m), groups };
   }
   function simple(regex) {
@@ -28570,9 +25811,9 @@ var bleh = (() => {
         // offset/zone
         case "Z":
         case "ZZ":
-          return offset2(new RegExp(`([+-]${oneOrTwo.source})(?::(${two.source}))?`), 2);
+          return offset(new RegExp(`([+-]${oneOrTwo.source})(?::(${two.source}))?`), 2);
         case "ZZZ":
-          return offset2(new RegExp(`([+-]${oneOrTwo.source})(${two.source})?`), 2);
+          return offset(new RegExp(`([+-]${oneOrTwo.source})(${two.source})?`), 2);
         // we don't support ZZZZ (PST) or ZZZZZ (Pacific Standard Time) in parsing
         // because we don't have any way to figure out what they are
         case "z":
@@ -28679,7 +25920,7 @@ var bleh = (() => {
       const all = {};
       let matchIndex = 1;
       for (const i2 in handlers) {
-        if (hasOwnProperty3(handlers, i2)) {
+        if (hasOwnProperty2(handlers, i2)) {
           const h = handlers[i2], groups = h.groups ? h.groups + 1 : 1;
           if (!h.literal && h.token) {
             all[h.token.val[0]] = h.deser(matches2.slice(matchIndex, matchIndex + groups));
@@ -28801,7 +26042,7 @@ var bleh = (() => {
         return { input: input2, tokens: this.tokens, invalidReason: this.invalidReason };
       } else {
         const [rawMatches, matches2] = match(input2, this.regex, this.handlers), [result, zone, specificOffset] = matches2 ? dateTimeFromMatches(matches2) : [null, null, void 0];
-        if (hasOwnProperty3(matches2, "a") && hasOwnProperty3(matches2, "H")) {
+        if (hasOwnProperty2(matches2, "a") && hasOwnProperty2(matches2, "H")) {
           throw new ConflictingSpecificationError(
             "Can't include meridiem when specifying 24-hour format"
           );
@@ -30926,6 +28167,2765 @@ var bleh = (() => {
       );
     }
   }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/enums.js
+  var top = "top";
+  var bottom = "bottom";
+  var right = "right";
+  var left = "left";
+  var auto = "auto";
+  var basePlacements = [top, bottom, right, left];
+  var start = "start";
+  var end = "end";
+  var clippingParents = "clippingParents";
+  var viewport = "viewport";
+  var popper = "popper";
+  var reference = "reference";
+  var variationPlacements = /* @__PURE__ */ basePlacements.reduce(function(acc, placement) {
+    return acc.concat([placement + "-" + start, placement + "-" + end]);
+  }, []);
+  var placements = /* @__PURE__ */ [].concat(basePlacements, [auto]).reduce(function(acc, placement) {
+    return acc.concat([placement, placement + "-" + start, placement + "-" + end]);
+  }, []);
+  var beforeRead = "beforeRead";
+  var read = "read";
+  var afterRead = "afterRead";
+  var beforeMain = "beforeMain";
+  var main = "main";
+  var afterMain = "afterMain";
+  var beforeWrite = "beforeWrite";
+  var write = "write";
+  var afterWrite = "afterWrite";
+  var modifierPhases = [beforeRead, read, afterRead, beforeMain, main, afterMain, beforeWrite, write, afterWrite];
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getNodeName.js
+  function getNodeName(element) {
+    return element ? (element.nodeName || "").toLowerCase() : null;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getWindow.js
+  function getWindow(node) {
+    if (node == null) {
+      return window;
+    }
+    if (node.toString() !== "[object Window]") {
+      var ownerDocument = node.ownerDocument;
+      return ownerDocument ? ownerDocument.defaultView || window : window;
+    }
+    return node;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/instanceOf.js
+  function isElement(node) {
+    var OwnElement = getWindow(node).Element;
+    return node instanceof OwnElement || node instanceof Element;
+  }
+  function isHTMLElement(node) {
+    var OwnElement = getWindow(node).HTMLElement;
+    return node instanceof OwnElement || node instanceof HTMLElement;
+  }
+  function isShadowRoot(node) {
+    if (typeof ShadowRoot === "undefined") {
+      return false;
+    }
+    var OwnElement = getWindow(node).ShadowRoot;
+    return node instanceof OwnElement || node instanceof ShadowRoot;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/applyStyles.js
+  function applyStyles(_ref2) {
+    var state = _ref2.state;
+    Object.keys(state.elements).forEach(function(name) {
+      var style2 = state.styles[name] || {};
+      var attributes2 = state.attributes[name] || {};
+      var element = state.elements[name];
+      if (!isHTMLElement(element) || !getNodeName(element)) {
+        return;
+      }
+      Object.assign(element.style, style2);
+      Object.keys(attributes2).forEach(function(name2) {
+        var value = attributes2[name2];
+        if (value === false) {
+          element.removeAttribute(name2);
+        } else {
+          element.setAttribute(name2, value === true ? "" : value);
+        }
+      });
+    });
+  }
+  function effect(_ref2) {
+    var state = _ref2.state;
+    var initialStyles = {
+      popper: {
+        position: state.options.strategy,
+        left: "0",
+        top: "0",
+        margin: "0"
+      },
+      arrow: {
+        position: "absolute"
+      },
+      reference: {}
+    };
+    Object.assign(state.elements.popper.style, initialStyles.popper);
+    state.styles = initialStyles;
+    if (state.elements.arrow) {
+      Object.assign(state.elements.arrow.style, initialStyles.arrow);
+    }
+    return function() {
+      Object.keys(state.elements).forEach(function(name) {
+        var element = state.elements[name];
+        var attributes2 = state.attributes[name] || {};
+        var styleProperties = Object.keys(state.styles.hasOwnProperty(name) ? state.styles[name] : initialStyles[name]);
+        var style2 = styleProperties.reduce(function(style3, property) {
+          style3[property] = "";
+          return style3;
+        }, {});
+        if (!isHTMLElement(element) || !getNodeName(element)) {
+          return;
+        }
+        Object.assign(element.style, style2);
+        Object.keys(attributes2).forEach(function(attribute3) {
+          element.removeAttribute(attribute3);
+        });
+      });
+    };
+  }
+  var applyStyles_default = {
+    name: "applyStyles",
+    enabled: true,
+    phase: "write",
+    fn: applyStyles,
+    effect,
+    requires: ["computeStyles"]
+  };
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getBasePlacement.js
+  function getBasePlacement(placement) {
+    return placement.split("-")[0];
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/math.js
+  var max = Math.max;
+  var min = Math.min;
+  var round = Math.round;
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/userAgent.js
+  function getUAString() {
+    var uaData = navigator.userAgentData;
+    if (uaData != null && uaData.brands && Array.isArray(uaData.brands)) {
+      return uaData.brands.map(function(item) {
+        return item.brand + "/" + item.version;
+      }).join(" ");
+    }
+    return navigator.userAgent;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/isLayoutViewport.js
+  function isLayoutViewport() {
+    return !/^((?!chrome|android).)*safari/i.test(getUAString());
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getBoundingClientRect.js
+  function getBoundingClientRect(element, includeScale, isFixedStrategy) {
+    if (includeScale === void 0) {
+      includeScale = false;
+    }
+    if (isFixedStrategy === void 0) {
+      isFixedStrategy = false;
+    }
+    var clientRect = element.getBoundingClientRect();
+    var scaleX = 1;
+    var scaleY = 1;
+    if (includeScale && isHTMLElement(element)) {
+      scaleX = element.offsetWidth > 0 ? round(clientRect.width) / element.offsetWidth || 1 : 1;
+      scaleY = element.offsetHeight > 0 ? round(clientRect.height) / element.offsetHeight || 1 : 1;
+    }
+    var _ref2 = isElement(element) ? getWindow(element) : window, visualViewport = _ref2.visualViewport;
+    var addVisualOffsets = !isLayoutViewport() && isFixedStrategy;
+    var x = (clientRect.left + (addVisualOffsets && visualViewport ? visualViewport.offsetLeft : 0)) / scaleX;
+    var y = (clientRect.top + (addVisualOffsets && visualViewport ? visualViewport.offsetTop : 0)) / scaleY;
+    var width = clientRect.width / scaleX;
+    var height = clientRect.height / scaleY;
+    return {
+      width,
+      height,
+      top: y,
+      right: x + width,
+      bottom: y + height,
+      left: x,
+      x,
+      y
+    };
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getLayoutRect.js
+  function getLayoutRect(element) {
+    var clientRect = getBoundingClientRect(element);
+    var width = element.offsetWidth;
+    var height = element.offsetHeight;
+    if (Math.abs(clientRect.width - width) <= 1) {
+      width = clientRect.width;
+    }
+    if (Math.abs(clientRect.height - height) <= 1) {
+      height = clientRect.height;
+    }
+    return {
+      x: element.offsetLeft,
+      y: element.offsetTop,
+      width,
+      height
+    };
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/contains.js
+  function contains(parent, child) {
+    var rootNode = child.getRootNode && child.getRootNode();
+    if (parent.contains(child)) {
+      return true;
+    } else if (rootNode && isShadowRoot(rootNode)) {
+      var next = child;
+      do {
+        if (next && parent.isSameNode(next)) {
+          return true;
+        }
+        next = next.parentNode || next.host;
+      } while (next);
+    }
+    return false;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getComputedStyle.js
+  function getComputedStyle2(element) {
+    return getWindow(element).getComputedStyle(element);
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/isTableElement.js
+  function isTableElement(element) {
+    return ["table", "td", "th"].indexOf(getNodeName(element)) >= 0;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getDocumentElement.js
+  function getDocumentElement(element) {
+    return ((isElement(element) ? element.ownerDocument : (
+      // $FlowFixMe[prop-missing]
+      element.document
+    )) || window.document).documentElement;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getParentNode.js
+  function getParentNode(element) {
+    if (getNodeName(element) === "html") {
+      return element;
+    }
+    return (
+      // this is a quicker (but less type safe) way to save quite some bytes from the bundle
+      // $FlowFixMe[incompatible-return]
+      // $FlowFixMe[prop-missing]
+      element.assignedSlot || // step into the shadow DOM of the parent of a slotted node
+      element.parentNode || // DOM Element detected
+      (isShadowRoot(element) ? element.host : null) || // ShadowRoot detected
+      // $FlowFixMe[incompatible-call]: HTMLElement is a Node
+      getDocumentElement(element)
+    );
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getOffsetParent.js
+  function getTrueOffsetParent(element) {
+    if (!isHTMLElement(element) || // https://github.com/popperjs/popper-core/issues/837
+    getComputedStyle2(element).position === "fixed") {
+      return null;
+    }
+    return element.offsetParent;
+  }
+  function getContainingBlock(element) {
+    var isFirefox = /firefox/i.test(getUAString());
+    var isIE = /Trident/i.test(getUAString());
+    if (isIE && isHTMLElement(element)) {
+      var elementCss = getComputedStyle2(element);
+      if (elementCss.position === "fixed") {
+        return null;
+      }
+    }
+    var currentNode = getParentNode(element);
+    if (isShadowRoot(currentNode)) {
+      currentNode = currentNode.host;
+    }
+    while (isHTMLElement(currentNode) && ["html", "body"].indexOf(getNodeName(currentNode)) < 0) {
+      var css2 = getComputedStyle2(currentNode);
+      if (css2.transform !== "none" || css2.perspective !== "none" || css2.contain === "paint" || ["transform", "perspective"].indexOf(css2.willChange) !== -1 || isFirefox && css2.willChange === "filter" || isFirefox && css2.filter && css2.filter !== "none") {
+        return currentNode;
+      } else {
+        currentNode = currentNode.parentNode;
+      }
+    }
+    return null;
+  }
+  function getOffsetParent(element) {
+    var window2 = getWindow(element);
+    var offsetParent = getTrueOffsetParent(element);
+    while (offsetParent && isTableElement(offsetParent) && getComputedStyle2(offsetParent).position === "static") {
+      offsetParent = getTrueOffsetParent(offsetParent);
+    }
+    if (offsetParent && (getNodeName(offsetParent) === "html" || getNodeName(offsetParent) === "body" && getComputedStyle2(offsetParent).position === "static")) {
+      return window2;
+    }
+    return offsetParent || getContainingBlock(element) || window2;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getMainAxisFromPlacement.js
+  function getMainAxisFromPlacement(placement) {
+    return ["top", "bottom"].indexOf(placement) >= 0 ? "x" : "y";
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/within.js
+  function within(min3, value, max3) {
+    return max(min3, min(value, max3));
+  }
+  function withinMaxClamp(min3, value, max3) {
+    var v = within(min3, value, max3);
+    return v > max3 ? max3 : v;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getFreshSideObject.js
+  function getFreshSideObject() {
+    return {
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0
+    };
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/mergePaddingObject.js
+  function mergePaddingObject(paddingObject) {
+    return Object.assign({}, getFreshSideObject(), paddingObject);
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/expandToHashMap.js
+  function expandToHashMap(value, keys4) {
+    return keys4.reduce(function(hashMap, key) {
+      hashMap[key] = value;
+      return hashMap;
+    }, {});
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/arrow.js
+  var toPaddingObject = function toPaddingObject2(padding, state) {
+    padding = typeof padding === "function" ? padding(Object.assign({}, state.rects, {
+      placement: state.placement
+    })) : padding;
+    return mergePaddingObject(typeof padding !== "number" ? padding : expandToHashMap(padding, basePlacements));
+  };
+  function arrow(_ref2) {
+    var _state$modifiersData$;
+    var state = _ref2.state, name = _ref2.name, options = _ref2.options;
+    var arrowElement = state.elements.arrow;
+    var popperOffsets2 = state.modifiersData.popperOffsets;
+    var basePlacement = getBasePlacement(state.placement);
+    var axis = getMainAxisFromPlacement(basePlacement);
+    var isVertical = [left, right].indexOf(basePlacement) >= 0;
+    var len = isVertical ? "height" : "width";
+    if (!arrowElement || !popperOffsets2) {
+      return;
+    }
+    var paddingObject = toPaddingObject(options.padding, state);
+    var arrowRect = getLayoutRect(arrowElement);
+    var minProp = axis === "y" ? top : left;
+    var maxProp = axis === "y" ? bottom : right;
+    var endDiff = state.rects.reference[len] + state.rects.reference[axis] - popperOffsets2[axis] - state.rects.popper[len];
+    var startDiff = popperOffsets2[axis] - state.rects.reference[axis];
+    var arrowOffsetParent = getOffsetParent(arrowElement);
+    var clientSize = arrowOffsetParent ? axis === "y" ? arrowOffsetParent.clientHeight || 0 : arrowOffsetParent.clientWidth || 0 : 0;
+    var centerToReference = endDiff / 2 - startDiff / 2;
+    var min3 = paddingObject[minProp];
+    var max3 = clientSize - arrowRect[len] - paddingObject[maxProp];
+    var center = clientSize / 2 - arrowRect[len] / 2 + centerToReference;
+    var offset5 = within(min3, center, max3);
+    var axisProp = axis;
+    state.modifiersData[name] = (_state$modifiersData$ = {}, _state$modifiersData$[axisProp] = offset5, _state$modifiersData$.centerOffset = offset5 - center, _state$modifiersData$);
+  }
+  function effect2(_ref2) {
+    var state = _ref2.state, options = _ref2.options;
+    var _options$element = options.element, arrowElement = _options$element === void 0 ? "[data-popper-arrow]" : _options$element;
+    if (arrowElement == null) {
+      return;
+    }
+    if (typeof arrowElement === "string") {
+      arrowElement = state.elements.popper.querySelector(arrowElement);
+      if (!arrowElement) {
+        return;
+      }
+    }
+    if (!contains(state.elements.popper, arrowElement)) {
+      return;
+    }
+    state.elements.arrow = arrowElement;
+  }
+  var arrow_default = {
+    name: "arrow",
+    enabled: true,
+    phase: "main",
+    fn: arrow,
+    effect: effect2,
+    requires: ["popperOffsets"],
+    requiresIfExists: ["preventOverflow"]
+  };
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getVariation.js
+  function getVariation(placement) {
+    return placement.split("-")[1];
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/computeStyles.js
+  var unsetSides = {
+    top: "auto",
+    right: "auto",
+    bottom: "auto",
+    left: "auto"
+  };
+  function roundOffsetsByDPR(_ref2, win) {
+    var x = _ref2.x, y = _ref2.y;
+    var dpr = win.devicePixelRatio || 1;
+    return {
+      x: round(x * dpr) / dpr || 0,
+      y: round(y * dpr) / dpr || 0
+    };
+  }
+  function mapToStyles(_ref2) {
+    var _Object$assign2;
+    var popper2 = _ref2.popper, popperRect = _ref2.popperRect, placement = _ref2.placement, variation = _ref2.variation, offsets = _ref2.offsets, position2 = _ref2.position, gpuAcceleration = _ref2.gpuAcceleration, adaptive = _ref2.adaptive, roundOffsets = _ref2.roundOffsets, isFixed = _ref2.isFixed;
+    var _offsets$x = offsets.x, x = _offsets$x === void 0 ? 0 : _offsets$x, _offsets$y = offsets.y, y = _offsets$y === void 0 ? 0 : _offsets$y;
+    var _ref3 = typeof roundOffsets === "function" ? roundOffsets({
+      x,
+      y
+    }) : {
+      x,
+      y
+    };
+    x = _ref3.x;
+    y = _ref3.y;
+    var hasX = offsets.hasOwnProperty("x");
+    var hasY = offsets.hasOwnProperty("y");
+    var sideX = left;
+    var sideY = top;
+    var win = window;
+    if (adaptive) {
+      var offsetParent = getOffsetParent(popper2);
+      var heightProp = "clientHeight";
+      var widthProp = "clientWidth";
+      if (offsetParent === getWindow(popper2)) {
+        offsetParent = getDocumentElement(popper2);
+        if (getComputedStyle2(offsetParent).position !== "static" && position2 === "absolute") {
+          heightProp = "scrollHeight";
+          widthProp = "scrollWidth";
+        }
+      }
+      offsetParent = offsetParent;
+      if (placement === top || (placement === left || placement === right) && variation === end) {
+        sideY = bottom;
+        var offsetY = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.height : (
+          // $FlowFixMe[prop-missing]
+          offsetParent[heightProp]
+        );
+        y -= offsetY - popperRect.height;
+        y *= gpuAcceleration ? 1 : -1;
+      }
+      if (placement === left || (placement === top || placement === bottom) && variation === end) {
+        sideX = right;
+        var offsetX = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.width : (
+          // $FlowFixMe[prop-missing]
+          offsetParent[widthProp]
+        );
+        x -= offsetX - popperRect.width;
+        x *= gpuAcceleration ? 1 : -1;
+      }
+    }
+    var commonStyles = Object.assign({
+      position: position2
+    }, adaptive && unsetSides);
+    var _ref4 = roundOffsets === true ? roundOffsetsByDPR({
+      x,
+      y
+    }, getWindow(popper2)) : {
+      x,
+      y
+    };
+    x = _ref4.x;
+    y = _ref4.y;
+    if (gpuAcceleration) {
+      var _Object$assign;
+      return Object.assign({}, commonStyles, (_Object$assign = {}, _Object$assign[sideY] = hasY ? "0" : "", _Object$assign[sideX] = hasX ? "0" : "", _Object$assign.transform = (win.devicePixelRatio || 1) <= 1 ? "translate(" + x + "px, " + y + "px)" : "translate3d(" + x + "px, " + y + "px, 0)", _Object$assign));
+    }
+    return Object.assign({}, commonStyles, (_Object$assign2 = {}, _Object$assign2[sideY] = hasY ? y + "px" : "", _Object$assign2[sideX] = hasX ? x + "px" : "", _Object$assign2.transform = "", _Object$assign2));
+  }
+  function computeStyles(_ref5) {
+    var state = _ref5.state, options = _ref5.options;
+    var _options$gpuAccelerat = options.gpuAcceleration, gpuAcceleration = _options$gpuAccelerat === void 0 ? true : _options$gpuAccelerat, _options$adaptive = options.adaptive, adaptive = _options$adaptive === void 0 ? true : _options$adaptive, _options$roundOffsets = options.roundOffsets, roundOffsets = _options$roundOffsets === void 0 ? true : _options$roundOffsets;
+    var commonStyles = {
+      placement: getBasePlacement(state.placement),
+      variation: getVariation(state.placement),
+      popper: state.elements.popper,
+      popperRect: state.rects.popper,
+      gpuAcceleration,
+      isFixed: state.options.strategy === "fixed"
+    };
+    if (state.modifiersData.popperOffsets != null) {
+      state.styles.popper = Object.assign({}, state.styles.popper, mapToStyles(Object.assign({}, commonStyles, {
+        offsets: state.modifiersData.popperOffsets,
+        position: state.options.strategy,
+        adaptive,
+        roundOffsets
+      })));
+    }
+    if (state.modifiersData.arrow != null) {
+      state.styles.arrow = Object.assign({}, state.styles.arrow, mapToStyles(Object.assign({}, commonStyles, {
+        offsets: state.modifiersData.arrow,
+        position: "absolute",
+        adaptive: false,
+        roundOffsets
+      })));
+    }
+    state.attributes.popper = Object.assign({}, state.attributes.popper, {
+      "data-popper-placement": state.placement
+    });
+  }
+  var computeStyles_default = {
+    name: "computeStyles",
+    enabled: true,
+    phase: "beforeWrite",
+    fn: computeStyles,
+    data: {}
+  };
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/eventListeners.js
+  var passive = {
+    passive: true
+  };
+  function effect3(_ref2) {
+    var state = _ref2.state, instance = _ref2.instance, options = _ref2.options;
+    var _options$scroll = options.scroll, scroll = _options$scroll === void 0 ? true : _options$scroll, _options$resize = options.resize, resize = _options$resize === void 0 ? true : _options$resize;
+    var window2 = getWindow(state.elements.popper);
+    var scrollParents = [].concat(state.scrollParents.reference, state.scrollParents.popper);
+    if (scroll) {
+      scrollParents.forEach(function(scrollParent) {
+        scrollParent.addEventListener("scroll", instance.update, passive);
+      });
+    }
+    if (resize) {
+      window2.addEventListener("resize", instance.update, passive);
+    }
+    return function() {
+      if (scroll) {
+        scrollParents.forEach(function(scrollParent) {
+          scrollParent.removeEventListener("scroll", instance.update, passive);
+        });
+      }
+      if (resize) {
+        window2.removeEventListener("resize", instance.update, passive);
+      }
+    };
+  }
+  var eventListeners_default = {
+    name: "eventListeners",
+    enabled: true,
+    phase: "write",
+    fn: function fn() {
+    },
+    effect: effect3,
+    data: {}
+  };
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getOppositePlacement.js
+  var hash = {
+    left: "right",
+    right: "left",
+    bottom: "top",
+    top: "bottom"
+  };
+  function getOppositePlacement(placement) {
+    return placement.replace(/left|right|bottom|top/g, function(matched) {
+      return hash[matched];
+    });
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getOppositeVariationPlacement.js
+  var hash2 = {
+    start: "end",
+    end: "start"
+  };
+  function getOppositeVariationPlacement(placement) {
+    return placement.replace(/start|end/g, function(matched) {
+      return hash2[matched];
+    });
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getWindowScroll.js
+  function getWindowScroll(node) {
+    var win = getWindow(node);
+    var scrollLeft = win.pageXOffset;
+    var scrollTop = win.pageYOffset;
+    return {
+      scrollLeft,
+      scrollTop
+    };
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js
+  function getWindowScrollBarX(element) {
+    return getBoundingClientRect(getDocumentElement(element)).left + getWindowScroll(element).scrollLeft;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getViewportRect.js
+  function getViewportRect(element, strategy) {
+    var win = getWindow(element);
+    var html3 = getDocumentElement(element);
+    var visualViewport = win.visualViewport;
+    var width = html3.clientWidth;
+    var height = html3.clientHeight;
+    var x = 0;
+    var y = 0;
+    if (visualViewport) {
+      width = visualViewport.width;
+      height = visualViewport.height;
+      var layoutViewport = isLayoutViewport();
+      if (layoutViewport || !layoutViewport && strategy === "fixed") {
+        x = visualViewport.offsetLeft;
+        y = visualViewport.offsetTop;
+      }
+    }
+    return {
+      width,
+      height,
+      x: x + getWindowScrollBarX(element),
+      y
+    };
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getDocumentRect.js
+  function getDocumentRect(element) {
+    var _element$ownerDocumen;
+    var html3 = getDocumentElement(element);
+    var winScroll = getWindowScroll(element);
+    var body2 = (_element$ownerDocumen = element.ownerDocument) == null ? void 0 : _element$ownerDocumen.body;
+    var width = max(html3.scrollWidth, html3.clientWidth, body2 ? body2.scrollWidth : 0, body2 ? body2.clientWidth : 0);
+    var height = max(html3.scrollHeight, html3.clientHeight, body2 ? body2.scrollHeight : 0, body2 ? body2.clientHeight : 0);
+    var x = -winScroll.scrollLeft + getWindowScrollBarX(element);
+    var y = -winScroll.scrollTop;
+    if (getComputedStyle2(body2 || html3).direction === "rtl") {
+      x += max(html3.clientWidth, body2 ? body2.clientWidth : 0) - width;
+    }
+    return {
+      width,
+      height,
+      x,
+      y
+    };
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/isScrollParent.js
+  function isScrollParent(element) {
+    var _getComputedStyle = getComputedStyle2(element), overflow2 = _getComputedStyle.overflow, overflowX = _getComputedStyle.overflowX, overflowY = _getComputedStyle.overflowY;
+    return /auto|scroll|overlay|hidden/.test(overflow2 + overflowY + overflowX);
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getScrollParent.js
+  function getScrollParent(node) {
+    if (["html", "body", "#document"].indexOf(getNodeName(node)) >= 0) {
+      return node.ownerDocument.body;
+    }
+    if (isHTMLElement(node) && isScrollParent(node)) {
+      return node;
+    }
+    return getScrollParent(getParentNode(node));
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/listScrollParents.js
+  function listScrollParents(element, list) {
+    var _element$ownerDocumen;
+    if (list === void 0) {
+      list = [];
+    }
+    var scrollParent = getScrollParent(element);
+    var isBody = scrollParent === ((_element$ownerDocumen = element.ownerDocument) == null ? void 0 : _element$ownerDocumen.body);
+    var win = getWindow(scrollParent);
+    var target = isBody ? [win].concat(win.visualViewport || [], isScrollParent(scrollParent) ? scrollParent : []) : scrollParent;
+    var updatedList = list.concat(target);
+    return isBody ? updatedList : (
+      // $FlowFixMe[incompatible-call]: isBody tells us target will be an HTMLElement here
+      updatedList.concat(listScrollParents(getParentNode(target)))
+    );
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/rectToClientRect.js
+  function rectToClientRect(rect) {
+    return Object.assign({}, rect, {
+      left: rect.x,
+      top: rect.y,
+      right: rect.x + rect.width,
+      bottom: rect.y + rect.height
+    });
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getClippingRect.js
+  function getInnerBoundingClientRect(element, strategy) {
+    var rect = getBoundingClientRect(element, false, strategy === "fixed");
+    rect.top = rect.top + element.clientTop;
+    rect.left = rect.left + element.clientLeft;
+    rect.bottom = rect.top + element.clientHeight;
+    rect.right = rect.left + element.clientWidth;
+    rect.width = element.clientWidth;
+    rect.height = element.clientHeight;
+    rect.x = rect.left;
+    rect.y = rect.top;
+    return rect;
+  }
+  function getClientRectFromMixedType(element, clippingParent, strategy) {
+    return clippingParent === viewport ? rectToClientRect(getViewportRect(element, strategy)) : isElement(clippingParent) ? getInnerBoundingClientRect(clippingParent, strategy) : rectToClientRect(getDocumentRect(getDocumentElement(element)));
+  }
+  function getClippingParents(element) {
+    var clippingParents2 = listScrollParents(getParentNode(element));
+    var canEscapeClipping = ["absolute", "fixed"].indexOf(getComputedStyle2(element).position) >= 0;
+    var clipperElement = canEscapeClipping && isHTMLElement(element) ? getOffsetParent(element) : element;
+    if (!isElement(clipperElement)) {
+      return [];
+    }
+    return clippingParents2.filter(function(clippingParent) {
+      return isElement(clippingParent) && contains(clippingParent, clipperElement) && getNodeName(clippingParent) !== "body";
+    });
+  }
+  function getClippingRect(element, boundary, rootBoundary, strategy) {
+    var mainClippingParents = boundary === "clippingParents" ? getClippingParents(element) : [].concat(boundary);
+    var clippingParents2 = [].concat(mainClippingParents, [rootBoundary]);
+    var firstClippingParent = clippingParents2[0];
+    var clippingRect = clippingParents2.reduce(function(accRect, clippingParent) {
+      var rect = getClientRectFromMixedType(element, clippingParent, strategy);
+      accRect.top = max(rect.top, accRect.top);
+      accRect.right = min(rect.right, accRect.right);
+      accRect.bottom = min(rect.bottom, accRect.bottom);
+      accRect.left = max(rect.left, accRect.left);
+      return accRect;
+    }, getClientRectFromMixedType(element, firstClippingParent, strategy));
+    clippingRect.width = clippingRect.right - clippingRect.left;
+    clippingRect.height = clippingRect.bottom - clippingRect.top;
+    clippingRect.x = clippingRect.left;
+    clippingRect.y = clippingRect.top;
+    return clippingRect;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/computeOffsets.js
+  function computeOffsets(_ref2) {
+    var reference2 = _ref2.reference, element = _ref2.element, placement = _ref2.placement;
+    var basePlacement = placement ? getBasePlacement(placement) : null;
+    var variation = placement ? getVariation(placement) : null;
+    var commonX = reference2.x + reference2.width / 2 - element.width / 2;
+    var commonY = reference2.y + reference2.height / 2 - element.height / 2;
+    var offsets;
+    switch (basePlacement) {
+      case top:
+        offsets = {
+          x: commonX,
+          y: reference2.y - element.height
+        };
+        break;
+      case bottom:
+        offsets = {
+          x: commonX,
+          y: reference2.y + reference2.height
+        };
+        break;
+      case right:
+        offsets = {
+          x: reference2.x + reference2.width,
+          y: commonY
+        };
+        break;
+      case left:
+        offsets = {
+          x: reference2.x - element.width,
+          y: commonY
+        };
+        break;
+      default:
+        offsets = {
+          x: reference2.x,
+          y: reference2.y
+        };
+    }
+    var mainAxis = basePlacement ? getMainAxisFromPlacement(basePlacement) : null;
+    if (mainAxis != null) {
+      var len = mainAxis === "y" ? "height" : "width";
+      switch (variation) {
+        case start:
+          offsets[mainAxis] = offsets[mainAxis] - (reference2[len] / 2 - element[len] / 2);
+          break;
+        case end:
+          offsets[mainAxis] = offsets[mainAxis] + (reference2[len] / 2 - element[len] / 2);
+          break;
+        default:
+      }
+    }
+    return offsets;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/detectOverflow.js
+  function detectOverflow(state, options) {
+    if (options === void 0) {
+      options = {};
+    }
+    var _options = options, _options$placement = _options.placement, placement = _options$placement === void 0 ? state.placement : _options$placement, _options$strategy = _options.strategy, strategy = _options$strategy === void 0 ? state.strategy : _options$strategy, _options$boundary = _options.boundary, boundary = _options$boundary === void 0 ? clippingParents : _options$boundary, _options$rootBoundary = _options.rootBoundary, rootBoundary = _options$rootBoundary === void 0 ? viewport : _options$rootBoundary, _options$elementConte = _options.elementContext, elementContext = _options$elementConte === void 0 ? popper : _options$elementConte, _options$altBoundary = _options.altBoundary, altBoundary = _options$altBoundary === void 0 ? false : _options$altBoundary, _options$padding = _options.padding, padding = _options$padding === void 0 ? 0 : _options$padding;
+    var paddingObject = mergePaddingObject(typeof padding !== "number" ? padding : expandToHashMap(padding, basePlacements));
+    var altContext = elementContext === popper ? reference : popper;
+    var popperRect = state.rects.popper;
+    var element = state.elements[altBoundary ? altContext : elementContext];
+    var clippingClientRect = getClippingRect(isElement(element) ? element : element.contextElement || getDocumentElement(state.elements.popper), boundary, rootBoundary, strategy);
+    var referenceClientRect = getBoundingClientRect(state.elements.reference);
+    var popperOffsets2 = computeOffsets({
+      reference: referenceClientRect,
+      element: popperRect,
+      strategy: "absolute",
+      placement
+    });
+    var popperClientRect = rectToClientRect(Object.assign({}, popperRect, popperOffsets2));
+    var elementClientRect = elementContext === popper ? popperClientRect : referenceClientRect;
+    var overflowOffsets = {
+      top: clippingClientRect.top - elementClientRect.top + paddingObject.top,
+      bottom: elementClientRect.bottom - clippingClientRect.bottom + paddingObject.bottom,
+      left: clippingClientRect.left - elementClientRect.left + paddingObject.left,
+      right: elementClientRect.right - clippingClientRect.right + paddingObject.right
+    };
+    var offsetData = state.modifiersData.offset;
+    if (elementContext === popper && offsetData) {
+      var offset5 = offsetData[placement];
+      Object.keys(overflowOffsets).forEach(function(key) {
+        var multiply = [right, bottom].indexOf(key) >= 0 ? 1 : -1;
+        var axis = [top, bottom].indexOf(key) >= 0 ? "y" : "x";
+        overflowOffsets[key] += offset5[axis] * multiply;
+      });
+    }
+    return overflowOffsets;
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/computeAutoPlacement.js
+  function computeAutoPlacement(state, options) {
+    if (options === void 0) {
+      options = {};
+    }
+    var _options = options, placement = _options.placement, boundary = _options.boundary, rootBoundary = _options.rootBoundary, padding = _options.padding, flipVariations = _options.flipVariations, _options$allowedAutoP = _options.allowedAutoPlacements, allowedAutoPlacements = _options$allowedAutoP === void 0 ? placements : _options$allowedAutoP;
+    var variation = getVariation(placement);
+    var placements3 = variation ? flipVariations ? variationPlacements : variationPlacements.filter(function(placement2) {
+      return getVariation(placement2) === variation;
+    }) : basePlacements;
+    var allowedPlacements = placements3.filter(function(placement2) {
+      return allowedAutoPlacements.indexOf(placement2) >= 0;
+    });
+    if (allowedPlacements.length === 0) {
+      allowedPlacements = placements3;
+    }
+    var overflows = allowedPlacements.reduce(function(acc, placement2) {
+      acc[placement2] = detectOverflow(state, {
+        placement: placement2,
+        boundary,
+        rootBoundary,
+        padding
+      })[getBasePlacement(placement2)];
+      return acc;
+    }, {});
+    return Object.keys(overflows).sort(function(a, b) {
+      return overflows[a] - overflows[b];
+    });
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/flip.js
+  function getExpandedFallbackPlacements(placement) {
+    if (getBasePlacement(placement) === auto) {
+      return [];
+    }
+    var oppositePlacement = getOppositePlacement(placement);
+    return [getOppositeVariationPlacement(placement), oppositePlacement, getOppositeVariationPlacement(oppositePlacement)];
+  }
+  function flip(_ref2) {
+    var state = _ref2.state, options = _ref2.options, name = _ref2.name;
+    if (state.modifiersData[name]._skip) {
+      return;
+    }
+    var _options$mainAxis = options.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options.altAxis, checkAltAxis = _options$altAxis === void 0 ? true : _options$altAxis, specifiedFallbackPlacements = options.fallbackPlacements, padding = options.padding, boundary = options.boundary, rootBoundary = options.rootBoundary, altBoundary = options.altBoundary, _options$flipVariatio = options.flipVariations, flipVariations = _options$flipVariatio === void 0 ? true : _options$flipVariatio, allowedAutoPlacements = options.allowedAutoPlacements;
+    var preferredPlacement = state.options.placement;
+    var basePlacement = getBasePlacement(preferredPlacement);
+    var isBasePlacement = basePlacement === preferredPlacement;
+    var fallbackPlacements = specifiedFallbackPlacements || (isBasePlacement || !flipVariations ? [getOppositePlacement(preferredPlacement)] : getExpandedFallbackPlacements(preferredPlacement));
+    var placements3 = [preferredPlacement].concat(fallbackPlacements).reduce(function(acc, placement2) {
+      return acc.concat(getBasePlacement(placement2) === auto ? computeAutoPlacement(state, {
+        placement: placement2,
+        boundary,
+        rootBoundary,
+        padding,
+        flipVariations,
+        allowedAutoPlacements
+      }) : placement2);
+    }, []);
+    var referenceRect = state.rects.reference;
+    var popperRect = state.rects.popper;
+    var checksMap = /* @__PURE__ */ new Map();
+    var makeFallbackChecks = true;
+    var firstFittingPlacement = placements3[0];
+    for (var i2 = 0; i2 < placements3.length; i2++) {
+      var placement = placements3[i2];
+      var _basePlacement = getBasePlacement(placement);
+      var isStartVariation = getVariation(placement) === start;
+      var isVertical = [top, bottom].indexOf(_basePlacement) >= 0;
+      var len = isVertical ? "width" : "height";
+      var overflow2 = detectOverflow(state, {
+        placement,
+        boundary,
+        rootBoundary,
+        altBoundary,
+        padding
+      });
+      var mainVariationSide = isVertical ? isStartVariation ? right : left : isStartVariation ? bottom : top;
+      if (referenceRect[len] > popperRect[len]) {
+        mainVariationSide = getOppositePlacement(mainVariationSide);
+      }
+      var altVariationSide = getOppositePlacement(mainVariationSide);
+      var checks = [];
+      if (checkMainAxis) {
+        checks.push(overflow2[_basePlacement] <= 0);
+      }
+      if (checkAltAxis) {
+        checks.push(overflow2[mainVariationSide] <= 0, overflow2[altVariationSide] <= 0);
+      }
+      if (checks.every(function(check) {
+        return check;
+      })) {
+        firstFittingPlacement = placement;
+        makeFallbackChecks = false;
+        break;
+      }
+      checksMap.set(placement, checks);
+    }
+    if (makeFallbackChecks) {
+      var numberOfChecks = flipVariations ? 3 : 1;
+      var _loop = function _loop2(_i3) {
+        var fittingPlacement = placements3.find(function(placement2) {
+          var checks2 = checksMap.get(placement2);
+          if (checks2) {
+            return checks2.slice(0, _i3).every(function(check) {
+              return check;
+            });
+          }
+        });
+        if (fittingPlacement) {
+          firstFittingPlacement = fittingPlacement;
+          return "break";
+        }
+      };
+      for (var _i2 = numberOfChecks; _i2 > 0; _i2--) {
+        var _ret = _loop(_i2);
+        if (_ret === "break") break;
+      }
+    }
+    if (state.placement !== firstFittingPlacement) {
+      state.modifiersData[name]._skip = true;
+      state.placement = firstFittingPlacement;
+      state.reset = true;
+    }
+  }
+  var flip_default = {
+    name: "flip",
+    enabled: true,
+    phase: "main",
+    fn: flip,
+    requiresIfExists: ["offset"],
+    data: {
+      _skip: false
+    }
+  };
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/hide.js
+  function getSideOffsets(overflow2, rect, preventedOffsets) {
+    if (preventedOffsets === void 0) {
+      preventedOffsets = {
+        x: 0,
+        y: 0
+      };
+    }
+    return {
+      top: overflow2.top - rect.height - preventedOffsets.y,
+      right: overflow2.right - rect.width + preventedOffsets.x,
+      bottom: overflow2.bottom - rect.height + preventedOffsets.y,
+      left: overflow2.left - rect.width - preventedOffsets.x
+    };
+  }
+  function isAnySideFullyClipped(overflow2) {
+    return [top, right, bottom, left].some(function(side) {
+      return overflow2[side] >= 0;
+    });
+  }
+  function hide(_ref2) {
+    var state = _ref2.state, name = _ref2.name;
+    var referenceRect = state.rects.reference;
+    var popperRect = state.rects.popper;
+    var preventedOffsets = state.modifiersData.preventOverflow;
+    var referenceOverflow = detectOverflow(state, {
+      elementContext: "reference"
+    });
+    var popperAltOverflow = detectOverflow(state, {
+      altBoundary: true
+    });
+    var referenceClippingOffsets = getSideOffsets(referenceOverflow, referenceRect);
+    var popperEscapeOffsets = getSideOffsets(popperAltOverflow, popperRect, preventedOffsets);
+    var isReferenceHidden = isAnySideFullyClipped(referenceClippingOffsets);
+    var hasPopperEscaped = isAnySideFullyClipped(popperEscapeOffsets);
+    state.modifiersData[name] = {
+      referenceClippingOffsets,
+      popperEscapeOffsets,
+      isReferenceHidden,
+      hasPopperEscaped
+    };
+    state.attributes.popper = Object.assign({}, state.attributes.popper, {
+      "data-popper-reference-hidden": isReferenceHidden,
+      "data-popper-escaped": hasPopperEscaped
+    });
+  }
+  var hide_default = {
+    name: "hide",
+    enabled: true,
+    phase: "main",
+    requiresIfExists: ["preventOverflow"],
+    fn: hide
+  };
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/offset.js
+  function distanceAndSkiddingToXY(placement, rects, offset5) {
+    var basePlacement = getBasePlacement(placement);
+    var invertDistance = [left, top].indexOf(basePlacement) >= 0 ? -1 : 1;
+    var _ref2 = typeof offset5 === "function" ? offset5(Object.assign({}, rects, {
+      placement
+    })) : offset5, skidding = _ref2[0], distance2 = _ref2[1];
+    skidding = skidding || 0;
+    distance2 = (distance2 || 0) * invertDistance;
+    return [left, right].indexOf(basePlacement) >= 0 ? {
+      x: distance2,
+      y: skidding
+    } : {
+      x: skidding,
+      y: distance2
+    };
+  }
+  function offset2(_ref2) {
+    var state = _ref2.state, options = _ref2.options, name = _ref2.name;
+    var _options$offset = options.offset, offset5 = _options$offset === void 0 ? [0, 0] : _options$offset;
+    var data2 = placements.reduce(function(acc, placement) {
+      acc[placement] = distanceAndSkiddingToXY(placement, state.rects, offset5);
+      return acc;
+    }, {});
+    var _data$state$placement = data2[state.placement], x = _data$state$placement.x, y = _data$state$placement.y;
+    if (state.modifiersData.popperOffsets != null) {
+      state.modifiersData.popperOffsets.x += x;
+      state.modifiersData.popperOffsets.y += y;
+    }
+    state.modifiersData[name] = data2;
+  }
+  var offset_default = {
+    name: "offset",
+    enabled: true,
+    phase: "main",
+    requires: ["popperOffsets"],
+    fn: offset2
+  };
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/popperOffsets.js
+  function popperOffsets(_ref2) {
+    var state = _ref2.state, name = _ref2.name;
+    state.modifiersData[name] = computeOffsets({
+      reference: state.rects.reference,
+      element: state.rects.popper,
+      strategy: "absolute",
+      placement: state.placement
+    });
+  }
+  var popperOffsets_default = {
+    name: "popperOffsets",
+    enabled: true,
+    phase: "read",
+    fn: popperOffsets,
+    data: {}
+  };
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/getAltAxis.js
+  function getAltAxis(axis) {
+    return axis === "x" ? "y" : "x";
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/modifiers/preventOverflow.js
+  function preventOverflow(_ref2) {
+    var state = _ref2.state, options = _ref2.options, name = _ref2.name;
+    var _options$mainAxis = options.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options.altAxis, checkAltAxis = _options$altAxis === void 0 ? false : _options$altAxis, boundary = options.boundary, rootBoundary = options.rootBoundary, altBoundary = options.altBoundary, padding = options.padding, _options$tether = options.tether, tether = _options$tether === void 0 ? true : _options$tether, _options$tetherOffset = options.tetherOffset, tetherOffset = _options$tetherOffset === void 0 ? 0 : _options$tetherOffset;
+    var overflow2 = detectOverflow(state, {
+      boundary,
+      rootBoundary,
+      padding,
+      altBoundary
+    });
+    var basePlacement = getBasePlacement(state.placement);
+    var variation = getVariation(state.placement);
+    var isBasePlacement = !variation;
+    var mainAxis = getMainAxisFromPlacement(basePlacement);
+    var altAxis = getAltAxis(mainAxis);
+    var popperOffsets2 = state.modifiersData.popperOffsets;
+    var referenceRect = state.rects.reference;
+    var popperRect = state.rects.popper;
+    var tetherOffsetValue = typeof tetherOffset === "function" ? tetherOffset(Object.assign({}, state.rects, {
+      placement: state.placement
+    })) : tetherOffset;
+    var normalizedTetherOffsetValue = typeof tetherOffsetValue === "number" ? {
+      mainAxis: tetherOffsetValue,
+      altAxis: tetherOffsetValue
+    } : Object.assign({
+      mainAxis: 0,
+      altAxis: 0
+    }, tetherOffsetValue);
+    var offsetModifierState = state.modifiersData.offset ? state.modifiersData.offset[state.placement] : null;
+    var data2 = {
+      x: 0,
+      y: 0
+    };
+    if (!popperOffsets2) {
+      return;
+    }
+    if (checkMainAxis) {
+      var _offsetModifierState$;
+      var mainSide = mainAxis === "y" ? top : left;
+      var altSide = mainAxis === "y" ? bottom : right;
+      var len = mainAxis === "y" ? "height" : "width";
+      var offset5 = popperOffsets2[mainAxis];
+      var min3 = offset5 + overflow2[mainSide];
+      var max3 = offset5 - overflow2[altSide];
+      var additive = tether ? -popperRect[len] / 2 : 0;
+      var minLen = variation === start ? referenceRect[len] : popperRect[len];
+      var maxLen = variation === start ? -popperRect[len] : -referenceRect[len];
+      var arrowElement = state.elements.arrow;
+      var arrowRect = tether && arrowElement ? getLayoutRect(arrowElement) : {
+        width: 0,
+        height: 0
+      };
+      var arrowPaddingObject = state.modifiersData["arrow#persistent"] ? state.modifiersData["arrow#persistent"].padding : getFreshSideObject();
+      var arrowPaddingMin = arrowPaddingObject[mainSide];
+      var arrowPaddingMax = arrowPaddingObject[altSide];
+      var arrowLen = within(0, referenceRect[len], arrowRect[len]);
+      var minOffset = isBasePlacement ? referenceRect[len] / 2 - additive - arrowLen - arrowPaddingMin - normalizedTetherOffsetValue.mainAxis : minLen - arrowLen - arrowPaddingMin - normalizedTetherOffsetValue.mainAxis;
+      var maxOffset = isBasePlacement ? -referenceRect[len] / 2 + additive + arrowLen + arrowPaddingMax + normalizedTetherOffsetValue.mainAxis : maxLen + arrowLen + arrowPaddingMax + normalizedTetherOffsetValue.mainAxis;
+      var arrowOffsetParent = state.elements.arrow && getOffsetParent(state.elements.arrow);
+      var clientOffset = arrowOffsetParent ? mainAxis === "y" ? arrowOffsetParent.clientTop || 0 : arrowOffsetParent.clientLeft || 0 : 0;
+      var offsetModifierValue = (_offsetModifierState$ = offsetModifierState == null ? void 0 : offsetModifierState[mainAxis]) != null ? _offsetModifierState$ : 0;
+      var tetherMin = offset5 + minOffset - offsetModifierValue - clientOffset;
+      var tetherMax = offset5 + maxOffset - offsetModifierValue;
+      var preventedOffset = within(tether ? min(min3, tetherMin) : min3, offset5, tether ? max(max3, tetherMax) : max3);
+      popperOffsets2[mainAxis] = preventedOffset;
+      data2[mainAxis] = preventedOffset - offset5;
+    }
+    if (checkAltAxis) {
+      var _offsetModifierState$2;
+      var _mainSide = mainAxis === "x" ? top : left;
+      var _altSide = mainAxis === "x" ? bottom : right;
+      var _offset = popperOffsets2[altAxis];
+      var _len = altAxis === "y" ? "height" : "width";
+      var _min = _offset + overflow2[_mainSide];
+      var _max = _offset - overflow2[_altSide];
+      var isOriginSide = [top, left].indexOf(basePlacement) !== -1;
+      var _offsetModifierValue = (_offsetModifierState$2 = offsetModifierState == null ? void 0 : offsetModifierState[altAxis]) != null ? _offsetModifierState$2 : 0;
+      var _tetherMin = isOriginSide ? _min : _offset - referenceRect[_len] - popperRect[_len] - _offsetModifierValue + normalizedTetherOffsetValue.altAxis;
+      var _tetherMax = isOriginSide ? _offset + referenceRect[_len] + popperRect[_len] - _offsetModifierValue - normalizedTetherOffsetValue.altAxis : _max;
+      var _preventedOffset = tether && isOriginSide ? withinMaxClamp(_tetherMin, _offset, _tetherMax) : within(tether ? _tetherMin : _min, _offset, tether ? _tetherMax : _max);
+      popperOffsets2[altAxis] = _preventedOffset;
+      data2[altAxis] = _preventedOffset - _offset;
+    }
+    state.modifiersData[name] = data2;
+  }
+  var preventOverflow_default = {
+    name: "preventOverflow",
+    enabled: true,
+    phase: "main",
+    fn: preventOverflow,
+    requiresIfExists: ["offset"]
+  };
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getHTMLElementScroll.js
+  function getHTMLElementScroll(element) {
+    return {
+      scrollLeft: element.scrollLeft,
+      scrollTop: element.scrollTop
+    };
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getNodeScroll.js
+  function getNodeScroll(node) {
+    if (node === getWindow(node) || !isHTMLElement(node)) {
+      return getWindowScroll(node);
+    } else {
+      return getHTMLElementScroll(node);
+    }
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/dom-utils/getCompositeRect.js
+  function isElementScaled(element) {
+    var rect = element.getBoundingClientRect();
+    var scaleX = round(rect.width) / element.offsetWidth || 1;
+    var scaleY = round(rect.height) / element.offsetHeight || 1;
+    return scaleX !== 1 || scaleY !== 1;
+  }
+  function getCompositeRect(elementOrVirtualElement, offsetParent, isFixed) {
+    if (isFixed === void 0) {
+      isFixed = false;
+    }
+    var isOffsetParentAnElement = isHTMLElement(offsetParent);
+    var offsetParentIsScaled = isHTMLElement(offsetParent) && isElementScaled(offsetParent);
+    var documentElement = getDocumentElement(offsetParent);
+    var rect = getBoundingClientRect(elementOrVirtualElement, offsetParentIsScaled, isFixed);
+    var scroll = {
+      scrollLeft: 0,
+      scrollTop: 0
+    };
+    var offsets = {
+      x: 0,
+      y: 0
+    };
+    if (isOffsetParentAnElement || !isOffsetParentAnElement && !isFixed) {
+      if (getNodeName(offsetParent) !== "body" || // https://github.com/popperjs/popper-core/issues/1078
+      isScrollParent(documentElement)) {
+        scroll = getNodeScroll(offsetParent);
+      }
+      if (isHTMLElement(offsetParent)) {
+        offsets = getBoundingClientRect(offsetParent, true);
+        offsets.x += offsetParent.clientLeft;
+        offsets.y += offsetParent.clientTop;
+      } else if (documentElement) {
+        offsets.x = getWindowScrollBarX(documentElement);
+      }
+    }
+    return {
+      x: rect.left + scroll.scrollLeft - offsets.x,
+      y: rect.top + scroll.scrollTop - offsets.y,
+      width: rect.width,
+      height: rect.height
+    };
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/orderModifiers.js
+  function order(modifiers) {
+    var map3 = /* @__PURE__ */ new Map();
+    var visited = /* @__PURE__ */ new Set();
+    var result = [];
+    modifiers.forEach(function(modifier) {
+      map3.set(modifier.name, modifier);
+    });
+    function sort2(modifier) {
+      visited.add(modifier.name);
+      var requires = [].concat(modifier.requires || [], modifier.requiresIfExists || []);
+      requires.forEach(function(dep) {
+        if (!visited.has(dep)) {
+          var depModifier = map3.get(dep);
+          if (depModifier) {
+            sort2(depModifier);
+          }
+        }
+      });
+      result.push(modifier);
+    }
+    modifiers.forEach(function(modifier) {
+      if (!visited.has(modifier.name)) {
+        sort2(modifier);
+      }
+    });
+    return result;
+  }
+  function orderModifiers(modifiers) {
+    var orderedModifiers = order(modifiers);
+    return modifierPhases.reduce(function(acc, phase) {
+      return acc.concat(orderedModifiers.filter(function(modifier) {
+        return modifier.phase === phase;
+      }));
+    }, []);
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/debounce.js
+  function debounce(fn6) {
+    var pending;
+    return function() {
+      if (!pending) {
+        pending = new Promise(function(resolve2) {
+          Promise.resolve().then(function() {
+            pending = void 0;
+            resolve2(fn6());
+          });
+        });
+      }
+      return pending;
+    };
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/utils/mergeByName.js
+  function mergeByName(modifiers) {
+    var merged = modifiers.reduce(function(merged2, current) {
+      var existing = merged2[current.name];
+      merged2[current.name] = existing ? Object.assign({}, existing, current, {
+        options: Object.assign({}, existing.options, current.options),
+        data: Object.assign({}, existing.data, current.data)
+      }) : current;
+      return merged2;
+    }, {});
+    return Object.keys(merged).map(function(key) {
+      return merged[key];
+    });
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/createPopper.js
+  var DEFAULT_OPTIONS = {
+    placement: "bottom",
+    modifiers: [],
+    strategy: "absolute"
+  };
+  function areValidElements() {
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
+    }
+    return !args.some(function(element) {
+      return !(element && typeof element.getBoundingClientRect === "function");
+    });
+  }
+  function popperGenerator(generatorOptions) {
+    if (generatorOptions === void 0) {
+      generatorOptions = {};
+    }
+    var _generatorOptions = generatorOptions, _generatorOptions$def = _generatorOptions.defaultModifiers, defaultModifiers2 = _generatorOptions$def === void 0 ? [] : _generatorOptions$def, _generatorOptions$def2 = _generatorOptions.defaultOptions, defaultOptions = _generatorOptions$def2 === void 0 ? DEFAULT_OPTIONS : _generatorOptions$def2;
+    return function createPopper2(reference2, popper2, options) {
+      if (options === void 0) {
+        options = defaultOptions;
+      }
+      var state = {
+        placement: "bottom",
+        orderedModifiers: [],
+        options: Object.assign({}, DEFAULT_OPTIONS, defaultOptions),
+        modifiersData: {},
+        elements: {
+          reference: reference2,
+          popper: popper2
+        },
+        attributes: {},
+        styles: {}
+      };
+      var effectCleanupFns = [];
+      var isDestroyed = false;
+      var instance = {
+        state,
+        setOptions: function setOptions(setOptionsAction) {
+          var options2 = typeof setOptionsAction === "function" ? setOptionsAction(state.options) : setOptionsAction;
+          cleanupModifierEffects();
+          state.options = Object.assign({}, defaultOptions, state.options, options2);
+          state.scrollParents = {
+            reference: isElement(reference2) ? listScrollParents(reference2) : reference2.contextElement ? listScrollParents(reference2.contextElement) : [],
+            popper: listScrollParents(popper2)
+          };
+          var orderedModifiers = orderModifiers(mergeByName([].concat(defaultModifiers2, state.options.modifiers)));
+          state.orderedModifiers = orderedModifiers.filter(function(m) {
+            return m.enabled;
+          });
+          runModifierEffects();
+          return instance.update();
+        },
+        // Sync update – it will always be executed, even if not necessary. This
+        // is useful for low frequency updates where sync behavior simplifies the
+        // logic.
+        // For high frequency updates (e.g. `resize` and `scroll` events), always
+        // prefer the async Popper#update method
+        forceUpdate: function forceUpdate() {
+          if (isDestroyed) {
+            return;
+          }
+          var _state$elements = state.elements, reference3 = _state$elements.reference, popper3 = _state$elements.popper;
+          if (!areValidElements(reference3, popper3)) {
+            return;
+          }
+          state.rects = {
+            reference: getCompositeRect(reference3, getOffsetParent(popper3), state.options.strategy === "fixed"),
+            popper: getLayoutRect(popper3)
+          };
+          state.reset = false;
+          state.placement = state.options.placement;
+          state.orderedModifiers.forEach(function(modifier) {
+            return state.modifiersData[modifier.name] = Object.assign({}, modifier.data);
+          });
+          for (var index3 = 0; index3 < state.orderedModifiers.length; index3++) {
+            if (state.reset === true) {
+              state.reset = false;
+              index3 = -1;
+              continue;
+            }
+            var _state$orderedModifie = state.orderedModifiers[index3], fn6 = _state$orderedModifie.fn, _state$orderedModifie2 = _state$orderedModifie.options, _options = _state$orderedModifie2 === void 0 ? {} : _state$orderedModifie2, name = _state$orderedModifie.name;
+            if (typeof fn6 === "function") {
+              state = fn6({
+                state,
+                options: _options,
+                name,
+                instance
+              }) || state;
+            }
+          }
+        },
+        // Async and optimistically optimized update – it will not be executed if
+        // not necessary (debounced to run at most once-per-tick)
+        update: debounce(function() {
+          return new Promise(function(resolve2) {
+            instance.forceUpdate();
+            resolve2(state);
+          });
+        }),
+        destroy: function destroy2() {
+          cleanupModifierEffects();
+          isDestroyed = true;
+        }
+      };
+      if (!areValidElements(reference2, popper2)) {
+        return instance;
+      }
+      instance.setOptions(options).then(function(state2) {
+        if (!isDestroyed && options.onFirstUpdate) {
+          options.onFirstUpdate(state2);
+        }
+      });
+      function runModifierEffects() {
+        state.orderedModifiers.forEach(function(_ref2) {
+          var name = _ref2.name, _ref$options = _ref2.options, options2 = _ref$options === void 0 ? {} : _ref$options, effect5 = _ref2.effect;
+          if (typeof effect5 === "function") {
+            var cleanupFn = effect5({
+              state,
+              name,
+              instance,
+              options: options2
+            });
+            var noopFn = function noopFn2() {
+            };
+            effectCleanupFns.push(cleanupFn || noopFn);
+          }
+        });
+      }
+      function cleanupModifierEffects() {
+        effectCleanupFns.forEach(function(fn6) {
+          return fn6();
+        });
+        effectCleanupFns = [];
+      }
+      return instance;
+    };
+  }
+
+  // node_modules/.pnpm/@popperjs+core@2.11.8/node_modules/@popperjs/core/lib/popper.js
+  var defaultModifiers = [eventListeners_default, popperOffsets_default, computeStyles_default, applyStyles_default, offset_default, flip_default, preventOverflow_default, arrow_default, hide_default];
+  var createPopper = /* @__PURE__ */ popperGenerator({
+    defaultModifiers
+  });
+
+  // node_modules/.pnpm/tippy.js@6.3.7/node_modules/tippy.js/dist/tippy.esm.js
+  var BOX_CLASS = "tippy-box";
+  var CONTENT_CLASS = "tippy-content";
+  var BACKDROP_CLASS = "tippy-backdrop";
+  var ARROW_CLASS = "tippy-arrow";
+  var SVG_ARROW_CLASS = "tippy-svg-arrow";
+  var TOUCH_OPTIONS = {
+    passive: true,
+    capture: true
+  };
+  var TIPPY_DEFAULT_APPEND_TO = function TIPPY_DEFAULT_APPEND_TO2() {
+    return document.body;
+  };
+  function hasOwnProperty3(obj, key) {
+    return {}.hasOwnProperty.call(obj, key);
+  }
+  function getValueAtIndexOrReturn(value, index3, defaultValue) {
+    if (Array.isArray(value)) {
+      var v = value[index3];
+      return v == null ? Array.isArray(defaultValue) ? defaultValue[index3] : defaultValue : v;
+    }
+    return value;
+  }
+  function isType(value, type) {
+    var str = {}.toString.call(value);
+    return str.indexOf("[object") === 0 && str.indexOf(type + "]") > -1;
+  }
+  function invokeWithArgsOrReturn(value, args) {
+    return typeof value === "function" ? value.apply(void 0, args) : value;
+  }
+  function debounce2(fn6, ms) {
+    if (ms === 0) {
+      return fn6;
+    }
+    var timeout;
+    return function(arg) {
+      clearTimeout(timeout);
+      timeout = setTimeout(function() {
+        fn6(arg);
+      }, ms);
+    };
+  }
+  function removeProperties(obj, keys4) {
+    var clone6 = Object.assign({}, obj);
+    keys4.forEach(function(key) {
+      delete clone6[key];
+    });
+    return clone6;
+  }
+  function splitBySpaces(value) {
+    return value.split(/\s+/).filter(Boolean);
+  }
+  function normalizeToArray(value) {
+    return [].concat(value);
+  }
+  function pushIfUnique(arr, value) {
+    if (arr.indexOf(value) === -1) {
+      arr.push(value);
+    }
+  }
+  function unique(arr) {
+    return arr.filter(function(item, index3) {
+      return arr.indexOf(item) === index3;
+    });
+  }
+  function getBasePlacement2(placement) {
+    return placement.split("-")[0];
+  }
+  function arrayFrom(value) {
+    return [].slice.call(value);
+  }
+  function removeUndefinedProps(obj) {
+    return Object.keys(obj).reduce(function(acc, key) {
+      if (obj[key] !== void 0) {
+        acc[key] = obj[key];
+      }
+      return acc;
+    }, {});
+  }
+  function div() {
+    return document.createElement("div");
+  }
+  function isElement2(value) {
+    return ["Element", "Fragment"].some(function(type) {
+      return isType(value, type);
+    });
+  }
+  function isNodeList(value) {
+    return isType(value, "NodeList");
+  }
+  function isMouseEvent(value) {
+    return isType(value, "MouseEvent");
+  }
+  function isReferenceElement(value) {
+    return !!(value && value._tippy && value._tippy.reference === value);
+  }
+  function getArrayOfElements(value) {
+    if (isElement2(value)) {
+      return [value];
+    }
+    if (isNodeList(value)) {
+      return arrayFrom(value);
+    }
+    if (Array.isArray(value)) {
+      return value;
+    }
+    return arrayFrom(document.querySelectorAll(value));
+  }
+  function setTransitionDuration(els, value) {
+    els.forEach(function(el) {
+      if (el) {
+        el.style.transitionDuration = value + "ms";
+      }
+    });
+  }
+  function setVisibilityState(els, state) {
+    els.forEach(function(el) {
+      if (el) {
+        el.setAttribute("data-state", state);
+      }
+    });
+  }
+  function getOwnerDocument(elementOrElements) {
+    var _element$ownerDocumen;
+    var _normalizeToArray = normalizeToArray(elementOrElements), element = _normalizeToArray[0];
+    return element != null && (_element$ownerDocumen = element.ownerDocument) != null && _element$ownerDocumen.body ? element.ownerDocument : document;
+  }
+  function isCursorOutsideInteractiveBorder(popperTreeData, event3) {
+    var clientX = event3.clientX, clientY = event3.clientY;
+    return popperTreeData.every(function(_ref2) {
+      var popperRect = _ref2.popperRect, popperState = _ref2.popperState, props = _ref2.props;
+      var interactiveBorder = props.interactiveBorder;
+      var basePlacement = getBasePlacement2(popperState.placement);
+      var offsetData = popperState.modifiersData.offset;
+      if (!offsetData) {
+        return true;
+      }
+      var topDistance = basePlacement === "bottom" ? offsetData.top.y : 0;
+      var bottomDistance = basePlacement === "top" ? offsetData.bottom.y : 0;
+      var leftDistance = basePlacement === "right" ? offsetData.left.x : 0;
+      var rightDistance = basePlacement === "left" ? offsetData.right.x : 0;
+      var exceedsTop = popperRect.top - clientY + topDistance > interactiveBorder;
+      var exceedsBottom = clientY - popperRect.bottom - bottomDistance > interactiveBorder;
+      var exceedsLeft = popperRect.left - clientX + leftDistance > interactiveBorder;
+      var exceedsRight = clientX - popperRect.right - rightDistance > interactiveBorder;
+      return exceedsTop || exceedsBottom || exceedsLeft || exceedsRight;
+    });
+  }
+  function updateTransitionEndListener(box, action, listener) {
+    var method = action + "EventListener";
+    ["transitionend", "webkitTransitionEnd"].forEach(function(event3) {
+      box[method](event3, listener);
+    });
+  }
+  function actualContains(parent, child) {
+    var target = child;
+    while (target) {
+      var _target$getRootNode;
+      if (parent.contains(target)) {
+        return true;
+      }
+      target = target.getRootNode == null ? void 0 : (_target$getRootNode = target.getRootNode()) == null ? void 0 : _target$getRootNode.host;
+    }
+    return false;
+  }
+  var currentInput = {
+    isTouch: false
+  };
+  var lastMouseMoveTime = 0;
+  function onDocumentTouchStart() {
+    if (currentInput.isTouch) {
+      return;
+    }
+    currentInput.isTouch = true;
+    if (window.performance) {
+      document.addEventListener("mousemove", onDocumentMouseMove);
+    }
+  }
+  function onDocumentMouseMove() {
+    var now2 = performance.now();
+    if (now2 - lastMouseMoveTime < 20) {
+      currentInput.isTouch = false;
+      document.removeEventListener("mousemove", onDocumentMouseMove);
+    }
+    lastMouseMoveTime = now2;
+  }
+  function onWindowBlur() {
+    var activeElement = document.activeElement;
+    if (isReferenceElement(activeElement)) {
+      var instance = activeElement._tippy;
+      if (activeElement.blur && !instance.state.isVisible) {
+        activeElement.blur();
+      }
+    }
+  }
+  function bindGlobalEventListeners() {
+    document.addEventListener("touchstart", onDocumentTouchStart, TOUCH_OPTIONS);
+    window.addEventListener("blur", onWindowBlur);
+  }
+  var isBrowser = typeof window !== "undefined" && typeof document !== "undefined";
+  var isIE11 = isBrowser ? (
+    // @ts-ignore
+    !!window.msCrypto
+  ) : false;
+  function createMemoryLeakWarning(method) {
+    var txt = method === "destroy" ? "n already-" : " ";
+    return [method + "() was called on a" + txt + "destroyed instance. This is a no-op but", "indicates a potential memory leak."].join(" ");
+  }
+  function clean(value) {
+    var spacesAndTabs = /[ \t]{2,}/g;
+    var lineStartWithSpaces = /^[ \t]*/gm;
+    return value.replace(spacesAndTabs, " ").replace(lineStartWithSpaces, "").trim();
+  }
+  function getDevMessage(message) {
+    return clean("\n  %ctippy.js\n\n  %c" + clean(message) + "\n\n  %c\u{1F477}\u200D This is a development-only message. It will be removed in production.\n  ");
+  }
+  function getFormattedMessage(message) {
+    return [
+      getDevMessage(message),
+      // title
+      "color: #00C584; font-size: 1.3em; font-weight: bold;",
+      // message
+      "line-height: 1.5",
+      // footer
+      "color: #a6a095;"
+    ];
+  }
+  var visitedMessages;
+  if (true) {
+    resetVisitedMessages();
+  }
+  function resetVisitedMessages() {
+    visitedMessages = /* @__PURE__ */ new Set();
+  }
+  function warnWhen(condition, message) {
+    if (condition && !visitedMessages.has(message)) {
+      var _console;
+      visitedMessages.add(message);
+      (_console = console).warn.apply(_console, getFormattedMessage(message));
+    }
+  }
+  function errorWhen(condition, message) {
+    if (condition && !visitedMessages.has(message)) {
+      var _console2;
+      visitedMessages.add(message);
+      (_console2 = console).error.apply(_console2, getFormattedMessage(message));
+    }
+  }
+  function validateTargets(targets) {
+    var didPassFalsyValue = !targets;
+    var didPassPlainObject = Object.prototype.toString.call(targets) === "[object Object]" && !targets.addEventListener;
+    errorWhen(didPassFalsyValue, ["tippy() was passed", "`" + String(targets) + "`", "as its targets (first) argument. Valid types are: String, Element,", "Element[], or NodeList."].join(" "));
+    errorWhen(didPassPlainObject, ["tippy() was passed a plain object which is not supported as an argument", "for virtual positioning. Use props.getReferenceClientRect instead."].join(" "));
+  }
+  var pluginProps = {
+    animateFill: false,
+    followCursor: false,
+    inlinePositioning: false,
+    sticky: false
+  };
+  var renderProps = {
+    allowHTML: false,
+    animation: "fade",
+    arrow: true,
+    content: "",
+    inertia: false,
+    maxWidth: 350,
+    role: "tooltip",
+    theme: "",
+    zIndex: 9999
+  };
+  var defaultProps = Object.assign({
+    appendTo: TIPPY_DEFAULT_APPEND_TO,
+    aria: {
+      content: "auto",
+      expanded: "auto"
+    },
+    delay: 0,
+    duration: [300, 250],
+    getReferenceClientRect: null,
+    hideOnClick: true,
+    ignoreAttributes: false,
+    interactive: false,
+    interactiveBorder: 2,
+    interactiveDebounce: 0,
+    moveTransition: "",
+    offset: [0, 10],
+    onAfterUpdate: function onAfterUpdate() {
+    },
+    onBeforeUpdate: function onBeforeUpdate() {
+    },
+    onCreate: function onCreate() {
+    },
+    onDestroy: function onDestroy() {
+    },
+    onHidden: function onHidden() {
+    },
+    onHide: function onHide() {
+    },
+    onMount: function onMount() {
+    },
+    onShow: function onShow() {
+    },
+    onShown: function onShown() {
+    },
+    onTrigger: function onTrigger() {
+    },
+    onUntrigger: function onUntrigger() {
+    },
+    onClickOutside: function onClickOutside() {
+    },
+    placement: "top",
+    plugins: [],
+    popperOptions: {},
+    render: null,
+    showOnCreate: false,
+    touch: true,
+    trigger: "mouseenter focus",
+    triggerTarget: null
+  }, pluginProps, renderProps);
+  var defaultKeys = Object.keys(defaultProps);
+  var setDefaultProps = function setDefaultProps2(partialProps) {
+    if (true) {
+      validateProps(partialProps, []);
+    }
+    var keys4 = Object.keys(partialProps);
+    keys4.forEach(function(key) {
+      defaultProps[key] = partialProps[key];
+    });
+  };
+  function getExtendedPassedProps(passedProps) {
+    var plugins3 = passedProps.plugins || [];
+    var pluginProps2 = plugins3.reduce(function(acc, plugin2) {
+      var name = plugin2.name, defaultValue = plugin2.defaultValue;
+      if (name) {
+        var _name;
+        acc[name] = passedProps[name] !== void 0 ? passedProps[name] : (_name = defaultProps[name]) != null ? _name : defaultValue;
+      }
+      return acc;
+    }, {});
+    return Object.assign({}, passedProps, pluginProps2);
+  }
+  function getDataAttributeProps(reference2, plugins3) {
+    var propKeys = plugins3 ? Object.keys(getExtendedPassedProps(Object.assign({}, defaultProps, {
+      plugins: plugins3
+    }))) : defaultKeys;
+    var props = propKeys.reduce(function(acc, key) {
+      var valueAsString = (reference2.getAttribute("data-tippy-" + key) || "").trim();
+      if (!valueAsString) {
+        return acc;
+      }
+      if (key === "content") {
+        acc[key] = valueAsString;
+      } else {
+        try {
+          acc[key] = JSON.parse(valueAsString);
+        } catch (e4) {
+          acc[key] = valueAsString;
+        }
+      }
+      return acc;
+    }, {});
+    return props;
+  }
+  function evaluateProps(reference2, props) {
+    var out = Object.assign({}, props, {
+      content: invokeWithArgsOrReturn(props.content, [reference2])
+    }, props.ignoreAttributes ? {} : getDataAttributeProps(reference2, props.plugins));
+    out.aria = Object.assign({}, defaultProps.aria, out.aria);
+    out.aria = {
+      expanded: out.aria.expanded === "auto" ? props.interactive : out.aria.expanded,
+      content: out.aria.content === "auto" ? props.interactive ? null : "describedby" : out.aria.content
+    };
+    return out;
+  }
+  function validateProps(partialProps, plugins3) {
+    if (partialProps === void 0) {
+      partialProps = {};
+    }
+    if (plugins3 === void 0) {
+      plugins3 = [];
+    }
+    var keys4 = Object.keys(partialProps);
+    keys4.forEach(function(prop) {
+      var nonPluginProps = removeProperties(defaultProps, Object.keys(pluginProps));
+      var didPassUnknownProp = !hasOwnProperty3(nonPluginProps, prop);
+      if (didPassUnknownProp) {
+        didPassUnknownProp = plugins3.filter(function(plugin2) {
+          return plugin2.name === prop;
+        }).length === 0;
+      }
+      warnWhen(didPassUnknownProp, ["`" + prop + "`", "is not a valid prop. You may have spelled it incorrectly, or if it's", "a plugin, forgot to pass it in an array as props.plugins.", "\n\n", "All props: https://atomiks.github.io/tippyjs/v6/all-props/\n", "Plugins: https://atomiks.github.io/tippyjs/v6/plugins/"].join(" "));
+    });
+  }
+  var innerHTML = function innerHTML2() {
+    return "innerHTML";
+  };
+  function dangerouslySetInnerHTML(element, html3) {
+    element[innerHTML()] = html3;
+  }
+  function createArrowElement(value) {
+    var arrow4 = div();
+    if (value === true) {
+      arrow4.className = ARROW_CLASS;
+    } else {
+      arrow4.className = SVG_ARROW_CLASS;
+      if (isElement2(value)) {
+        arrow4.appendChild(value);
+      } else {
+        dangerouslySetInnerHTML(arrow4, value);
+      }
+    }
+    return arrow4;
+  }
+  function setContent(content2, props) {
+    if (isElement2(props.content)) {
+      dangerouslySetInnerHTML(content2, "");
+      content2.appendChild(props.content);
+    } else if (typeof props.content !== "function") {
+      if (props.allowHTML) {
+        dangerouslySetInnerHTML(content2, props.content);
+      } else {
+        content2.textContent = props.content;
+      }
+    }
+  }
+  function getChildren(popper2) {
+    var box = popper2.firstElementChild;
+    var boxChildren = arrayFrom(box.children);
+    return {
+      box,
+      content: boxChildren.find(function(node) {
+        return node.classList.contains(CONTENT_CLASS);
+      }),
+      arrow: boxChildren.find(function(node) {
+        return node.classList.contains(ARROW_CLASS) || node.classList.contains(SVG_ARROW_CLASS);
+      }),
+      backdrop: boxChildren.find(function(node) {
+        return node.classList.contains(BACKDROP_CLASS);
+      })
+    };
+  }
+  function render(instance) {
+    var popper2 = div();
+    var box = div();
+    box.className = BOX_CLASS;
+    box.setAttribute("data-state", "hidden");
+    box.setAttribute("tabindex", "-1");
+    var content2 = div();
+    content2.className = CONTENT_CLASS;
+    content2.setAttribute("data-state", "hidden");
+    setContent(content2, instance.props);
+    popper2.appendChild(box);
+    box.appendChild(content2);
+    onUpdate(instance.props, instance.props);
+    function onUpdate(prevProps, nextProps) {
+      var _getChildren = getChildren(popper2), box2 = _getChildren.box, content3 = _getChildren.content, arrow4 = _getChildren.arrow;
+      if (nextProps.theme) {
+        box2.setAttribute("data-theme", nextProps.theme);
+      } else {
+        box2.removeAttribute("data-theme");
+      }
+      if (typeof nextProps.animation === "string") {
+        box2.setAttribute("data-animation", nextProps.animation);
+      } else {
+        box2.removeAttribute("data-animation");
+      }
+      if (nextProps.inertia) {
+        box2.setAttribute("data-inertia", "");
+      } else {
+        box2.removeAttribute("data-inertia");
+      }
+      box2.style.maxWidth = typeof nextProps.maxWidth === "number" ? nextProps.maxWidth + "px" : nextProps.maxWidth;
+      if (nextProps.role) {
+        box2.setAttribute("role", nextProps.role);
+      } else {
+        box2.removeAttribute("role");
+      }
+      if (prevProps.content !== nextProps.content || prevProps.allowHTML !== nextProps.allowHTML) {
+        setContent(content3, instance.props);
+      }
+      if (nextProps.arrow) {
+        if (!arrow4) {
+          box2.appendChild(createArrowElement(nextProps.arrow));
+        } else if (prevProps.arrow !== nextProps.arrow) {
+          box2.removeChild(arrow4);
+          box2.appendChild(createArrowElement(nextProps.arrow));
+        }
+      } else if (arrow4) {
+        box2.removeChild(arrow4);
+      }
+    }
+    return {
+      popper: popper2,
+      onUpdate
+    };
+  }
+  render.$$tippy = true;
+  var idCounter = 1;
+  var mouseMoveListeners = [];
+  var mountedInstances = [];
+  function createTippy(reference2, passedProps) {
+    var props = evaluateProps(reference2, Object.assign({}, defaultProps, getExtendedPassedProps(removeUndefinedProps(passedProps))));
+    var showTimeout;
+    var hideTimeout;
+    var scheduleHideAnimationFrame;
+    var isVisibleFromClick = false;
+    var didHideDueToDocumentMouseDown = false;
+    var didTouchMove = false;
+    var ignoreOnFirstUpdate = false;
+    var lastTriggerEvent;
+    var currentTransitionEndListener;
+    var onFirstUpdate;
+    var listeners = [];
+    var debouncedOnMouseMove = debounce2(onMouseMove, props.interactiveDebounce);
+    var currentTarget;
+    var id = idCounter++;
+    var popperInstance = null;
+    var plugins3 = unique(props.plugins);
+    var state = {
+      // Is the instance currently enabled?
+      isEnabled: true,
+      // Is the tippy currently showing and not transitioning out?
+      isVisible: false,
+      // Has the instance been destroyed?
+      isDestroyed: false,
+      // Is the tippy currently mounted to the DOM?
+      isMounted: false,
+      // Has the tippy finished transitioning in?
+      isShown: false
+    };
+    var instance = {
+      // properties
+      id,
+      reference: reference2,
+      popper: div(),
+      popperInstance,
+      props,
+      state,
+      plugins: plugins3,
+      // methods
+      clearDelayTimeouts,
+      setProps,
+      setContent: setContent2,
+      show,
+      hide: hide3,
+      hideWithInteractivity,
+      enable,
+      disable,
+      unmount,
+      destroy: destroy2
+    };
+    if (!props.render) {
+      if (true) {
+        errorWhen(true, "render() function has not been supplied.");
+      }
+      return instance;
+    }
+    var _props$render = props.render(instance), popper2 = _props$render.popper, onUpdate = _props$render.onUpdate;
+    popper2.setAttribute("data-tippy-root", "");
+    popper2.id = "tippy-" + instance.id;
+    instance.popper = popper2;
+    reference2._tippy = instance;
+    popper2._tippy = instance;
+    var pluginsHooks = plugins3.map(function(plugin2) {
+      return plugin2.fn(instance);
+    });
+    var hasAriaExpanded = reference2.hasAttribute("aria-expanded");
+    addListeners2();
+    handleAriaExpandedAttribute();
+    handleStyles();
+    invokeHook("onCreate", [instance]);
+    if (props.showOnCreate) {
+      scheduleShow();
+    }
+    popper2.addEventListener("mouseenter", function() {
+      if (instance.props.interactive && instance.state.isVisible) {
+        instance.clearDelayTimeouts();
+      }
+    });
+    popper2.addEventListener("mouseleave", function() {
+      if (instance.props.interactive && instance.props.trigger.indexOf("mouseenter") >= 0) {
+        getDocument().addEventListener("mousemove", debouncedOnMouseMove);
+      }
+    });
+    return instance;
+    function getNormalizedTouchSettings() {
+      var touch = instance.props.touch;
+      return Array.isArray(touch) ? touch : [touch, 0];
+    }
+    function getIsCustomTouchBehavior() {
+      return getNormalizedTouchSettings()[0] === "hold";
+    }
+    function getIsDefaultRenderFn() {
+      var _instance$props$rende;
+      return !!((_instance$props$rende = instance.props.render) != null && _instance$props$rende.$$tippy);
+    }
+    function getCurrentTarget() {
+      return currentTarget || reference2;
+    }
+    function getDocument() {
+      var parent = getCurrentTarget().parentNode;
+      return parent ? getOwnerDocument(parent) : document;
+    }
+    function getDefaultTemplateChildren() {
+      return getChildren(popper2);
+    }
+    function getDelay(isShow) {
+      if (instance.state.isMounted && !instance.state.isVisible || currentInput.isTouch || lastTriggerEvent && lastTriggerEvent.type === "focus") {
+        return 0;
+      }
+      return getValueAtIndexOrReturn(instance.props.delay, isShow ? 0 : 1, defaultProps.delay);
+    }
+    function handleStyles(fromHide) {
+      if (fromHide === void 0) {
+        fromHide = false;
+      }
+      popper2.style.pointerEvents = instance.props.interactive && !fromHide ? "" : "none";
+      popper2.style.zIndex = "" + instance.props.zIndex;
+    }
+    function invokeHook(hook, args, shouldInvokePropsHook) {
+      if (shouldInvokePropsHook === void 0) {
+        shouldInvokePropsHook = true;
+      }
+      pluginsHooks.forEach(function(pluginHooks) {
+        if (pluginHooks[hook]) {
+          pluginHooks[hook].apply(pluginHooks, args);
+        }
+      });
+      if (shouldInvokePropsHook) {
+        var _instance$props;
+        (_instance$props = instance.props)[hook].apply(_instance$props, args);
+      }
+    }
+    function handleAriaContentAttribute() {
+      var aria2 = instance.props.aria;
+      if (!aria2.content) {
+        return;
+      }
+      var attr2 = "aria-" + aria2.content;
+      var id2 = popper2.id;
+      var nodes = normalizeToArray(instance.props.triggerTarget || reference2);
+      nodes.forEach(function(node) {
+        var currentValue = node.getAttribute(attr2);
+        if (instance.state.isVisible) {
+          node.setAttribute(attr2, currentValue ? currentValue + " " + id2 : id2);
+        } else {
+          var nextValue = currentValue && currentValue.replace(id2, "").trim();
+          if (nextValue) {
+            node.setAttribute(attr2, nextValue);
+          } else {
+            node.removeAttribute(attr2);
+          }
+        }
+      });
+    }
+    function handleAriaExpandedAttribute() {
+      if (hasAriaExpanded || !instance.props.aria.expanded) {
+        return;
+      }
+      var nodes = normalizeToArray(instance.props.triggerTarget || reference2);
+      nodes.forEach(function(node) {
+        if (instance.props.interactive) {
+          node.setAttribute("aria-expanded", instance.state.isVisible && node === getCurrentTarget() ? "true" : "false");
+        } else {
+          node.removeAttribute("aria-expanded");
+        }
+      });
+    }
+    function cleanupInteractiveMouseListeners() {
+      getDocument().removeEventListener("mousemove", debouncedOnMouseMove);
+      mouseMoveListeners = mouseMoveListeners.filter(function(listener) {
+        return listener !== debouncedOnMouseMove;
+      });
+    }
+    function onDocumentPress(event3) {
+      if (currentInput.isTouch) {
+        if (didTouchMove || event3.type === "mousedown") {
+          return;
+        }
+      }
+      var actualTarget = event3.composedPath && event3.composedPath()[0] || event3.target;
+      if (instance.props.interactive && actualContains(popper2, actualTarget)) {
+        return;
+      }
+      if (normalizeToArray(instance.props.triggerTarget || reference2).some(function(el) {
+        return actualContains(el, actualTarget);
+      })) {
+        if (currentInput.isTouch) {
+          return;
+        }
+        if (instance.state.isVisible && instance.props.trigger.indexOf("click") >= 0) {
+          return;
+        }
+      } else {
+        invokeHook("onClickOutside", [instance, event3]);
+      }
+      if (instance.props.hideOnClick === true) {
+        instance.clearDelayTimeouts();
+        instance.hide();
+        didHideDueToDocumentMouseDown = true;
+        setTimeout(function() {
+          didHideDueToDocumentMouseDown = false;
+        });
+        if (!instance.state.isMounted) {
+          removeDocumentPress();
+        }
+      }
+    }
+    function onTouchMove() {
+      didTouchMove = true;
+    }
+    function onTouchStart() {
+      didTouchMove = false;
+    }
+    function addDocumentPress() {
+      var doc = getDocument();
+      doc.addEventListener("mousedown", onDocumentPress, true);
+      doc.addEventListener("touchend", onDocumentPress, TOUCH_OPTIONS);
+      doc.addEventListener("touchstart", onTouchStart, TOUCH_OPTIONS);
+      doc.addEventListener("touchmove", onTouchMove, TOUCH_OPTIONS);
+    }
+    function removeDocumentPress() {
+      var doc = getDocument();
+      doc.removeEventListener("mousedown", onDocumentPress, true);
+      doc.removeEventListener("touchend", onDocumentPress, TOUCH_OPTIONS);
+      doc.removeEventListener("touchstart", onTouchStart, TOUCH_OPTIONS);
+      doc.removeEventListener("touchmove", onTouchMove, TOUCH_OPTIONS);
+    }
+    function onTransitionedOut(duration, callback2) {
+      onTransitionEnd(duration, function() {
+        if (!instance.state.isVisible && popper2.parentNode && popper2.parentNode.contains(popper2)) {
+          callback2();
+        }
+      });
+    }
+    function onTransitionedIn(duration, callback2) {
+      onTransitionEnd(duration, callback2);
+    }
+    function onTransitionEnd(duration, callback2) {
+      var box = getDefaultTemplateChildren().box;
+      function listener(event3) {
+        if (event3.target === box) {
+          updateTransitionEndListener(box, "remove", listener);
+          callback2();
+        }
+      }
+      if (duration === 0) {
+        return callback2();
+      }
+      updateTransitionEndListener(box, "remove", currentTransitionEndListener);
+      updateTransitionEndListener(box, "add", listener);
+      currentTransitionEndListener = listener;
+    }
+    function on2(eventType, handler, options) {
+      if (options === void 0) {
+        options = false;
+      }
+      var nodes = normalizeToArray(instance.props.triggerTarget || reference2);
+      nodes.forEach(function(node) {
+        node.addEventListener(eventType, handler, options);
+        listeners.push({
+          node,
+          eventType,
+          handler,
+          options
+        });
+      });
+    }
+    function addListeners2() {
+      if (getIsCustomTouchBehavior()) {
+        on2("touchstart", onTrigger2, {
+          passive: true
+        });
+        on2("touchend", onMouseLeave, {
+          passive: true
+        });
+      }
+      splitBySpaces(instance.props.trigger).forEach(function(eventType) {
+        if (eventType === "manual") {
+          return;
+        }
+        on2(eventType, onTrigger2);
+        switch (eventType) {
+          case "mouseenter":
+            on2("mouseleave", onMouseLeave);
+            break;
+          case "focus":
+            on2(isIE11 ? "focusout" : "blur", onBlurOrFocusOut);
+            break;
+          case "focusin":
+            on2("focusout", onBlurOrFocusOut);
+            break;
+        }
+      });
+    }
+    function removeListeners2() {
+      listeners.forEach(function(_ref2) {
+        var node = _ref2.node, eventType = _ref2.eventType, handler = _ref2.handler, options = _ref2.options;
+        node.removeEventListener(eventType, handler, options);
+      });
+      listeners = [];
+    }
+    function onTrigger2(event3) {
+      var _lastTriggerEvent;
+      var shouldScheduleClickHide = false;
+      if (!instance.state.isEnabled || isEventListenerStopped(event3) || didHideDueToDocumentMouseDown) {
+        return;
+      }
+      var wasFocused = ((_lastTriggerEvent = lastTriggerEvent) == null ? void 0 : _lastTriggerEvent.type) === "focus";
+      lastTriggerEvent = event3;
+      currentTarget = event3.currentTarget;
+      handleAriaExpandedAttribute();
+      if (!instance.state.isVisible && isMouseEvent(event3)) {
+        mouseMoveListeners.forEach(function(listener) {
+          return listener(event3);
+        });
+      }
+      if (event3.type === "click" && (instance.props.trigger.indexOf("mouseenter") < 0 || isVisibleFromClick) && instance.props.hideOnClick !== false && instance.state.isVisible) {
+        shouldScheduleClickHide = true;
+      } else {
+        scheduleShow(event3);
+      }
+      if (event3.type === "click") {
+        isVisibleFromClick = !shouldScheduleClickHide;
+      }
+      if (shouldScheduleClickHide && !wasFocused) {
+        scheduleHide(event3);
+      }
+    }
+    function onMouseMove(event3) {
+      var target = event3.target;
+      var isCursorOverReferenceOrPopper = getCurrentTarget().contains(target) || popper2.contains(target);
+      if (event3.type === "mousemove" && isCursorOverReferenceOrPopper) {
+        return;
+      }
+      var popperTreeData = getNestedPopperTree().concat(popper2).map(function(popper3) {
+        var _instance$popperInsta;
+        var instance2 = popper3._tippy;
+        var state2 = (_instance$popperInsta = instance2.popperInstance) == null ? void 0 : _instance$popperInsta.state;
+        if (state2) {
+          return {
+            popperRect: popper3.getBoundingClientRect(),
+            popperState: state2,
+            props
+          };
+        }
+        return null;
+      }).filter(Boolean);
+      if (isCursorOutsideInteractiveBorder(popperTreeData, event3)) {
+        cleanupInteractiveMouseListeners();
+        scheduleHide(event3);
+      }
+    }
+    function onMouseLeave(event3) {
+      var shouldBail = isEventListenerStopped(event3) || instance.props.trigger.indexOf("click") >= 0 && isVisibleFromClick;
+      if (shouldBail) {
+        return;
+      }
+      if (instance.props.interactive) {
+        instance.hideWithInteractivity(event3);
+        return;
+      }
+      scheduleHide(event3);
+    }
+    function onBlurOrFocusOut(event3) {
+      if (instance.props.trigger.indexOf("focusin") < 0 && event3.target !== getCurrentTarget()) {
+        return;
+      }
+      if (instance.props.interactive && event3.relatedTarget && popper2.contains(event3.relatedTarget)) {
+        return;
+      }
+      scheduleHide(event3);
+    }
+    function isEventListenerStopped(event3) {
+      return currentInput.isTouch ? getIsCustomTouchBehavior() !== event3.type.indexOf("touch") >= 0 : false;
+    }
+    function createPopperInstance() {
+      destroyPopperInstance();
+      var _instance$props2 = instance.props, popperOptions = _instance$props2.popperOptions, placement = _instance$props2.placement, offset5 = _instance$props2.offset, getReferenceClientRect = _instance$props2.getReferenceClientRect, moveTransition = _instance$props2.moveTransition;
+      var arrow4 = getIsDefaultRenderFn() ? getChildren(popper2).arrow : null;
+      var computedReference = getReferenceClientRect ? {
+        getBoundingClientRect: getReferenceClientRect,
+        contextElement: getReferenceClientRect.contextElement || getCurrentTarget()
+      } : reference2;
+      var tippyModifier = {
+        name: "$$tippy",
+        enabled: true,
+        phase: "beforeWrite",
+        requires: ["computeStyles"],
+        fn: function fn6(_ref2) {
+          var state2 = _ref2.state;
+          if (getIsDefaultRenderFn()) {
+            var _getDefaultTemplateCh = getDefaultTemplateChildren(), box = _getDefaultTemplateCh.box;
+            ["placement", "reference-hidden", "escaped"].forEach(function(attr2) {
+              if (attr2 === "placement") {
+                box.setAttribute("data-placement", state2.placement);
+              } else {
+                if (state2.attributes.popper["data-popper-" + attr2]) {
+                  box.setAttribute("data-" + attr2, "");
+                } else {
+                  box.removeAttribute("data-" + attr2);
+                }
+              }
+            });
+            state2.attributes.popper = {};
+          }
+        }
+      };
+      var modifiers = [{
+        name: "offset",
+        options: {
+          offset: offset5
+        }
+      }, {
+        name: "preventOverflow",
+        options: {
+          padding: {
+            top: 2,
+            bottom: 2,
+            left: 5,
+            right: 5
+          }
+        }
+      }, {
+        name: "flip",
+        options: {
+          padding: 5
+        }
+      }, {
+        name: "computeStyles",
+        options: {
+          adaptive: !moveTransition
+        }
+      }, tippyModifier];
+      if (getIsDefaultRenderFn() && arrow4) {
+        modifiers.push({
+          name: "arrow",
+          options: {
+            element: arrow4,
+            padding: 3
+          }
+        });
+      }
+      modifiers.push.apply(modifiers, (popperOptions == null ? void 0 : popperOptions.modifiers) || []);
+      instance.popperInstance = createPopper(computedReference, popper2, Object.assign({}, popperOptions, {
+        placement,
+        onFirstUpdate,
+        modifiers
+      }));
+    }
+    function destroyPopperInstance() {
+      if (instance.popperInstance) {
+        instance.popperInstance.destroy();
+        instance.popperInstance = null;
+      }
+    }
+    function mount2() {
+      var appendTo = instance.props.appendTo;
+      var parentNode;
+      var node = getCurrentTarget();
+      if (instance.props.interactive && appendTo === TIPPY_DEFAULT_APPEND_TO || appendTo === "parent") {
+        parentNode = node.parentNode;
+      } else {
+        parentNode = invokeWithArgsOrReturn(appendTo, [node]);
+      }
+      if (!parentNode.contains(popper2)) {
+        parentNode.appendChild(popper2);
+      }
+      instance.state.isMounted = true;
+      createPopperInstance();
+      if (true) {
+        warnWhen(instance.props.interactive && appendTo === defaultProps.appendTo && node.nextElementSibling !== popper2, ["Interactive tippy element may not be accessible via keyboard", "navigation because it is not directly after the reference element", "in the DOM source order.", "\n\n", "Using a wrapper <div> or <span> tag around the reference element", "solves this by creating a new parentNode context.", "\n\n", "Specifying `appendTo: document.body` silences this warning, but it", "assumes you are using a focus management solution to handle", "keyboard navigation.", "\n\n", "See: https://atomiks.github.io/tippyjs/v6/accessibility/#interactivity"].join(" "));
+      }
+    }
+    function getNestedPopperTree() {
+      return arrayFrom(popper2.querySelectorAll("[data-tippy-root]"));
+    }
+    function scheduleShow(event3) {
+      instance.clearDelayTimeouts();
+      if (event3) {
+        invokeHook("onTrigger", [instance, event3]);
+      }
+      addDocumentPress();
+      var delay = getDelay(true);
+      var _getNormalizedTouchSe = getNormalizedTouchSettings(), touchValue = _getNormalizedTouchSe[0], touchDelay = _getNormalizedTouchSe[1];
+      if (currentInput.isTouch && touchValue === "hold" && touchDelay) {
+        delay = touchDelay;
+      }
+      if (delay) {
+        showTimeout = setTimeout(function() {
+          instance.show();
+        }, delay);
+      } else {
+        instance.show();
+      }
+    }
+    function scheduleHide(event3) {
+      instance.clearDelayTimeouts();
+      invokeHook("onUntrigger", [instance, event3]);
+      if (!instance.state.isVisible) {
+        removeDocumentPress();
+        return;
+      }
+      if (instance.props.trigger.indexOf("mouseenter") >= 0 && instance.props.trigger.indexOf("click") >= 0 && ["mouseleave", "mousemove"].indexOf(event3.type) >= 0 && isVisibleFromClick) {
+        return;
+      }
+      var delay = getDelay(false);
+      if (delay) {
+        hideTimeout = setTimeout(function() {
+          if (instance.state.isVisible) {
+            instance.hide();
+          }
+        }, delay);
+      } else {
+        scheduleHideAnimationFrame = requestAnimationFrame(function() {
+          instance.hide();
+        });
+      }
+    }
+    function enable() {
+      instance.state.isEnabled = true;
+    }
+    function disable() {
+      instance.hide();
+      instance.state.isEnabled = false;
+    }
+    function clearDelayTimeouts() {
+      clearTimeout(showTimeout);
+      clearTimeout(hideTimeout);
+      cancelAnimationFrame(scheduleHideAnimationFrame);
+    }
+    function setProps(partialProps) {
+      if (true) {
+        warnWhen(instance.state.isDestroyed, createMemoryLeakWarning("setProps"));
+      }
+      if (instance.state.isDestroyed) {
+        return;
+      }
+      invokeHook("onBeforeUpdate", [instance, partialProps]);
+      removeListeners2();
+      var prevProps = instance.props;
+      var nextProps = evaluateProps(reference2, Object.assign({}, prevProps, removeUndefinedProps(partialProps), {
+        ignoreAttributes: true
+      }));
+      instance.props = nextProps;
+      addListeners2();
+      if (prevProps.interactiveDebounce !== nextProps.interactiveDebounce) {
+        cleanupInteractiveMouseListeners();
+        debouncedOnMouseMove = debounce2(onMouseMove, nextProps.interactiveDebounce);
+      }
+      if (prevProps.triggerTarget && !nextProps.triggerTarget) {
+        normalizeToArray(prevProps.triggerTarget).forEach(function(node) {
+          node.removeAttribute("aria-expanded");
+        });
+      } else if (nextProps.triggerTarget) {
+        reference2.removeAttribute("aria-expanded");
+      }
+      handleAriaExpandedAttribute();
+      handleStyles();
+      if (onUpdate) {
+        onUpdate(prevProps, nextProps);
+      }
+      if (instance.popperInstance) {
+        createPopperInstance();
+        getNestedPopperTree().forEach(function(nestedPopper) {
+          requestAnimationFrame(nestedPopper._tippy.popperInstance.forceUpdate);
+        });
+      }
+      invokeHook("onAfterUpdate", [instance, partialProps]);
+    }
+    function setContent2(content2) {
+      instance.setProps({
+        content: content2
+      });
+    }
+    function show() {
+      if (true) {
+        warnWhen(instance.state.isDestroyed, createMemoryLeakWarning("show"));
+      }
+      var isAlreadyVisible = instance.state.isVisible;
+      var isDestroyed = instance.state.isDestroyed;
+      var isDisabled = !instance.state.isEnabled;
+      var isTouchAndTouchDisabled = currentInput.isTouch && !instance.props.touch;
+      var duration = getValueAtIndexOrReturn(instance.props.duration, 0, defaultProps.duration);
+      if (isAlreadyVisible || isDestroyed || isDisabled || isTouchAndTouchDisabled) {
+        return;
+      }
+      if (getCurrentTarget().hasAttribute("disabled")) {
+        return;
+      }
+      invokeHook("onShow", [instance], false);
+      if (instance.props.onShow(instance) === false) {
+        return;
+      }
+      instance.state.isVisible = true;
+      if (getIsDefaultRenderFn()) {
+        popper2.style.visibility = "visible";
+      }
+      handleStyles();
+      addDocumentPress();
+      if (!instance.state.isMounted) {
+        popper2.style.transition = "none";
+      }
+      if (getIsDefaultRenderFn()) {
+        var _getDefaultTemplateCh2 = getDefaultTemplateChildren(), box = _getDefaultTemplateCh2.box, content2 = _getDefaultTemplateCh2.content;
+        setTransitionDuration([box, content2], 0);
+      }
+      onFirstUpdate = function onFirstUpdate2() {
+        var _instance$popperInsta2;
+        if (!instance.state.isVisible || ignoreOnFirstUpdate) {
+          return;
+        }
+        ignoreOnFirstUpdate = true;
+        void popper2.offsetHeight;
+        popper2.style.transition = instance.props.moveTransition;
+        if (getIsDefaultRenderFn() && instance.props.animation) {
+          var _getDefaultTemplateCh3 = getDefaultTemplateChildren(), _box = _getDefaultTemplateCh3.box, _content = _getDefaultTemplateCh3.content;
+          setTransitionDuration([_box, _content], duration);
+          setVisibilityState([_box, _content], "visible");
+        }
+        handleAriaContentAttribute();
+        handleAriaExpandedAttribute();
+        pushIfUnique(mountedInstances, instance);
+        (_instance$popperInsta2 = instance.popperInstance) == null ? void 0 : _instance$popperInsta2.forceUpdate();
+        invokeHook("onMount", [instance]);
+        if (instance.props.animation && getIsDefaultRenderFn()) {
+          onTransitionedIn(duration, function() {
+            instance.state.isShown = true;
+            invokeHook("onShown", [instance]);
+          });
+        }
+      };
+      mount2();
+    }
+    function hide3() {
+      if (true) {
+        warnWhen(instance.state.isDestroyed, createMemoryLeakWarning("hide"));
+      }
+      var isAlreadyHidden = !instance.state.isVisible;
+      var isDestroyed = instance.state.isDestroyed;
+      var isDisabled = !instance.state.isEnabled;
+      var duration = getValueAtIndexOrReturn(instance.props.duration, 1, defaultProps.duration);
+      if (isAlreadyHidden || isDestroyed || isDisabled) {
+        return;
+      }
+      invokeHook("onHide", [instance], false);
+      if (instance.props.onHide(instance) === false) {
+        return;
+      }
+      instance.state.isVisible = false;
+      instance.state.isShown = false;
+      ignoreOnFirstUpdate = false;
+      isVisibleFromClick = false;
+      if (getIsDefaultRenderFn()) {
+        popper2.style.visibility = "hidden";
+      }
+      cleanupInteractiveMouseListeners();
+      removeDocumentPress();
+      handleStyles(true);
+      if (getIsDefaultRenderFn()) {
+        var _getDefaultTemplateCh4 = getDefaultTemplateChildren(), box = _getDefaultTemplateCh4.box, content2 = _getDefaultTemplateCh4.content;
+        if (instance.props.animation) {
+          setTransitionDuration([box, content2], duration);
+          setVisibilityState([box, content2], "hidden");
+        }
+      }
+      handleAriaContentAttribute();
+      handleAriaExpandedAttribute();
+      if (instance.props.animation) {
+        if (getIsDefaultRenderFn()) {
+          onTransitionedOut(duration, instance.unmount);
+        }
+      } else {
+        instance.unmount();
+      }
+    }
+    function hideWithInteractivity(event3) {
+      if (true) {
+        warnWhen(instance.state.isDestroyed, createMemoryLeakWarning("hideWithInteractivity"));
+      }
+      getDocument().addEventListener("mousemove", debouncedOnMouseMove);
+      pushIfUnique(mouseMoveListeners, debouncedOnMouseMove);
+      debouncedOnMouseMove(event3);
+    }
+    function unmount() {
+      if (true) {
+        warnWhen(instance.state.isDestroyed, createMemoryLeakWarning("unmount"));
+      }
+      if (instance.state.isVisible) {
+        instance.hide();
+      }
+      if (!instance.state.isMounted) {
+        return;
+      }
+      destroyPopperInstance();
+      getNestedPopperTree().forEach(function(nestedPopper) {
+        nestedPopper._tippy.unmount();
+      });
+      if (popper2.parentNode) {
+        popper2.parentNode.removeChild(popper2);
+      }
+      mountedInstances = mountedInstances.filter(function(i2) {
+        return i2 !== instance;
+      });
+      instance.state.isMounted = false;
+      invokeHook("onHidden", [instance]);
+    }
+    function destroy2() {
+      if (true) {
+        warnWhen(instance.state.isDestroyed, createMemoryLeakWarning("destroy"));
+      }
+      if (instance.state.isDestroyed) {
+        return;
+      }
+      instance.clearDelayTimeouts();
+      instance.unmount();
+      removeListeners2();
+      delete reference2._tippy;
+      instance.state.isDestroyed = true;
+      invokeHook("onDestroy", [instance]);
+    }
+  }
+  function tippy(targets, optionalProps) {
+    if (optionalProps === void 0) {
+      optionalProps = {};
+    }
+    var plugins3 = defaultProps.plugins.concat(optionalProps.plugins || []);
+    if (true) {
+      validateTargets(targets);
+      validateProps(optionalProps, plugins3);
+    }
+    bindGlobalEventListeners();
+    var passedProps = Object.assign({}, optionalProps, {
+      plugins: plugins3
+    });
+    var elements2 = getArrayOfElements(targets);
+    if (true) {
+      var isSingleContentElement = isElement2(passedProps.content);
+      var isMoreThanOneReferenceElement = elements2.length > 1;
+      warnWhen(isSingleContentElement && isMoreThanOneReferenceElement, ["tippy() was passed an Element as the `content` prop, but more than", "one tippy instance was created by this invocation. This means the", "content element will only be appended to the last tippy instance.", "\n\n", "Instead, pass the .innerHTML of the element, or use a function that", "returns a cloned version of the element instead.", "\n\n", "1) content: element.innerHTML\n", "2) content: () => element.cloneNode(true)"].join(" "));
+    }
+    var instances2 = elements2.reduce(function(acc, reference2) {
+      var instance = reference2 && createTippy(reference2, passedProps);
+      if (instance) {
+        acc.push(instance);
+      }
+      return acc;
+    }, []);
+    return isElement2(targets) ? instances2[0] : instances2;
+  }
+  tippy.defaultProps = defaultProps;
+  tippy.setDefaultProps = setDefaultProps;
+  tippy.currentInput = currentInput;
+  var hideAll = function hideAll2(_temp) {
+    var _ref2 = _temp === void 0 ? {} : _temp, excludedReferenceOrInstance = _ref2.exclude, duration = _ref2.duration;
+    mountedInstances.forEach(function(instance) {
+      var isExcluded = false;
+      if (excludedReferenceOrInstance) {
+        isExcluded = isReferenceElement(excludedReferenceOrInstance) ? instance.reference === excludedReferenceOrInstance : instance.popper === excludedReferenceOrInstance.popper;
+      }
+      if (!isExcluded) {
+        var originalDuration = instance.props.duration;
+        instance.setProps({
+          duration
+        });
+        instance.hide();
+        if (!instance.state.isDestroyed) {
+          instance.setProps({
+            duration: originalDuration
+          });
+        }
+      }
+    });
+  };
+  var applyStylesModifier = Object.assign({}, applyStyles_default, {
+    effect: function effect4(_ref2) {
+      var state = _ref2.state;
+      var initialStyles = {
+        popper: {
+          position: state.options.strategy,
+          left: "0",
+          top: "0",
+          margin: "0"
+        },
+        arrow: {
+          position: "absolute"
+        },
+        reference: {}
+      };
+      Object.assign(state.elements.popper.style, initialStyles.popper);
+      state.styles = initialStyles;
+      if (state.elements.arrow) {
+        Object.assign(state.elements.arrow.style, initialStyles.arrow);
+      }
+    }
+  });
+  tippy.setDefaultProps({
+    render
+  });
+  var tippy_esm_default = tippy;
 
   // src/build/page.ts
   var reload_pending = {
@@ -99676,8 +99676,8 @@ var bleh = (() => {
   }
 
   // src/components/minis/collage.tsx
-  function collage({ host, sidebar } = {}) {
-    if (!host || !sidebar) return;
+  function collage({ content: content2, settings: settings2 }) {
+    if (!content2 || !settings2) return;
     let collage_items = [];
     let last_collage = "";
     const width = createRef();
@@ -99744,12 +99744,12 @@ var bleh = (() => {
         }
       )
     ] });
-    host.replaceChildren(
+    content2.replaceChildren(
       /* @__PURE__ */ jsx(Fragment, { children: /* @__PURE__ */ jsx(CompareBody, { ref: body2, "data-filled": "false", children: /* @__PURE__ */ jsx(Placeholder, { face: "(\u0E51>\u25E1<\u0E51)", children: tl2(trans.choose_a_timeframe) }) }) })
     );
     const group1 = createRef();
     const group2 = createRef();
-    sidebar.replaceChildren(
+    settings2.replaceChildren(
       /* @__PURE__ */ jsx(Fragment, { children: [
         /* @__PURE__ */ jsx(PanelHead, { icon: icons.preview, children: tl2(trans.preview) }),
         /* @__PURE__ */ jsx("div", { class: "collage-grid-preview-stack", children: /* @__PURE__ */ jsx(
@@ -100059,9 +100059,9 @@ var bleh = (() => {
             "500x500"
           )}" alt=${data2.name} loading="lazy">
                             </div>
-                            ${settings.collage_grid_text || settings.collage_grid_plays ? html.node`
+                            ${settings2.collage_grid_text || settings2.collage_grid_plays ? html.node`
                             <div class="grid-items-item-details">
-                                ${settings.collage_grid_text ? html.node`
+                                ${settings2.collage_grid_text ? html.node`
                                 <p class="grid-items-item-main-text">
                                     <a class="link-block-target" href="${root}music/${redirect()}${template}" title="${data2.name}">
                                         ${data2.name}
@@ -100070,16 +100070,16 @@ var bleh = (() => {
                                 ` : ""}
                                 ${type.current.value != "artists" ? html.node`
                                 <p class="grid-items-item-aux-text">
-                                    ${settings.collage_grid_text ? html.node`
+                                    ${settings2.collage_grid_text ? html.node`
                                     <a class="grid-items-item-aux-block" href="${root}music/${redirect()}${data2.sister}">
                                         ${data2.sister}
                                     </a>
-                                    ${settings.collage_grid_plays ? html.node`
+                                    ${settings2.collage_grid_plays ? html.node`
                                     <a class="grid-item-plays icon-mask" href="${root}user/${page.name}/library/music/${redirect()}${template}?date_preset=${timeframe.current.value}" target="_blank">
                                         ${data2.plays.toLocaleString(lang)}
                                     </a>
                                     ` : ""}
-                                    ` : settings.collage_grid_plays ? html.node`
+                                    ` : settings2.collage_grid_plays ? html.node`
                                     <a class="grid-item-plays icon-mask" href="${root}user/${page.name}/library/music/${redirect()}${template}?date_preset=${timeframe.current.value}" target="_blank">
                                         ${tl2(trans.count_plays, {
             c: data2.plays.toLocaleString(lang)
@@ -100088,7 +100088,7 @@ var bleh = (() => {
                                     ` : ""}
                                 </p>
                                 ` : html.node`
-                                ${settings.collage_grid_plays ? html.node`
+                                ${settings2.collage_grid_plays ? html.node`
                                 <p class="grid-items-item-aux-text">
                                     <a class="grid-item-plays icon-mask" href="${root}user/${page.name}/library/music/${redirect()}${template}?date_preset=${timeframe.current.value}" target="_blank">
                                         ${tl2(trans.count_plays, {
@@ -102266,8 +102266,8 @@ var bleh = (() => {
   }
 
   // src/components/minis/compare.tsx
-  function compare({ host, sidebar } = {}) {
-    if (!host || !sidebar) return;
+  function compare({ content: content2, settings: settings2 }) {
+    if (!content2 || !settings2) return;
     const pages = createRef();
     const timeframe = createRef();
     const type = createRef();
@@ -102288,11 +102288,11 @@ var bleh = (() => {
       page.name = candidate;
       page.requested.profile = candidate;
     }
-    host.replaceChildren(
+    content2.replaceChildren(
       /* @__PURE__ */ jsx(Fragment, { children: /* @__PURE__ */ jsx(CompareBody, { ref: body2, "data-filled": "false", children: /* @__PURE__ */ jsx(Placeholder, { face: "(\u0E51>\u25E1<\u0E51)", children: tl2(trans.choose_a_timeframe) }) }) })
     );
     const group = createRef();
-    sidebar.replaceChildren(
+    settings2.replaceChildren(
       /* @__PURE__ */ jsx(Fragment, { children: [
         /* @__PURE__ */ jsx(PanelHead, { icon: icons.settings, children: tl2(trans.settings) }),
         /* @__PURE__ */ jsx("div", { class: "inner-preview", children: /* @__PURE__ */ jsx(CompareUsers, { ref: user, children: [
@@ -133292,6 +133292,11 @@ var bleh = (() => {
     }
   }
 
+  // src/components/minis/card.ts
+  function card({ host, sidebar } = {}) {
+    if (!host || !sidebar) return;
+  }
+
   // src/components/minis/pixel.js
   function pixel({
     host,
@@ -133660,10 +133665,10 @@ var bleh = (() => {
     return output;
   }
 
-  // src/components/minis/plot.ts
+  // src/components/minis/plot.tsx
   var import_json54 = __toESM(require_dist2(), 1);
-  function plot({ host, sidebar } = {}) {
-    if (!host || !sidebar) return;
+  function plot({ content: content2, settings: settings2 }) {
+    if (!content2 || !settings2) return;
     const data_points = [];
     const graph_colour_length = 11;
     let temporary_data_source = {};
@@ -133690,7 +133695,7 @@ var bleh = (() => {
     let alert2;
     let chart_bucket;
     render2(
-      host,
+      content2,
       html`
 			<div class="plot-header">
 				<div class="plot-header-side plot-header-side-main">
@@ -133769,6 +133774,16 @@ var bleh = (() => {
 			</div>
 			<div class="plot-footer" ref=${(el) => footer = el} />
 		`
+    );
+    page.structure.side.insertBefore(
+      /* @__PURE__ */ jsx(Section, { class: "summary", children: [
+        /* @__PURE__ */ jsx("h2", { children: tl2(trans.how_to_plot) }),
+        /* @__PURE__ */ jsx(Div, { class: "step-list", children: Array.from({ length: 4 }, (_, i2) => /* @__PURE__ */ jsx(Div, { class: "step", children: [
+          /* @__PURE__ */ jsx(Div, { class: "step-number", children: i2 + 1 }),
+          /* @__PURE__ */ jsx(Div, { class: "step-text", children: tl2(trans.plot_explain[i2]) })
+        ] })) })
+      ] }),
+      settings2
     );
     const refresh_tooltip = tippy_esm_default(refresh_graph_btn, {
       content: tl2(trans.refresh_plot_notice)
@@ -133887,10 +133902,10 @@ var bleh = (() => {
         }
       ];
       const unique_users_not_self = unique_users.filter(
-        (user2) => user2 != auth.name && !settings.friends.includes(user2)
+        (user2) => user2 != auth.name && !settings2.friends.includes(user2)
       );
       console.info("unique", unique_users, unique_users_not_self);
-      if (temporary_user == auth.name || settings.friends.includes(temporary_user) || unique_users_not_self.includes(temporary_user)) {
+      if (temporary_user == auth.name || settings2.friends.includes(temporary_user) || unique_users_not_self.includes(temporary_user)) {
         temporary_user = "";
       }
       user_list.push({
@@ -133919,7 +133934,7 @@ var bleh = (() => {
         });
       }
       const starred = useSettings.get("starred_friend") || "";
-      const friends = settings.friends.filter((f3) => f3 != starred);
+      const friends = settings2.friends.filter((f3) => f3 != starred);
       if (starred || friends.length > 0) {
         user_list.push({
           text: "sep"
@@ -134536,7 +134551,7 @@ var bleh = (() => {
           return;
         }
         if (add_as_close_friend.checked()) {
-          const existing = settings.friends.find(
+          const existing = settings2.friends.find(
             (user2) => user2.toLowerCase() == user_name.value.toLowerCase()
           );
           if (existing) {
@@ -134546,8 +134561,8 @@ var bleh = (() => {
               body: tl2(trans.already_a_close_friend)
             });
           } else {
-            settings.friends.push(user_name.value);
-            save_setting("friends", settings.friends);
+            settings2.friends.push(user_name.value);
+            save_setting("friends", settings2.friends);
           }
         }
         dialog_rm({ id: "add_new_user" });
@@ -134616,12 +134631,16 @@ var bleh = (() => {
     return user;
   }
 
-  // src/components/minis/card.ts
-  function card({ host, sidebar } = {}) {
-    if (!host || !sidebar) return;
+  // src/pages/minis/about.tsx
+  function MiniAbout({ id, mini }) {
+    return /* @__PURE__ */ jsx(Section, { class: "bleh-about", children: [
+      /* @__PURE__ */ jsx(Icon, { "data-type": id, className: "bleh-about-icon mini-about-icon" }),
+      /* @__PURE__ */ jsx("p", { class: "bleh-about-name", children: mini.name }),
+      /* @__PURE__ */ jsx("p", { class: "bleh-about-version", children: tl2(trans.by_user, { u: mini.by.join(",") }) })
+    ] });
   }
 
-  // src/pages/home/minis.js
+  // src/pages/home/minis.tsx
   var valid_minis;
   function bleh_minis(skip2 = false) {
     if (!skip2) {
@@ -134642,74 +134661,78 @@ var bleh = (() => {
       collage: {
         name: tl2(trans.collage),
         body: tl2(trans.collage_description),
-        func: bleh_minis_collage,
+        onSelect: collage,
         by: ["dressupdarling"]
       },
       compare: {
         name: tl2(trans.compare),
         body: tl2(trans.compare_description),
-        func: bleh_minis_compare,
+        onSelect: compare,
         by: ["dressupdarling"]
       },
       plot: {
         name: tl2(trans.plot.name),
         body: tl2(trans.plot.body),
-        func: bleh_minis_plot,
+        onSelect: plot,
         by: ["dressupdarling"],
-        new_release: true
+        newRelease: true
       },
       card: {
         name: tl2(trans.card.name),
         body: tl2(trans.card.body),
-        func: bleh_minis_card,
+        onSelect: bleh_minis_card,
         by: ["dressupdarling"],
-        new_release: true,
-        hide_if: !ff("unlock_minis")
+        newRelease: true,
+        hideIf: !ff("unlock_minis")
       },
       atlas: {
         name: tl2(trans.atlas?.name),
         body: tl2(trans.atlas?.body),
-        func: bleh_minis_atlas,
-        hide_if: !ff("unlock_minis"),
-        new_release: true
+        onSelect: bleh_minis_atlas,
+        by: ["dressupdarling"],
+        hideIf: !ff("unlock_minis"),
+        newRelease: true
       },
       pixel: {
         name: tl2(trans.pixel?.name),
         body: tl2(trans.pixel?.body),
-        func: bleh_minis_pixel,
-        hide_if: !ff("unlock_minis"),
+        onSelect: bleh_minis_pixel,
+        hideIf: !ff("unlock_minis"),
         by: ["dressupdarling"]
       },
       lyrics: {
         name: tl2(trans.lyrics?.name),
         body: tl2(trans.lyrics?.body),
-        func: bleh_minis_lyrics,
-        hide_if: !ff("unlock_minis")
+        onSelect: bleh_minis_lyrics,
+        by: ["dressupdarling"],
+        hideIf: !ff("unlock_minis")
       },
       rainbow: {
         name: tl2(trans.rainbow?.name),
         body: tl2(trans.rainbow?.body),
-        func: bleh_minis_rainbow,
-        hide_if: !ff("unlock_minis")
+        onSelect: bleh_minis_rainbow,
+        by: ["dressupdarling"],
+        hideIf: !ff("unlock_minis")
       },
       receipt: {
         name: tl2(trans.receipt?.name),
         body: tl2(trans.receipt?.body),
-        func: bleh_minis_receipt,
-        hide_if: !ff("unlock_minis")
+        onSelect: bleh_minis_receipt,
+        by: ["dressupdarling"],
+        hideIf: !ff("unlock_minis")
       }
     };
-    if (mini && (!valid_minis[mini] || valid_minis[mini].hide_if)) {
+    if (mini && (!valid_minis[mini] || valid_minis[mini].hideIf)) {
       render2(
         page.structure.main,
         html`
 				<section class="minis">
-				    ${return_to_minis()}
-				    <div class="loading-data-container">
-				        <div class="loading-data-text error">
-				            ${tl2(trans.no_mini_found).replace("{v}", mini)}
-				        </div>
-				    </div>
+					${return_to_minis()}
+					<div class="loading-data-container">
+						<div class="loading-data-text error">
+							${tl2(trans.no_mini_found).replace("{v}", mini)}
+						</div>
+					</div>
 				</section>
 			`
       );
@@ -134724,7 +134747,7 @@ var bleh = (() => {
       page.structure.main.classList.remove("in-content-view");
       page.structure.container.setAttribute("data-mini", mini);
       page.mini = mini;
-      valid_minis[mini].func();
+      valid_minis[mini].onSelect(selectMini(mini, valid_minis[mini]));
       return;
     }
     page.structure.content.classList.add("single-column");
@@ -134736,15 +134759,15 @@ var bleh = (() => {
 				<div class="minis-header main">
 					<div class="minis-header-vertical">
 						<h2 class="minis-header-text">${tl2(trans.minis)}</h2>
-						<p class="minis-header-body">${tl2(
-        trans.minis_description
-      )}</p>
+						<p class="minis-header-body">
+							${tl2(trans.minis_description)}
+						</p>
 					</div>
 					<div class="minis-header-bg" />
 				</div>
 				<div class="mini-list">
-			        ${Object.entries(valid_minis).map(([id, mini2]) => {
-        if (mini2.hide_if) return html.node``;
+					${Object.entries(valid_minis).map(([id, mini2]) => {
+        if (mini2.hideIf) return html.node``;
         return html.node`
                             <button class="btn mini" data-type=${id} data-mini=${id} onclick=${() => {
           window.history.replaceState(
@@ -134752,39 +134775,72 @@ var bleh = (() => {
             "",
             `${root}bleh/minis/${id}`
           );
-          page.structure.content.classList.remove("single-column");
-          page.structure.main.classList.remove("in-content-view");
+          page.structure.content.classList.remove(
+            "single-column"
+          );
+          page.structure.main.classList.remove(
+            "in-content-view"
+          );
           page.structure.container.setAttribute(
             "data-mini",
             id
           );
           page.mini = id;
           render2(page.structure.main, html``);
-          valid_minis[id].func();
+          valid_minis[id].onSelect(
+            selectMini(id, valid_minis[id])
+          );
         }}>
                                 <div class="mini-icon colourful">
                                     <div class="bleh-icon" />
                                 </div>
                                 <div class="mini-info">
-                                    <h5>${mini2.name}${mini2.new_release ? new_indicator() : ""}</h5>
+                                    <h5>${mini2.name}${mini2.newRelease ? new_indicator() : ""}</h5>
                                     <p>${mini2.body}</p>
                                 </div>
                                 <div class="bleh-icon mini-arrow" style="--icon: var(--mask)" data-type="arrow-right" />
                             </button>
                         `;
       })}
-			    </div>
+				</div>
 				<p class="card-tip">
-			        ${{
+					${{
         html: tl2(trans.labs_cta).replace(
           "{a}",
           `<a class="see-more" href="${root}labs">`
         ).replace("{/a}", "</a>")
       }}
-			    </p>
+				</p>
 			</section>
 		`
     );
+  }
+  function selectMini(id, mini) {
+    const content2 = createRef();
+    const settings2 = createRef();
+    page.structure.main.replaceChildren(
+      /* @__PURE__ */ jsx(Section, { class: "minis", children: [
+        return_to_minis(id),
+        /* @__PURE__ */ jsx(Div, { class: "minis-content", ref: content2 })
+      ] })
+    );
+    page.structure.side.replaceChildren(
+      /* @__PURE__ */ jsx(Fragment, { children: [
+        /* @__PURE__ */ jsx(
+          Section,
+          {
+            class: "current-mini-settings",
+            ref: settings2
+          }
+        ),
+        /* @__PURE__ */ jsx(Separator, {}),
+        /* @__PURE__ */ jsx(MiniAbout, { id, mini })
+      ] })
+    );
+    return {
+      content: content2.current,
+      settings: settings2.current
+    };
   }
   function return_to_minis(mini = "") {
     return html.node`
@@ -134803,121 +134859,6 @@ var bleh = (() => {
         </div>
     `;
   }
-  function bleh_minis_collage() {
-    let content2;
-    let mini_settings;
-    render2(
-      page.structure.main,
-      html`
-			<section class="minis">
-			    ${return_to_minis("collage")}
-			    <div class="minis-content" ref=${(el) => content2 = el} />
-			</section>
-		`
-    );
-    render2(
-      page.structure.side,
-      html`
-			<section
-				class="current-mini-settings"
-				ref=${(el) => mini_settings = el}
-			/>
-			<section class="mini-faq">
-				<p class="card-tip">
-			        ${tl2(trans.value_by_user, {
-        v: valid_minis.collage.name,
-        u: valid_minis.collage.by.join(",")
-      })}
-			    </p>
-			</section>
-		`
-    );
-    collage({
-      host: content2,
-      sidebar: mini_settings
-    });
-  }
-  function bleh_minis_compare() {
-    let content2;
-    let mini_settings;
-    render2(
-      page.structure.main,
-      html`
-			<section class="minis">
-			    ${return_to_minis("compare")}
-			    <div class="minis-content" ref=${(el) => content2 = el} />
-			</section>
-		`
-    );
-    render2(
-      page.structure.side,
-      html`
-			<section
-				class="current-mini-settings"
-				ref=${(el) => mini_settings = el}
-			/>
-			<section class="mini-faq">
-				<p class="card-tip">
-			        ${tl2(trans.value_by_user, {
-        v: valid_minis.compare.name,
-        u: valid_minis.compare.by.join(",")
-      })}
-			    </p>
-			</section>
-		`
-    );
-    compare({
-      host: content2,
-      sidebar: mini_settings
-    });
-  }
-  function bleh_minis_plot() {
-    let content2;
-    let mini_settings;
-    render2(
-      page.structure.main,
-      html`
-			<section class="minis">
-			    ${return_to_minis("plot")}
-			    <div class="minis-content" ref=${(el) => content2 = el} />
-			</section>
-		`
-    );
-    render2(
-      page.structure.side,
-      html`
-			<section class="summary">
-				<h2>${tl2(trans.how_to_plot)}</h2>
-				<div class="step-list">
-			        ${Array.from({ length: 4 }, (_, i2) => {
-        return html.node`
-                            <div class="step">
-                                <div class="step-number">${i2 + 1}</div>
-                                <div class="step-text">${tl2(trans.plot_explain[i2])}</div>
-                            </div>
-                        `;
-      })}
-			    </div>
-			</section>
-			<section
-				class="current-mini-settings"
-				ref=${(el) => mini_settings = el}
-			/>
-			<section class="mini-faq">
-				<p class="card-tip">
-			        ${tl2(trans.value_by_user, {
-        v: valid_minis.plot.name,
-        u: valid_minis.plot.by.join(",")
-      })}
-			    </p>
-			</section>
-		`
-    );
-    plot({
-      host: content2,
-      sidebar: mini_settings
-    });
-  }
   function bleh_minis_card() {
     let content2;
     let mini_settings;
@@ -134925,8 +134866,8 @@ var bleh = (() => {
       page.structure.main,
       html`
 			<section class="minis">
-			    ${return_to_minis("card")}
-			    <div class="minis-content" ref=${(el) => content2 = el} />
+				${return_to_minis("card")}
+				<div class="minis-content" ref=${(el) => content2 = el} />
 			</section>
 		`
     );
@@ -134939,11 +134880,11 @@ var bleh = (() => {
 			/>
 			<section class="mini-faq">
 				<p class="card-tip">
-			        ${tl2(trans.value_by_user, {
+					${tl2(trans.value_by_user, {
         v: valid_minis.card.name,
         u: valid_minis.card.by.join(",")
       })}
-			    </p>
+				</p>
 			</section>
 		`
     );
@@ -134959,11 +134900,11 @@ var bleh = (() => {
       page.structure.main,
       html`
 			<section class="minis">
-			    ${return_to_minis("pixel")}
-			    <div
-			        class="minis-content pixel-content"
-			        ref=${(el) => content2 = el}
-			    />
+				${return_to_minis("pixel")}
+				<div
+					class="minis-content pixel-content"
+					ref=${(el) => content2 = el}
+				/>
 			</section>
 		`
     );
@@ -134976,11 +134917,11 @@ var bleh = (() => {
 			/>
 			<section class="mini-faq">
 				<p class="card-tip">
-			        ${tl2(trans.value_by_user, {
+					${tl2(trans.value_by_user, {
         v: valid_minis.pixel.name,
         u: valid_minis.pixel.by.join(",")
       })}
-			    </p>
+				</p>
 			</section>
 		`
     );
@@ -134992,33 +134933,25 @@ var bleh = (() => {
   function bleh_minis_lyrics() {
     render2(
       page.structure.main,
-      html`
-			<section class="minis">${return_to_minis("lyrics")}</section>
-		`
+      html` <section class="minis">${return_to_minis("lyrics")}</section> `
     );
   }
   function bleh_minis_rainbow() {
     render2(
       page.structure.main,
-      html`
-			<section class="minis">${return_to_minis("rainbow")}</section>
-		`
+      html` <section class="minis">${return_to_minis("rainbow")}</section> `
     );
   }
   function bleh_minis_atlas() {
     render2(
       page.structure.main,
-      html`
-			<section class="minis">${return_to_minis("atlas")}</section>
-		`
+      html` <section class="minis">${return_to_minis("atlas")}</section> `
     );
   }
   function bleh_minis_receipt() {
     render2(
       page.structure.main,
-      html`
-			<section class="minis">${return_to_minis("receipt")}</section>
-		`
+      html` <section class="minis">${return_to_minis("receipt")}</section> `
     );
   }
 

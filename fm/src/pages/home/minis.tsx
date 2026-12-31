@@ -4,19 +4,38 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { update_page } from '@/page';
 import { auth, page, root } from '@/build/page';
-import { html, render } from 'lighterhtml';
 import { tl, trans } from '@/build/trans';
+import { Separator } from '@/components/divider/separator';
+import { Div } from '@/components/jsx/elements';
+import { Section } from '@/components/jsx/page';
+import { card } from '@/components/minis/card';
 import { collage } from '@/components/minis/collage';
 import { compare } from '@/components/minis/compare';
 import { pixel } from '@/components/minis/pixel';
-import { ff } from '@/components/settings/sku';
 import { plot } from '@/components/minis/plot';
+import { ff } from '@/components/settings/sku';
 import { new_indicator } from '@/components/shared/indicator';
-import { card } from '@/components/minis/card';
+import { update_page } from '@/page';
+import { ReactElement, ReactNode, Ref, useRef } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
+import { MiniAbout } from '../minis/about';
 
-let valid_minis;
+let valid_minis: Record<string, Mini>;
+
+export interface Mini {
+	name: ReactNode;
+	body: ReactNode;
+	onSelect: (elements: MiniElements) => void;
+	by: string[];
+	newRelease?: boolean;
+	hideIf?: boolean;
+}
+
+export interface MiniElements {
+	content: ReactElement;
+	settings: ReactElement;
+}
 
 export function bleh_minis(skip = false) {
 	if (!skip) {
@@ -43,75 +62,79 @@ export function bleh_minis(skip = false) {
 		collage: {
 			name: tl(trans.collage),
 			body: tl(trans.collage_description),
-			func: bleh_minis_collage,
+			onSelect: collage,
 			by: ['dressupdarling'],
 		},
 		compare: {
 			name: tl(trans.compare),
 			body: tl(trans.compare_description),
-			func: bleh_minis_compare,
+			onSelect: compare,
 			by: ['dressupdarling'],
 		},
 		plot: {
 			name: tl(trans.plot.name),
 			body: tl(trans.plot.body),
-			func: bleh_minis_plot,
+			onSelect: plot,
 			by: ['dressupdarling'],
-			new_release: true,
+			newRelease: true,
 		},
 		card: {
 			name: tl(trans.card.name),
 			body: tl(trans.card.body),
-			func: bleh_minis_card,
+			onSelect: bleh_minis_card,
 			by: ['dressupdarling'],
-			new_release: true,
-			hide_if: !ff('unlock_minis'),
+			newRelease: true,
+			hideIf: !ff('unlock_minis'),
 		},
 		atlas: {
 			name: tl(trans.atlas?.name),
 			body: tl(trans.atlas?.body),
-			func: bleh_minis_atlas,
-			hide_if: !ff('unlock_minis'),
-			new_release: true,
+			onSelect: bleh_minis_atlas,
+			by: ['dressupdarling'],
+			hideIf: !ff('unlock_minis'),
+			newRelease: true,
 		},
 		pixel: {
 			name: tl(trans.pixel?.name),
 			body: tl(trans.pixel?.body),
-			func: bleh_minis_pixel,
-			hide_if: !ff('unlock_minis'),
+			onSelect: bleh_minis_pixel,
+			hideIf: !ff('unlock_minis'),
 			by: ['dressupdarling'],
 		},
 		lyrics: {
 			name: tl(trans.lyrics?.name),
 			body: tl(trans.lyrics?.body),
-			func: bleh_minis_lyrics,
-			hide_if: !ff('unlock_minis'),
+			onSelect: bleh_minis_lyrics,
+			by: ['dressupdarling'],
+			hideIf: !ff('unlock_minis'),
 		},
 		rainbow: {
 			name: tl(trans.rainbow?.name),
 			body: tl(trans.rainbow?.body),
-			func: bleh_minis_rainbow,
-			hide_if: !ff('unlock_minis'),
+			onSelect: bleh_minis_rainbow,
+			by: ['dressupdarling'],
+			hideIf: !ff('unlock_minis'),
 		},
 		receipt: {
 			name: tl(trans.receipt?.name),
 			body: tl(trans.receipt?.body),
-			func: bleh_minis_receipt,
-			hide_if: !ff('unlock_minis'),
+			onSelect: bleh_minis_receipt,
+			by: ['dressupdarling'],
+			hideIf: !ff('unlock_minis'),
 		},
 	};
 
-	if (mini && (!valid_minis[mini] || valid_minis[mini].hide_if)) {
+	if (mini && (!valid_minis[mini] || valid_minis[mini].hideIf)) {
 		render(
 			page.structure.main,
 			html`
 				<section class="minis">
-				    ${return_to_minis()}
-				    <div class="loading-data-container">
-				        <div class="loading-data-text error">
-				            ${tl(trans.no_mini_found).replace('{v}', mini)}
-				        </div>
-				    </div>
+					${return_to_minis()}
+					<div class="loading-data-container">
+						<div class="loading-data-text error">
+							${tl(trans.no_mini_found).replace('{v}', mini)}
+						</div>
+					</div>
 				</section>
 			`,
 		);
@@ -131,7 +154,7 @@ export function bleh_minis(skip = false) {
 		page.structure.container.setAttribute('data-mini', mini);
 		page.mini = mini;
 
-		valid_minis[mini].func();
+		valid_minis[mini].onSelect(selectMini(mini, valid_minis[mini]));
 		return;
 	}
 
@@ -145,209 +168,117 @@ export function bleh_minis(skip = false) {
 				<div class="minis-header main">
 					<div class="minis-header-vertical">
 						<h2 class="minis-header-text">${tl(trans.minis)}</h2>
-						<p class="minis-header-body">${tl(
-			trans.minis_description,
-		)}</p>
+						<p class="minis-header-body">
+							${tl(trans.minis_description)}
+						</p>
 					</div>
 					<div class="minis-header-bg" />
 				</div>
 				<div class="mini-list">
-			        ${Object.entries(valid_minis).map(([id, mini]) => {
-			if (mini.hide_if) return html.node``;
+					${Object.entries(valid_minis).map(([id, mini]) => {
+						if (mini.hideIf) return html.node``;
 
-			return html.node`
+						return html.node`
                             <button class="btn mini" data-type=${id} data-mini=${id} onclick=${() => {
-					window.history.replaceState(
-						id,
-						'',
-						`${root}bleh/minis/${id}`,
-					);
+								window.history.replaceState(
+									id,
+									'',
+									`${root}bleh/minis/${id}`,
+								);
 
-					page.structure.content.classList.remove('single-column');
-					page.structure.main.classList.remove('in-content-view');
+								page.structure.content.classList.remove(
+									'single-column',
+								);
+								page.structure.main.classList.remove(
+									'in-content-view',
+								);
 
-					page.structure.container.setAttribute(
-						'data-mini',
-						id,
-					);
-					page.mini = id;
+								page.structure.container.setAttribute(
+									'data-mini',
+									id,
+								);
+								page.mini = id;
 
-					render(page.structure.main, html``);
-					valid_minis[id].func();
-				}}>
+								render(page.structure.main, html``);
+								valid_minis[id].onSelect(
+									selectMini(id, valid_minis[id]),
+								);
+							}}>
                                 <div class="mini-icon colourful">
                                     <div class="bleh-icon" />
                                 </div>
                                 <div class="mini-info">
-                                    <h5>${mini.name}${mini.new_release ? new_indicator() : ''
-				}</h5>
+                                    <h5>${mini.name}${
+										mini.newRelease ? new_indicator() : ''
+									}</h5>
                                     <p>${mini.body}</p>
                                 </div>
                                 <div class="bleh-icon mini-arrow" style="--icon: var(--mask)" data-type="arrow-right" />
                             </button>
                         `;
-		})}
-			    </div>
+					})}
+				</div>
 				<p class="card-tip">
-			        ${{
-				html: tl(trans.labs_cta)
-					.replace(
-						'{a}',
-						`<a class="see-more" href="${root}labs">`,
-					)
-					.replace('{/a}', '</a>'),
-			}}
-			    </p>
+					${{
+						html: tl(trans.labs_cta)
+							.replace(
+								'{a}',
+								`<a class="see-more" href="${root}labs">`,
+							)
+							.replace('{/a}', '</a>'),
+					}}
+				</p>
 			</section>
 		`,
 	);
+}
+
+function selectMini(id: string, mini: Mini) {
+	const content = useRef();
+	const settings = useRef();
+
+	page.structure.main!.replaceChildren(
+		<Section class='minis'>
+			{return_to_minis(id)}
+			<Div class='minis-content' ref={content as Ref<HTMLDivElement>} />
+		</Section>,
+	);
+
+	page.structure.side!.replaceChildren(
+		<>
+			<Section
+				class='current-mini-settings'
+				ref={settings as Ref<HTMLElement>}
+			/>
+			<Separator />
+			<MiniAbout id={id} mini={mini} />
+		</>,
+	);
+
+	return {
+		content: content.current,
+		settings: settings.current,
+	} as MiniElements;
 }
 
 function return_to_minis(mini = '') {
 	return html.node`
         <div class="minis-header">
             <button class="btn news-update-action chibi icon-mask" data-type="prev" onclick=${() => {
-			window.history.replaceState(null, '', `${root}bleh/minis`);
-			bleh_minis(true);
-		}}>
+				window.history.replaceState(null, '', `${root}bleh/minis`);
+				bleh_minis(true);
+			}}>
                 ${tl(trans.prev)}
             </button>
             <div class="minis-header-vertical">
                 <h2 class="minis-header-text previous">${tl(trans.minis)}</h2>
-                <h2 class="minis-header-text">${mini ? valid_minis[mini].name : tl(trans.error)
-		}</h2>
+                <h2 class="minis-header-text">${
+					mini ? valid_minis[mini].name : tl(trans.error)
+				}</h2>
             </div>
             <div class="minis-header-bg colourful" data-mini=${mini} />
         </div>
     `;
-}
-
-function bleh_minis_collage() {
-	let content;
-	let mini_settings;
-
-	render(
-		page.structure.main,
-		html`
-			<section class="minis">
-			    ${return_to_minis('collage')}
-			    <div class="minis-content" ref=${(el) => (content = el)} />
-			</section>
-		`,
-	);
-
-	render(
-		page.structure.side,
-		html`
-			<section
-				class="current-mini-settings"
-				ref=${(el) => (mini_settings = el)}
-			/>
-			<section class="mini-faq">
-				<p class="card-tip">
-			        ${tl(trans.value_by_user, {
-			v: valid_minis.collage.name,
-			u: valid_minis.collage.by.join(','),
-		})}
-			    </p>
-			</section>
-		`,
-	);
-
-	collage({
-		host: content,
-		sidebar: mini_settings,
-	});
-}
-
-function bleh_minis_compare() {
-	let content;
-	let mini_settings;
-
-	render(
-		page.structure.main,
-		html`
-			<section class="minis">
-			    ${return_to_minis('compare')}
-			    <div class="minis-content" ref=${(el) => (content = el)} />
-			</section>
-		`,
-	);
-
-	render(
-		page.structure.side,
-		html`
-			<section
-				class="current-mini-settings"
-				ref=${(el) => (mini_settings = el)}
-			/>
-			<section class="mini-faq">
-				<p class="card-tip">
-			        ${tl(trans.value_by_user, {
-			v: valid_minis.compare.name,
-			u: valid_minis.compare.by.join(','),
-		})}
-			    </p>
-			</section>
-		`,
-	);
-
-	compare({
-		host: content,
-		sidebar: mini_settings,
-	});
-}
-
-function bleh_minis_plot() {
-	let content;
-	let mini_settings;
-
-	render(
-		page.structure.main,
-		html`
-			<section class="minis">
-			    ${return_to_minis('plot')}
-			    <div class="minis-content" ref=${(el) => (content = el)} />
-			</section>
-		`,
-	);
-
-	render(
-		page.structure.side,
-		html`
-			<section class="summary">
-				<h2>${tl(trans.how_to_plot)}</h2>
-				<div class="step-list">
-			        ${Array.from({ length: 4 }, (_, i) => {
-			return html.node`
-                            <div class="step">
-                                <div class="step-number">${i + 1}</div>
-                                <div class="step-text">${tl(trans.plot_explain[i])
-				}</div>
-                            </div>
-                        `;
-		})}
-			    </div>
-			</section>
-			<section
-				class="current-mini-settings"
-				ref=${(el) => (mini_settings = el)}
-			/>
-			<section class="mini-faq">
-				<p class="card-tip">
-			        ${tl(trans.value_by_user, {
-			v: valid_minis.plot.name,
-			u: valid_minis.plot.by.join(','),
-		})}
-			    </p>
-			</section>
-		`,
-	);
-
-	plot({
-		host: content,
-		sidebar: mini_settings,
-	});
 }
 
 function bleh_minis_card() {
@@ -358,8 +289,8 @@ function bleh_minis_card() {
 		page.structure.main,
 		html`
 			<section class="minis">
-			    ${return_to_minis('card')}
-			    <div class="minis-content" ref=${(el) => (content = el)} />
+				${return_to_minis('card')}
+				<div class="minis-content" ref=${(el) => (content = el)} />
 			</section>
 		`,
 	);
@@ -373,11 +304,11 @@ function bleh_minis_card() {
 			/>
 			<section class="mini-faq">
 				<p class="card-tip">
-			        ${tl(trans.value_by_user, {
-			v: valid_minis.card.name,
-			u: valid_minis.card.by.join(','),
-		})}
-			    </p>
+					${tl(trans.value_by_user, {
+						v: valid_minis.card.name,
+						u: valid_minis.card.by.join(','),
+					})}
+				</p>
 			</section>
 		`,
 	);
@@ -396,11 +327,11 @@ function bleh_minis_pixel() {
 		page.structure.main,
 		html`
 			<section class="minis">
-			    ${return_to_minis('pixel')}
-			    <div
-			        class="minis-content pixel-content"
-			        ref=${(el) => (content = el)}
-			    />
+				${return_to_minis('pixel')}
+				<div
+					class="minis-content pixel-content"
+					ref=${(el) => (content = el)}
+				/>
 			</section>
 		`,
 	);
@@ -414,11 +345,11 @@ function bleh_minis_pixel() {
 			/>
 			<section class="mini-faq">
 				<p class="card-tip">
-			        ${tl(trans.value_by_user, {
-			v: valid_minis.pixel.name,
-			u: valid_minis.pixel.by.join(','),
-		})}
-			    </p>
+					${tl(trans.value_by_user, {
+						v: valid_minis.pixel.name,
+						u: valid_minis.pixel.by.join(','),
+					})}
+				</p>
 			</section>
 		`,
 	);
@@ -432,49 +363,41 @@ function bleh_minis_pixel() {
 function bleh_minis_lyrics() {
 	render(
 		page.structure.main,
-		html`
-			<section class="minis">${return_to_minis('lyrics')}</section>
-		`,
+		html` <section class="minis">${return_to_minis('lyrics')}</section> `,
 	);
 }
 
 function bleh_minis_rainbow() {
 	render(
 		page.structure.main,
-		html`
-			<section class="minis">${return_to_minis('rainbow')}</section>
-		`,
+		html` <section class="minis">${return_to_minis('rainbow')}</section> `,
 	);
 }
 
 function bleh_minis_atlas() {
 	render(
 		page.structure.main,
-		html`
-			<section class="minis">${return_to_minis('atlas')}</section>
-		`,
+		html` <section class="minis">${return_to_minis('atlas')}</section> `,
 	);
 }
 
 function bleh_minis_receipt() {
 	render(
 		page.structure.main,
-		html`
-			<section class="minis">${return_to_minis('receipt')}</section>
-		`,
+		html` <section class="minis">${return_to_minis('receipt')}</section> `,
 	);
 }
 
 export function render_user(name, avatar, user, replace_page = false) {
 	if (avatar == '' && name != '') {
 		fetch(`${root}user/${name}/tags`)
-			.then(function(response) {
+			.then(function (response) {
 				console.log('returned', response, response.text);
 
 				return response.text();
 			})
-			.then(function(dom) {
-				let doc = new DOMParser().parseFromString(dom, 'text/html');
+			.then(function (dom) {
+				const doc = new DOMParser().parseFromString(dom, 'text/html');
 				console.log('DOC', doc);
 
 				try {
