@@ -217,8 +217,7 @@
 		--col: oklch(var(--c3));
 		--mask-colour: oklch(var(--c3));
 		transform: unset !important;
-		--bg-hov: var(--bg) !important;
-		--bg-atv: var(--bg) !important;
+		pointer-events: none;
 		cursor: default;
 	}
 
