@@ -135,6 +135,12 @@ export function PageHeaderAvatar({
 					</Button>
 				</>
 			)}
+			{type == 'artist' && (
+				<>
+					<MenuRadio bind='artist_radius' />
+					<MenuRadio bind='artist_size' />
+				</>
+			)}
 			{['album', 'track'].includes(type) && (
 				<MenuRadio bind='album_radius' />
 			)}

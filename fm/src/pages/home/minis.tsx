@@ -264,7 +264,7 @@ function selectMini(id: string, mini: Mini) {
 function return_to_minis(mini = '') {
 	return html.node`
         <div class="minis-header">
-            <button class="btn news-update-action chibi icon-mask" data-type="prev" onclick=${() => {
+            <button class="btn mini-back-btn chibi icon-mask" data-type="prev" onclick=${() => {
 				window.history.replaceState(null, '', `${root}bleh/minis`);
 				bleh_minis(true);
 			}}>

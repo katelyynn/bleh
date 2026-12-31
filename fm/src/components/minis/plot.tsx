@@ -331,14 +331,16 @@ export function plot({ content, settings }: MiniElements) {
 		];
 
 		const unique_users_not_self = unique_users.filter(
-			(user) => user != auth.name && !settings.friends.includes(user),
+			(user) =>
+				user != auth.name &&
+				!(useSettings.get('friends') as string[]).includes(user),
 		);
 
 		console.info('unique', unique_users, unique_users_not_self);
 
 		if (
 			temporary_user == auth.name ||
-			settings.friends.includes(temporary_user) ||
+			(useSettings.get('friends') as string[]).includes(temporary_user) ||
 			unique_users_not_self.includes(temporary_user)
 		) {
 			temporary_user = '';
@@ -373,7 +375,9 @@ export function plot({ content, settings }: MiniElements) {
 		}
 
 		const starred = useSettings.get('starred_friend') || '';
-		const friends = settings.friends.filter((f) => f != starred);
+		const friends = (useSettings.get('friends') as string[]).filter(
+			(f) => f != starred,
+		);
 
 		if (starred || friends.length > 0) {
 			user_list.push({
@@ -1128,7 +1132,7 @@ export function plot({ content, settings }: MiniElements) {
 			}
 
 			if (add_as_close_friend.checked()) {
-				const existing = settings.friends.find(
+				const existing = (useSettings.get('friends') as string[]).find(
 					(user) =>
 						user.toLowerCase() == user_name.value.toLowerCase(),
 				);
@@ -1139,8 +1143,13 @@ export function plot({ content, settings }: MiniElements) {
 						body: tl(trans.already_a_close_friend),
 					});
 				} else {
-					settings.friends.push(user_name.value);
-					save_setting('friends', settings.friends);
+					(useSettings.get('friends') as string[]).push(
+						user_name.value,
+					);
+					save_setting(
+						'friends',
+						useSettings.get('friends') as string[],
+					);
 				}
 			}
 

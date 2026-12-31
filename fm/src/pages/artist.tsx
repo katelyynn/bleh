@@ -168,6 +168,7 @@ export function bleh_artists() {
 					<PageHeaderAvatar
 						url={avatar?.getAttribute('content') || ''}
 						paint={useSettings.get('hue_from_artist') as boolean}
+						type='artist'
 					/>
 				}
 				combined={page.multi}

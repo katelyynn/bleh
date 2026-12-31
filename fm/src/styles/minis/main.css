@@ -91,6 +91,17 @@
 	}
 }
 
+.mini-back-btn {
+	--button-height: 26px;
+	height: var(--button-height);
+	--radius: 50px;
+
+	--bg: transparent;
+	--bg-hov: oklch(var(--b2) / 40%);
+	--bg-atv: oklch(var(--b2) / 60%);
+	--shadow: none;
+}
+
 .mini,
 .minis-header-bg {
 	&[data-mini='plot'] {

@@ -23,6 +23,13 @@
 		}
 	}
 
+	&.for-artist {
+		--page-header-avatar-radius: var(
+			--artist-radius,
+			var(--radius-m)
+		) !important;
+	}
+
 	&.for-track,
 	&.for-album {
 		--page-header-avatar-radius: var(
@@ -405,6 +412,7 @@
 		height: 100%;
 		z-index: 10;
 		border-radius: var(--page-header-avatar-radius);
+		object-fit: cover;
 
 		--mask2: var(--grid-mask, none);
 		mask-image: var(--mask2) !important;
@@ -453,6 +461,11 @@
 		& > .page-header-avatar-glow {
 			display: none;
 		}
+	}
+
+	&[data-type='artist'] {
+		aspect-ratio: var(--artist-size, 1 / 1);
+		width: unset;
 	}
 }
 
