@@ -172,6 +172,7 @@ const CspPolicies: PolicyMap = {
 		'https://*.jsdelivfr.net',
 		'https://shrillypants.com',
 		'https://api.spotify.com',
+		'wss://dealer.spotify.com',
 	],
 	'font-src': [
 		"'self'",
