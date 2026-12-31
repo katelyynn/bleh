@@ -68,6 +68,7 @@ export function linkPreloader() {
 				Accept: 'text/html, */*; q=0.01',
 			},
 			priority: 'high',
+			signal: controller.signal,
 		})
 			.then(async (res) => {
 				if (!res.ok) {

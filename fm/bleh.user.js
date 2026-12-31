@@ -127695,7 +127695,8 @@ var bleh = (() => {
           "X-Requested-With": "XMLHttpRequest",
           Accept: "text/html, */*; q=0.01"
         },
-        priority: "high"
+        priority: "high",
+        signal: controller.signal
       }).then(async (res) => {
         if (!res.ok) {
           return;
