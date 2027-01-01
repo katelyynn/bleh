@@ -5,6 +5,7 @@
  */
 
 import { exclude, WithChildren } from '@/types/generic';
+import { cl } from '../jsx/class';
 import {
 	hideScreenSizeClasses,
 	showScreenSizeClasses,
@@ -21,7 +22,7 @@ export function Separator({
 		<div
 			className={[
 				'sep',
-				className,
+				cl(className),
 				hideBelow && hideScreenSizeClasses[hideBelow],
 				shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
 				showAbove && showScreenSizeClasses[showAbove],

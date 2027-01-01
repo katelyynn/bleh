@@ -45919,7 +45919,7 @@ var bleh = (() => {
   var exclude = { "data-florence-exclude": "" };
   var avoidPasswords = {
     "data-protonpass-ignore": "",
-    "autocomplete": "off",
+    autocomplete: "off",
     "data-1p-ignore": "",
     "data-bwignore": "",
     "data-form-type": "other"
@@ -48765,7 +48765,7 @@ var bleh = (() => {
           hideBelow && hideScreenSizeClasses[hideBelow],
           shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
           showAbove && showScreenSizeClasses[showAbove],
-          className2
+          cl(className2)
         ],
         ...props,
         children
@@ -55759,7 +55759,7 @@ var bleh = (() => {
       {
         className: [
           "sep",
-          className2,
+          cl(className2),
           hideBelow && hideScreenSizeClasses[hideBelow],
           shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
           showAbove && showScreenSizeClasses[showAbove]

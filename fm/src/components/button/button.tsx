@@ -243,7 +243,7 @@ export function ButtonInnerContent({
 				hideBelow && hideScreenSizeClasses[hideBelow],
 				shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
 				showAbove && showScreenSizeClasses[showAbove],
-				className,
+				cl(className),
 			]}
 			{...props}
 		>
