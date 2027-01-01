@@ -161,10 +161,13 @@ export function patch_shouts() {
 			const actions = action_list.querySelectorAll(
 				'.shout-actions .shout-action',
 			);
+			const actionButtons: HTMLElement[] = [];
+
 			actions.forEach((action) => {
 				const buttons = action.querySelectorAll('button, a');
-				buttons.forEach((button) => {
+				buttons.forEach((button: HTMLElement) => {
 					button.classList.add('shout-action-button', 'see-more');
+					actionButtons.push(button);
 
 					if (button.classList.contains('vote-button')) {
 						button.classList.add('left-icon');
@@ -315,6 +318,16 @@ export function patch_shouts() {
 				body?.setAttribute('data-theme', theme);
 				action_list?.setAttribute('data-theme', theme);
 				shout_avatar.setAttribute('data-theme', theme);
+				indicator.setAttribute('data-theme', theme);
+
+				actions.forEach((button) => {
+					button.setAttribute('data-theme', theme);
+				});
+
+				actionButtons.forEach((button) => {
+					button.setAttribute('data-theme', theme);
+				});
+				more_button?.setAttribute('data-theme', theme);
 
 				/*const src = img.src;
 
@@ -326,6 +339,7 @@ export function patch_shouts() {
 			}
 
 			update();
+			useSettings.on('theme', update);
 		} catch (e) {
 			notify({
 				id: 'shout',

@@ -81,7 +81,7 @@
 	text-transform: unset !important;
 	letter-spacing: unset !important;
 	font-family: var(--font) !important;
-	font-size: var(--font-size) !important;
+	font-size: var(--button-font-size, var(--font-size)) !important;
 	font-weight: var(--force-font-weight, var(--font-weight)) !important;
 	text-shadow: var(--button-text-shadow, none);
 	border-radius: var(--radius, var(--button-radius)) !important;

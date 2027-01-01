@@ -417,6 +417,10 @@
 		mask-image: var(--mask);
 		-webkit-mask-image: var(--mask);
 	}
+
+	&[data-theme='yuzu'] {
+		display: none;
+	}
 }
 
 .shout-top {
@@ -481,6 +485,17 @@
 		position: absolute;
 		top: 6px;
 		right: 6px;
+
+		gap: 3px;
+	}
+}
+.shout-action {
+	margin-left: 6px;
+	text-transform: lowercase;
+
+	&[data-theme='yuzu'] {
+		text-transform: capitalize;
+		margin-left: unset;
 	}
 }
 
@@ -498,11 +513,50 @@
 		--col: oklch(var(--c3));
 		--mask-colour: oklch(var(--c3) / 80%);
 	}
-}
 
-.shout-action {
-	margin-left: 6px;
-	text-transform: lowercase;
+	&[data-theme='yuzu'] {
+		text-shadow: 0 1px 0 #fff !important;
+		border: 1px solid !important;
+		border-color: #ccc #ccc #aaa !important;
+		background-color: #e0e0e0 !important;
+		background: linear-gradient(to bottom, #fafafa, #dcdcdc) !important;
+
+		height: 20px !important;
+		padding: 0 4px !important;
+		border-radius: 3px !important;
+
+		--font-size: 11px;
+		--col: #555 !important;
+		--mask-colour: currentColor !important;
+
+		gap: 0px !important;
+
+		&.shout-more-actions {
+			--font-size: 0px;
+			width: fit-content !important;
+		}
+
+		&:hover {
+			border-color: #aaa #aaa #999 !important;
+			box-shadow:
+				0 1px 2px rgba(0, 0, 0, 0.25),
+				inset 0 0 3px #fff;
+			background: linear-gradient(
+				to bottom,
+				#f0f0f0 0,
+				#e6e6e6 100%
+			) !important;
+		}
+
+		&:focus-visible,
+		&.vote-button--voted,
+		&.shout-reply--open {
+			border-color: oklch(var(--l4-c)) !important;
+			box-shadow:
+				0 0 5px oklch(var(--l3-c)),
+				inset 0 0 10px #fff !important;
+		}
+	}
 }
 
 .vote-button--voted {
@@ -559,7 +613,7 @@
 
 		img {
 			width: unset;
-			max-height: 320px;
+			max-height: var(--max-shout-image-height, 320px);
 		}
 	}
 

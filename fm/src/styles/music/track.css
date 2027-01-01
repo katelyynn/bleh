@@ -163,11 +163,13 @@
 		--track-verts: 0px;
 		--side-left: 0px;
 
-		--artist-name-size: calc(var(--font-size) - 1px);
-		--artist-name-height: calc(var(--line-height) - 3px);
+		--name-size: 11px;
+		--name-height: 12px;
+		--artist-name-size: 10px;
+		--artist-name-height: 12px;
 
 		& > .chartlist-image {
-			--w: 44px;
+			--w: 36px;
 			width: var(--w) !important;
 			height: var(--w) !important;
 
@@ -235,6 +237,9 @@
 	order: 1;
 
 	max-width: 100%;
+
+	font-size: var(--name-size, var(--font-size));
+	line-height: var(--name-height, var(--line-height));
 }
 
 .chartlist-artist {

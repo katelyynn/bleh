@@ -8,7 +8,7 @@ body,
 	&[data-bleh--theme='yuzu'] {
 		/* any additional highlights */
 		--b2: 0.82 0 0;
-		--b3: 0.89 0 0;
+		--b3: 0.92 0 0;
 
 		/* card border */
 		--b4: 0.91 0 0;
@@ -33,12 +33,10 @@ body,
 		--menu-border: oklch(0.8 0 0);
 
 		--normal-shadow:
-			inset 0 1px 0 0 oklch(0.6 0 0) /* top */,
-			inset 0 -1px 0 0 oklch(0.4 0 0) /* bottom */,
-			inset 1px 0 0 0 oklch(0.6 0 0) /* left */,
-			inset -1px 0 0 0 oklch(0.6 0 0) /* right */,
+			inset 0 1px 0 0 #ccc /* top */, inset 0 -1px 0 0 #aaa /* bottom */,
+			inset 1px 0 0 0 #ccc /* left */, inset -1px 0 0 0 #ccc /* right */,
 			inset 0 2px 0 0 oklch(1 0 0) /* top inner */,
-			inset 0 -10px 8px 0 oklch(0.78 0 0 / 40%) /* gradient */;
+			inset 0 -10px 8px 0 #dcdcdc /* gradient */;
 		--input-shadow: inset 0 0 0 1px #ccc;
 		--focused-input-shadow:
 			var(--input-shadow), 0 0 8px oklch(var(--l3-c) / 40%),
@@ -117,12 +115,13 @@ body,
 
 		--shout-tree: oklch(var(--b2) / 30%);
 
-		--radius-xs: 3px;
+		--radius-xs: 0px;
+		--radius-s: 2px;
 		--radius-m: 6px;
 
-		--button-verts: 4px;
+		--button-verts: 3px;
 		--button-sides: 7px;
-		--button-radius: 5px;
+		--button-radius: 3px;
 		--button-height: 24px;
 
 		--input-verts: 3px;
@@ -144,7 +143,7 @@ body,
 
 		--card-padding: 18px;
 		--card-padding-v: 25px;
-		--card-gap: 15px;
+		--card-gap: 8px;
 
 		--side-action-bg: transparent;
 		--side-action-hover: var(--side-action-bg);
@@ -163,6 +162,7 @@ body,
 		--interact-shadow: 0 0 transparent;
 
 		--default-icon-size: 14px;
+		--button-icon-size: 14px;
 		--icon-gap: 2px;
 
 		--tab-size: 36px;
@@ -171,8 +171,6 @@ body,
 		--banner-height: 0 !important;
 
 		--grid-item-size: 130px;
-
-		--button-click: none;
 
 		--noise-opacity: 0 !important;
 
@@ -184,6 +182,9 @@ body,
 		--shout-outer-padding: 6px;
 		--shout-tree-size: 2px;
 		--shout-margin-left: var(--shout-avatar-size) + 4px;
+
+		--hazelfae-size: 16px;
+		--max-shout-image-height: 150px;
 	}
 }
 

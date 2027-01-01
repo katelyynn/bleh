@@ -234,7 +234,7 @@
 .hazelfae {
 	display: inline-block;
 	aspect-ratio: 1 / 1;
-	width: 32px;
+	width: var(--hazelfae-size, 32px);
 	background-image: var(--hazelfae);
 	background-size: 100%;
 	vertical-align: middle;
