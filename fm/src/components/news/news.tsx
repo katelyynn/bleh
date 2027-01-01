@@ -13,9 +13,9 @@ import { DateTime } from 'luxon';
 
 export function NewsTitle() {
 	return (
-		<h1 class={['news-title']}>
+		<h1 className={['news-title']}>
 			{tl(trans.the_bleh_times, {
-				b: <i class={['news-title-label']}>{version.brand}</i>,
+				b: <i className={['news-title-label']}>{version.brand}</i>,
 			})}
 		</h1>
 	);
@@ -29,26 +29,26 @@ export function NewsDate({ version }: NewsDateProps) {
 	const date = version_to_date(version);
 
 	return (
-		<h2 class={['news-date']}>
+		<h2 className={['news-date']}>
 			{DateTime.fromISO(date).toLocaleString(DateTime.DATE_HUGE)}
 		</h2>
 	);
 }
 
 export function NewsPieces({ children }: WithChildren) {
-	return <div class='news-pieces'>{children}</div>;
+	return <div className='news-pieces'>{children}</div>;
 }
 
 export function NewsPieceMain({ children }: WithChildren) {
-	return <div class='news-piece-main'>{children}</div>;
+	return <div className='news-piece-main'>{children}</div>;
 }
 
 export function NewsPieceBack({ children }: WithChildren) {
-	return <div class='news-piece-back'>{children}</div>;
+	return <div className='news-piece-back'>{children}</div>;
 }
 
 export function NewsPieceBack2({ children }: WithChildren) {
-	return <div class='news-piece-back-2'>{children}</div>;
+	return <div className='news-piece-back-2'>{children}</div>;
 }
 
 export function version_to_date(v: string) {

@@ -22,17 +22,17 @@ export function ProfileSidebar({ ref }: ProfileSidebarProps) {
 	const progress = createRef();
 
 	const elem = (
-		<div class='profile-sidebar-preview' ref={ref}>
-			<div class='about-me-preview'>
-				<div class='about-me-preview-title'>{tl(trans.about)}</div>
-				<div class='about-me-preview-body' ref={about} />
+		<div className='profile-sidebar-preview' ref={ref}>
+			<div className='about-me-preview'>
+				<div className='about-me-preview-title'>{tl(trans.about)}</div>
+				<div className='about-me-preview-body' ref={about} />
 			</div>
-			<div class='your-progress-preview' ref={progress}>
-				<div class='about-me-preview-title'>{tl(trans.scrobbles)}</div>
-				<div class='your-progress-label'>{tl(trans.this_year)}</div>
-				<div class='your-progress-bar your-progress-bar-this-week' />
-				<div class='your-progress-label'>{tl(trans.last_year)}</div>
-				<div class='your-progress-bar' />
+			<div className='your-progress-preview' ref={progress}>
+				<div className='about-me-preview-title'>{tl(trans.scrobbles)}</div>
+				<div className='your-progress-label'>{tl(trans.this_year)}</div>
+				<div className='your-progress-bar your-progress-bar-this-week' />
+				<div className='your-progress-label'>{tl(trans.last_year)}</div>
+				<div className='your-progress-bar' />
 			</div>
 		</div>
 	) as ProfileSidebarElement;
@@ -45,19 +45,19 @@ export function ProfileSidebar({ ref }: ProfileSidebarProps) {
 			about.current.classList.add('with-md');
 			about.current.replaceChildren(
 				<>
-					<div class='about-me-preview-image'>
+					<div className='about-me-preview-image'>
 						<Icon name={icons.image} />
 					</div>
-					<div class='about-me-preview-text' />
+					<div className='about-me-preview-text' />
 				</>,
 			);
 		} else {
 			about.current.classList.remove('with-md');
 			about.current.replaceChildren(
 				<>
-					<div class='about-me-preview-text text-big' />
-					<div class='about-me-preview-text text-big' />
-					<div class='about-me-preview-text text-big' />
+					<div className='about-me-preview-text text-big' />
+					<div className='about-me-preview-text text-big' />
+					<div className='about-me-preview-text text-big' />
 				</>,
 			);
 		}

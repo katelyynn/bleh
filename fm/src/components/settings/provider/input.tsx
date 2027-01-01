@@ -136,7 +136,7 @@ export function SettingInput({
 
 	const elem = (
 		<div
-			class='setting'
+			className='setting'
 			data-type='input'
 			id={`setting_${bind || id}`}
 			onMouseEnter={onMouseEnter}

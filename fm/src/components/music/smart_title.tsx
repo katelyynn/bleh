@@ -27,7 +27,7 @@ export function SmartTitle({
 }: SmartTitleProps) {
 	return (
 		<>
-			<span class='title' {...exclude}>
+			<span className='title' {...exclude}>
 				<FancyTitle title={romanise(title.trim())} header={header} />
 			</span>
 			{tags.map((tag) => (
@@ -50,7 +50,7 @@ export function FancyTitle({ title, header }: FancyTitleProps) {
 		page.sister.toLowerCase() == 'charli xcx';
 
 	const elem = (
-		<span class='fancy-title' {...exclude}>
+		<span className='fancy-title' {...exclude}>
 			{title}
 		</span>
 	);
@@ -64,7 +64,7 @@ export function FancyTitle({ title, header }: FancyTitleProps) {
 
 	if (brat && header) {
 		elem.replaceChildren(
-			<span class='brat' {...exclude}>
+			<span className='brat' {...exclude}>
 				{title}
 			</span>,
 		);

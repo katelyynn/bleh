@@ -128,7 +128,7 @@ export function SettingCheckbox({
 
 	const elem = (
 		<div
-			class={['setting', standalone && 'standalone']}
+			className={['setting', standalone && 'standalone']}
 			data-type='toggle'
 			id={`setting_${bind}`}
 			onMouseEnter={onMouseEnter}

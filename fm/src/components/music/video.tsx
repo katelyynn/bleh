@@ -19,13 +19,13 @@ export function trackVideo() {
 
 	if (!video_col) {
 		page.structure.side!.appendChild(
-			<section class='track-video'>
+			<section className='track-video'>
 				<PanelTop>
 					<PanelHead icon={icons.video} top>
 						{tl(trans.watch)}
 					</PanelHead>
 				</PanelTop>
-				<div class='video-placeholder'>
+				<div className='video-placeholder'>
 					<Icon name={icons.video_broken} />
 					{tl(trans.video_removed)}
 				</div>
@@ -51,7 +51,7 @@ export function trackVideo() {
 	}
 
 	const panel = (
-		<section class='track-video'>
+		<section className='track-video'>
 			<PanelTop>
 				<PanelHead icon={icons.video} top>
 					{tl(trans.watch)}
@@ -77,7 +77,7 @@ export function trackVideo() {
 		playlink.removeAttribute('title');
 
 		playlink.replaceChildren(
-			<Span class='track-video-play'>
+			<Span className='track-video-play'>
 				<Icon name={icons.play} />
 			</Span>,
 		);

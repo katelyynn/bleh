@@ -77,22 +77,22 @@ import { page_search } from './search';
 export function update_branding_type(state = useSettings.get('branding_type')) {
 	const season = useSeasons.get().current?.id || '';
 
-	const logo = <span class='home-logo-container' />;
+	const logo = <span className='home-logo-container' />;
 
 	page.state.home_link.replaceChildren(logo);
 
 	if (state == 'bleh') {
 		logo.replaceChildren(
-			<Div class={['home-logo', 'bleh-logo']} data-season={season}>
-				<Div class='brand-inner' data-season={season}>
+			<Div className={['home-logo', 'bleh-logo']} data-season={season}>
+				<Div className='brand-inner' data-season={season}>
 					{version.brand}
 				</Div>
 			</Div>,
 		);
 	} else if (state == 'lastfm') {
 		logo.replaceChildren(
-			<Div class={['home-logo', 'lastfm-logo']} data-season={season}>
-				<Div class='brand-inner' data-season={season}>
+			<Div className={['home-logo', 'lastfm-logo']} data-season={season}>
+				<Div className='brand-inner' data-season={season}>
 					Last.fm
 				</Div>
 			</Div>,
@@ -105,8 +105,8 @@ export function update_branding_type(state = useSettings.get('branding_type')) {
 		page.state.home_link.setAttribute('href', `${root}bleh?setting=update`);
 
 		page.state.home_link.appendChild(
-			<Span class='home-version'>
-				<Div class='update-container'>
+			<Span className='home-version'>
+				<Div className='update-container'>
 					<Icon name={icons.update} />
 				</Div>
 			</Span>,
@@ -123,7 +123,7 @@ export function update_branding_type(state = useSettings.get('branding_type')) {
 
 export function append_nav() {
 	if (settings.developer && !page.structure.indicator) {
-		const page_indicator = <div class='page-indicator' />;
+		const page_indicator = <div className='page-indicator' />;
 		document.documentElement.appendChild(page_indicator);
 
 		page.structure.indicator = page_indicator;
@@ -131,9 +131,9 @@ export function append_nav() {
 
 	if (!page.structure.loader) {
 		const loader = (
-			<Div class='page-loader'>
-				<Div class='page-loader-bar'>
-					<Div class='page-loader-bar-fill' />
+			<Div className='page-loader'>
+				<Div className='page-loader-bar'>
+					<Div className='page-loader-bar-fill' />
 				</Div>
 			</Div>
 		);
@@ -144,7 +144,7 @@ export function append_nav() {
 	if (!page.structure.style_warning) {
 		const style_warning = (
 			<div
-				class='style-warning'
+				className='style-warning'
 				style={{
 					position: 'fixed',
 					top: 0,
@@ -164,7 +164,7 @@ export function append_nav() {
 						<strong>{tl(trans.style_warning)}</strong>
 						<button
 							type='button'
-							class='btn-primary'
+							className='btn-primary'
 							onClick={() => {
 								useSettings.set('branch', 'uwu');
 								useSettings.set('dev', false);
@@ -175,7 +175,7 @@ export function append_nav() {
 						</button>
 						<button
 							type='button'
-							class='btn-primary'
+							className='btn-primary'
 							onClick={() => {
 								open(`https://bleh.yuzu.pet/download`);
 							}}
@@ -190,7 +190,7 @@ export function append_nav() {
 						</strong>
 						<button
 							type='button'
-							class='btn-primary'
+							className='btn-primary'
 							onClick={() => {
 								window.history.back();
 								window.location.reload();
@@ -294,17 +294,17 @@ export function append_nav() {
 
 	masthead_logo.replaceChildren(
 		<>
-			<a class='hidden-link' {...exclude}>
+			<a className='hidden-link' {...exclude}>
 				Last.fm
 			</a>
 			<a
-				class={['btn', 'navigation-item', 'home-link']}
+				className={['btn', 'navigation-item', 'home-link']}
 				href={`${root}music`}
 				ref={home_link}
 				{...exclude}
 			/>
 			<nav
-				class={[
+				className={[
 					'navlist',
 					'navlist--more',
 					'masthead-nav',
@@ -313,7 +313,7 @@ export function append_nav() {
 				ref={new_links}
 				{...exclude}
 			>
-				<ul class='navlist-items' {...exclude}>
+				<ul className='navlist-items' {...exclude}>
 					<Button
 						className='masthead-nav-control'
 						href={`${root}charts`}
@@ -412,7 +412,7 @@ export function append_nav() {
 			</nav>
 		</>,
 	);
-	masthead_logo.after(<Span class='navlist-search' ref={search_wrap} />);
+	masthead_logo.after(<Span className='navlist-search' ref={search_wrap} />);
 
 	page.state.home_link = home_link.current;
 
@@ -448,7 +448,7 @@ export function append_nav() {
 	submit.setAttribute('data-type', 'search');
 
 	search_wrap.current.replaceChildren(
-		<Span class='navlist-search-container'>{search}</Span>,
+		<Span className='navlist-search-container'>{search}</Span>,
 	);
 
 	// 2025-04-14
@@ -643,7 +643,7 @@ export function append_nav() {
 			bleh_container_tooltip.replaceChildren(
 				<>
 					<Div
-						class={['icon-combo', 'colourful']}
+						className={['icon-combo', 'colourful']}
 						data-season={state.current ? state.current.id : 'none'}
 					>
 						<Icon />
@@ -719,10 +719,10 @@ export function append_nav() {
 							}}
 						/>
 					</Tracklist>
-					<Div class='status-time'>
+					<Div className='status-time'>
 						{status.active ? (
 							<p
-								class={[
+								className={[
 									'status-text',
 									'status-time-text',
 									'chartlist-now-scrobbling',
@@ -732,7 +732,7 @@ export function append_nav() {
 							</p>
 						) : (
 							<p
-								class={[
+								className={[
 									'status-text',
 									'status-time-text',
 									'inactive',
@@ -816,7 +816,7 @@ export function append_nav() {
 					pages.notifications.content = () => {
 						useSettings.set('inbox_view', 'notifications');
 
-						const elem = <div class='inbox-content' />;
+						const elem = <div className='inbox-content' />;
 						page.state.inbox_content = elem;
 						page.state.notifications_content = elem;
 						page.state.messages_content = elem;
@@ -827,7 +827,7 @@ export function append_nav() {
 					pages.messages.content = () => {
 						useSettings.set('inbox_view', 'messages');
 
-						const elem = <div class='inbox-content' />;
+						const elem = <div className='inbox-content' />;
 						page.state.inbox_content = elem;
 						page.state.notifications_content = elem;
 						page.state.messages_content = elem;
@@ -1145,7 +1145,7 @@ export function append_nav() {
 				instance.replaceChildren(
 					<>
 						<Div
-							class='auth-menu-v2'
+							className='auth-menu-v2'
 							style={
 								{
 									'--page-height': `${height}px`,
@@ -1153,17 +1153,20 @@ export function append_nav() {
 							}
 						>
 							<Div
-								class={['side', 'primary']}
+								className={['side', 'primary']}
 								onClick={() => {
 									auth_menu.hide();
 								}}
 							>
-								<Div class='auth-bg-container' ref={auth_bg}>
+								<Div
+									className='auth-bg-container'
+									ref={auth_bg}
+								>
 									{!auth.avatar.endsWith(
 										'818148bf682d429dc215c1705eb27b98.png',
 									) && (
 										<Div
-											class='bg'
+											className='bg'
 											style={{
 												backgroundImage: `url(${avatar(
 													auth.avatar,
@@ -1173,8 +1176,13 @@ export function append_nav() {
 										/>
 									)}
 								</Div>
-								<Div class='auth-menu-header'>
-									<Div class={['avatar', 'auth-menu-avatar']}>
+								<Div className='auth-menu-header'>
+									<Div
+										className={[
+											'avatar',
+											'auth-menu-avatar',
+										]}
+									>
 										<img
 											src={avatar(
 												auth.avatar,
@@ -1194,14 +1202,14 @@ export function append_nav() {
 												)}
 									</Div>
 									<Div
-										class='auth-menu-name'
+										className='auth-menu-name'
 										ref={auth_header}
 									>
-										<span class='at'>@</span>
+										<span className='at'>@</span>
 										{auth.name!}
 									</Div>
 									<a
-										class='link-block-cover-link'
+										className='link-block-cover-link'
 										href={`${root}user/${auth.name}`}
 										onClick={() => {
 											auth_menu.hide();
@@ -1211,14 +1219,14 @@ export function append_nav() {
 							</Div>
 							{bool(update_required) && (
 								<Div
-									class='update-available-banner'
+									className='update-available-banner'
 									onClick={() => {
 										prompt_for_update();
 										auth_menu.hide();
 									}}
 								>
-									<div class='update-available-inner'>
-										<div class='update-container'>
+									<div className='update-available-inner'>
+										<div className='update-container'>
 											<Icon name={icons.update} />
 										</div>
 										<span>
@@ -1271,7 +1279,7 @@ export function append_nav() {
 								)}
 							</ButtonCombo>
 							<MenuSeparator />
-							<div class='side' data-page='1' ref={side}>
+							<div className='side' data-page='1' ref={side}>
 								<NavigationPage1
 									instance={auth_menu}
 									side={side}
@@ -1281,7 +1289,7 @@ export function append_nav() {
 									token={token!}
 								/>
 								<div
-									class='side-page'
+									className='side-page'
 									data-page='2'
 									ref={next_side}
 								/>
@@ -1295,7 +1303,7 @@ export function append_nav() {
 						if (cache.banner) {
 							auth_bg.current.replaceChildren(
 								<div
-									class='bg'
+									className='bg'
 									style={{
 										backgroundImage: `url(${cache.banner})`,
 									}}
@@ -1745,7 +1753,7 @@ function NavigationPage1({
 	const items = useSettings.get('navigation_items') as string[];
 
 	const wrap = (
-		<div class='side-page' data-page={1}>
+		<div className='side-page' data-page={1}>
 			{items.map((val: string) => {
 				let elem;
 
@@ -1825,12 +1833,12 @@ function NavigationPage1({
 
 				if (count > 0) {
 					elem.replaceChildren(
-						<div class='auth-dropdown-item-row'>
-							<span class='auth-dropdown-item-left'>
+						<div className='auth-dropdown-item-row'>
+							<span className='auth-dropdown-item-left'>
 								<Icon name={formal.icon} />
 								{formal.name}
 							</span>
-							<span class='auth-dropdown-item-right'>
+							<span className='auth-dropdown-item-right'>
 								{count}
 							</span>
 						</div>,
@@ -1939,7 +1947,7 @@ function NavigationPage1({
 					{tl(trans.settings)}
 				</Button>
 				<ButtonComboSeparator />
-				<form class='chibi'>
+				<form className='chibi'>
 					<input
 						type='hidden'
 						name='csrfmiddlewaretoken'
@@ -2039,18 +2047,18 @@ function NavigationFriend({ instance, name, starred }: NavigationFriendProps) {
 	const elem = (
 		<a
 			href={`${root}user/${name}`}
-			class={['dropdown-menu-clickable-item', 'v2']}
+			className={['dropdown-menu-clickable-item', 'v2']}
 			onClick={() => {
 				instance.hide();
 			}}
 		>
 			<Icon name={icons.user} />
 			<span>
-				<span class='at'>@</span>
+				<span className='at'>@</span>
 				{name}
 			</span>
 			{starred && (
-				<span class={['star-icon', 'colourful']}>
+				<span className={['star-icon', 'colourful']}>
 					<Icon name={icons.starred_friend} />
 				</span>
 			)}
@@ -2062,21 +2070,23 @@ function NavigationFriend({ instance, name, starred }: NavigationFriendProps) {
 			<>
 				<Icon name={icons.user} />
 				{cache.username && valid ? (
-					<span class='username-combo'>
-						<span class='username-custom'>{cache.username}</span>
-						<span class='username-original'>
-							<span class='at'>@</span>
+					<span className='username-combo'>
+						<span className='username-custom'>
+							{cache.username}
+						</span>
+						<span className='username-original'>
+							<span className='at'>@</span>
 							{name}
 						</span>
 					</span>
 				) : (
 					<span>
-						<span class='at'>@</span>
+						<span className='at'>@</span>
 						{name}
 					</span>
 				)}
 				{starred && (
-					<span class={['star-icon', 'colourful']}>
+					<span className={['star-icon', 'colourful']}>
 						<Icon name={icons.starred_friend} />
 					</span>
 				)}
@@ -2280,13 +2290,13 @@ function NavigationLanguage({
 		<button
 			name={code}
 			type='submit'
-			class={['dropdown-menu-clickable-item', 'v2', 'flex-button']}
+			className={['dropdown-menu-clickable-item', 'v2', 'flex-button']}
 			onClick={onChange}
 			aria-selected={active}
 			{...exclude}
 		>
-			<Div class='auth-dropdown-item-row'>
-				<Span class='auth-dropdown-item-left'>
+			<Div className='auth-dropdown-item-row'>
+				<Span className='auth-dropdown-item-left'>
 					<Flag
 						code={(
 							convert_lang_to_country[code] || code
@@ -2296,8 +2306,8 @@ function NavigationLanguage({
 					{get_language_name(code)}
 				</Span>
 				{code in lang_info && (
-					<Span class='auth-dropdown-item-right'>
-						<Div class='bleh-icon checkmark' ref={checkmark} />
+					<Span className='auth-dropdown-item-right'>
+						<Div className='bleh-icon checkmark' ref={checkmark} />
 					</Span>
 				)}
 			</Div>

@@ -15,8 +15,8 @@ export function Brand({ className }: BrandProps) {
 	const inner = createRef();
 
 	const elem = (
-		<div class={['bleh-logo', className]}>
-			<div class={['brand-inner']} ref={inner} />
+		<div className={['bleh-logo', className]}>
+			<div className={['brand-inner']} ref={inner} />
 		</div>
 	);
 

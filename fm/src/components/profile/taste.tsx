@@ -31,7 +31,7 @@ interface TasteArtistProps {
 export function TasteArtist({ artist }: TasteArtistProps) {
 	return (
 		<a
-			class='taste-artist'
+			className='taste-artist'
 			href={`${root}music/${redirect()}${sanitise(artist)}`}
 		>
 			{artist}
@@ -155,57 +155,57 @@ export function ProfileTaste({
 	);
 
 	const taste_wrap = (
-		<Section class={['profile-taste', 'colourful']} data-taste={tier}>
-			<Div class='profile-taste-texture'>
+		<Section className={['profile-taste', 'colourful']} data-taste={tier}>
+			<Div className='profile-taste-texture'>
 				<Icon />
 				<Icon />
 				<Icon />
 			</Div>
-			<Div class='profile-taste-top'>
-				<Div class={['profile-taste-top-badges']}>
-					<Div class='profile-taste-top-icon'>
+			<Div className='profile-taste-top'>
+				<Div className={['profile-taste-top-badges']}>
+					<Div className='profile-taste-top-icon'>
 						<Icon />
 						{!['super', 'very_low'].includes(tier) && (
 							<Icon className='profile-taste-top-icon-back' />
 						)}
 					</Div>
-					<Div class='profile-taste-top-badge-percent'>
+					<Div className='profile-taste-top-badge-percent'>
 						{percentage.slice(0, -1)}
-						<span class='percent-marker'>%</span>
+						<span className='percent-marker'>%</span>
 					</Div>
-					<Div class='profile-taste-top-badge-formal'>{formal}</Div>
+					<Div className='profile-taste-top-badge-formal'>{formal}</Div>
 				</Div>
-				<div class={['profile-taste-top-bar']}>
+				<div className={['profile-taste-top-bar']}>
 					<Div
-						class={['profile-taste-top-bar-fill']}
+						className={['profile-taste-top-bar-fill']}
 						style={{ width: percentage }}
 					/>
 				</div>
 			</Div>
-			<Div class='profile-taste-middle'>
+			<Div className='profile-taste-middle'>
 				{valentine && (
 					<>
-						<Div class='profile-taste-valentine-top'>
-							<Div class={['profile-taste-avatar', 'avatar']}>
+						<Div className='profile-taste-valentine-top'>
+							<Div className={['profile-taste-avatar', 'avatar']}>
 								<img
 									src={avatar(auth.avatar!, 'avatar170s')}
 									alt={auth.name!}
 								/>
 							</Div>
-							<Div class='profile-taste-heart'>
+							<Div className='profile-taste-heart'>
 								<Icon />
 							</Div>
-							<Div class={['profile-taste-avatar', 'avatar']}>
+							<Div className={['profile-taste-avatar', 'avatar']}>
 								<img
 									src={avatar(page.avatar, 'avatar170s')}
 									alt={page.name}
 								/>
 							</Div>
 						</Div>
-						<Div class='profile-taste-valentine'>
+						<Div className='profile-taste-valentine'>
 							{tl(trans.valentine_header, {
 								u: (
-									<i class='profile-taste-valentine-subtle'>
+									<i className='profile-taste-valentine-subtle'>
 										{page.name}
 									</i>
 								),
@@ -213,7 +213,7 @@ export function ProfileTaste({
 						</Div>
 					</>
 				)}
-				<Div class='profile-taste-artists'>
+				<Div className='profile-taste-artists'>
 					{tl(trans.you_share_artists_with, {
 						artists: (
 							<>
@@ -238,7 +238,7 @@ export function ProfileTaste({
 				</Div>
 			</Div>
 			{artists.length > 0 && (
-				<Div class='profile-taste-lower'>
+				<Div className='profile-taste-lower'>
 					<SeeMore opens={taste_menu}>
 						{tl(trans.view_details)}
 					</SeeMore>

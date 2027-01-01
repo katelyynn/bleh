@@ -16,7 +16,7 @@ interface HeatmapTooltipProps {
 export function HeatmapTooltip({ date, value }: HeatmapTooltipProps) {
 	return (
 		<Tooltip>
-			<span class='tooltip-label'>{date}:</span> {value}
+			<span className='tooltip-label'>{date}:</span> {value}
 		</Tooltip>
 	);
 }
@@ -31,7 +31,7 @@ export function HeatmapDates() {
 	days = days.slice(1).concat(days[0]);
 
 	return (
-		<div class='heatmap-dates'>
+		<div className='heatmap-dates'>
 			{days.map((day) => (
 				<HeatmapDate date={day} />
 			))}
@@ -44,5 +44,5 @@ interface HeatmapDateProps {
 }
 
 function HeatmapDate({ date }: HeatmapDateProps) {
-	return <div class='heatmap-date'>{date}</div>;
+	return <div className='heatmap-date'>{date}</div>;
 }

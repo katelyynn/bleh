@@ -148,7 +148,7 @@ export function page_with_users() {
 	if (user_list) no_data_neighbours = undefined;
 
 	page.structure.main!.replaceChildren(
-		<section class='users'>
+		<section className='users'>
 			{!no_data &&
 				!no_data_neighbours &&
 				setting({

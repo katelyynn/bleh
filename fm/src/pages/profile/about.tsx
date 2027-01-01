@@ -168,7 +168,7 @@ export function profile_about(
 												<TranslatedHeader
 													from={detected}
 												/>
-												<div class='translated-body'>
+												<div className='translated-body'>
 													{res.translated}
 												</div>
 											</>,

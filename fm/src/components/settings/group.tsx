@@ -30,7 +30,7 @@ export function SettingGroup({
 }: SettingGroupProps) {
 	const elem = (
 		<div
-			class={[
+			className={[
 				'setting-group',
 				blend && 'blend',
 				minWidth && 'min-width',

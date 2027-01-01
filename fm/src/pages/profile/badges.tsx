@@ -15,17 +15,17 @@ export function ProfileBadges({ children }: WithChildren) {
 
 	const elem = (
 		<div
-			class={[
+			className={[
 				'profile-badges-scroller-container',
 				refresh && 'header-refresh',
 			]}
 		>
 			<div
-				class={['profile-badges-scroller', refresh && 'header-refresh']}
+				className={['profile-badges-scroller', refresh && 'header-refresh']}
 				ref={list}
 			>
 				<div
-					class={[
+					className={[
 						'badges',
 						'profile-badges',
 						refresh && 'header-refresh',

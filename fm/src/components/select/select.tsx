@@ -62,14 +62,14 @@ export function Select({
 
 	const wrap = (
 		<div
-			class={['select-wrap', 'custom-selector', className && className]}
+			className={['select-wrap', 'custom-selector', className && className]}
 			ref={ref}
 			{...exclude}
 		>
 			<select name={name} ref={select} {...exclude} />
 			<button
 				type='button'
-				class={[
+				className={[
 					'btn',
 					'select-button',
 					inSettings && 'select-in-settings',
@@ -79,13 +79,13 @@ export function Select({
 				{...exclude}
 			>
 				<span
-					class='select-value-indicator'
+					className='select-value-indicator'
 					ref={indicator}
 					{...exclude}
 				/>
 			</button>
 			<input
-				class={['select-input']}
+				className={['select-input']}
 				onInput={() => {
 					temporary_focus = -1;
 					search();
@@ -273,7 +273,7 @@ export function Select({
 							return (
 								<button
 									type='button'
-									class={[
+									className={[
 										'btn',
 										'dropdown-menu-clickable-item',
 										'icon-mask',
@@ -291,11 +291,11 @@ export function Select({
 						}
 
 						if (val.text == 'sep') {
-							return <div class='sep' key={i} />;
+							return <div className='sep' key={i} />;
 						}
 
 						return (
-							<div class='select-header' key={i}>
+							<div className='select-header' key={i}>
 								{select_text(val.text)}
 							</div>
 						);
@@ -306,7 +306,7 @@ export function Select({
 					return (
 						<button
 							type='button'
-							class={[
+							className={[
 								'btn',
 								'dropdown-menu-clickable-item',
 								'select-item',
@@ -328,7 +328,7 @@ export function Select({
 					);
 				})}
 				{allowArbitrary && !query && (
-					<div class='select-header'>
+					<div className='select-header'>
 						{tl(trans.select_arbitrary)}
 					</div>
 				)}
@@ -436,7 +436,7 @@ export function convert_to_select(button: Element | null) {
 	return;
 
 	button.appendChild(
-		<span class='select-indicator'>
+		<span className='select-indicator'>
 			<Icon name={icons.arrow_down} identifier='select' />
 		</span>,
 	);

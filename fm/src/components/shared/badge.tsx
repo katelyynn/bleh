@@ -174,7 +174,7 @@ export function create_badge(
 
 	const elem = (
 		<span
-			class={[
+			className={[
 				on_avatar ? 'avatar-status-dot' : 'label no-hover',
 				long && 'expand',
 				small && 'small',
@@ -190,7 +190,7 @@ export function create_badge(
 	);
 
 	if (small) {
-		elem.appendChild(<span class='badge-back' />);
+		elem.appendChild(<span className='badge-back' />);
 	}
 
 	if (badge.translation_code) {

@@ -9,7 +9,7 @@ import { Icon, icons } from './icon';
 
 export function UnderConstruction() {
 	return (
-		<div class={['under-construction', 'colourful']}>
+		<div className={['under-construction', 'colourful']}>
 			<Icon name={icons.construction} />
 			<p>{tl(trans.under_construction)}</p>
 		</div>

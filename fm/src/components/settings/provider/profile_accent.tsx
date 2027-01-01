@@ -64,16 +64,16 @@ export function ProfileAccent({
 	const preview = createRef();
 
 	const elem = (
-		<div class='setting' data-type='info' ref={ref} disabled={disabled}>
+		<div className='setting' data-type='info' ref={ref} disabled={disabled}>
 			<SettingLabel
 				name={tl(trans.profile_accent.name)}
 				body={tl(trans.profile_accent.body)}
 				icon={icons.accent}
 				sponsorOnly
 			/>
-			<div class={['info', 'setting-inner']}>
-				<div class='colour-tile-and-button'>
-					<div class={['colour-tile', 'colourful']} ref={preview} />
+			<div className={['info', 'setting-inner']}>
+				<div className='colour-tile-and-button'>
+					<div className={['colour-tile', 'colourful']} ref={preview} />
 					<Button onClick={present}>
 						<Icon name={icons.edit} />
 						{tl(trans.edit)}

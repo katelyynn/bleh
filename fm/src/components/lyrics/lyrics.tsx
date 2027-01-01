@@ -29,8 +29,8 @@ interface LyricsSnippetProps {
 
 export function LyricsSnippetPlaceholder({ children, ref }: WithChildren) {
 	return (
-		<div class='lyrics-snippet-btn' ref={ref as Ref<HTMLDivElement>}>
-			<div class='lyrics-snippet-placeholder'>
+		<div className='lyrics-snippet-btn' ref={ref as Ref<HTMLDivElement>}>
+			<div className='lyrics-snippet-placeholder'>
 				{!children ? (
 					<LoadingState>{tl(trans.loading_lyrics)}</LoadingState>
 				) : (
@@ -84,8 +84,8 @@ export function LyricsSnippet({ lyrics, id, art }: LyricsSnippetProps) {
 
 	const inner = createRef();
 	const elem = (
-		<div class='lyrics-snippet-btn' onClick={open}>
-			<div class='lyric-segment-snippet' ref={inner} />
+		<div className='lyrics-snippet-btn' onClick={open}>
+			<div className='lyric-segment-snippet' ref={inner} />
 		</div>
 	);
 
@@ -98,7 +98,7 @@ export function LyricsSnippet({ lyrics, id, art }: LyricsSnippetProps) {
 					}
 
 					return (
-						<p class='lyric-line-snippet'>
+						<p className='lyric-line-snippet'>
 							<LyricLineInner line={line} />
 						</p>
 					);
@@ -168,7 +168,7 @@ function lyricsModal(
 		}),
 		body: (
 			<>
-				<div class='lyric-search'>
+				<div className='lyric-search'>
 					<Input
 						className='lyrics-search-input'
 						placeholder={tl(trans.search_lyrics) as string}
@@ -178,7 +178,7 @@ function lyricsModal(
 					/>
 					<SettingCheckbox bind='romanise_lyrics' standalone />
 				</div>
-				<div class='lyric-segments' ref={container} />
+				<div className='lyric-segments' ref={container} />
 				{id && (
 					<CardTip gap={false}>
 						{tl(trans.sourced_from, {
@@ -232,7 +232,7 @@ interface LyricSegmentProps {
 
 function LyricSegment({ lines }: LyricSegmentProps) {
 	return (
-		<div class='lyric-segment'>
+		<div className='lyric-segment'>
 			{lines.map((line) => {
 				if (useSettings.get('romanise_lyrics')) {
 					line = romanise(line, true);
@@ -240,7 +240,7 @@ function LyricSegment({ lines }: LyricSegmentProps) {
 
 				const elem = (
 					<p
-						class='lyric-line'
+						className='lyric-line'
 						onClick={() => {
 							elem.scrollIntoView({
 								behavior: 'smooth',
@@ -279,7 +279,7 @@ function LyricLineInner({ line }: LyricLineInnerProps) {
 			{match[2] && (
 				<>
 					{' '}
-					<span class='lyric-line-adlib'>({match[2]})</span>
+					<span className='lyric-line-adlib'>({match[2]})</span>
 				</>
 			)}
 			{match[3] && <> {match[3]}</>}

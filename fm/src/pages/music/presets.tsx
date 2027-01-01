@@ -19,14 +19,14 @@ export function SymbolPresets() {
 	];
 
 	return (
-		<section class='wiki-presets-panel'>
+		<section className='wiki-presets-panel'>
 			<PanelHead icon={icons.wiki}>{tl(trans.symbol_presets)}</PanelHead>
-			<div class='presets'>
+			<div className='presets'>
 				{presets.map((preset) => (
 					<SymbolPreset preset={preset} />
 				))}
 			</div>
-			<ul class='wiki-standards generic-list'>
+			<ul className='wiki-standards generic-list'>
 				{standards.map((standard) => (
 					<li>{standard}</li>
 				))}
@@ -41,7 +41,7 @@ interface SymbolPresetProps {
 
 function SymbolPreset({ preset }: SymbolPresetProps) {
 	const elem = (
-		<div class='preset' onClick={() => copy(preset)}>
+		<div className='preset' onClick={() => copy(preset)}>
 			{preset}
 		</div>
 	);

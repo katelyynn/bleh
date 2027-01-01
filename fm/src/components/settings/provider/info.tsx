@@ -33,9 +33,9 @@ export function SettingInfo({
 	const info = createRef();
 
 	const elem = (
-		<div class='setting' data-type='info' ref={ref} {...exclude}>
+		<div className='setting' data-type='info' ref={ref} {...exclude}>
 			<SettingLabel name={name} body={body} icon={icon} />
-			<div class='info' ref={info} {...exclude} />
+			<div className='info' ref={info} {...exclude} />
 		</div>
 	) as SettingInfoElement;
 

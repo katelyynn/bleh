@@ -56,7 +56,7 @@ export function bleh_gallery() {
 			} else page.structure.nav!.after(gallery_section);
 
 			// move image details to main column
-			image_details = <section class='image-details' />;
+			image_details = <section className='image-details' />;
 		} else {
 			image_details = page.structure.main.querySelector('.image-details');
 			image_details.innerHTML = '';
@@ -86,7 +86,7 @@ export function bleh_gallery() {
 	const breadcrumb_name = breadcrumbs.querySelector('.subpage-title');
 
 	image_details.insertBefore(
-		<Div class='image-title-container'>
+		<Div className='image-title-container'>
 			<SubText flex spaceBetween>
 				<Breadcrumb
 					items={[
@@ -99,7 +99,7 @@ export function bleh_gallery() {
 				/>
 				{image_date}
 			</SubText>
-			<Div class='title-layer'>{image_title}</Div>
+			<Div className='title-layer'>{image_title}</Div>
 		</Div>,
 		image_sidebar,
 	);
@@ -651,7 +651,7 @@ function patch_gallery_image_listing() {
 	const nav = (
 		<PageToolbar>
 			<nav
-				class={[
+				className={[
 					'navlist',
 					'secondary-nav',
 					'navlist--more',
@@ -659,30 +659,30 @@ function patch_gallery_image_listing() {
 					ff('header-refresh') && 'header-refresh',
 				]}
 			>
-				<ul class='navlist-items'>
+				<ul className='navlist-items'>
 					<li
-						class={[
+						className={[
 							'navlist-item',
 							'secondary-nav-item',
 							'secondary-nav-item--gallery-overview',
 						]}
 					>
 						<a
-							class='secondary-nav-item-link'
+							className='secondary-nav-item-link'
 							onClick={() => gallery_tab('all')}
 						>
 							{tl(trans.photos)}
 						</a>
 					</li>
 					<li
-						class={[
+						className={[
 							'navlist-item',
 							'secondary-nav-item',
 							'secondary-nav-item--gallery-bookmarks',
 						]}
 					>
 						<a
-							class='secondary-nav-item-link'
+							className='secondary-nav-item-link'
 							onClick={() => gallery_tab('saved')}
 						>
 							{tl(trans.saved)}

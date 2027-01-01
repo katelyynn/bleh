@@ -233,7 +233,7 @@ export function SettingList({
 
 	const elem = (
 		<div
-			class={['setting', standalone && 'standalone']}
+			className={['setting', standalone && 'standalone']}
 			data-type='list'
 			id={`setting_${bind}`}
 			onMouseEnter={onMouseEnter}

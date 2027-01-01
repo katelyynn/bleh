@@ -21,9 +21,9 @@ interface AvatarDecorationProps {
 
 export function AvatarDecoration({ type, children }: AvatarDecorationProps) {
 	return (
-		<div class='avatar-decoration-container'>
+		<div className='avatar-decoration-container'>
 			{children}
-			<div class='avatar-decoration' data-type={type} />
+			<div className='avatar-decoration' data-type={type} />
 		</div>
 	);
 }

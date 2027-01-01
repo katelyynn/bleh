@@ -382,10 +382,10 @@ function profile_panel() {
 	const preview = createRef();
 
 	page.structure.side!.replaceChildren(
-		<section class='about-me-preview'>
+		<section className='about-me-preview'>
 			<h2>{tl(trans.about_me_preview)}</h2>
 			<span
-				class={['bleh--about-me-preview', 'markdown-body']}
+				className={['bleh--about-me-preview', 'markdown-body']}
 				ref={preview}
 			/>
 		</section>,
@@ -409,7 +409,7 @@ function profile_panel() {
 			<PanelHead icon={icons.profile}>{tl(trans.profile)}</PanelHead>
 			{alert}
 			<form
-				class='dont-move'
+				className='dont-move'
 				action={`${root}settings`}
 				name='profile-form'
 				method='post'
@@ -422,11 +422,11 @@ function profile_panel() {
 						icon={icons.profile}
 					>
 						<div
-							class={['avatar', 'image-uploader']}
+							className={['avatar', 'image-uploader']}
 							onClick={() => avatar()}
 						>
 							<img src={avatar_url} loading='lazy' />
-							<div class={['avatar-overlay', 'icon-mask']} />
+							<div className={['avatar-overlay', 'icon-mask']} />
 						</div>
 					</SettingInfo>
 					<ProfileName
@@ -481,10 +481,10 @@ function profile_panel() {
 						}}
 						ref={accent}
 					/>
-					<div class='setting' data-type='text'>
+					<div className='setting' data-type='text'>
 						<SettingLabel name={tl(trans.about)} icon={icons.about}>
 							<p
-								class={['tip', 'characters', 'colourful']}
+								className={['tip', 'characters', 'colourful']}
 								ref={chars}
 							>
 								{tl(trans.value_characters_max, {
@@ -576,7 +576,7 @@ function avatar() {
 		title: tl(trans.change_avatar),
 		body: (
 			<>
-				<div class='avatar-change-form' ref={form}>
+				<div className='avatar-change-form' ref={form}>
 					<form
 						action={`${root}settings`}
 						name='avatar-form'
@@ -605,7 +605,7 @@ function avatar() {
 							style={{ display: 'none' }}
 						/>
 					</form>
-					<div class='avatar-change-divider'>{tl(trans.or)}</div>
+					<div className='avatar-change-divider'>{tl(trans.or)}</div>
 					<form
 						action={`${root}settings/avatar/delete`}
 						name='avatar-form'
@@ -671,7 +671,7 @@ function avatar() {
 			title: tl(trans.crop_avatar),
 			body: (
 				<>
-					<div class='crop'>
+					<div className='crop'>
 						<img src={file} ref={crop_image} />
 					</div>
 					<p>{tl(trans.crop_notice)}</p>

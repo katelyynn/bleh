@@ -57,7 +57,7 @@ export function bleh_charts() {
 			const count = listeners.firstChild.nextSibling;
 			count?.remove();
 			listeners.insertBefore(
-				<Div class='chart-tile-listeners-block'>
+				<Div className='chart-tile-listeners-block'>
 					<Icon name={icons.listeners} />
 					{count.textContent}
 				</Div>,
@@ -79,7 +79,7 @@ export function bleh_charts() {
 		);
 		images.forEach((image: HTMLImageElement) => {
 			image.parentElement.appendChild(
-				<Div class='chart-header-thumbnail-container'>{image}</Div>,
+				<Div className='chart-header-thumbnail-container'>{image}</Div>,
 			);
 		});
 
@@ -98,7 +98,7 @@ export function bleh_charts() {
 
 	const elements = page.structure.container.querySelectorAll(':scope>*');
 
-	const panel = <Section class='charts-panel-v2' />;
+	const panel = <Section className='charts-panel-v2' />;
 
 	elements.forEach((e, i) => {
 		if (i < 3) return;

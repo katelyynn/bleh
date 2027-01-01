@@ -159,7 +159,7 @@ function render_graph(
 	});
 
 	scrobble_canvas_container.appendChild(
-		<div class='monthly-chart-line'>{scrobble_canvas}</div>,
+		<div className='monthly-chart-line'>{scrobble_canvas}</div>,
 	);
 
 	const max = Math.max(...values);
@@ -167,8 +167,8 @@ function render_graph(
 
 	axes.replaceChildren(
 		<>
-			<div class='summary-line-value'>{max}</div>
-			<div class={['summary-line-value', 'minimum']}>{min}</div>
+			<div className='summary-line-value'>{max}</div>
+			<div className={['summary-line-value', 'minimum']}>{min}</div>
 		</>,
 	);
 
@@ -215,7 +215,7 @@ function render_graph(
 		});
 
 		scrobble_canvas_container.appendChild(
-			<div class='monthly-chart-pie'>{scrobble_canvas_2}</div>,
+			<div className='monthly-chart-pie'>{scrobble_canvas_2}</div>,
 		);
 	}
 }

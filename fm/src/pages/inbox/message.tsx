@@ -22,13 +22,13 @@ export function MessageSender({ image, name }: MessageSenderProps) {
 	const avi = createRef();
 
 	const elem = (
-		<div class={['message-sender', 'colourful']}>
-			<div class='inbox-message-sender-avatar'>
-				<span class='avatar' ref={avi}>
+		<div className={['message-sender', 'colourful']}>
+			<div className='inbox-message-sender-avatar'>
+				<span className='avatar' ref={avi}>
 					<img src={avatar(image, 'avatar170s')} loading='lazy' />
 				</span>
 			</div>
-			<a class='inbox-message-sender-name' href={`${root}user/${name}`}>
+			<a className='inbox-message-sender-name' href={`${root}user/${name}`}>
 				{name}
 			</a>
 		</div>
@@ -41,5 +41,5 @@ export function MessageSender({ image, name }: MessageSenderProps) {
 }
 
 export function MessageContent({ children }: WithChildren) {
-	return <div class='message-content'>{children}</div>;
+	return <div className='message-content'>{children}</div>;
 }

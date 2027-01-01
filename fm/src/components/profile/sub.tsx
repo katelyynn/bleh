@@ -42,9 +42,9 @@ export function SubTextPair({
 	}
 
 	const elem = (
-		<dl class={['sub-text-pair', `sub-text-${type}`]}>
+		<dl className={['sub-text-pair', `sub-text-${type}`]}>
 			<SubTextLabel icon={icon} text={label} />
-			<dd class={['sub-text-item', !isText && 'not-text']}>{value}</dd>
+			<dd className={['sub-text-item', !isText && 'not-text']}>{value}</dd>
 		</dl>
 	);
 
@@ -60,13 +60,13 @@ interface SubTextLabelProps {
 
 function SubTextLabel({ icon, text }: SubTextLabelProps) {
 	return (
-		<dt class='sub-text-label'>
+		<dt className='sub-text-label'>
 			<Icon name={icon} />
-			<span class='sub-text-label-sr'>{text}</span>
+			<span className='sub-text-label-sr'>{text}</span>
 		</dt>
 	);
 }
 
 export function SubTextDot() {
-	return <div class='sub-text-dot' />;
+	return <div className='sub-text-dot' />;
 }

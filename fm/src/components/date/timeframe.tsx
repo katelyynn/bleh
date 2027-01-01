@@ -71,7 +71,7 @@ export function HybridTimeframePicker({
 	const elem = (
 		<button
 			type='button'
-			class={[
+			className={[
 				'btn',
 				'flex-button',
 				'select-button',
@@ -137,9 +137,9 @@ export function HybridTimeframePicker({
 		).reverse();
 
 		const elem = (
-			<div class='timeframe-menu-content'>
-				<div class='date-range-picker-presets-wrap'>
-					<ul class={['date-range-picker-presets']}>
+			<div className='timeframe-menu-content'>
+				<div className='date-range-picker-presets-wrap'>
+					<ul className={['date-range-picker-presets']}>
 						<TimeframePreset
 							type='date_preset=LAST_7_DAYS'
 							append={buttons}
@@ -157,7 +157,7 @@ export function HybridTimeframePicker({
 						/>
 					</ul>
 					<ul
-						class={[
+						className={[
 							'date-range-picker-presets',
 							'date-range-picker-presets--col-2',
 						]}
@@ -179,7 +179,7 @@ export function HybridTimeframePicker({
 						/>
 					</ul>
 				</div>
-				<div class='date-range-picker-years'>
+				<div className='date-range-picker-years'>
 					{years.map((year) => (
 						<TimeframePreset
 							type={`from=${year}-01-01&rangetype=year`}
@@ -216,10 +216,10 @@ export function HybridTimeframePicker({
 		let to;
 
 		const elem = (
-			<div class='timeframe-menu-content'>
-				<div class='timeframe-picker-custom'>
-					<div class='timeframe-picker-item'>
-						<label class='timeframe-picker-label'>
+			<div className='timeframe-menu-content'>
+				<div className='timeframe-picker-custom'>
+					<div className='timeframe-picker-item'>
+						<label className='timeframe-picker-label'>
 							{tl(trans.from)}
 						</label>
 						{
@@ -238,8 +238,8 @@ export function HybridTimeframePicker({
 							}))
 						}
 					</div>
-					<div class='timeframe-picker-item'>
-						<label class='timeframe-picker-label'>
+					<div className='timeframe-picker-item'>
+						<label className='timeframe-picker-label'>
 							{tl(trans.to)}
 						</label>
 						{
@@ -328,7 +328,7 @@ function TimeframePreset({
 	onChange,
 }: TimeframePresetProps) {
 	const elem = (
-		<li class='date-range-picker-preset'>
+		<li className='date-range-picker-preset'>
 			<Button
 				className='date-picker-preset-item'
 				onClick={() => onChange?.(type)}

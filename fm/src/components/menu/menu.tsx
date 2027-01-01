@@ -14,7 +14,7 @@ export function MenuContents({ children }: WithChildren) {
 
 export function MenuLabel({ children }: WithChildren) {
 	return (
-		<label class='menu-label' {...exclude}>
+		<label className='menu-label' {...exclude}>
 			{children}
 		</label>
 	);

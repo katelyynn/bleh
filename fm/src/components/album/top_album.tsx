@@ -29,24 +29,24 @@ export function TopAlbum({
 	href,
 }: TopAlbumProps) {
 	const elem = (
-		<li class='artist-top-albums-item-wrap' {...exclude}>
+		<li className='artist-top-albums-item-wrap' {...exclude}>
 			<Div
-				class={[
+				className={[
 					'artist-top-albums-item',
 					'js-link-block',
 					'link-block',
 				]}
 				data-kate-processed='true'
 			>
-				<h3 class='artist-top-albums-item-name' {...exclude}>
-					<a class={['link-block-target']} href={href} {...exclude}>
+				<h3 className='artist-top-albums-item-name' {...exclude}>
+					<a className={['link-block-target']} href={href} {...exclude}>
 						{name}
 					</a>
 				</h3>
 				<meta itemProp='byArtist' content={artist} {...exclude} />
 				{listeners && (
 					<p
-						class={[
+						className={[
 							'artist-top-albums-item-aux-text',
 							'artist-top-albums-item-listeners',
 						]}
@@ -56,13 +56,13 @@ export function TopAlbum({
 					</p>
 				)}
 				{(date || tracks) && (
-					<p class='artist-top-albums-item-aux-text' {...exclude}>
+					<p className='artist-top-albums-item-aux-text' {...exclude}>
 						{date}
 						{tracks && ` · ${tracks}`}
 					</p>
 				)}
-				<Div class='media-item'>
-					<Span class={['artist-top-albums-item-image', 'cover-art']}>
+				<Div className='media-item'>
+					<Span className={['artist-top-albums-item-image', 'cover-art']}>
 						{image ? (
 							<img
 								src={image}
@@ -71,12 +71,12 @@ export function TopAlbum({
 								{...exclude}
 							/>
 						) : (
-							<img class='missing-album' {...exclude} />
+							<img className='missing-album' {...exclude} />
 						)}
 					</Span>
 				</Div>
 				<a
-					class={[
+					className={[
 						'js-link-block-cover-link',
 						'link-block-cover-link',
 					]}

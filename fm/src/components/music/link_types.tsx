@@ -26,8 +26,8 @@ export function create_music_links(col_main: HTMLElement) {
 
 	const link_container = createRef();
 	const link_group = (
-		<div class='metadata-row'>
-			<div class='metadata-group'>
+		<div className='metadata-row'>
+			<div className='metadata-group'>
 				<SubText smallHeader spaceBetween>
 					{tl(trans.find_on)}
 					<SeeMore
@@ -38,7 +38,7 @@ export function create_music_links(col_main: HTMLElement) {
 						{(tl(trans.edit_links) as string).toLowerCase()}
 					</SeeMore>
 				</SubText>
-				<div class='music-links' ref={link_container} />
+				<div className='music-links' ref={link_container} />
 			</div>
 		</div>
 	);

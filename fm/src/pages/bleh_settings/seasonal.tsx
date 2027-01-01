@@ -47,7 +47,7 @@ export function seasonal() {
 
 		current_season.current.children = (
 			<div
-				class={['icon-combo', 'colourful']}
+				className={['icon-combo', 'colourful']}
 				data-season={state.current ? state.current.id : 'none'}
 			>
 				<Icon />
@@ -108,11 +108,11 @@ export function seasonal() {
 
 	page.structure.main!.replaceChildren(
 		<>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.seasonal}>
 					{tl(trans.seasonal_timeline)}
 				</PanelHead>
-				<div class='seasonal-timeline-wrapper' ref={timeline} />
+				<div className='seasonal-timeline-wrapper' ref={timeline} />
 				<SettingGroup>
 					<SettingSwitch bind='seasonal' />
 					<SettingInfo
@@ -124,13 +124,13 @@ export function seasonal() {
 					<SettingInfo name={tl(trans.next_in)} ref={next_in} />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.snow}>{tl(trans.particles)}</PanelHead>
 				<SettingGroup>
 					<SettingRadio bind='seasonal_particles' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.effects}>{tl(trans.effects)}</PanelHead>
 				<SettingGroup>
 					<SettingCheckbox bind='seasonal_overlays' />
@@ -160,8 +160,8 @@ export function SeasonalTimeline({
 	if (!useSettings.get('seasonal') || !prev || !next) return;
 
 	return (
-		<div class='seasonal-timeline-wrap'>
-			<div class='seasonal-timeline'>
+		<div className='seasonal-timeline-wrap'>
+			<div className='seasonal-timeline'>
 				<SeasonalTimelineItem season={prev} type='prev' now={now} />
 				<SeasonalTimelineItem
 					season={current}
@@ -170,10 +170,10 @@ export function SeasonalTimeline({
 				/>
 				<SeasonalTimelineItem season={next} type='next' now={now} />
 			</div>
-			<div class='seasonal-timeline-bar'>
+			<div className='seasonal-timeline-bar'>
 				{current && (
 					<div
-						class={['seasonal-timeline-current', 'colourful']}
+						className={['seasonal-timeline-current', 'colourful']}
 						data-season={current.id}
 					/>
 				)}
@@ -194,31 +194,37 @@ export function SeasonalTimelineItem({
 	now,
 }: SeasonalTimelineItemProps) {
 	let time = (
-		<p class='seasonal-desc'>{now.toLocaleString(DateTime.DATE_MED)}</p>
+		<p className='seasonal-desc'>{now.toLocaleString(DateTime.DATE_MED)}</p>
 	);
 
 	log('creating timeline item', 'season', 'info', { season, type });
 
 	if (!season) {
 		return (
-			<div class={['seasonal-timeline-item']} data-season-type='current'>
-				<div class={['seasonal-icon', 'colourful']} data-season='none'>
+			<div
+				className={['seasonal-timeline-item']}
+				data-season-type='current'
+			>
+				<div
+					className={['seasonal-icon', 'colourful']}
+					data-season='none'
+				>
 					<Icon data-season='none' />
 				</div>
 				<strong
-					class={['seasonal-name', 'colourful']}
+					className={['seasonal-name', 'colourful']}
 					data-season='none'
 				>
 					{tl(trans.seasonal.listing.none)}
 				</strong>
-				<p class='seasonal-desc'>{tl(trans.current)}</p>
+				<p className='seasonal-desc'>{tl(trans.current)}</p>
 			</div>
 		);
 	}
 
 	if (type != 'current') {
 		time = (
-			<p class='seasonal-desc'>
+			<p className='seasonal-desc'>
 				{season.start.toLocaleString(DateTime.DATE_MED)}
 			</p>
 		);
@@ -238,19 +244,22 @@ export function SeasonalTimelineItem({
 	}
 
 	return (
-		<div class={['seasonal-timeline-item']} data-season-type={type}>
-			<div class={['seasonal-icon', 'colourful']} data-season={season.id}>
+		<div className={['seasonal-timeline-item']} data-season-type={type}>
+			<div
+				className={['seasonal-icon', 'colourful']}
+				data-season={season.id}
+			>
 				<Icon data-season={season.id} />
 			</div>
 			<strong
-				class={['seasonal-name', 'colourful']}
+				className={['seasonal-name', 'colourful']}
 				data-season={season.id}
 			>
 				{tl(trans.seasonal.listing[season.id])}
 			</strong>
 			{time}
 			<div
-				class={['seasonal-timeline-bg', 'colourful']}
+				className={['seasonal-timeline-bg', 'colourful']}
 				data-season={season.id}
 				data-season-type={type}
 			/>

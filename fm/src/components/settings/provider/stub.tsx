@@ -17,7 +17,7 @@ interface SettingStubProps {
 
 export function SettingStub({ name, body, type, children }: SettingStubProps) {
 	return (
-		<div class='setting' data-type={type} {...exclude}>
+		<div className='setting' data-type={type} {...exclude}>
 			<SettingLabel name={name} body={body} />
 			{children}
 		</div>

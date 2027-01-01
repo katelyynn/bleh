@@ -35,16 +35,16 @@ export function external_url_prompt(url: string, dangerous = false) {
 			<>
 				<p>{tl(trans.leaving_site.body)}</p>
 				<Div
-					class={['external-warn-input']}
+					className={['external-warn-input']}
 					data-dangerous={String(dangerous)}
 				>
-					<Span class='scheme'>
+					<Span className='scheme'>
 						{scheme}
 						{'//'}
 					</Span>
-					<Span class='hostname'>{hostname || path}</Span>
+					<Span className='hostname'>{hostname || path}</Span>
 					{path != '/' && hostname ? (
-						<Span class='path'>{path}</Span>
+						<Span className='path'>{path}</Span>
 					) : (
 						''
 					)}

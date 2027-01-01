@@ -429,7 +429,7 @@ function processDate(date: Date, type: 'start' | 'end', year: number) {
 function prepareSnow() {
 	if (page.state.snow) return;
 
-	page.state.snow = <canvas class='snow-container' />;
+	page.state.snow = <canvas className='snow-container' />;
 	document.body.appendChild(page.state.snow);
 }
 

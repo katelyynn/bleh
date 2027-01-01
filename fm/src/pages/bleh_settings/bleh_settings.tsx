@@ -209,7 +209,7 @@ export function bleh_settings() {
 	const nav = (
 		<PageToolbar>
 			<nav
-				class={[
+				className={[
 					'navlist',
 					'secondary-nav',
 					'navlist--more',
@@ -218,18 +218,18 @@ export function bleh_settings() {
 					ff('header_refresh') ? 'header-refresh' : '',
 				]}
 			>
-				<ul class='navlist-items'>
+				<ul className='navlist-items'>
 					{Object.entries(tabs).map(([id, tab]) => {
 						if (tab.hide_if) return;
 
 						if (tab.type && tab.type == 'fill') {
-							return <div class='fill' />;
+							return <div className='fill' />;
 						}
 
 						return (
-							<li class={['navlist-item', 'secondary-nav-item']}>
+							<li className={['navlist-item', 'secondary-nav-item']}>
 								<a
-									class={[
+									className={[
 										'secondary-nav-item-link',
 										'bleh--nav',
 									]}
@@ -288,15 +288,15 @@ export function bleh_settings() {
 					{tl(trans.reset_settings)}
 				</SideAction>
 			</SideActions>
-			<Section class='bleh-about'>
+			<Section className='bleh-about'>
 				<Icon name={icons.bleh_settings} className='bleh-about-icon' />
-				<p class='bleh-about-name'>{version.brand}</p>
-				<p class='bleh-about-version'>
+				<p className='bleh-about-name'>{version.brand}</p>
+				<p className='bleh-about-version'>
 					{version.build}.{version.sku}
 				</p>
 				<Separator className='bleh-about-divider' />
-				<p class='bleh-about-extra'>florence {florence_version}</p>
-				<p class='bleh-about-extra'>
+				<p className='bleh-about-extra'>florence {florence_version}</p>
+				<p className='bleh-about-extra'>
 					{DateTime.fromISO(version.built_on).toLocaleString(
 						DateTime.DATETIME_MED,
 					)}
@@ -391,7 +391,7 @@ export async function render_setting_page(page_id) {
 		}
 
 		page.structure.main!.replaceChildren(
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.advanced}>
 					{tl(trans.troubleshooting)}
 				</PanelHead>

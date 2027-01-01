@@ -20,7 +20,9 @@ export function ProfileSummaryBlocks({
 	large,
 	children,
 }: ProfileSummaryBlocksProps) {
-	return <div class={['summary-blocks', large && 'size-lg']}>{children}</div>;
+	return (
+		<div className={['summary-blocks', large && 'size-lg']}>{children}</div>
+	);
 }
 
 interface ProfileSummaryBlockProps {
@@ -65,18 +67,18 @@ export function ProfileSummaryBlock({
 
 	const elem = (
 		<div
-			class={[
+			className={[
 				'summary-block',
 				counter && 'summary-block-hidden',
 				large && 'size-lg',
 			]}
 		>
-			<div class={['summary-icon', large && 'size-lg']}>
+			<div className={['summary-icon', large && 'size-lg']}>
 				<Icon name={icon_name} identifier='summary' />
 			</div>
-			<div class={['summary-info', large && 'size-lg']}>
-				<h3 class='summary-label'>{text}</h3>
-				<p class='summary-value' ref={value_elem}>
+			<div className={['summary-info', large && 'size-lg']}>
+				<h3 className='summary-label'>{text}</h3>
+				<p className='summary-value' ref={value_elem}>
 					{value.toLocaleString(lang)}
 				</p>
 			</div>

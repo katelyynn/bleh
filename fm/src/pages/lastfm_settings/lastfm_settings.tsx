@@ -468,7 +468,7 @@ function bleh_accounts() {
 
 	page.structure.main!.replaceChildren(
 		<>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.user}>{tl(trans.information)}</PanelHead>
 				{alert}
 				<SettingGroup>
@@ -477,7 +477,7 @@ function bleh_accounts() {
 						method='post'
 					>
 						<Token value={token} />
-						<div class='setting' data-type='text'>
+						<div className='setting' data-type='text'>
 							<SettingLabel
 								name={tl(trans.username.name)}
 								body={tl(trans.username.body, {
@@ -517,7 +517,7 @@ function bleh_accounts() {
 						method='post'
 					>
 						<Token value={token} />
-						<div class='setting' data-type='text'>
+						<div className='setting' data-type='text'>
 							<SettingLabel name={tl(trans.email)} />
 							<Input
 								type='text'
@@ -536,7 +536,7 @@ function bleh_accounts() {
 					</form>
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.password}>
 					{tl(trans.password)}
 				</PanelHead>
@@ -578,7 +578,7 @@ function bleh_accounts() {
 					</SettingsFooter>
 				</form>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.shoutbox}>
 					{tl(trans.communication)}
 				</PanelHead>
@@ -615,7 +615,7 @@ function bleh_accounts() {
 					</SettingsFooter>
 				</form>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.lock}>{tl(trans.security)}</PanelHead>
 				<SettingGroup>
 					<SettingAction name={tl(trans.logout_everywhere)}>
@@ -840,7 +840,7 @@ function lastfmSessions() {
 
 	page.structure.main.replaceChildren(
 		<>
-			<Section class='applications'>
+			<Section className='applications'>
 				<PanelHead icon={icons.extension}>
 					{tl(trans.applications)}
 				</PanelHead>
@@ -905,21 +905,21 @@ function lastfmSessions() {
 
 			session.replaceChildren(
 				<>
-					<Div class='session-header'>
+					<Div className='session-header'>
 						<Div
-							class='session-image'
+							className='session-image'
 							data-default-image={String(defaultImage)}
 						>
 							{image}
 						</Div>
-						<Div class='session-details'>
+						<Div className='session-details'>
 							{name}
 							{desc}
 						</Div>
 						{form}
 					</Div>
 					{(status || used) && (
-						<Div class='session-footer'>
+						<Div className='session-footer'>
 							{status}
 							{used}
 						</Div>

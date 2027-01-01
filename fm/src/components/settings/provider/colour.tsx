@@ -376,8 +376,8 @@ export function SettingColour({
 
 	const wrap = (
 		<SettingGroup ref={ref}>
-			<div class='setting' data-type='action' ref={presets} />
-			<div class='setting' data-type='action' ref={seasonalPresets} />
+			<div className='setting' data-type='action' ref={presets} />
+			<div className='setting' data-type='action' ref={seasonalPresets} />
 			<SettingInput
 				name={tl(trans.convert_from_hex)}
 				type='colour'
@@ -485,7 +485,7 @@ export function SettingColour({
 			<>
 				<SettingLabel name={tl(trans.presets)} />
 				<div
-					class={['info', 'swatch-info']}
+					className={['info', 'swatch-info']}
 					ref={info}
 					onMouseEnter={() => {
 						info.current.classList.add('has-hover');
@@ -550,7 +550,7 @@ export function SettingColour({
 						body={tl(trans.seasonal.exclusive)}
 					/>
 					<div
-						class={['info', 'swatch-info']}
+						className={['info', 'swatch-info']}
 						ref={seasonalInfo}
 						onMouseEnter={() => {
 							seasonalInfo.current.classList.add('has-hover');
@@ -683,7 +683,7 @@ interface SwatchGroupProps {
 }
 
 function SwatchGroup({ children }: SwatchGroupProps) {
-	return <div class={['swatch-group', 'palette']}>{children}</div>;
+	return <div className={['swatch-group', 'palette']}>{children}</div>;
 }
 
 type SwatchLabelElement = HTMLElement & {
@@ -696,7 +696,7 @@ function SwatchLabel({ ref }: WithChildren) {
 	let label: string | null;
 
 	const elem = (
-		<strong class={['swatch-name', 'colourful']} ref={ref}>
+		<strong className={['swatch-name', 'colourful']} ref={ref}>
 			...
 		</strong>
 	) as SwatchLabelElement;
@@ -737,7 +737,7 @@ function SwatchLabel({ ref }: WithChildren) {
 }
 
 function SwatchSeparator() {
-	return <div class={['sep', 'swatch-sep']} />;
+	return <div className={['sep', 'swatch-sep']} />;
 }
 
 interface ColourSwatchProps {
@@ -774,7 +774,7 @@ export function ColourSwatch({
 	) {
 		const preview = (
 			<div
-				class='colour-preview colourful'
+				className='colour-preview colourful'
 				data-bleh--theme='oled'
 				data-bleh--theme_type='dark'
 				style={
@@ -801,7 +801,7 @@ export function ColourSwatch({
 	const swatch = (
 		<button
 			type='button'
-			class={['swatch-container']}
+			className={['swatch-container']}
 			onClick={() => {
 				active = !active;
 
@@ -823,7 +823,7 @@ export function ColourSwatch({
 			onMouseLeave={onMouseLeave}
 		>
 			<div
-				class={['swatch', 'colourful']}
+				className={['swatch', 'colourful']}
 				data-swatch-type={colour.type}
 				style={
 					displays &&
@@ -835,15 +835,15 @@ export function ColourSwatch({
 				}
 			>
 				<span
-					class='swatch-icon-container'
+					className='swatch-icon-container'
 					data-season={colour.seasonal || 'none'}
 				>
 					<Icon mask={false} identifier='swatch' />
 				</span>
 			</div>
-			<div class='swatch-inner'>
+			<div className='swatch-inner'>
 				<strong
-					class={['swatch-name', 'colourful']}
+					className={['swatch-name', 'colourful']}
 					style={
 						displays &&
 						({
@@ -914,19 +914,19 @@ export function ColourTile({ type, style }: ColourTileProps) {
 	}
 
 	return (
-		<div class='colour-tile-wrap'>
+		<div className='colour-tile-wrap'>
 			<div
-				class={['colour-tile', 'mini', 'colourful', type]}
+				className={['colour-tile', 'mini', 'colourful', type]}
 				style={style}
 			/>
-			<div class='colour-tile-type'>{text}</div>
+			<div className='colour-tile-type'>{text}</div>
 		</div>
 	);
 }
 
 export function ColourTiles({ ref, children }: WithChildren) {
 	return (
-		<div class='colour-tiles' ref={ref as Ref<HTMLDivElement>}>
+		<div className='colour-tiles' ref={ref as Ref<HTMLDivElement>}>
 			{children}
 		</div>
 	);

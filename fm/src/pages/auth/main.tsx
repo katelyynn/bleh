@@ -36,7 +36,7 @@ export function auth_page() {
 	if (content && !content.classList.contains('content')) {
 		content.classList.remove('col-sm-4', 'col-sm-offset-4');
 		page.structure.main!.appendChild(
-			<section class='auth-related'>{content as ReactNode}</section>,
+			<section className='auth-related'>{content as ReactNode}</section>,
 		);
 
 		const head = content.querySelector('h1');

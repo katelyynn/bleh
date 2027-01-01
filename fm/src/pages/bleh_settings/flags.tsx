@@ -45,7 +45,7 @@ export function flags_page() {
 
 	page.structure.main!.replaceChildren(
 		<>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.visual}>
 					{tl(trans.themes.name)}
 				</PanelHead>
@@ -53,7 +53,7 @@ export function flags_page() {
 					<SettingSelect bind='theme' values={themes} />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.feature_flag}>
 					{tl(trans.flags)}
 				</PanelHead>

@@ -162,7 +162,7 @@ export function SettingKeybind({
 
 	const elem = (
 		<div
-			class='setting'
+			className='setting'
 			data-type='keybind'
 			id={`setting_${bind}`}
 			onMouseEnter={onMouseEnter}

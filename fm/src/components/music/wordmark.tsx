@@ -146,9 +146,9 @@ export function Wordmark({ name, small, smallest }: WordmarkProps) {
 	const image = createRef();
 
 	const elem = (
-		<span class='artist-wordmark'>
+		<span className='artist-wordmark'>
 			<img
-				class={[
+				className={[
 					'artist-wordmark-image',
 					long && 'is-long',
 					small && 'prefer-smaller',

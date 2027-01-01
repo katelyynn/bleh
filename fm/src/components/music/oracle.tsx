@@ -191,52 +191,52 @@ export function oracle_process() {
 	if (page.type == 'track' && page.subpage == 'overview') {
 		// TODO: can u tell the rest of this is copied lighterhtml?
 		releases_panel = (
-			<section class='oracle-releases'>
+			<section className='oracle-releases'>
 				<PanelTop>
 					<PanelHead icon={icons.albums} top>
 						{tl(trans.albums)}
 						<BetaIndicator />
 					</PanelHead>
 				</PanelTop>
-				<div class='source-albums'>
-					<div class='source-album oracle-loading'>
-						<div class='source-album-art'>
-							<span class='cover-art oracle-loading'>
-								<img class='empty' />
+				<div className='source-albums'>
+					<div className='source-album oracle-loading'>
+						<div className='source-album-art'>
+							<span className='cover-art oracle-loading'>
+								<img className='empty' />
 							</span>
 						</div>
 						<div
-							class='source-album-details'
+							className='source-album-details'
 							data-kate-processed='true'
 						>
-							<h4 class='source-album-name placeholder-text'>
+							<h4 className='source-album-name placeholder-text'>
 								Album name
 							</h4>
-							<p class='source-album-artist placeholder-text'>
+							<p className='source-album-artist placeholder-text'>
 								Artist name
 							</p>
-							<p class='source-album-stats oracle-stats placeholder-text'>
+							<p className='source-album-stats oracle-stats placeholder-text'>
 								5 listens
 							</p>
 						</div>
 					</div>
-					<div class='source-album oracle-loading'>
-						<div class='source-album-art'>
-							<span class='cover-art oracle-loading'>
-								<img class='empty' />
+					<div className='source-album oracle-loading'>
+						<div className='source-album-art'>
+							<span className='cover-art oracle-loading'>
+								<img className='empty' />
 							</span>
 						</div>
 						<div
-							class='source-album-details'
+							className='source-album-details'
 							data-kate-processed='true'
 						>
-							<h4 class='source-album-name placeholder-text'>
+							<h4 className='source-album-name placeholder-text'>
 								Album name
 							</h4>
-							<p class='source-album-artist placeholder-text'>
+							<p className='source-album-artist placeholder-text'>
 								Artist name
 							</p>
-							<p class='source-album-stats oracle-stats placeholder-text'>
+							<p className='source-album-stats oracle-stats placeholder-text'>
 								5 listens
 							</p>
 						</div>

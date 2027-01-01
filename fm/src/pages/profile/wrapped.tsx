@@ -68,7 +68,7 @@ function replaceLinks(container: Element, type: string) {
 				href={`${root}user/${page.name}/library/${type}?from=${wrapped}-01-01&rangetype=year`}
 			>
 				{tl(trans.view_top_of_year, {
-					y: <strong class='wrapped-year'>{wrapped}</strong>,
+					y: <strong className='wrapped-year'>{wrapped}</strong>,
 				})}
 			</SeeMore>
 			<SeeMore href={link.getAttribute('href')}>

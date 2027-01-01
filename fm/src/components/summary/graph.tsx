@@ -10,7 +10,7 @@ import { CSSProperties } from 'jsx-dom';
 import { Div } from '../jsx/elements';
 
 export function GraphBlocks({ children }: WithChildren) {
-	const elem = <Div class='graph-blocks'>{children}</Div>;
+	const elem = <Div className='graph-blocks'>{children}</Div>;
 
 	function update() {
 		elem.setAttribute('data-theme', useSettings.get('theme') as string);
@@ -34,7 +34,7 @@ export type GraphBlockElement = HTMLAnchorElement & {
 export function GraphBlock({ index, level = -1 }: GraphBlockProps) {
 	const elem = (
 		<a
-			class={['graph-block']}
+			className={['graph-block']}
 			style={{ '--delay': `${index * 0.04}s` } as CSSProperties}
 			{...exclude}
 		/>

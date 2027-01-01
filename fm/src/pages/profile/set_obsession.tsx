@@ -8,7 +8,7 @@ import { page } from '@/build/page';
 
 export function set_obsession() {
 	page.structure.main!.appendChild(
-		<section class='set-obsession'>
+		<section className='set-obsession'>
 			{page.structure.main!.children}
 		</section>,
 	);

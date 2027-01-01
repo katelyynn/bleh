@@ -32,7 +32,7 @@ export function ShoutAction({
 
 	const elem = (
 		<div
-			class='shout-avatar-action-opener'
+			className='shout-avatar-action-opener'
 			onMouseEnter={() => {
 				wrap.classList.add('hovering-avatar');
 			}}

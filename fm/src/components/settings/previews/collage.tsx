@@ -37,7 +37,7 @@ export function CollageGridPreview({ ref, row, col }: CollageGridPreviewProps) {
 	});
 
 	const elem = (
-		<div class='collage-grid-preview' ref={ref} />
+		<div className='collage-grid-preview' ref={ref} />
 	) as CollageGridPreviewElement;
 
 	function update() {
@@ -48,14 +48,14 @@ export function CollageGridPreview({ ref, row, col }: CollageGridPreviewProps) {
 		elem.replaceChildren(
 			<>
 				{grid_title && (
-					<div class='collage-grid-preview-title'>
-						<div class='collage-grid-preview-title-stub' />
-						<div class='collage-grid-preview-title-stub' />
-						<div class='collage-grid-preview-title-stub' />
+					<div className='collage-grid-preview-title'>
+						<div className='collage-grid-preview-title-stub' />
+						<div className='collage-grid-preview-title-stub' />
+						<div className='collage-grid-preview-title-stub' />
 					</div>
 				)}
 				<div
-					class={[
+					className={[
 						'collage-grid-preview-inner',
 						grid_gap && style != 'stack' && 'with-gap',
 						style == 'stack' && 'with-stack',
@@ -64,7 +64,7 @@ export function CollageGridPreview({ ref, row, col }: CollageGridPreviewProps) {
 					{Array.from({ length: row }).map(() => (
 						<>
 							{Array.from({ length: col }).map(() => (
-								<div class='collage-grid-preview-item' />
+								<div className='collage-grid-preview-item' />
 							))}
 						</>
 					))}

@@ -89,12 +89,12 @@ export function profile_summary(
 					})}
 				</GraphBlocks>
 				<ProfileSummarySeparator />
-				<Div class='summary-line-graph'>
-					<Div class='summary-line-axes' ref={axes} />
-					<Div class='month-graph' ref={graph_container}>
+				<Div className='summary-line-graph'>
+					<Div className='summary-line-axes' ref={axes} />
+					<Div className='month-graph' ref={graph_container}>
 						{page.state.scrobbles > 0 ? (
 							<Div
-								class={[
+								className={[
 									'scrobble-canvas-container',
 									'mini',
 									'icon-mask',
@@ -109,7 +109,7 @@ export function profile_summary(
 						) : (
 							auth.name && (
 								<Div
-									class={[
+									className={[
 										'scrobble-canvas-container',
 										'mini',
 										'icon-mask',
@@ -347,7 +347,7 @@ export function bleh_profile_chart_render(
 					v: this_month.toLocaleString(lang),
 				})}
 				{!Number.isNaN(diff) && (
-					<span class='diff'>
+					<span className='diff'>
 						(
 						{tl(diff > 0 ? trans.value_more : trans.value_less, {
 							v:
@@ -405,7 +405,7 @@ export function bleh_profile_chart_render(
 	});
 
 	scrobble_canvas_container.appendChild(
-		<Div class='monthly-chart-line'>{scrobble_canvas}</Div>,
+		<Div className='monthly-chart-line'>{scrobble_canvas}</Div>,
 	);
 
 	//
@@ -438,6 +438,6 @@ export function bleh_profile_chart_render(
 	});
 
 	scrobble_canvas_container.appendChild(
-		<Div class='monthly-chart-pie'>{scrobble_canvas_2}</Div>,
+		<Div className='monthly-chart-pie'>{scrobble_canvas_2}</Div>,
 	);
 }

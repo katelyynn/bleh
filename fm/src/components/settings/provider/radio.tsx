@@ -130,7 +130,7 @@ export function SettingRadio({
 					new_release={store?.new_release}
 					ref={reset}
 				/>
-				<div class='primary-selections'>
+				<div className='primary-selections'>
 					{Object.entries(values).map(
 						(
 							[key, val]: [key: string, val: RadioOption],
@@ -168,7 +168,7 @@ export function SettingRadio({
 
 	const elem = (
 		<div
-			class={['setting', standalone && 'standalone']}
+			className={['setting', standalone && 'standalone']}
 			data-type='options'
 			id={`setting_${bind}`}
 			onMouseEnter={onMouseEnter}
@@ -235,7 +235,7 @@ function RadioItem({ id, value, name, checked, onChange }: RadioItemProps) {
 
 	const wrap = (
 		<div
-			class={['setting', 'standalone']}
+			className={['setting', 'standalone']}
 			data-type='radio'
 			onClick={() => {
 				onChange(value);

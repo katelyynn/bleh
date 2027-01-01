@@ -831,7 +831,7 @@ export function mualani() {
 			<section>
 				<DemoGrid>
 					<DemoItem label='Markdown (music links)'>
-						<div class='markdown-body'>
+						<div className='markdown-body'>
 							{markdown(link_text, { allow_socials: true })}
 						</div>
 					</DemoItem>
@@ -920,13 +920,13 @@ export function mualani() {
 							country='United Kingdom'
 							avatars={[
 								<span
-									class='avatar attendee-you-know-avatar'
+									className='avatar attendee-you-know-avatar'
 									key={0}
 								>
 									<img src={auth.avatar} />
 								</span>,
 								<span
-									class='avatar attendee-you-know-avatar'
+									className='avatar attendee-you-know-avatar'
 									key={1}
 								>
 									<img src={auth.avatar} />
@@ -1330,13 +1330,13 @@ export function mualani() {
 			<section>
 				<DemoGrid>
 					<DemoItem label='Brand'>
-						<div class='brand-container-demo'>
+						<div className='brand-container-demo'>
 							<BrandDemo />
 						</div>
-						<div class='brand-container-demo'>
+						<div className='brand-container-demo'>
 							<BrandDemo mask />
 						</div>
-						<div class='brand-container-demo empty'>
+						<div className='brand-container-demo empty'>
 							<BrandDemo />
 							<BrandDemo small />
 						</div>
@@ -1613,7 +1613,7 @@ export function mualani() {
 					<DemoItem label='AvatarDecoration'>
 						{Object.keys(decorations).map((deco) => (
 							<AvatarDecoration type={deco}>
-								<div class={['avatar', 'demo-avatar']}>
+								<div className={['avatar', 'demo-avatar']}>
 									<img
 										src={avatar(auth.avatar, 'avatar300s')}
 									/>
@@ -1624,7 +1624,7 @@ export function mualani() {
 					<DemoItem label='AvatarDecoration'>
 						{Object.keys(decorations).map((deco) => (
 							<AvatarDecoration type={deco}>
-								<div class={['avatar', 'demo-avatar', 'small']}>
+								<div className={['avatar', 'demo-avatar', 'small']}>
 									<img
 										src={avatar(auth.avatar, 'avatar300s')}
 									/>
@@ -1636,7 +1636,7 @@ export function mualani() {
 						{Object.keys(decorations).map((deco) => (
 							<AvatarDecoration type={deco}>
 								<div
-									class={[
+									className={[
 										'avatar',
 										'demo-avatar',
 										'smallest',
@@ -1750,7 +1750,7 @@ export function mualani() {
 			<section id='wordmark'>
 				<DemoGrid>
 					<DemoItem label='Wordmark'>
-						<div class='wordmarks-here' ref={wordmarks} />
+						<div className='wordmarks-here' ref={wordmarks} />
 						<Select
 							values={getWordmarks()}
 							onChange={(val) => {
@@ -2281,9 +2281,9 @@ function BrandDemo({ small, mask }: BrandDemoProps) {
 	const inner = createRef();
 
 	const elem = (
-		<div class={['brand-demo', small && 'brand-demo-small']}>
+		<div className={['brand-demo', small && 'brand-demo-small']}>
 			<div
-				class={['brand-inner', mask && 'brand-demo-mask']}
+				className={['brand-inner', mask && 'brand-demo-mask']}
 				ref={inner}
 			/>
 		</div>
@@ -2316,14 +2316,14 @@ function dialog_loop() {
 }
 
 function DemoGrid({ children }: { children: ReactNode }) {
-	return <div class='demo-grid'>{children}</div>;
+	return <div className='demo-grid'>{children}</div>;
 }
 
 function DemoItem({ children, label }: { children: ReactNode; label: string }) {
 	return (
-		<div class='demo-item-wrap'>
-			<h4 class='demo-label'>{label}</h4>
-			<div class='demo-item'>{children}</div>
+		<div className='demo-item-wrap'>
+			<h4 className='demo-label'>{label}</h4>
+			<div className='demo-item'>{children}</div>
 		</div>
 	);
 }

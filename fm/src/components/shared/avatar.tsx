@@ -85,9 +85,9 @@ export function patch_avatar(
 		theme: 'context-menu',
 		content: (
 			<>
-				<div class='track-preview user-preview'>
-					<div class='track-preview-image'>
-						<div class='inner-image'>
+				<div className='track-preview user-preview'>
+					<div className='track-preview-image'>
+						<div className='inner-image'>
 							<img
 								src={avatar_img
 									.getAttribute('src')
@@ -96,13 +96,13 @@ export function patch_avatar(
 							/>
 						</div>
 					</div>
-					<div class='track-preview-info'>
-						<h5 class='track-preview-text track-preview-title'>
-							<span class='at'>@</span>
+					<div className='track-preview-info'>
+						<h5 className='track-preview-text track-preview-title'>
+							<span className='at'>@</span>
 							{name}
 						</h5>
 						{badges.length > 0 && (
-							<div class='badges track-preview-badges'>
+							<div className='badges track-preview-badges'>
 								{create_badge(
 									badges[badges.length - 1],
 									false,
@@ -110,7 +110,7 @@ export function patch_avatar(
 									true,
 								)}
 								{badges.length > 1 && (
-									<div class='extra-badges-text'>
+									<div className='extra-badges-text'>
 										{tl(trans.and_count_more, {
 											c: badges.length - 1,
 										})}
@@ -121,28 +121,28 @@ export function patch_avatar(
 					</div>
 				</div>
 				<a
-					class='dropdown-menu-clickable-item'
+					className='dropdown-menu-clickable-item'
 					data-type='profile'
 					href={`${root}user/${name}`}
 				>
 					{tl(trans.profile)}
 				</a>
 				<a
-					class='dropdown-menu-clickable-item'
+					className='dropdown-menu-clickable-item'
 					data-type='library'
 					href={`${root}user/${name}/library`}
 				>
 					{tl(trans.library)}
 				</a>
 				<a
-					class='dropdown-menu-clickable-item'
+					className='dropdown-menu-clickable-item'
 					data-type='friends'
 					href={`${root}user/${name}/friends`}
 				>
 					{tl(trans.friends)}
 				</a>
 				<a
-					class='dropdown-menu-clickable-item'
+					className='dropdown-menu-clickable-item'
 					data-type='shouts'
 					href={`${root}user/${name}/shoutbox`}
 				>
@@ -181,17 +181,17 @@ export function expand_avatar(src: string, alt?: string) {
 	dialog({
 		id: 'avatar',
 		body: (
-			<div class='full-avatar-wrapper'>
+			<div className='full-avatar-wrapper'>
 				<hyper-card className='avatar-hyper-card'>
-					<div class='full-avatar'>
+					<div className='full-avatar'>
 						<img src={src} alt={alt} />
 					</div>
 				</hyper-card>
 				{alt && (
-					<div class='full-avatar-alt-text'>
-						<span class='quotation'>“</span>
+					<div className='full-avatar-alt-text'>
+						<span className='quotation'>“</span>
 						{alt}
-						<span class='quotation'>”</span>
+						<span className='quotation'>”</span>
 					</div>
 				)}
 				<SeeMore className='avatar-see-more' external href={src}>

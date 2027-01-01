@@ -37,19 +37,19 @@ export function InboxButton({ notifications, messages }: InboxButtonProps) {
 	function update() {
 		button.replaceChildren(
 			<>
-				<span class='inbox-button-side' data-count={notifications}>
+				<span className='inbox-button-side' data-count={notifications}>
 					<Icon name={icons.notifications} />
 					<span
-						class='inbox-button-counter'
+						className='inbox-button-counter'
 						data-count={notifications}
 					>
 						{notifications}
 					</span>
 				</span>
-				<span class='inbox-button-dot' />
-				<span class='inbox-button-side' data-count={messages}>
+				<span className='inbox-button-dot' />
+				<span className='inbox-button-side' data-count={messages}>
 					<Icon name={icons.messages} />
-					<span class='inbox-button-counter' data-count={messages}>
+					<span className='inbox-button-counter' data-count={messages}>
 						{messages}
 					</span>
 				</span>

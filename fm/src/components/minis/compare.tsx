@@ -84,7 +84,7 @@ export function compare({ content, settings }: MiniElements) {
 	settings.replaceChildren(
 		<>
 			<PanelHead icon={icons.settings}>{tl(trans.settings)}</PanelHead>
-			<div class='inner-preview'>
+			<div className='inner-preview'>
 				<CompareUsers ref={user}>
 					<CompareUser name={auth.name!} avatarOnly />
 					<Icon />
@@ -435,16 +435,16 @@ export function compare({ content, settings }: MiniElements) {
 				}
 
 				grid.appendChild(
-					<li class={['grid-items-item', 'compare-item']}>
+					<li className={['grid-items-item', 'compare-item']}>
 						<div
-							class={[
+							className={[
 								'grid-items-cover-image',
 								'js-link-block',
 								'link-block',
 							]}
 						>
 							<div
-								class={[
+								className={[
 									'grid-items-cover-image-image',
 									(data.avatar.endsWith(
 										'/c6f59c1e5e7240a4c0d427abd71f3dbb.jpg',
@@ -461,10 +461,10 @@ export function compare({ content, settings }: MiniElements) {
 									loading='lazy'
 								/>
 							</div>
-							<div class='grid-items-item-details'>
-								<p class='grid-items-item-main-text'>
+							<div className='grid-items-item-details'>
+								<p className='grid-items-item-main-text'>
 									<a
-										class='link-block-target'
+										className='link-block-target'
 										href={`${root}music/${redirect()}${template}`}
 										title={data.name}
 									>
@@ -472,9 +472,9 @@ export function compare({ content, settings }: MiniElements) {
 									</a>
 								</p>
 								{type.current.value == 'albums' && (
-									<p class='grid-items-item-aux-text'>
+									<p className='grid-items-item-aux-text'>
 										<a
-											class='grid-items-item-aux-block'
+											className='grid-items-item-aux-block'
 											href={`${root}music/${redirect()}${data.sister}`}
 											title={data.sister}
 										>
@@ -595,12 +595,12 @@ interface ComparisonBarsProps {
 
 export function ComparisonBars({ you, other, shared }: ComparisonBarsProps) {
 	return (
-		<div class='comparison-bar'>
+		<div className='comparison-bar'>
 			<div
-				class='comparison-bar-wrap'
+				className='comparison-bar-wrap'
 				style={{ width: `${(you.plays / shared) * 100}%` }}
 			>
-				<div class={['comparison-bar-avatar', 'avatar']}>
+				<div className={['comparison-bar-avatar', 'avatar']}>
 					<img src={avatar(you.avatar, 'avatar170s')} />
 				</div>
 				<ComparisonBar
@@ -610,7 +610,7 @@ export function ComparisonBars({ you, other, shared }: ComparisonBarsProps) {
 				/>
 			</div>
 			<div
-				class='comparison-bar-wrap'
+				className='comparison-bar-wrap'
 				style={{ width: `${(other.plays / shared) * 100}%` }}
 			>
 				<ComparisonBar
@@ -619,7 +619,7 @@ export function ComparisonBars({ you, other, shared }: ComparisonBarsProps) {
 					link={other.link}
 					flip
 				/>
-				<div class={['comparison-bar-avatar', 'avatar']}>
+				<div className={['comparison-bar-avatar', 'avatar']}>
 					<img src={avatar(other.avatar, 'avatar170s')} />
 				</div>
 			</div>
@@ -638,9 +638,9 @@ function ComparisonBar({ image, plays, flip, link }: ComparisonBarProps) {
 	const value = createRef();
 
 	const elem = (
-		<a class='comparison-bars' href={link}>
+		<a className='comparison-bars' href={link}>
 			<span
-				class={[
+				className={[
 					'comparison-bar-value',
 					'colourful',
 					flip && 'comparison-bar-value-flip',
@@ -650,7 +650,7 @@ function ComparisonBar({ image, plays, flip, link }: ComparisonBarProps) {
 				{plays.toLocaleString(lang)}
 			</span>
 			<span
-				class={[
+				className={[
 					'comparison-bar-fill',
 					'colourful',
 					'comparison-bar-you',

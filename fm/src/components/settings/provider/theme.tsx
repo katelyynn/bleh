@@ -134,10 +134,10 @@ export function SettingTheme({ theme, onChange }: SettingThemeProps) {
 					ref={adaptive}
 				/>
 			</SettingGroup>
-			<p class='card-tip' ref={adaptive_tip_wrap}>
+			<p className='card-tip' ref={adaptive_tip_wrap}>
 				<span ref={adaptive_tip} />
 				<a
-					class='card-tip-link'
+					className='card-tip-link'
 					onClick={() =>
 						theme_schedule_dialog({
 							onChange: (val: theme_min) => {
@@ -216,9 +216,9 @@ interface ThemeRowProps {
 
 export function ThemeRow({ ref, icon, label, body, children }: ThemeRowProps) {
 	return (
-		<div class={['setting', 'theme-row']} ref={ref} {...exclude}>
+		<div className={['setting', 'theme-row']} ref={ref} {...exclude}>
 			<SettingLabel name={label} body={body} icon={icon} />
-			<div class='theme-bubbles' {...exclude}>
+			<div className='theme-bubbles' {...exclude}>
 				{children}
 			</div>
 		</div>
@@ -242,7 +242,7 @@ export function ThemeBubble({ active, id, onChange }: ThemeBubbleProps) {
 	const bubble = (
 		<button
 			type='button'
-			class={['btn', 'theme-bubble']}
+			className={['btn', 'theme-bubble']}
 			onClick={() => {
 				active = true;
 
@@ -254,17 +254,17 @@ export function ThemeBubble({ active, id, onChange }: ThemeBubbleProps) {
 		>
 			<ThemePreview id={id} type={source.type} />
 			{source.icon && (
-				<div class='theme-icon' {...exclude}>
+				<div className='theme-icon' {...exclude}>
 					<Icon name={source.icon} />
 				</div>
 			)}
 			<strong>
-				<span class='theme-name' {...exclude}>
+				<span className='theme-name' {...exclude}>
 					{tl(source.name)}
 				</span>
 			</strong>
 			{source.new_release && (
-				<label class='theme-bubble-new colourful' {...exclude}>
+				<label className='theme-bubble-new colourful' {...exclude}>
 					{tl(trans.new)}
 				</label>
 			)}
@@ -307,16 +307,16 @@ interface ThemePreviewProps {
 
 function ThemePreview({ id, type }: ThemePreviewProps) {
 	return (
-		<div class='bubble' {...exclude}>
+		<div className='bubble' {...exclude}>
 			<div
-				class={['inner', 'theme-preview']}
+				className={['inner', 'theme-preview']}
 				data-bleh--theme={id}
 				data-bleh--theme_type={type}
 				{...exclude}
 			>
-				<div class='preview-inner' {...exclude}>
+				<div className='preview-inner' {...exclude}>
 					<div
-						class='preview-image'
+						className='preview-image'
 						style={{
 							backgroundImage: `url(${avatar(
 								auth.avatar,
@@ -325,22 +325,22 @@ function ThemePreview({ id, type }: ThemePreviewProps) {
 						}}
 						{...exclude}
 					/>
-					<div class='preview-card' {...exclude}>
-						<div class='preview-card-main' {...exclude}>
-							<div class='preview-header' {...exclude}>
+					<div className='preview-card' {...exclude}>
+						<div className='preview-card-main' {...exclude}>
+							<div className='preview-header' {...exclude}>
 								Aa
 							</div>
-							<div class='preview-text' {...exclude} />
+							<div className='preview-text' {...exclude} />
 							<div
-								class={['preview-text', 'row-2']}
+								className={['preview-text', 'row-2']}
 								{...exclude}
 							/>
 							<div
-								class={['preview-text', 'row-3']}
+								className={['preview-text', 'row-3']}
 								{...exclude}
 							/>
 						</div>
-						<div class='preview-card-side' {...exclude} />
+						<div className='preview-card-side' {...exclude} />
 					</div>
 				</div>
 			</div>

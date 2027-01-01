@@ -237,7 +237,7 @@ export function ButtonInnerContent({
 }: WithChildren<'span'>) {
 	return (
 		<Span
-			class={[
+			className={[
 				'button-inner-content',
 				hideBelow && hideScreenSizeClasses[hideBelow],
 				shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
@@ -256,11 +256,11 @@ interface ButtonComboProps {
 }
 
 export function ButtonCombo({ children }: ButtonComboProps) {
-	return <div class='button-combo'>{children}</div>;
+	return <div className='button-combo'>{children}</div>;
 }
 
 export function ButtonComboSeparator() {
-	return <div class='button-combo-sep' />;
+	return <div className='button-combo-sep' />;
 }
 
 interface ButtonGroupProps {
@@ -269,5 +269,5 @@ interface ButtonGroupProps {
 }
 
 export function ButtonGroup({ extra, children }: ButtonGroupProps) {
-	return <div class={['button-group', extra && 'extra']}>{children}</div>;
+	return <div className={['button-group', extra && 'extra']}>{children}</div>;
 }

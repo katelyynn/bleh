@@ -207,7 +207,9 @@ function body() {
 	oracle_data();
 	sponsors();
 
-	page.state.colour_preview = <div class={['colour-preview', 'colourful']} />;
+	page.state.colour_preview = (
+		<div className={['colour-preview', 'colourful']} />
+	);
 	document.body.appendChild(page.state.colour_preview);
 
 	useSettings.on('branding_type', update_branding_type);
@@ -257,17 +259,17 @@ ${version.build} (${version.sku})`;
 		title: 'Something went wrong',
 		body: (
 			<>
-				<pre class={['error-info', 'colourful']}>
+				<pre className={['error-info', 'colourful']}>
 					{e && (
 						<>
-							<span class='error-type'>{e.name}</span>:{' '}
+							<span className='error-type'>{e.name}</span>:{' '}
 							{e.message}
 						</>
 					)}
 					{e.stack && (
 						<>
 							<br />
-							<span class='error-stack'>{e.stack}</span>
+							<span className='error-stack'>{e.stack}</span>
 						</>
 					)}
 					<br />
@@ -623,7 +625,7 @@ export async function register_background(
 
 	if (!background) {
 		background = (
-			<div class={['bleh-background', 'katsune-bleh-background']} />
+			<div className={['bleh-background', 'katsune-bleh-background']} />
 		);
 
 		document.body.appendChild(background);
@@ -674,9 +676,9 @@ export async function register_background(
 	background.innerHTML = '';
 	if (url) {
 		background.replaceChildren(
-			<div class='page-background-image'>
+			<div className='page-background-image'>
 				<div
-					class='page-background-image-inner'
+					className='page-background-image-inner'
 					style={{ backgroundImage: `url(${url})` }}
 				/>
 			</div>,
@@ -700,7 +702,7 @@ export function register_banner(url: string | null, origin = null) {
 	let background = page.structure.banner;
 
 	if (!background) {
-		background = <div class='page-banner' />;
+		background = <div className='page-banner' />;
 		document.body.appendChild(background);
 		page.structure.banner = background;
 	} else {
@@ -730,7 +732,7 @@ export function register_banner(url: string | null, origin = null) {
 
 	background.replaceChildren(
 		<span
-			class='background-inner'
+			className='background-inner'
 			style={{ backgroundImage: `url(${url})` }}
 		/>,
 	);

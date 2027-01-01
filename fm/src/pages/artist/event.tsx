@@ -22,7 +22,7 @@ export function bleh_event_artist() {
 	const link = upcoming_link?.querySelector('a');
 	if (link) {
 		upcoming_link!.replaceWith(
-			<div class='event-list-below'>
+			<div className='event-list-below'>
 				<SeeMore href={link.href}>{link.textContent.trim()}</SeeMore>
 			</div>,
 		);

@@ -26,7 +26,7 @@ export function page_search(form: HTMLFormElement, input: HTMLInputElement) {
 		<Tooltip theme='search'>
 			<NavWindowContents>
 				<SearchSection label={tl(trans.own_profile)}>
-					<div class='browse-for-items'>
+					<div className='browse-for-items'>
 						<BrowseFor href={`${root}user/${auth.name}/library`}>
 							<Icon name={icons.play} />
 							{tl(trans.scrobbles)}
@@ -52,7 +52,7 @@ export function page_search(form: HTMLFormElement, input: HTMLInputElement) {
 					</div>
 				</SearchSection>
 				<SearchSection label={tl(trans.own_profile)}>
-					<div class='browse-for-items'>
+					<div className='browse-for-items'>
 						<BrowseFor href={`${root}user/${auth.name}/library`}>
 							<Icon name={icons.play} />
 							{tl(trans.scrobbles)}
@@ -163,9 +163,9 @@ interface SearchSectionProps {
 
 function SearchSection({ label, children }: SearchSectionProps) {
 	return (
-		<div class='search-section'>
-			<label class='search-section-label'>{label}</label>
-			<div class='search-section-items'>{children}</div>
+		<div className='search-section'>
+			<label className='search-section-label'>{label}</label>
+			<div className='search-section-items'>{children}</div>
 		</div>
 	);
 }

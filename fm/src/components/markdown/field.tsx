@@ -207,7 +207,7 @@ export function MarkdownField({
 							body: (
 								<>
 									<div
-										class='markdown-image-preview'
+										className='markdown-image-preview'
 										ref={preview}
 									/>
 									<FormInner span>
@@ -394,12 +394,12 @@ export function MarkdownField({
 	const action_lookup: Record<string, Action> = {};
 
 	const wrap = (
-		<div class={['markdown-field', shoutbox && 'mini']} ref={ref}>
+		<div className={['markdown-field', shoutbox && 'mini']} ref={ref}>
 			{use_md && (
-				<div class='markdown-actions'>
+				<div className='markdown-actions'>
 					{action_list.map((group, index) => {
 						const group_elem = (
-							<div class='group'>
+							<div className='group'>
 								{group.map((item) => {
 									const button = (
 										<MarkdownAction
@@ -536,16 +536,16 @@ export function MarkdownField({
 							<>
 								{group_elem}
 								{index < action_list.length - 1 && (
-									<div class='group-sep' />
+									<div className='group-sep' />
 								)}
 							</>
 						);
 					})}
 				</div>
 			)}
-			<div class='markdown-field-text'>
-				<div class='markdown-field-overlay' ref={overlay} />
-				<div class={['content-form', 'input-container', 'textarea']}>
+			<div className='markdown-field-text'>
+				<div className='markdown-field-overlay' ref={overlay} />
+				<div className={['content-form', 'input-container', 'textarea']}>
 					{elem}
 				</div>
 			</div>

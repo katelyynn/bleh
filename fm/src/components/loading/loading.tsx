@@ -20,9 +20,9 @@ export function LoadingData({
 	children,
 }: LoadingDataProps) {
 	return (
-		<Div class='loading-data-container'>
+		<Div className='loading-data-container'>
 			<Div
-				class={['loading-data-text', type != 'loading' && type]}
+				className={['loading-data-text', type != 'loading' && type]}
 				ref={ref}
 			>
 				{children}
@@ -41,19 +41,19 @@ export function LoadingState({
 	children = 'Loading something awesome...',
 }: LoadingStateProps) {
 	return (
-		<Div class='loading-state'>
-			<Div class='loading-state-top'>
-				<Span class='loading-state-item item1'>
+		<Div className='loading-state'>
+			<Div className='loading-state-top'>
+				<Span className='loading-state-item item1'>
 					<Icon name={icons.artist} />
 				</Span>
-				<Span class='loading-state-item item2'>
+				<Span className='loading-state-item item2'>
 					<Icon name={icons.album} />
 				</Span>
-				<Span class='loading-state-item item3'>
+				<Span className='loading-state-item item3'>
 					<Icon name={icons.track} />
 				</Span>
 			</Div>
-			<Div class='loading-state-bottom' ref={ref}>
+			<Div className='loading-state-bottom' ref={ref}>
 				{children}
 			</Div>
 		</Div>

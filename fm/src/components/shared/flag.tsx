@@ -44,7 +44,7 @@ export function Flag({ code, className }: FlagProps) {
 
 	const elem = (
 		<div
-			class={['country-flag', className && className]}
+			className={['country-flag', className && className]}
 			style={{ backgroundImage: `url(${url})` }}
 		>
 			{code} (flag)

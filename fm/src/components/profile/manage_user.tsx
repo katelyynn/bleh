@@ -69,12 +69,12 @@ export function manage_user(button) {
 								report_user(page.name);
 							}}
 						>
-							<div class='auth-dropdown-item-row'>
-								<span class='auth-dropdown-item-left'>
+							<div className='auth-dropdown-item-row'>
+								<span className='auth-dropdown-item-left'>
 									<Icon name={icons.report} />
 									{tl(trans.report)}
 								</span>
-								<span class='auth-dropdown-item-right'>
+								<span className='auth-dropdown-item-right'>
 									<Icon name={icons.external} />
 								</span>
 							</div>

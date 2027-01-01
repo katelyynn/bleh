@@ -63,7 +63,7 @@ export function visual() {
 
 	page.structure.main!.replaceChildren(
 		<>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.visual}>
 					{tl(trans.themes.name)}
 				</PanelHead>
@@ -81,9 +81,9 @@ export function visual() {
 					<SettingRange bind='sat_bg' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.accent}>{tl(trans.colours)}</PanelHead>
-				<div class='inner-preview'>
+				<div className='inner-preview'>
 					<ColourTiles>
 						<ColourTile type='b2' />
 						<ColourTile type='b3' />
@@ -122,9 +122,9 @@ export function visual() {
 					</SettingOptions>
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.text}>{tl(trans.fonts)}</PanelHead>
-				<div class='inner-preview' ref={font_preview} />
+				<div className='inner-preview' ref={font_preview} />
 				<SettingGroup>
 					<SettingRadio bind='font_choice' />
 					<SettingInput bind='font' showLabel={false} />
@@ -147,10 +147,10 @@ export function visual() {
 					<SettingCheckbox bind='font_emoji' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.image}>{tl(trans.artwork)}</PanelHead>
-				<div class={['inner-preview', 'pad']}>
-					<div class='album-cover-examples'>
+				<div className={['inner-preview', 'pad']}>
+					<div className='album-cover-examples'>
 						<AlbumCoverExample url='https://lastfm-img.freetls.fastly.net/i/u/ar0/b9436242d32247cbce3d403581284cd3.jpg' />
 						<AlbumCoverExample url='https://lastfm-img.freetls.fastly.net/i/u/ar0/6180e2f14ff339d02aab62895e258cc1.jpg' />
 						<AlbumCoverExample url='https://lastfm-img.freetls.fastly.net/i/u/ar0/0ee08bda639c3df913e1a4a37508a841.jpg' />
@@ -169,7 +169,7 @@ export function visual() {
 					<SettingRadio bind='album_radius' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.more}>
 					{tl(trans.miscellaneous)}
 				</PanelHead>
@@ -195,11 +195,11 @@ export function visual() {
 		if (hovering_serif) font = tl(trans.font_serif) as string;
 
 		font_preview.current.replaceChildren(
-			<div class='font-preview-stack'>
-				<h1 class='font-preview' data-serif={hovering_serif}>
+			<div className='font-preview-stack'>
+				<h1 className='font-preview' data-serif={hovering_serif}>
 					{tl(trans.font_example)}
 				</h1>
-				<span class='font-preview-label'>
+				<span className='font-preview-label'>
 					{tl(trans.previewing, { v: font })}
 				</span>
 			</div>,
@@ -221,8 +221,8 @@ function AlbumCoverExample({ url }: AlbumCoverExampleProps) {
 	url = avatar(url, '300x300');
 
 	const elem = (
-		<div class={['album-cover-example', 'colourful']}>
-			<div class={['cover-art', 'album-cover-example-art']}>
+		<div className={['album-cover-example', 'colourful']}>
+			<div className={['cover-art', 'album-cover-example-art']}>
 				<img src={url} />
 			</div>
 		</div>

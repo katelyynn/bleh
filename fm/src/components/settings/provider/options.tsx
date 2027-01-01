@@ -21,13 +21,13 @@ export function SettingOptions({
 	children,
 }: SettingOptionsProps) {
 	return (
-		<div class='setting' data-type='options' id={id}>
+		<div className='setting' data-type='options' id={id}>
 			<SettingLabel name={name} body={body} />
-			<div class='primary-selections'>{children}</div>
+			<div className='primary-selections'>{children}</div>
 		</div>
 	);
 }
 
 export function SettingOptionsSeparator() {
-	return <div class='primary-selection-sep' />;
+	return <div className='primary-selection-sep' />;
 }

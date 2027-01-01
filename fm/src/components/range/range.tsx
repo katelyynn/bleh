@@ -48,18 +48,18 @@ export function Range({
 
 	const wrap = (
 		<div
-			class={['range', className && className, menu && 'menu-range']}
+			className={['range', className && className, menu && 'menu-range']}
 			ref={ref}
 		>
 			<div
-				class={['track', 'colourful', menu && 'menu-track']}
+				className={['track', 'colourful', menu && 'menu-track']}
 				data-id={id}
 				ref={track}
 			>
-				<div class='fill' />
-				<div class='nub' />
+				<div className='fill' />
+				<div className='nub' />
 			</div>
-			<p class='value-marker' ref={marker} />
+			<p className='value-marker' ref={marker} />
 			<input
 				type='range'
 				min={min}
@@ -91,7 +91,7 @@ export function Range({
 		marker.current.replaceChildren(
 			<>
 				{value}
-				{suffix && <span class='suffix'>{suffix}</span>}
+				{suffix && <span className='suffix'>{suffix}</span>}
 			</>,
 		);
 

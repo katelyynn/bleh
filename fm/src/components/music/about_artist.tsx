@@ -41,24 +41,24 @@ export function aboutArtist() {
 	bleh_tags_mini(tags);
 
 	about_artist_container.replaceChildren(
-		<Div class='about-artist-panel'>
-			<Div class='about-artist-avatar'>
+		<Div className='about-artist-panel'>
+			<Div className='about-artist-avatar'>
 				{image ? (
 					<img src={avatar(image.src, 'avatar300s')} />
 				) : (
-					<img class='missing-artist' />
+					<img className='missing-artist' />
 				)}
 			</Div>
-			<Div class='about-artist-info'>
+			<Div className='about-artist-info'>
 				<SubText>{tl(trans.about)}</SubText>
 				<a
-					class='about-artist-name'
+					className='about-artist-name'
 					href={`${root}music/${redirect()}${sanitise(page.sister)}`}
 				>
 					<Wordmark name={page.sister} />
 				</a>
 				{listeners && (
-					<div class='about-artist-listeners'>
+					<div className='about-artist-listeners'>
 						<Icon name={icons.listeners} />
 						{listeners.firstChild.textContent.trim()}
 					</div>
@@ -66,11 +66,11 @@ export function aboutArtist() {
 				{tags}
 				{wiki}
 				<a
-					class='link-block-cover-link'
+					className='link-block-cover-link'
 					href={`${root}music/${redirect()}${sanitise(page.sister)}`}
 				/>
 			</Div>
-			<Div class='about-artist-actions'>
+			<Div className='about-artist-actions'>
 				<Button
 					className='about-artist-action'
 					href={`${root}music/${redirect()}${sanitise(page.sister)}/+tracks`}

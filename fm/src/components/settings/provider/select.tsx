@@ -148,7 +148,7 @@ export function SettingSelect({
 
 	const elem = (
 		<div
-			class='setting'
+			className='setting'
 			data-type='select'
 			id={`setting_${bind}`}
 			onClick={() => {

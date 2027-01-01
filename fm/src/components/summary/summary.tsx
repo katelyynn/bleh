@@ -15,7 +15,7 @@ interface ProfileSummaryProps {
 
 export function ProfileSummary({ music, children }: ProfileSummaryProps) {
 	const elem = (
-		<section class={['profile-summary', music && 'music-summary']}>
+		<section className={['profile-summary', music && 'music-summary']}>
 			{children}
 		</section>
 	);
@@ -31,19 +31,19 @@ export function ProfileSummary({ music, children }: ProfileSummaryProps) {
 }
 
 export function ProfileSummaryMain({ children }: WithChildren) {
-	return <div class='summary-main'>{children}</div>;
+	return <div className='summary-main'>{children}</div>;
 }
 
 export function ProfileSummaryContent({ children }: WithChildren) {
-	return <div class='summary-content'>{children}</div>;
+	return <div className='summary-content'>{children}</div>;
 }
 
 export function ProfileSummarySeparator() {
-	return <div class='summary-sep' />;
+	return <div className='summary-sep' />;
 }
 
 export function ProfileSummaryAside({ children }: WithChildren) {
-	const elem = <div class='summary-aside'>{children}</div>;
+	const elem = <div className='summary-aside'>{children}</div>;
 
 	function update() {
 		elem.setAttribute('data-theme', useSettings.get('theme') as string);
@@ -58,7 +58,7 @@ export function ProfileSummaryAside({ children }: WithChildren) {
 export function ProfileSummaryTitle({ ref, children }: WithChildren) {
 	return (
 		<h2
-			class='summary-title'
+			className='summary-title'
 			ref={ref as ReturnType<typeof createRef<HTMLHeadingElement>>}
 		>
 			{children}

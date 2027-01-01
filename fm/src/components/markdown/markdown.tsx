@@ -396,7 +396,7 @@ export function markdown(
 
 	const body = (
 		<div
-			class={['parsed-markdown', 'markdown-body']}
+			className={['parsed-markdown', 'markdown-body']}
 			dangerouslySetInnerHTML={{ __html: parsed }}
 			{...exclude}
 		/>
@@ -508,7 +508,7 @@ export function markdown_preview(
 		id: 'markdown',
 		title: tl(trans.preview),
 		body: (
-			<div class={['shout-body', 'no-side-margin']}>
+			<div className={['shout-body', 'no-side-margin']}>
 				{markdown(text, {
 					allow_headers,
 					starting_header,

@@ -238,16 +238,19 @@ function selectMini(id: string, mini: Mini) {
 	const settings = useRef();
 
 	page.structure.main!.replaceChildren(
-		<Section class='minis'>
+		<Section className='minis'>
 			{return_to_minis(id)}
-			<Div class='minis-content' ref={content as Ref<HTMLDivElement>} />
+			<Div
+				className='minis-content'
+				ref={content as Ref<HTMLDivElement>}
+			/>
 		</Section>,
 	);
 
 	page.structure.side!.replaceChildren(
 		<>
 			<Section
-				class='current-mini-settings'
+				className='current-mini-settings'
 				ref={settings as Ref<HTMLElement>}
 			/>
 			<Separator />

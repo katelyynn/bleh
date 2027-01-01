@@ -109,14 +109,14 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 
 	page.structure.row.appendChild(
 		<div
-			class='tab-line-helper'
+			className='tab-line-helper'
 			data-lacrimosa={ff('lacrimosa')}
 			data-roxy={ff('roxy')}
 		/>,
 	);
 	page.structure.row.appendChild(
 		<div
-			class='seasonal-decoration-top'
+			className='seasonal-decoration-top'
 			data-lacrimosa={ff('lacrimosa')}
 			data-roxy={ff('roxy')}
 		/>,
@@ -125,7 +125,7 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 	if (!page.structure.main || !document.body.contains(page.structure.main)) {
 		log('page missing main, creating', 'page structure');
 		page.structure.main = (
-			<div class='col-main' {...exclude} />
+			<div className='col-main' {...exclude} />
 		) as HTMLElement;
 
 		page.structure.row.appendChild(page.structure.main);
@@ -150,7 +150,7 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 
 			// otherwise, make anew
 			page.structure.side = (
-				<div class='col-sidebar' {...exclude} />
+				<div className='col-sidebar' {...exclude} />
 			) as HTMLElement;
 
 			page.structure.row.appendChild(page.structure.side);
@@ -160,21 +160,21 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 	if (ff('short')) {
 		page.structure.content = (
 			<main
-				class='content'
+				className='content'
 				data-lacrimosa={String(ff('lacrimosa'))}
 				data-roxy={ff('roxy')}
 				data-ifrita={ff('ifrita')}
 				{...exclude}
 			>
 				<Div
-					class='content-main'
+					className='content-main'
 					data-roxy={ff('roxy')}
 					data-ifrita={ff('ifrita')}
 				>
 					{page.structure.main}
 					{ff('roxy') && (
 						<Div
-							class={[
+							className={[
 								'seasonal-overlay',
 								'seasonal-overlay-main',
 							]}
@@ -182,14 +182,14 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 					)}
 				</Div>
 				<Div
-					class='content-side'
+					className='content-side'
 					data-roxy={ff('roxy')}
 					data-ifrita={ff('ifrita')}
 				>
 					{page.structure.side}
 					{ff('roxy') && (
 						<Div
-							class={[
+							className={[
 								'seasonal-overlay',
 								'seasonal-overlay-side',
 							]}

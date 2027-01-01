@@ -125,8 +125,8 @@ export function MenuRadio({
 
 		elem.replaceChildren(
 			<>
-				<div class='auth-dropdown-item-row'>
-					<span class='auth-dropdown-item-left'>
+				<div className='auth-dropdown-item-row'>
+					<span className='auth-dropdown-item-left'>
 						<SettingLabel
 							name={name}
 							body={body}
@@ -142,14 +142,14 @@ export function MenuRadio({
 							ref={reset}
 						/>
 					</span>
-					<span class='auth-dropdown-item-right'>
-						<p class='radio-menu-value' ref={value_name}>
+					<span className='auth-dropdown-item-right'>
+						<p className='radio-menu-value' ref={value_name}>
 							{tl(values![value].name)}
 						</p>
 					</span>
 				</div>
 				<Icon name={icons.chevronRight} />
-				<select class='hide' name={bind || id} ref={select} />
+				<select className='hide' name={bind || id} ref={select} />
 			</>,
 		);
 
@@ -179,7 +179,7 @@ export function MenuRadio({
 					},
 				)}
 				{body && (
-					<p class='menu-item-description' {...exclude}>
+					<p className='menu-item-description' {...exclude}>
 						{body}
 					</p>
 				)}

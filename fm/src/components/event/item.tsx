@@ -49,32 +49,32 @@ export function EventItem({
 	cancelled,
 }: EventItemProps) {
 	return (
-		<div class={['event-item', cancelled && 'event-item-cancelled']}>
-			<div class={['event-item-top']}>
-				<div class='event-item-date'>
+		<div className={['event-item', cancelled && 'event-item-cancelled']}>
+			<div className={['event-item-top']}>
+				<div className='event-item-date'>
 					<Icon name={icons.events} identifier='event-item' />
-					<p class='event-item-date-text'>
+					<p className='event-item-date-text'>
 						{DateTime.fromISO(date).toLocaleString(
 							DateTime.DATE_MED_WITH_WEEKDAY,
 						)}
 					</p>
-					<div class='event-item-dot' />
-					<p class='event-item-date-text'>
+					<div className='event-item-dot' />
+					<p className='event-item-date-text'>
 						{DateTime.fromISO(date).toRelative({ style: 'short' })}
 					</p>
 					{cancelled && (
 						<>
-							<div class='event-item-dot' />
-							<p class='event-item-date-text'>
+							<div className='event-item-dot' />
+							<p className='event-item-date-text'>
 								{tl(trans.cancelled)}
 							</p>
 						</>
 					)}
 				</div>
 				{(attendance_count != null || avatars) && (
-					<div class={['event-item-aside']}>
+					<div className={['event-item-aside']}>
 						{avatars && (
-							<div class='event-item-attendees'>
+							<div className='event-item-attendees'>
 								{avatars.map((avatar) => {
 									const inner = avatar?.querySelector(
 										'img',
@@ -102,13 +102,13 @@ export function EventItem({
 							</div>
 						)}
 						{attendance_count != null && (
-							<div class='event-item-count'>
+							<div className='event-item-count'>
 								<Icon name={icons.users} />
 								{attendance_count}
 							</div>
 						)}
 						{interested_count != null && (
-							<div class='event-item-count'>
+							<div className='event-item-count'>
 								<Icon name={icons.maybe} />
 								{interested_count}
 							</div>
@@ -116,18 +116,18 @@ export function EventItem({
 					</div>
 				)}
 			</div>
-			<div class={['event-item-middle']}>
-				<h1 class='event-item-title'>
-					<a class='event-item-title-link' href={href}>
+			<div className={['event-item-middle']}>
+				<h1 className='event-item-title'>
+					<a className='event-item-title-link' href={href}>
 						{title}
 					</a>
 				</h1>
 				{artists && (
-					<h2 class='event-item-artists'>
+					<h2 className='event-item-artists'>
 						{artists.map((artist, i) => (
 							<>
 								<a
-									class='event-item-artist'
+									className='event-item-artist'
 									href={`${root}music/${sanitise(artist)}`}
 									key={i}
 								>
@@ -139,18 +139,18 @@ export function EventItem({
 					</h2>
 				)}
 			</div>
-			<div class={['event-item-bottom']}>
-				<div class='event-item-location'>
+			<div className={['event-item-bottom']}>
+				<div className='event-item-location'>
 					<Icon name={icons.location} />
-					<p class='event-item-location-name'>
-						<span class='event-item-venue'>{venue}</span>,{' '}
-						<span class='event-item-city'>
+					<p className='event-item-location-name'>
+						<span className='event-item-venue'>{venue}</span>,{' '}
+						<span className='event-item-city'>
 							{city}
 							{country && `, ${country}`}
 						</span>
 					</p>
 				</div>
-				<div class='event-item-buttons'>
+				<div className='event-item-buttons'>
 					<Button onClick={() => copy(`https://www.last.fm${href}`)}>
 						<Icon name={icons.link} />
 						{tl(trans.copy)}
@@ -179,5 +179,5 @@ export function EventItem({
 }
 
 export function EventList({ children }: WithChildren) {
-	return <div class='event-item-list'>{children}</div>;
+	return <div className='event-item-list'>{children}</div>;
 }

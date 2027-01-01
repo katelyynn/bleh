@@ -20,9 +20,9 @@ interface NavWindowHeaderProps {
 
 export function NavWindowHeader({ icon, name }: NavWindowHeaderProps) {
 	return (
-		<div class='window-header' {...exclude}>
+		<div className='window-header' {...exclude}>
 			<Icon name={icon} identifier='window_header' />
-			<div class='window-title' {...exclude}>
+			<div className='window-title' {...exclude}>
 				{name}
 			</div>
 		</div>
@@ -42,7 +42,7 @@ export function NavWindowContents({
 }: NavWindowContentsProps) {
 	return (
 		<div
-			class={['window-content', className && className]}
+			className={['window-content', className && className]}
 			ref={ref}
 			{...exclude}
 		>

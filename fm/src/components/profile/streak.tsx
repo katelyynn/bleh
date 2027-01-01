@@ -262,9 +262,9 @@ export function ProfileStreak({
 				) : (
 					<Icon name={icons.spinner} />
 				)}
-				<span class='streak-value'>
+				<span className='streak-value'>
 					{tl(trans.streak, {
-						v: <span class='streak-count'>0</span>,
+						v: <span className='streak-count'>0</span>,
 					})}
 				</span>
 			</Button>
@@ -290,10 +290,12 @@ export function ProfileStreak({
 						<>
 							<hyper-card className='streak-hyper-card'>
 								<div className='streak-window'>
-									<div class='streak-big-icon'>
+									<div className='streak-big-icon'>
 										<Icon name={icons.streak} />
 									</div>
-									<div class={['streak-avatar', 'avatar']}>
+									<div
+										className={['streak-avatar', 'avatar']}
+									>
 										<img
 											src={avatar(
 												page.avatar,
@@ -302,12 +304,12 @@ export function ProfileStreak({
 											alt={page.name}
 										/>
 									</div>
-									<strong class='streak-username'>
+									<strong className='streak-username'>
 										<SponsorUsername vertical>
 											{page.name}
 										</SponsorUsername>
 									</strong>
-									<div class='streak-values'>
+									<div className='streak-values'>
 										{artist && (
 											<StreakValue
 												type='artist'
@@ -340,7 +342,7 @@ export function ProfileStreak({
 										)}
 									</div>
 									{val.date && (
-										<p class='streak-since'>
+										<p className='streak-since'>
 											{tl(trans.streak_started, {
 												v: DateTime.fromSeconds(
 													Number(val.date),
@@ -363,17 +365,17 @@ export function ProfileStreak({
 			}}
 			data-streak-high={highest >= 15}
 		>
-			<div class='streak-icon'>
+			<div className='streak-icon'>
 				<Icon name={icons.streak} identifier='streak-icon' />
 			</div>
-			<span class='streak-value'>
+			<span className='streak-value'>
 				{tl(
 					highest >= HIGHEST_STREAK
 						? trans.streak_high
 						: trans.streak,
 					{
 						v: (
-							<span class='streak-count'>
+							<span className='streak-count'>
 								{Math.min(
 									highest,
 									HIGHEST_STREAK,
@@ -409,13 +411,13 @@ interface StreakValueProps {
 
 function StreakValue({ type, label, value, max }: StreakValueProps) {
 	return (
-		<div class='streak-value-container'>
-			<div class='streak-value-top'>
-				<div class='streak-value-label'>
+		<div className='streak-value-container'>
+			<div className='streak-value-top'>
+				<div className='streak-value-label'>
 					<Icon name={icons[type]} />
 					{label}
 				</div>
-				<div class='streak-value-count'>{value}</div>
+				<div className='streak-value-count'>{value}</div>
 			</div>
 			<StreakBar value={value} max={max} />
 		</div>
@@ -429,9 +431,9 @@ interface StreakBarProps {
 
 function StreakBar({ value, max }: StreakBarProps) {
 	return (
-		<div class='streak-bar'>
+		<div className='streak-bar'>
 			<div
-				class='streak-bar-fill'
+				className='streak-bar-fill'
 				style={{ width: `${(value / max) * 100}%` }}
 			/>
 		</div>

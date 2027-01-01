@@ -19,7 +19,7 @@ export function Separator({
 }: WithChildren) {
 	return (
 		<div
-			class={[
+			className={[
 				'sep',
 				className,
 				hideBelow && hideScreenSizeClasses[hideBelow],

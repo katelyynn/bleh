@@ -20,7 +20,7 @@ interface SongTagsProps {
 
 export function SongTags({ tags }: SongTagsProps) {
 	return (
-		<div class='track-preview-tags' {...exclude}>
+		<div className='track-preview-tags' {...exclude}>
 			{tags.map((tag) => (
 				<SongTag tag={tag} />
 			))}
@@ -37,7 +37,7 @@ interface SongTagProps {
 export function SongTag({ tag, features, grid }: SongTagProps) {
 	const elem = (
 		<div
-			class={['feat', grid && 'in-grid']}
+			className={['feat', grid && 'in-grid']}
 			data-tag-type={tag.type}
 			data-tag-group={tag.group}
 			{...exclude}

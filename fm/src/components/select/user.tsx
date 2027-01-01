@@ -33,7 +33,7 @@ export function UserSelect({
 }: UserSelectProps) {
 	let values: SelectOption[] = [];
 
-	const elem = (<div class='user-select' ref={ref} />) as UserSelectElement;
+	const elem = (<div className='user-select' ref={ref} />) as UserSelectElement;
 
 	function update() {
 		const starred = useSettings.get('starred_friend') as string;
@@ -55,7 +55,7 @@ export function UserSelect({
 				text: () => (
 					<>
 						{starred}
-						<span class={['star-icon', 'colourful']}>
+						<span className={['star-icon', 'colourful']}>
 							<Icon name={icons.starred_friend} />
 						</span>
 					</>

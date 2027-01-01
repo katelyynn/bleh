@@ -15,7 +15,10 @@ interface SideActionsProps {
 
 export function SideActions({ inset = true, children }: SideActionsProps) {
 	const elem = (
-		<section class={['side-actions', !inset && 'no-inset']} {...exclude}>
+		<section
+			className={['side-actions', !inset && 'no-inset']}
+			{...exclude}
+		>
 			{children}
 		</section>
 	);
@@ -79,7 +82,7 @@ export function SideAction({
 
 export function SideActionLabel({ children }: WithChildren) {
 	return (
-		<label class='side-action-label' {...exclude}>
+		<label className='side-action-label' {...exclude}>
 			{children}
 		</label>
 	);
@@ -87,7 +90,7 @@ export function SideActionLabel({ children }: WithChildren) {
 
 export function SideActionContent({ children }: WithChildren) {
 	return (
-		<p class='side-action-content' {...exclude}>
+		<p className='side-action-content' {...exclude}>
 			{children}
 		</p>
 	);

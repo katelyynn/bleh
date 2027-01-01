@@ -144,7 +144,7 @@ export function SettingSwitch({
 
 	const elem = (
 		<div
-			class='setting'
+			className='setting'
 			data-type='toggle'
 			id={`setting_${bind}`}
 			onMouseEnter={onMouseEnter}

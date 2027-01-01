@@ -168,13 +168,13 @@ export function plot({ content, settings }: MiniElements) {
 	);
 
 	page.structure.side!.insertBefore(
-		<Section class='summary'>
+		<Section className='summary'>
 			<h2>{tl(trans.how_to_plot)}</h2>
-			<Div class='step-list'>
+			<Div className='step-list'>
 				{Array.from({ length: 4 }, (_, i) => (
-					<Div class='step'>
-						<Div class='step-number'>{i + 1}</Div>
-						<Div class='step-text'>{tl(trans.plot_explain[i])}</Div>
+					<Div className='step'>
+						<Div className='step-number'>{i + 1}</Div>
+						<Div className='step-text'>{tl(trans.plot_explain[i])}</Div>
 					</Div>
 				))}
 			</Div>

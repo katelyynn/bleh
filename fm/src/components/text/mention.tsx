@@ -12,8 +12,8 @@ interface MentionProps {
 
 export function Mention({ user }: MentionProps) {
 	return (
-		<a class='mention' href={`${root}user/${user}`}>
-			<span class='at'>@</span>
+		<a className='mention' href={`${root}user/${user}`}>
+			<span className='at'>@</span>
 			{user}
 		</a>
 	);

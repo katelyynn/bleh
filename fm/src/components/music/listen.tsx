@@ -45,11 +45,11 @@ export function ListenBoard({
 	const expand_hint = createRef();
 
 	const elem = (
-		<div class='listen-board-wrap'>
-			<div class='listen-board' ref={board}>
+		<div className='listen-board-wrap'>
+			<div className='listen-board' ref={board}>
 				{children}
 				{extra > 0 && (
-					<div class='listen-board-expand-hint' ref={expand_hint}>
+					<div className='listen-board-expand-hint' ref={expand_hint}>
 						<SeeMore
 							icon={icons.arrow_down}
 							onClick={() => {
@@ -65,9 +65,9 @@ export function ListenBoard({
 				)}
 			</div>
 			{(url || others) && (
-				<div class='listen-board-row'>
+				<div className='listen-board-row'>
 					{others && url && (
-						<div class='left-align-row'>
+						<div className='left-align-row'>
 							<SeeMore
 								href={`${root}music/${url}/+listeners/you-know`}
 								iconPlacement='left'
@@ -78,7 +78,7 @@ export function ListenBoard({
 						</div>
 					)}
 					{url && (
-						<div class='right-align-row'>
+						<div className='right-align-row'>
 							<SeeMore
 								iconPlacement='left'
 								icon={icons.plus}
@@ -96,9 +96,9 @@ export function ListenBoard({
 					)}
 				</div>
 			)}
-			<div class='listen-board-input-wrap' ref={input_wrap}>
+			<div className='listen-board-input-wrap' ref={input_wrap}>
 				<input
-					class='listen-board-input'
+					className='listen-board-input'
 					ref={input}
 					placeholder={tl(trans.enter_username) as string}
 					onKeyDown={(e) => {
@@ -122,7 +122,7 @@ export function ListenBoard({
 						}
 					}}
 				/>
-				<span class='listen-board-input-hint'>
+				<span className='listen-board-input-hint'>
 					{tl(trans.value_to_close, {
 						v: (
 							<KeybindList text>
@@ -187,24 +187,24 @@ export function Listen({
 
 	const elem = (
 		<a
-			class={['listen-board-item', 'colourful']}
+			className={['listen-board-item', 'colourful']}
 			href={
 				url && `${root}user/${name}/library/music/${redirect()}${url}`
 			}
 		>
-			<span class='listen-board-item-bg' ref={bg} />
+			<span className='listen-board-item-bg' ref={bg} />
 			<span
-				class={['listen-board-item-image', 'avatar']}
+				className={['listen-board-item-image', 'avatar']}
 				ref={item_image}
 			/>
-			<span class='listen-board-item-info'>
+			<span className='listen-board-item-info'>
 				<span
-					class={['listen-board-item-name', 'colourful']}
+					className={['listen-board-item-name', 'colourful']}
 					ref={item_name}
 				>
 					<SponsorUsername>{name}</SponsorUsername>
 				</span>
-				<span class='listen-board-item-plays' ref={item_plays} />
+				<span className='listen-board-item-plays' ref={item_plays} />
 			</span>
 			<Icon name={icons.chevronRight} />
 		</a>
@@ -233,7 +233,9 @@ export function Listen({
 			}
 		} else {
 			bg.current.style.removeProperty('background-image');
-			item_image.current.replaceChildren(<img class='missing-image' />);
+			item_image.current.replaceChildren(
+				<img className='missing-image' />,
+			);
 		}
 
 		item_plays.current.classList.remove('waiting-for-hover');

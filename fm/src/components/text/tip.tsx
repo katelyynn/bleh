@@ -28,7 +28,7 @@ export function CardTip({
 }: CardTipProps) {
 	return (
 		<label
-			class={[
+			className={[
 				'card-tip',
 				gap && 'gap',
 				center && 'center',
@@ -44,7 +44,7 @@ export function CardTip({
 
 export function InfoTip({ children }: WithChildren) {
 	const elem = (
-		<div class='info-tip' {...exclude}>
+		<div className='info-tip' {...exclude}>
 			<Icon name={icons.info} />
 		</div>
 	);

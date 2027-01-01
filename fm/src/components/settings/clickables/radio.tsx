@@ -43,11 +43,11 @@ export function Radio({
 	}
 
 	const wrap = (
-		<div class={['radio-cont', className && className]} ref={ref}>
+		<div className={['radio-cont', className && className]} ref={ref}>
 			<input type='radio' name={name} value={value} ref={radio} />
 			<button
 				type='button'
-				class={[
+				className={[
 					'btn',
 					'radio',
 					!interact && 'no-interact',

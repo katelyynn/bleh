@@ -26,7 +26,7 @@ export function SubText({
 }: SubTextProps) {
 	return (
 		<label
-			class={[
+			className={[
 				'sub-text',
 				className,
 				flex && 'flex',

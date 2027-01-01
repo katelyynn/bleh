@@ -73,7 +73,7 @@ export function general() {
 			<Section bleh>
 				<PanelHead icon={icons.update}>{tl(trans.updates)}</PanelHead>
 				<SettingGroup>{update_setting()}</SettingGroup>
-				<Div class={['section-intro', 'less']}>
+				<Div className={['section-intro', 'less']}>
 					<SubText>{tl(trans.issues_updating)}</SubText>
 					<SeeMoreGroup>
 						<SeeMore href='https://bleh.yuzu.pet/issues' external>
@@ -92,9 +92,9 @@ export function general() {
 				<PanelHead icon={icons.user}>{tl(trans.profile)}</PanelHead>
 				<SettingGroup>
 					{auth.name ? (
-						<div class='setting' data-type='info' {...exclude}>
-							<div class='avatar-container' {...exclude}>
-								<div class='avatar-inner' {...exclude}>
+						<div className='setting' data-type='info' {...exclude}>
+							<div className='avatar-container' {...exclude}>
+								<div className='avatar-inner' {...exclude}>
 									<img
 										src={auth.avatar!}
 										alt={auth.name}
@@ -102,10 +102,10 @@ export function general() {
 									/>
 								</div>
 							</div>
-							<div class='heading' {...exclude}>
+							<div className='heading' {...exclude}>
 								<h5 {...exclude}>@{auth.name}</h5>
 							</div>
-							<div class='info'>
+							<div className='info'>
 								<p>
 									{tl(trans.profile_and_badges, {
 										c: badge_count.toString(),
@@ -250,7 +250,7 @@ function Languages() {
 	return (
 		<Wait for={() => lang_info.en.percent}>
 			{() => (
-				<Div class='languages'>
+				<Div className='languages'>
 					{Object.entries(lang_info)
 						.sort(([, a], [, b]) => b.percent - a.percent)
 						.map(([key, language]) => (
@@ -481,13 +481,13 @@ function badge_prompt(badges: badge[]) {
 		id: 'badges',
 		title: auth.name!,
 		body: (
-			<div class='generic-table-list badge-list'>
+			<div className='generic-table-list badge-list'>
 				{badges.map((badge: badge) => (
-					<div class='generic-table-list-entry badge-list-entry'>
-						<div class='name'>
+					<div className='generic-table-list-entry badge-list-entry'>
+						<div className='name'>
 							{create_badge(badge, false, true, true)}
 						</div>
-						<div class='text'>{badge.reason}</div>
+						<div className='text'>{badge.reason}</div>
 					</div>
 				))}
 			</div>
@@ -508,14 +508,14 @@ function Language({ code, language }: LanguageProps) {
 	if (['en', 'fae'].includes(code)) return;
 
 	const row = (
-		<div class='language-row'>
+		<div className='language-row'>
 			<Flag
 				code={(convert_lang_to_country[code] || code).toUpperCase()}
 				className='language-row-flag'
 			/>
-			<div class='language-row-content'>
-				<strong class='language-row-name'>{language.name}</strong>
-				<p class='language-row-by'>
+			<div className='language-row-content'>
+				<strong className='language-row-name'>{language.name}</strong>
+				<p className='language-row-by'>
 					{tl(
 						trans.by_user,
 						{
@@ -530,10 +530,10 @@ function Language({ code, language }: LanguageProps) {
 					)}
 				</p>
 			</div>
-			<div class='language-row-sub'>
+			<div className='language-row-sub'>
 				{language.percent && (
 					<p
-						class={['language-row-percent', 'percent', 'colourful']}
+						className={['language-row-percent', 'percent', 'colourful']}
 						style={{
 							'--hue-over': language.percent * 1.2,
 							'--sat-over': 1.4,
@@ -545,7 +545,7 @@ function Language({ code, language }: LanguageProps) {
 						{language.percent}%
 					</p>
 				)}
-				<p class='language-row-time' ref={date}>
+				<p className='language-row-time' ref={date}>
 					{language.last_updated != 'latest'
 						? DateTime.fromISO(language.last_updated).toRelative({
 								style: 'short',
@@ -555,7 +555,7 @@ function Language({ code, language }: LanguageProps) {
 			</div>
 			{language.percent && (
 				<div
-					class={['language-row-progress', 'colourful']}
+					className={['language-row-progress', 'colourful']}
 					style={{
 						'--hue-over': language.percent * 1.2,
 						'--sat-over': 1.4,

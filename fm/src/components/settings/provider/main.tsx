@@ -58,20 +58,20 @@ export function SettingLabel({
 
 	if (!name) {
 		return (
-			<div class={['heading', 'setting-inner']} {...exclude}>
-				<div class='alert alert-error no-margin'>No name provided</div>
+			<div className={['heading', 'setting-inner']} {...exclude}>
+				<div className='alert alert-error no-margin'>No name provided</div>
 			</div>
 		);
 	}
 
 	let label = (
-		<div class={['heading', 'setting-inner']} ref={ref} {...exclude}>
-			<h5 class='setting-name' {...exclude}>
+		<div className={['heading', 'setting-inner']} ref={ref} {...exclude}>
+			<h5 className='setting-name' {...exclude}>
 				{name}
 				{new_release && <NewIndicator />}
 				{sponsorOnly && (
 					<label
-						class={['new-badge', 'colourful', 'sponsor-related']}
+						className={['new-badge', 'colourful', 'sponsor-related']}
 						{...exclude}
 					>
 						{tl(trans.sponsors_only)}
@@ -89,12 +89,12 @@ export function SettingLabel({
 					)}
 			</h5>
 			{body && (
-				<p class='setting-body' {...exclude}>
+				<p className='setting-body' {...exclude}>
 					{body}
 				</p>
 			)}
 			{sub && (
-				<p class='setting-sub' {...exclude}>
+				<p className='setting-sub' {...exclude}>
 					{sub}
 				</p>
 			)}
@@ -110,8 +110,8 @@ export function SettingLabel({
 
 	if (menu) {
 		label = (
-			<span class='menu-item-body' ref={ref} {...exclude}>
-				<strong class='menu-item-head' {...exclude}>
+			<span className='menu-item-body' ref={ref} {...exclude}>
+				<strong className='menu-item-head' {...exclude}>
 					{icon && <SettingIcon name={icon} />}
 					{name}
 				</strong>
@@ -194,12 +194,12 @@ export function SettingIncompatibleWith({
 	strings: string[];
 }) {
 	return (
-		<div class='setting-incompatible-with colourful' {...exclude}>
+		<div className='setting-incompatible-with colourful' {...exclude}>
 			<Icon name={icons.error} identifier='setting-incompatible-with' />
-			<strong class='setting-incompatible-with-text' {...exclude}>
+			<strong className='setting-incompatible-with-text' {...exclude}>
 				{tl(trans.incompatible)}
 			</strong>
-			<p class='setting-incompatible-with-list' {...exclude}>
+			<p className='setting-incompatible-with-list' {...exclude}>
 				{Object.entries(list)
 					.map(([key, val], index) => {
 						let title = key;

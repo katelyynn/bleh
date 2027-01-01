@@ -15,8 +15,8 @@ import { ReactNode } from 'jsx-dom';
  */
 export function GenericUsername({ children }: WithChildren) {
 	return (
-		<span class='generic-username'>
-			<span class='at'>@</span>
+		<span className='generic-username'>
+			<span className='at'>@</span>
 			{children}
 		</span>
 	);
@@ -52,10 +52,10 @@ export function SponsorUsername({
 	}
 
 	return (
-		<span class={['username-combo', vertical && 'username-combo-vertical']}>
-			<span class='username-custom'>{cache[name].username}</span>
-			<span class='username-original'>
-				<span class='at'>@</span>
+		<span className={['username-combo', vertical && 'username-combo-vertical']}>
+			<span className='username-custom'>{cache[name].username}</span>
+			<span className='username-original'>
+				<span className='at'>@</span>
 				{name}
 			</span>
 		</span>

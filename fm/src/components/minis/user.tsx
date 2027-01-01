@@ -13,7 +13,7 @@ import { createRef } from 'jsx-dom';
 export function CompareUsers({ ref, children }: WithChildren) {
 	return (
 		<div
-			class='compare-users'
+			className='compare-users'
 			ref={ref as ReturnType<typeof createRef<HTMLDivElement>>}
 		>
 			{children}
@@ -24,7 +24,7 @@ export function CompareUsers({ ref, children }: WithChildren) {
 export function CompareSelection({ ref, children }: WithChildren) {
 	return (
 		<div
-			class='compare-selection'
+			className='compare-selection'
 			ref={ref as ReturnType<typeof createRef<HTMLDivElement>>}
 		>
 			{children}
@@ -47,14 +47,14 @@ export function CompareUser({
 }: CompareUserProps) {
 	const elem = (
 		<div
-			class={[
+			className={[
 				'compare-user',
 				focus && 'focus',
 				avatarOnly && 'avatar-only',
 			]}
 		>
-			<div class={['avatar', 'loading']} />
-			<strong class='compare-user-name'>{name}</strong>
+			<div className={['avatar', 'loading']} />
+			<strong className='compare-user-name'>{name}</strong>
 		</div>
 	);
 
@@ -65,10 +65,10 @@ export function CompareUser({
 
 		elem.replaceChildren(
 			<>
-				<div class={['avatar']}>
+				<div className={['avatar']}>
 					<img src={avatar} />
 				</div>
-				<strong class='compare-user-name'>{name}</strong>
+				<strong className='compare-user-name'>{name}</strong>
 			</>,
 		);
 

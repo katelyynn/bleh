@@ -72,7 +72,7 @@ export function Input({
 
 	const wrap = (
 		<div
-			class={[
+			className={[
 				'content-form',
 				'input-container',
 				type == 'textarea' && 'textarea',
@@ -84,11 +84,11 @@ export function Input({
 			ref={ref}
 		>
 			{type == 'colour' && (
-				<span class='colour-block' ref={colour_block} />
+				<span className='colour-block' ref={colour_block} />
 			)}
 			{type != 'textarea' ? (
 				<input
-					class='modern-input'
+					className='modern-input'
 					type={type}
 					value={value}
 					placeholder={placeholder}
@@ -128,7 +128,7 @@ export function Input({
 				/>
 			) : (
 				<textarea
-					class='modern-input'
+					className='modern-input'
 					value={value}
 					ref={input}
 					name={name}
@@ -151,7 +151,7 @@ export function Input({
 				/>
 			)}
 			{search && (
-				<div class='input-actions'>
+				<div className='input-actions'>
 					<Button
 						className='input-action'
 						tooltip={tl(trans.clear)}
@@ -240,5 +240,5 @@ export function Input({
 }
 
 export function InputGroup({ children }: WithChildren) {
-	return <div class='input-group'>{children}</div>;
+	return <div className='input-group'>{children}</div>;
 }

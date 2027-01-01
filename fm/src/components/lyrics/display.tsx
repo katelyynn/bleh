@@ -19,7 +19,7 @@ export async function showLyrics() {
 
 	const inner = createRef();
 	const panel = (
-		<section class='page-lyrics'>
+		<section className='page-lyrics'>
 			<PanelHead icon={icons.lyrics}>{tl(trans.lyrics)}</PanelHead>
 			<LyricsSnippetPlaceholder ref={inner} />
 		</section>

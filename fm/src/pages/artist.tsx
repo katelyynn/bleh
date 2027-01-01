@@ -440,7 +440,7 @@ export function artistOverview() {
 	albums.classList.remove('buffer-standard');
 	albums.classList.add('top-albums-buffer');
 
-	const carousel = <Div class='top-albums-carousel'>{albums}</Div>;
+	const carousel = <Div className='top-albums-carousel'>{albums}</Div>;
 	topAlbums.appendChild(carousel);
 
 	const link = albums.querySelector('.more-link-fullwidth-right');
@@ -551,8 +551,8 @@ function bleh_artist_tracks() {
 		menu_tooltip(
 			settings_btn,
 			<Tooltip theme='window'>
-				<div class='dialog-settings'>
-					<div class='setting-group blend'>
+				<div className='dialog-settings'>
+					<div className='setting-group blend'>
 						{setting({ id: 'format_guest_features' })}
 						{setting({ id: 'show_guest_features' })}
 					</div>

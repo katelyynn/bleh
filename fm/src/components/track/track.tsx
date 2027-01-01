@@ -39,7 +39,7 @@ interface TracklistProps {
 export function Tracklist({ art = true, children }: TracklistProps) {
 	return (
 		<table
-			class={[
+			className={[
 				'chartlist',
 				'chartlist--with-artist',
 				art && 'chartlist--with-image',
@@ -81,7 +81,7 @@ export function Track({
 
 	const elem = (
 		<tr
-			class={[
+			className={[
 				'chartlist-row',
 				active && 'chartlist-row--now-scrobbling',
 				!margin && 'no-side-margin',
@@ -91,26 +91,26 @@ export function Track({
 			data-has-bar='false'
 			{...exclude}
 		>
-			<td class='chartlist-image' {...exclude}>
-				<a href={url} class='cover-art' ref={coverArt} {...exclude}>
+			<td className='chartlist-image' {...exclude}>
+				<a href={url} className='cover-art' ref={coverArt} {...exclude}>
 					{art ? (
 						<img src={art} alt={name} loading='lazy' {...exclude} />
 					) : (
-						<img class='missing-track' {...exclude} />
+						<img className='missing-track' {...exclude} />
 					)}
 				</a>
 			</td>
 			<Div
-				class='track-info'
+				className='track-info'
 				data-track-layout='column'
 				data-album-name-location='column'
 			>
-				<td class='chartlist-name' {...exclude}>
+				<td className='chartlist-name' {...exclude}>
 					<a href={url} ref={trackName} data-name={name} {...exclude}>
 						{romanise(correct_item_by_artist(name, artist))}
 					</a>
 				</td>
-				<td class='chartlist-artist' ref={artists} {...exclude}>
+				<td className='chartlist-artist' ref={artists} {...exclude}>
 					<a
 						href={`${root}music/${redirect()}${sanitise(artist)}`}
 						{...exclude}
@@ -120,7 +120,7 @@ export function Track({
 				</td>
 				{album && (
 					<td
-						class={['chartlist-album', 'custom-album-text']}
+						className={['chartlist-album', 'custom-album-text']}
 						{...exclude}
 					>
 						<a
@@ -133,7 +133,7 @@ export function Track({
 					</td>
 				)}
 			</Div>
-			<td class='more-button-wrapper' {...exclude}>
+			<td className='more-button-wrapper' {...exclude}>
 				<Button
 					className='track-more-button'
 					tooltip={tl(trans.more)}

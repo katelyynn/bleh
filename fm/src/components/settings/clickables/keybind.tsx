@@ -55,9 +55,9 @@ export function Keybind({
 			tip.disable();
 			wrap.replaceChildren(
 				<>
-					<span class='key-bind-text'>...</span>
+					<span className='key-bind-text'>...</span>
 					<input
-						class='key-bind-input'
+						className='key-bind-input'
 						value={value}
 						ref={input}
 						onBlur={() => {
@@ -93,7 +93,7 @@ export function Keybind({
 			}
 
 			wrap.replaceChildren(
-				<span class='key-bind-text'>{label(value)}</span>,
+				<span className='key-bind-text'>{label(value)}</span>,
 			);
 			wrap.removeAttribute('data-entering');
 
@@ -103,7 +103,7 @@ export function Keybind({
 
 	const wrap = (
 		<kbd
-			class={[
+			className={[
 				'key-bind',
 				interact && 'key-bind-interactable',
 				text && 'in-text',
@@ -116,7 +116,7 @@ export function Keybind({
 				update();
 			}}
 		>
-			<span class='key-bind-text'>{label(value)}</span>
+			<span className='key-bind-text'>{label(value)}</span>
 		</kbd>
 	);
 
@@ -163,7 +163,7 @@ interface KeybindListProps {
 
 export function KeybindList({ ref, text, children }: KeybindListProps) {
 	return (
-		<div class={['key-bind-list', text && 'in-text']} ref={ref}>
+		<div className={['key-bind-list', text && 'in-text']} ref={ref}>
 			{children}
 		</div>
 	);

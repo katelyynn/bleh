@@ -210,15 +210,15 @@ export function bleh_events() {
 		}
 
 		const new_panel = (
-			<section class='events-panel'>
-				<div class={['metadata-and-wiki-row', 'full-w']}>
-					<div class='metadata-column'>
-						<div class={['metadata-group', 'primary']}>
-							<dt class='catalogue-metadata-heading'>
+			<section className='events-panel'>
+				<div className={['metadata-and-wiki-row', 'full-w']}>
+					<div className='metadata-column'>
+						<div className={['metadata-group', 'primary']}>
+							<dt className='catalogue-metadata-heading'>
 								{tl(trans.located)}
 							</dt>
 							<dd
-								class={[
+								className={[
 									'catalogue-metadata-description',
 									'address',
 								]}
@@ -238,11 +238,11 @@ export function bleh_events() {
 								</p>
 							</dd>
 						</div>
-						<div class={['metadata-group']}>
-							<dt class='catalogue-metadata-heading'>
+						<div className={['metadata-group']}>
+							<dt className='catalogue-metadata-heading'>
 								{tl(trans.date)}
 							</dt>
-							<dd class={['catalogue-metadata-description']}>
+							<dd className={['catalogue-metadata-description']}>
 								<strong>
 									{date_object.toLocaleString(
 										DateTime.DATE_FULL,
@@ -252,23 +252,23 @@ export function bleh_events() {
 							</dd>
 						</div>
 						{tel && (
-							<div class={['metadata-group']}>
-								<dt class='catalogue-metadata-heading'>
+							<div className={['metadata-group']}>
+								<dt className='catalogue-metadata-heading'>
 									{tl(trans.contact)}
 								</dt>
-								<dd class={['catalogue-metadata-description']}>
+								<dd className={['catalogue-metadata-description']}>
 									<p>{tel}</p>
 								</dd>
 							</div>
 						)}
 					</div>
 				</div>
-				<div class='metadata-row'>
-					<div class='metadata-group'>
+				<div className='metadata-row'>
+					<div className='metadata-group'>
 						<SubText className='music-small-header'>
 							{tl(trans.find_on)}
 						</SubText>
-						<div class='music-links'>
+						<div className='music-links'>
 							{web && (
 								<SocialLink href={web}>
 									{address.head}
@@ -318,14 +318,14 @@ export function bleh_events() {
 			poster.setAttribute('src', avatar(src, 'ar0'));
 
 			side_actions.after(
-				<section class='poster-panel'>
+				<section className='poster-panel'>
 					<PanelHead icon={icons.image}>
 						{tl(trans.artwork)}
 					</PanelHead>
-					<div class='event-poster-inner'>
+					<div className='event-poster-inner'>
 						{poster}
 						<a
-							class='link-block-cover-link'
+							className='link-block-cover-link'
 							href={avatar(src, 'ar0')}
 							target='_blank'
 						/>

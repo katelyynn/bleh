@@ -154,9 +154,9 @@ export function bleh_profiles() {
 
 		if (!about_me_sidebar) {
 			about_me_sidebar = (
-				<section class='about-me-sidebar'>
+				<section className='about-me-sidebar'>
 					<h2>{tl(trans.about)}</h2>
-					<p class='subtle'>{tl(trans.no_about, { u: page.name })}</p>
+					<p className='subtle'>{tl(trans.no_about, { u: page.name })}</p>
 				</section>
 			);
 
@@ -328,7 +328,7 @@ export function bleh_profiles() {
 	) as ReactNode[];
 
 	profile_name = (
-		<h1 class={['page-header-title', 'profile-name']}>
+		<h1 className={['page-header-title', 'profile-name']}>
 			{cache.username || profile_name.textContent}
 		</h1>
 	) as ReactElement;
@@ -375,7 +375,7 @@ export function bleh_profiles() {
 						? sub_wrap
 						: cache.created &&
 							render_sub_text(
-								<p class='header-title-secondary' />,
+								<p className='header-title-secondary' />,
 								cache.aka,
 								cache.created,
 								cache.username,
@@ -461,7 +461,7 @@ export function bleh_profiles() {
 			) as HTMLDivElement;
 			if (recent_tracks) {
 				const elem = (
-					<section class='recent-tracks-section'>
+					<section className='recent-tracks-section'>
 						<PanelHead icon={icons.recent}>
 							{tl(trans.recents)}
 						</PanelHead>
@@ -480,7 +480,7 @@ export function bleh_profiles() {
 			const list = get_activity_list();
 
 			page.structure.side!.appendChild(
-				<section class='recent-activity-section'>
+				<section className='recent-activity-section'>
 					<PanelHead icon={icons.activity}>
 						{tl(trans.activity)}
 					</PanelHead>
@@ -494,7 +494,7 @@ export function bleh_profiles() {
 							/>
 						))}
 					</ActivityList>
-					<div class='more-link'>
+					<div className='more-link'>
 						<a href={`${root}bleh/profile`}>
 							{tl(trans.activity_settings)}
 						</a>
@@ -681,7 +681,7 @@ export function bleh_profiles() {
 			page.structure
 				.nav!.querySelector('.secondary-nav-item--loved a')!
 				.appendChild(
-					<div class={['new-badge', 'count-badge']}>{count}</div>,
+					<div className={['new-badge', 'count-badge']}>{count}</div>,
 				);
 
 			const panel = page.structure.main!.firstElementChild!;
@@ -689,7 +689,7 @@ export function bleh_profiles() {
 			panel.insertBefore(
 				<PanelHead icon={icons.loved}>
 					{tl(trans.loved)}
-					<div class={['new-badge', 'count-badge']}>{count}</div>
+					<div className={['new-badge', 'count-badge']}>{count}</div>
 				</PanelHead>,
 				panel.firstElementChild,
 			);
@@ -805,14 +805,14 @@ function patch_profile_following() {
 	const friends_nav = (
 		<PageToolbar>
 			<nav
-				class={[
+				className={[
 					'navlist',
 					'secondary-nav',
 					'redesigned-navigation',
 					ff('theme_refresh') && 'theme-refresh',
 				]}
 			>
-				<ul class='navlist-items'>
+				<ul className='navlist-items'>
 					{following_tab?.cloneNode(true)}
 					{followers_tab?.cloneNode(true)}
 					{neighbours_tab?.cloneNode(true)}
@@ -905,7 +905,7 @@ function bleh_featured_profile_track(object) {
 	const artist = artist_elem.textContent.trim();
 
 	const panel = (
-		<section class='featured-item-panel'>
+		<section className='featured-item-panel'>
 			<PanelTop>
 				{obsession ? (
 					<PanelHead icon={icons.obsession} top>
@@ -948,7 +948,7 @@ function bio_parse(text, cache = true, take_effect = true) {
 
 	if (body.childElementCount == 0) {
 		body.replaceChildren(
-			<p class='subtle'>{tl(trans.no_about, { u: page.name })}</p>,
+			<p className='subtle'>{tl(trans.no_about, { u: page.name })}</p>,
 		);
 	}
 

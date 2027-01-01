@@ -62,34 +62,34 @@ export function playback() {
 		const show_artist_tag = useSettings.get('show_guest_features');
 
 		header_preview.current.replaceChildren(
-			<Div class={['page-header', 'no-margin', 'demo']}>
-				<Div class='page-header-info'>
-					<Div class='title-container'>
+			<Div className={['page-header', 'no-margin', 'demo']}>
+				<Div className='page-header-info'>
+					<Div className='title-container'>
 						<h1
-							class='header-new-title page-header-title'
+							className='header-new-title page-header-title'
 							data-kate-processed='true'
 						>
-							<Div class='title'>
+							<Div className='title'>
 								THE END
 								{!format &&
 									' (feat. will.i.am & Jessica Pratt)'}
 							</Div>
 							{format && show_artist_tag && (
-								<Div class='feat' data-tag-group='guests'>
+								<Div className='feat' data-tag-group='guests'>
 									feat. will.i.am & Jessica Pratt
 								</Div>
 							)}
 						</h1>
 					</Div>
-					<h2 class='page-header-artist artist-for-track'>
+					<h2 className='page-header-artist artist-for-track'>
 						<Span itemProp='byArtist'>
-							<a class='header-new-crumb'>A$AP Rocky</a>
+							<a className='header-new-crumb'>A$AP Rocky</a>
 							{', '}
 							{format && (
 								<>
-									<a class='header-new-crumb'>will.i.am</a>
+									<a className='header-new-crumb'>will.i.am</a>
 									{', '}
-									<a class='header-new-crumb'>
+									<a className='header-new-crumb'>
 										Jessica Pratt
 									</a>
 								</>
@@ -103,23 +103,23 @@ export function playback() {
 
 	page.structure.main!.replaceChildren(
 		<>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.lotus}>
 					{tl(trans.music_corrections)}
 				</PanelHead>
-				<div class='inner-preview pad'>
-					<div class='lotus-preview'>
-						<div class='lotus-preview-inner before icon-mask'>
-							<h1 class='lotus-preview-header'>
+				<div className='inner-preview pad'>
+					<div className='lotus-preview'>
+						<div className='lotus-preview-inner before icon-mask'>
+							<h1 className='lotus-preview-header'>
 								mY aNtI-aIrCrAfT fRiEnD
 							</h1>
-							<h2 class='lotus-preview-sub'>jUlIe</h2>
+							<h2 className='lotus-preview-sub'>jUlIe</h2>
 						</div>
-						<div class='lotus-preview-inner after'>
-							<h1 class='lotus-preview-header'>
+						<div className='lotus-preview-inner after'>
+							<h1 className='lotus-preview-header'>
 								my anti-aircraft friend
 							</h1>
-							<h2 class='lotus-preview-sub'>julie</h2>
+							<h2 className='lotus-preview-sub'>julie</h2>
 						</div>
 					</div>
 				</div>
@@ -157,7 +157,7 @@ export function playback() {
 				</SettingGroup>
 				<CardTip>{tl(trans.lotus_edit_notice)}</CardTip>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.redirect}>
 					{tl(trans.redirections)}
 				</PanelHead>
@@ -174,11 +174,11 @@ export function playback() {
 					<SettingSwitch bind='travis' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.track}>
 					{tl(trans.smart_music_titles)}
 				</PanelHead>
-				<div class='inner-preview pad flex' ref={header_preview} />
+				<div className='inner-preview pad flex' ref={header_preview} />
 				<SettingGroup>
 					<SettingSwitch bind='format_guest_features' />
 					<SettingSwitch bind='show_guest_features' />
@@ -192,7 +192,7 @@ export function playback() {
 					<SettingCheckbox bind='romanise_lyrics' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.oracle}>
 					oracle
 					<BetaIndicator />
@@ -223,7 +223,7 @@ export function playback() {
 					</SettingAction>
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.more}>
 					{tl(trans.miscellaneous)}
 				</PanelHead>

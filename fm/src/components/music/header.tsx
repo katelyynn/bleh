@@ -60,7 +60,7 @@ export function PageHeaderAvatar({
 
 	const elem = (
 		<div
-			class={['page-header-avatar', 'colourful']}
+			className={['page-header-avatar', 'colourful']}
 			onClick={() => {
 				if (!url) return;
 
@@ -90,7 +90,7 @@ export function PageHeaderAvatar({
 				/>
 			)}
 			<div
-				class={['page-header-avatar-glow', 'colourful']}
+				className={['page-header-avatar-glow', 'colourful']}
 				ref={glow}
 				{...exclude}
 			/>
@@ -189,7 +189,10 @@ export function PageHeaderDisc() {
 	const motion = useSettings.get('reduced_motion');
 
 	return (
-		<div class={['page-header-disc', !motion && 'motion']} {...exclude} />
+		<div
+			className={['page-header-disc', !motion && 'motion']}
+			{...exclude}
+		/>
 	);
 }
 
@@ -250,7 +253,7 @@ export function artist_title(header = document.body) {
 
 			title.appendChild(
 				<a
-					class='multi-artist-part'
+					className='multi-artist-part'
 					href={`${root}music/${redirect()}${sanitise(artist)}`}
 				>
 					{romanise(correct_artist(artist))}

@@ -110,12 +110,12 @@ function popup(instance: Popup) {
 
 	const elem = (
 		<Tooltip theme='popup'>
-			<Div class='popup-content'>
-				<small class='popup-sub'>{tl(trans.tip)}</small>
-				<strong class='popup-title'>{title}</strong>
-				<p class='popup-body'>{body}</p>
+			<Div className='popup-content'>
+				<small className='popup-sub'>{tl(trans.tip)}</small>
+				<strong className='popup-title'>{title}</strong>
+				<p className='popup-body'>{body}</p>
 			</Div>
-			<Div class='popup-action'>
+			<Div className='popup-action'>
 				<SeeMore
 					onClick={() => {
 						popup_queue = popup_queue.filter((i) => i.key != key);

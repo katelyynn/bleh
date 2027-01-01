@@ -28,7 +28,7 @@ export function Cta({
 	if (label) {
 		return (
 			<section
-				class={[
+				className={[
 					'cta',
 					colourful && 'colourful',
 					className,
@@ -37,22 +37,22 @@ export function Cta({
 				]}
 			>
 				{icon && (
-					<Div class='cta-icon'>
+					<Div className='cta-icon'>
 						<Icon name={icon} />
 					</Div>
 				)}
-				<Div class='cta-content'>
-					<label class='cta-label'>
+				<Div className='cta-content'>
+					<label className='cta-label'>
 						<strong>{label}</strong>
 					</label>
-					<div class='cta-actions'>{children}</div>
+					<div className='cta-actions'>{children}</div>
 				</Div>
 			</section>
 		);
 	}
 
 	return (
-		<section class={['cta', colourful && 'colourful', className]}>
+		<section className={['cta', colourful && 'colourful', className]}>
 			<strong>{children}</strong>
 		</section>
 	);

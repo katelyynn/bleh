@@ -96,7 +96,7 @@ export function bleh_obsession() {
 	const name = <a href={link} />;
 	const artist = (
 		<span>
-			<a class='header-new-crumb'>
+			<a className='header-new-crumb'>
 				{romanise(correct_artist(artist_name.textContent.trim()))}
 			</a>
 		</span>
@@ -132,7 +132,7 @@ export function bleh_obsession() {
 	const track_header = (
 		<PageHeader type='obsession'>
 			<PageHeaderTitle>
-				<h1 class={['header-new-title', 'page-header-title']}>
+				<h1 className={['header-new-title', 'page-header-title']}>
 					{name}
 				</h1>
 			</PageHeaderTitle>
@@ -178,10 +178,10 @@ export function bleh_obsession() {
 	const firstStar = createRef();
 
 	const quote = (
-		<section class={['obsession-quote', 'sour']}>
+		<section className={['obsession-quote', 'sour']}>
 			{first && (
 				<div
-					class={[
+					className={[
 						'grid-item-icon',
 						'grid-item-icon-first',
 						'colourful',
@@ -193,16 +193,16 @@ export function bleh_obsession() {
 				</div>
 			)}
 			{obsession_reason ? (
-				<div class='quote'>{obsession_reason.textContent.trim()}</div>
+				<div className='quote'>{obsession_reason.textContent.trim()}</div>
 			) : (
-				<div class={['quote', 'no-quote']}>...</div>
+				<div className={['quote', 'no-quote']}>...</div>
 			)}
 			<SubText>
-				<div class='obsession-author'>
+				<div className='obsession-author'>
 					{obsession_avatar}
-					<strong class='name'>{obsession_author}</strong>
+					<strong className='name'>{obsession_author}</strong>
 					<a
-						class='link-block-cover-link'
+						className='link-block-cover-link'
 						href={`${root}user/${obsession_author}`}
 					/>
 				</div>
@@ -215,7 +215,7 @@ export function bleh_obsession() {
 						{scrobbles.textContent.trim()}
 					</SeeMore>
 				)}
-				<div class='obsession-date'>{date.textContent}</div>
+				<div className='obsession-date'>{date.textContent}</div>
 			</SubText>
 		</section>
 	);
@@ -268,7 +268,7 @@ export function bleh_obsession() {
 		);
 	}
 
-	const related = <section class={['obsession-related', 'sour']} />;
+	const related = <section className={['obsession-related', 'sour']} />;
 
 	const other_tracks = document.body.querySelector('.other-obsessions');
 
@@ -363,7 +363,7 @@ export function obsession_list() {
     `);
 
 	const new_panel = (
-		<section class='obsessions-panel'>
+		<section className='obsessions-panel'>
 			<PanelTop>
 				<PanelHead top icon={icons.obsessions}>
 					{tl(trans.obsessions)}

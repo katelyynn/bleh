@@ -84,7 +84,7 @@ export async function bleh_home() {
 	let welcome;
 	if (auth.name) {
 		const profile_name = (
-			<h1 class={['page-header-title', 'profile-name']}>
+			<h1 className={['page-header-title', 'profile-name']}>
 				{cache.username || auth.name}
 			</h1>
 		);
@@ -94,7 +94,7 @@ export async function bleh_home() {
 				type='home'
 				avatar={<PageHeaderAvatar url={auth.avatar!} />}
 			>
-				<div class='greeting'>{tl(trans[`good_${time}_user`])}</div>
+				<div className='greeting'>{tl(trans[`good_${time}_user`])}</div>
 				<PageHeaderTitle>{profile_name}</PageHeaderTitle>
 			</PageHeader>
 		);

@@ -108,7 +108,7 @@ export function bleh_wiki() {
 
 	const factbox = wiki_panel.querySelector('.factbox') as HTMLElement;
 	if (factbox) {
-		side_actions.after(<Section class='facts'>{factbox}</Section>);
+		side_actions.after(<Section className='facts'>{factbox}</Section>);
 	}
 }
 
@@ -158,7 +158,7 @@ export function bleh_wiki_history() {
 
 	// put this in col-main
 	page.structure.main.appendChild(
-		<Section class='wiki-history-panel'>
+		<Section className='wiki-history-panel'>
 			<SubText flex spaceBetween>
 				<Breadcrumb
 					items={[
@@ -257,7 +257,7 @@ export function bleh_wiki_editor() {
 	breadcrumb_name.style.display = 'none';
 
 	page.structure.main.appendChild(
-		<Section class='wiki-edit-panel'>
+		<Section className='wiki-edit-panel'>
 			<SubText flex spaceBetween>
 				<Breadcrumb
 					items={[
@@ -410,7 +410,7 @@ export function patch_wiki() {
 
 	wiki_col.appendChild(
 		<SubText className='wiki-sub-text'>
-			<Span class='right-links'>
+			<Span className='right-links'>
 				<SeeMore
 					className='wiki-lower'
 					href={`${window.location.href}/+wiki/edit`}

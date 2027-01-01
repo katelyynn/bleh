@@ -58,7 +58,7 @@ export function PageHeader({
 
 	const elem = (
 		<section
-			class={[
+			className={[
 				'page-header',
 				`for-${type}`,
 				refresh && 'header-refresh',
@@ -68,7 +68,7 @@ export function PageHeader({
 		>
 			{avatar && (
 				<Div
-					class={[
+					className={[
 						'page-header-avatar-list',
 						refresh && 'header-refresh',
 					]}
@@ -80,13 +80,13 @@ export function PageHeader({
 			)}
 			{icon && <PageHeaderIcon name={icon} />}
 			<Div
-				class={[
+				className={[
 					'page-header-info',
 					'has-main-info',
 					refresh && 'header-refresh',
 				]}
 			>
-				<Div class={['main-info', refresh && 'header-refresh']}>
+				<Div className={['main-info', refresh && 'header-refresh']}>
 					{type != 'home' ? (
 						!combined ? (
 							<SubText
@@ -114,7 +114,7 @@ export function PageHeader({
 						<>{children}</>
 					) : (
 						<h1
-							class={[
+							className={[
 								'page-header-title',
 								'generic-page-title',
 								refresh && 'header-refresh',
@@ -141,7 +141,7 @@ export function PageHeader({
 		get() {
 			return (
 				<Div
-					class={[
+					className={[
 						'page-header-stub',
 						`for-${type}`,
 						'page-header',
@@ -185,7 +185,7 @@ export function PageHeaderTitle({ combined, children }: PageHeaderTitleProps) {
 
 	const elem = (
 		<Div
-			class={['title-container', refresh && 'header-refresh']}
+			className={['title-container', refresh && 'header-refresh']}
 			data-multi={String(combined)}
 		>
 			{children}
@@ -210,9 +210,9 @@ export function PageHeaderPosition({ text }: PageHeaderPositionProps) {
 	const val = text.trim().replace('#', '');
 
 	const elem = (
-		<a class='chart-position' href={`${root}charts`} {...exclude}>
-			<Span class='chart-position-hash'>#</Span>
-			<Span class='chart-position-number'>
+		<a className='chart-position' href={`${root}charts`} {...exclude}>
+			<Span className='chart-position-hash'>#</Span>
+			<Span className='chart-position-number'>
 				{val.split('').map((num) => (
 					<PositionNumber number={Number(num)} />
 				))}
@@ -235,7 +235,7 @@ interface PositionNumberProps {
 export function PositionNumber({ number }: PositionNumberProps) {
 	return (
 		<Span
-			class={['position-number', 'colourful']}
+			className={['position-number', 'colourful']}
 			data-number={String(number)}
 		>
 			{number}
@@ -256,7 +256,7 @@ export function PageHeaderArtist({
 
 	const elem = (
 		<h2
-			class={[
+			className={[
 				'page-header-artist',
 				`artist-for-${type}`,
 				refresh && 'header-refresh',
@@ -283,7 +283,7 @@ interface PageHeaderIconProps {
 
 function PageHeaderIcon({ name }: PageHeaderIconProps) {
 	return (
-		<Div class='page-header-icon'>
+		<Div className='page-header-icon'>
 			<Icon name={name} />
 		</Div>
 	);

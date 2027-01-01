@@ -32,7 +32,7 @@ export function ProfileBanner({ ref, markdown, onChange }: ProfileBannerProps) {
 	const preview = createRef();
 
 	const elem = (
-		<div class='setting' data-type='text' ref={ref}>
+		<div className='setting' data-type='text' ref={ref}>
 			<SettingLabel
 				name={tl(trans.profile_banner.name)}
 				body={tl(trans.profile_banner.body)}
@@ -41,14 +41,14 @@ export function ProfileBanner({ ref, markdown, onChange }: ProfileBannerProps) {
 					v: <strong>1300 / 325</strong>,
 				})}
 			/>
-			<div class={['info', 'v']}>
+			<div className={['info', 'v']}>
 				<Input
 					className='profile-banner-input'
 					onChange={(v) => set(String(v))}
 					placeholder={tl(trans.enter_link) as string}
 					ref={input}
 				/>
-				<div class='banner-image' ref={preview} />
+				<div className='banner-image' ref={preview} />
 			</div>
 		</div>
 	) as ProfileBannerElement;

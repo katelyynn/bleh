@@ -529,7 +529,7 @@ export function show_your_scrobbles() {
 						return;
 
 					return (
-						<div class='metadata-group'>
+						<div className='metadata-group'>
 							{group.header as ReactNode}
 							{group.value as ReactNode}
 						</div>

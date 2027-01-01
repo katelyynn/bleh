@@ -165,7 +165,7 @@ function shared() {
 
 		if (sort_button && sort_menu) {
 			page.structure.main!.insertBefore(
-				<div class='dropdown-top-wrap'>
+				<div className='dropdown-top-wrap'>
 					{sort_button}
 					{sort_menu}
 				</div>,

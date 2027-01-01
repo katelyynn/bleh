@@ -129,7 +129,7 @@ function parseItem(
 		!image_wrap.classList.contains('grid-items-cover-default') &&
 		useColour
 	) {
-		const gridColour = <div class='grid-item-colour-bg' {...exclude} />;
+		const gridColour = <div className='grid-item-colour-bg' {...exclude} />;
 		image_wrap.appendChild(gridColour);
 
 		image.setAttribute('crossorigin', 'anonymous');
@@ -334,7 +334,7 @@ function parseItem(
 
 			artist_elem.replaceWith(
 				<Span
-					class={[
+					className={[
 						'grid-items-item-aux-block',
 						'grid-item-text',
 						'grid-item-artist-no-link',

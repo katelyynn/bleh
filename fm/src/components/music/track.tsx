@@ -237,7 +237,7 @@ export function patch_titles(search = page.structure.main) {
 
 			if (!track_info) {
 				track_info = (
-					<Div class='track-info' data-has-bar={String(hasBar)}>
+					<Div className='track-info' data-has-bar={String(hasBar)}>
 						{track_title.parentElement}
 					</Div>
 				);
@@ -246,7 +246,7 @@ export function patch_titles(search = page.structure.main) {
 				// add a stub to fix bulk edit being fragile as hell
 				track.insertBefore(
 					<Div
-						class='chartlist-name chartlist-stub'
+						className='chartlist-name chartlist-stub'
 						style={{ display: 'none' }}
 					>
 						{track_title.textContent}
@@ -492,7 +492,7 @@ export function patch_titles(search = page.structure.main) {
 				);
 
 				if (!song_artist_element && !is_user) {
-					song_artist_element = <td class='chartlist-artist' />;
+					song_artist_element = <td className='chartlist-artist' />;
 					track_info.appendChild(song_artist_element);
 				}
 
@@ -667,7 +667,7 @@ export function patch_titles(search = page.structure.main) {
 					);*/
 
 				track.appendChild(
-					<td class='more-button-wrapper' {...exclude}>
+					<td className='more-button-wrapper' {...exclude}>
 						{more_button}
 					</td>,
 				);
@@ -943,7 +943,7 @@ export function patch_titles(search = page.structure.main) {
 				if (!is_album && !has_bar && !album_text) {
 					track_info.appendChild(
 						<td
-							class={['chartlist-album', 'custom-album-text']}
+							className={['chartlist-album', 'custom-album-text']}
 							{...exclude}
 						>
 							<a href={link.getAttribute('href')} {...exclude}>
@@ -1001,7 +1001,10 @@ interface TrackStarProps {
 
 export function TrackStar({ active }: TrackStarProps) {
 	const elem = (
-		<div class={['track-star', active && 'track-star-active']} {...exclude}>
+		<div
+			className={['track-star', active && 'track-star-active']}
+			{...exclude}
+		>
 			<Icon name={active ? icons.star_fill : icons.star} />
 			{active && tl(trans.track_in_top_listeners)}
 		</div>

@@ -116,12 +116,12 @@ export function social_links(body: ReactElement, links: social_link[]) {
 	if (links.length == 0) return;
 
 	body.appendChild(
-		<Div class='social-links-container'>
+		<Div className='social-links-container'>
 			<SubText smallHeader flex>
 				<Icon name={icons.profile_links} />
 				{tl(trans.links)}
 			</SubText>
-			<Div class='music-links social-links'>
+			<Div className='music-links social-links'>
 				{links.map((link) => {
 					return (
 						<SocialLink href={link.url} side>
@@ -130,7 +130,7 @@ export function social_links(body: ReactElement, links: social_link[]) {
 					);
 				})}
 			</Div>
-			<Div class='social-link-disclaimer'>
+			<Div className='social-link-disclaimer'>
 				{tl(trans.social_link_disclaimer)}
 			</Div>
 		</Div>,

@@ -21,7 +21,7 @@ export function bleh_name_change() {
 	page.structure.row!.firstElementChild!.remove();
 
 	page.structure.main!.replaceChildren(
-		<section class='name-change'>
+		<section className='name-change'>
 			<PanelHead icon={icons.username}>
 				{head.textContent.trim()}
 			</PanelHead>

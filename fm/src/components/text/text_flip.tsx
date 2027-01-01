@@ -17,9 +17,9 @@ export function TextFlip({ items, interval = 2000 }: TextFlipProps) {
 	const references: ReactElement[] = [];
 
 	const wrapper = (
-		<Span class='text-flipper'>
+		<Span className='text-flipper'>
 			{items.map((item) => {
-				const elem = <span class='text-flipper-inner'>{item}</span>;
+				const elem = <span className='text-flipper-inner'>{item}</span>;
 
 				references.push(elem);
 

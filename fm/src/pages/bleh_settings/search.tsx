@@ -21,7 +21,7 @@ interface SettingsSearchProps {
 
 export function SettingsSearch({ tabs }: SettingsSearchProps) {
 	return (
-		<section class='settings-search'>
+		<section className='settings-search'>
 			<Input
 				placeholder={tl(trans.search_for_settings) as string}
 				search

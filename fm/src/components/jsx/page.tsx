@@ -14,7 +14,7 @@ type SectionProps = {
 export function Section({ class: className, bleh, ...props }: SectionProps) {
 	return (
 		<section
-			class={[bleh && 'bleh--panel', className]}
+			className={[bleh && 'bleh--panel', className]}
 			{...props}
 			{...exclude}
 		/>

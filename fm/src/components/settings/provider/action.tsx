@@ -22,9 +22,9 @@ export function SettingAction({
 	children,
 }: SettingActionProps) {
 	return (
-		<div class='setting' data-type='action' id={id} {...exclude}>
+		<div className='setting' data-type='action' id={id} {...exclude}>
 			<SettingLabel name={name} body={body} />
-			<div class='toggle-wrap' {...exclude}>
+			<div className='toggle-wrap' {...exclude}>
 				{children}
 			</div>
 		</div>

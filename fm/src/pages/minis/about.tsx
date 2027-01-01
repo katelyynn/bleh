@@ -10,10 +10,10 @@ interface MiniAboutProps {
 
 export function MiniAbout({ id, mini }: MiniAboutProps) {
 	return (
-		<Section class='bleh-about'>
+		<Section className='bleh-about'>
 			<Icon data-type={id} className='bleh-about-icon mini-about-icon' />
-			<p class='bleh-about-name'>{mini.name}</p>
-			<p class='bleh-about-version'>
+			<p className='bleh-about-name'>{mini.name}</p>
+			<p className='bleh-about-version'>
 				{tl(trans.by_user, { u: mini.by.join(',') })}
 			</p>
 		</Section>

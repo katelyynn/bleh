@@ -52,7 +52,7 @@ export function SocialLink({
 
 	return (
 		<a
-			class={[
+			className={[
 				'music-link',
 				'social-link',
 				'colourful',
@@ -83,9 +83,9 @@ export function SocialLink({
 				</>
 			) : (
 				<>
-					<Span class='social-link-name'>{label}</Span>
+					<Span className='social-link-name'>{label}</Span>
 					{children && (
-						<Span class='social-link-href'>{link.host}</Span>
+						<Span className='social-link-href'>{link.host}</Span>
 					)}
 					<Icon className='social-link-icon' name={icons.external} />
 				</>

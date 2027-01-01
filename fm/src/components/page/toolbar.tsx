@@ -11,7 +11,7 @@ import { ff } from '../settings/sku';
 export function PageToolbar({ children }: WithChildren) {
 	const elem = (
 		<div
-			class='toolbar'
+			className='toolbar'
 			data-lacrimosa={ff('lacrimosa')}
 			data-roxy={ff('roxy')}
 			{...exclude}

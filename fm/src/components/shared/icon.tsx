@@ -294,7 +294,7 @@ export function Icon({
 }: IconProps) {
 	return (
 		<Span
-			class={[
+			className={[
 				'bleh-icon',
 				name && `bleh-icon-${name}`,
 				mask && 'use-mask',
@@ -362,7 +362,7 @@ interface IconArrowIconProps {
 
 export function IconArrowIcon({ icon1, icon2 }: IconArrowIconProps) {
 	return (
-		<div class='icon-arrow-icon'>
+		<div className='icon-arrow-icon'>
 			{icon1}
 			<Icon
 				name={icons.chevronRight}

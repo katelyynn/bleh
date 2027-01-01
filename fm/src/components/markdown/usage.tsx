@@ -9,7 +9,7 @@ import { Icon, icons } from '@/components/shared/icon.tsx';
 import { WithChildren } from '@/types/generic.tsx';
 
 export function MarkdownUsage({ children }: WithChildren) {
-	return <div class='markdown-usage'>{children}</div>;
+	return <div className='markdown-usage'>{children}</div>;
 }
 
 interface MarkdownUsageItemProps {
@@ -33,10 +33,10 @@ export function MarkdownUsageItem({ type, value }: MarkdownUsageItemProps) {
 	}
 
 	return (
-		<div class='markdown-usage-item'>
+		<div className='markdown-usage-item'>
 			<Icon name={icon} />
-			<strong class='markdown-usage-type'>{text}</strong>
-			<p class='markdown-usage-value'>{value}</p>
+			<strong className='markdown-usage-type'>{text}</strong>
+			<p className='markdown-usage-value'>{value}</p>
 		</div>
 	);
 }

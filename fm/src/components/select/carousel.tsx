@@ -49,7 +49,7 @@ export function Carousel({
 	const modal = createRef();
 
 	const elem = (
-		<div class='select-carousel' {...exclude}>
+		<div className='select-carousel' {...exclude}>
 			<CarouselArrow
 				onClick={() => {
 					let new_val = i - 1;
@@ -69,7 +69,7 @@ export function Carousel({
 				{tl(trans.prev)}
 			</CarouselArrow>
 			<div
-				class={['carousel-inner', className]}
+				className={['carousel-inner', className]}
 				ref={inner}
 				{...exclude}
 			/>
@@ -104,7 +104,7 @@ export function Carousel({
 	function update() {
 		inner.current.replaceChildren(
 			<div
-				class='carousel-inner-value'
+				className='carousel-inner-value'
 				data-direction={direction}
 				{...exclude}
 			>
@@ -113,7 +113,7 @@ export function Carousel({
 		);
 
 		modal.current.replaceChildren(
-			<div class='carousel-dialog' {...exclude}>
+			<div className='carousel-dialog' {...exclude}>
 				{values.map((val, index) => (
 					<Button
 						className='carousel-dialog-item'

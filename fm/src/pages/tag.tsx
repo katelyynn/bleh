@@ -111,13 +111,13 @@ export function bleh_tags() {
 		}
 
 		const row = (
-			<div class='metadata-row'>
+			<div className='metadata-row'>
 				{related && (
-					<div class='metadata-group'>
+					<div className='metadata-group'>
 						<SubText className='music-small-header'>
 							{tl(trans.related_to)}
 						</SubText>
-						<div class='catalogue-tags' ref={tags}>
+						<div className='catalogue-tags' ref={tags}>
 							{related as ReactNode}
 						</div>
 					</div>
@@ -130,7 +130,7 @@ export function bleh_tags() {
 		page.structure.main!.insertBefore(
 			<ProfileSummary music>
 				<PanelTop margin={false}>
-					<h2 class='summary-title'>{tl(trans.about)}</h2>
+					<h2 className='summary-title'>{tl(trans.about)}</h2>
 				</PanelTop>
 				<ProfileSummaryMain>
 					<ProfileSummaryContent>
@@ -264,21 +264,21 @@ function Recommended({ name, image }: RecommendedProps) {
 
 	const elem = (
 		<a
-			class={['recommended-goto', 'colourful']}
+			className={['recommended-goto', 'colourful']}
 			href={name.getAttribute('href')!}
 		>
 			<span
-				class='recommended-goto-bg'
+				className='recommended-goto-bg'
 				style={{
 					backgroundImage: `url(${avatar(image.src, 'avatar300s')})`,
 				}}
 			/>
-			<span class='recommended-goto-text'>
-				<span class='recommended-goto-label'>
+			<span className='recommended-goto-text'>
+				<span className='recommended-goto-label'>
 					{tl(trans.recommended)}
 				</span>
 				<span
-					class={['recommended-goto-name', 'colourful']}
+					className={['recommended-goto-name', 'colourful']}
 					ref={name_elem}
 				>
 					{name.textContent.trim()}

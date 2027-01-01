@@ -183,7 +183,7 @@ export function submit_scrobble({
 						</FormActions>
 					</FormCombo>
 					<GenericLabel>{tl(trans.time)}</GenericLabel>
-					<div class='toggle-and-time'>
+					<div className='toggle-and-time'>
 						<SettingCheckbox
 							standalone
 							value={!pre_existing_date}

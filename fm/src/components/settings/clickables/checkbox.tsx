@@ -40,7 +40,7 @@ export function Checkbox({
 
 	const wrap = (
 		<div
-			class={[
+			className={[
 				'checkbox-wrap',
 				className && className,
 				menu && 'menu-checkbox-wrap',
@@ -51,7 +51,7 @@ export function Checkbox({
 			<input type='checkbox' name={name} ref={checkbox} {...exclude} />
 			<button
 				type='button'
-				class={[
+				className={[
 					'btn',
 					'check-box',
 					!interact && 'no-interact',

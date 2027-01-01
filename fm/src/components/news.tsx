@@ -96,7 +96,7 @@ function open_changelog(changelog) {
 	modal({
 		id: 'news',
 		title: tl(trans.news),
-		body: <Div class='changelog-list' ref={newsList} />,
+		body: <Div className='changelog-list' ref={newsList} />,
 		onClose: () => {
 			page.state.newsOpen = false;
 		},
@@ -134,19 +134,19 @@ function open_changelog(changelog) {
 
 		newsList.current.replaceChildren(
 			<>
-				<Div class='news-update'>
+				<Div className='news-update'>
 					<Div
-						class={[
+						className={[
 							'news-update-body',
 							'markdown-body',
 							'colourful',
 						]}
 						data-changelog-type={version.type}
 					>
-						<Div class='news-update-head'>
-							<Div class='news-update-middle'>
+						<Div className='news-update-head'>
+							<Div className='news-update-middle'>
 								<label
-									class={[
+									className={[
 										'news-update-label',
 										version.type == 'major' &&
 											'news-update-label-major',
@@ -154,9 +154,11 @@ function open_changelog(changelog) {
 								>
 									{title}
 								</label>
-								<h3 class='news-update-name'>{version.name}</h3>
+								<h3 className='news-update-name'>
+									{version.name}
+								</h3>
 							</Div>
-							<Div class='news-update-actions'>
+							<Div className='news-update-actions'>
 								<NewsAction
 									type='prev'
 									disabled={!can_go_forward}
@@ -170,9 +172,9 @@ function open_changelog(changelog) {
 							</Div>
 						</Div>
 						{version.image && (
-							<Div class='news-image'>
+							<Div className='news-image'>
 								<img
-									class='news-image-inner'
+									className='news-image-inner'
 									src={proxy_image(version.image)}
 								/>
 							</Div>

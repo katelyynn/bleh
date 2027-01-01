@@ -210,7 +210,7 @@ export function bleh_music_chart_render() {
 	let aside = page.structure.side!.querySelector('.listen-panel');
 
 	if (!aside) {
-		aside = <section class='listen-panel' />;
+		aside = <section className='listen-panel' />;
 		page.structure.side!.appendChild(aside);
 	}
 

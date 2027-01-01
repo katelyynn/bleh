@@ -29,7 +29,7 @@ export function PanelHead({
 }: PanelHeadProps) {
 	const elem = (
 		<h4
-			class={[
+			className={[
 				icon && 'header-with-icon',
 				margin && 'with-margin',
 				small && 'is-small',
@@ -59,7 +59,7 @@ export function PanelHead({
 
 export function PanelHeadExtra({ children }: WithChildren) {
 	return (
-		<div class='panel-head-extra' {...exclude}>
+		<div className='panel-head-extra' {...exclude}>
 			<Icon name={icons.dot} />
 			{children}
 		</div>

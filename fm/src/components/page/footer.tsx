@@ -35,42 +35,42 @@ export function bleh_footer() {
 
 	footer.appendChild(
 		<>
-			<div class='footer-bleh'>
+			<div className='footer-bleh'>
 				<a
-					class={['bleh-logo-footer', 'b']}
+					className={['bleh-logo-footer', 'b']}
 					href={bleh_website}
 					target='_blank'
 				>
 					{version.brand}
 				</a>
-				<span class='footer-version'>{version.build}</span>
-				<div class={['new-badge', 'sku', 'spacing']}>
+				<span className='footer-version'>{version.build}</span>
+				<div className={['new-badge', 'sku', 'spacing']}>
 					{version.sku}
 					{useSettings.get('dev') && (
-						<span class='bleh-icon-container'>
+						<span className='bleh-icon-container'>
 							<Icon name={icons.dev} />
 						</span>
 					)}
 				</div>
 				<FooterDot />
-				<div class='footer-credit'>
-					<p class='footer-credit-text'>
+				<div className='footer-credit'>
+					<p className='footer-credit-text'>
 						{tl(
 							trans.made_with_love,
 							{
 								u: (
-									<a class='b' href={`${root}user/${kate}`}>
+									<a className='b' href={`${root}user/${kate}`}>
 										{kate}
 									</a>
 								),
 								c: (
-									<a class='b' href={contributors}>
+									<a className='b' href={contributors}>
 										{tl(trans.made_with_love.contributors)}
 									</a>
 								),
 								h: (
 									<span
-										class={[
+										className={[
 											'bleh-icon',
 											'heart',
 											'sponsor-related',
@@ -87,7 +87,7 @@ export function bleh_footer() {
 					</p>
 				</div>
 				<FooterDot />
-				<div class='footer-web'>
+				<div className='footer-web'>
 					<FooterLink type='source' href={source}>
 						{tl(trans.view_source)}
 					</FooterLink>
@@ -98,15 +98,15 @@ export function bleh_footer() {
 				</div>
 			</div>
 			{lang != 'en' && lang in lang_info && (
-				<div class='footer-bleh-top'>
-					<div class='footer-credit'>
+				<div className='footer-bleh-top'>
+					<div className='footer-credit'>
 						<p>
 							{tl(
 								trans.translations,
 								{
 									l: lang_info[lang].name,
 									u: (
-										<span class='b'>
+										<span className='b'>
 											{lang_info[lang].by.map(
 												(user, i) => (
 													<>
@@ -144,7 +144,7 @@ interface FooterLinkProps {
 function FooterLink({ href, type, children }: FooterLinkProps) {
 	return (
 		<a
-			class={['music-link', 'footer-link', 'icon']}
+			className={['music-link', 'footer-link', 'icon']}
 			data-type={type}
 			href={href}
 			target='_blank'
@@ -156,5 +156,5 @@ function FooterLink({ href, type, children }: FooterLinkProps) {
 }
 
 function FooterDot() {
-	return <div class='footer-dot' />;
+	return <div className='footer-dot' />;
 }

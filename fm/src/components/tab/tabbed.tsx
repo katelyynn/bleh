@@ -34,10 +34,12 @@ export function Tabbed({ ref, header, chibi, pages, page }: TabbedProps) {
 	if (!page) page = Object.keys(pages)[0];
 
 	const elem = (
-		<div class='tabbed' ref={ref}>
-			<div class={['tabbed-top', header != undefined && 'with-header']}>
-				{header && <div class='tabbed-top-header'>{header}</div>}
-				<nav class='tabbed-tabs'>
+		<div className='tabbed' ref={ref}>
+			<div
+				className={['tabbed-top', header != undefined && 'with-header']}
+			>
+				{header && <div className='tabbed-top-header'>{header}</div>}
+				<nav className='tabbed-tabs'>
 					{Object.entries(pages).map(([p, value]) => {
 						const elem = (
 							<Tab
@@ -58,7 +60,7 @@ export function Tabbed({ ref, header, chibi, pages, page }: TabbedProps) {
 					})}
 				</nav>
 			</div>
-			<main class='tabbed-content' ref={content} />
+			<main className='tabbed-content' ref={content} />
 		</div>
 	) as TabbedElement;
 

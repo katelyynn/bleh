@@ -18,14 +18,14 @@ interface ListProps {
 
 export function List({ ref, children }: ListProps) {
 	return (
-		<div class={['setting-lists']} ref={ref}>
+		<div className={['setting-lists']} ref={ref}>
 			{children}
 		</div>
 	);
 }
 
 export function EmptyListText() {
-	return <p class='empty-list-text'>{tl(trans.empty_list)}</p>;
+	return <p className='empty-list-text'>{tl(trans.empty_list)}</p>;
 }
 
 interface ListItemProps {
@@ -45,10 +45,10 @@ export function ListItem({
 	canRemove = true,
 }: ListItemProps) {
 	const elem = (
-		<div class={['setting-list-item', 'current']}>
-			<div class='setting-list-item-info'>
+		<div className={['setting-list-item', 'current']}>
+			<div className='setting-list-item-info'>
 				{(icon || host) && (
-					<div class='setting-list-icon' data-host={host}>
+					<div className='setting-list-icon' data-host={host}>
 						<Icon name={icon} />
 					</div>
 				)}
@@ -80,10 +80,10 @@ interface ListCandidateProps {
 
 export function ListCandidate({ icon, host, name, onAdd }: ListCandidateProps) {
 	const elem = (
-		<div class={['setting-list-item']}>
-			<div class='setting-list-item-info'>
+		<div className={['setting-list-item']}>
+			<div className='setting-list-item-info'>
 				{(icon || host) && (
-					<div class='setting-list-icon' data-host={host}>
+					<div className='setting-list-icon' data-host={host}>
 						<Icon name={icon} />
 					</div>
 				)}
@@ -110,8 +110,11 @@ interface ListAddProps {
 
 export function ListAdd({ onAdd }: ListAddProps) {
 	const elem = (
-		<button type='button' class={['btn', 'setting-list-item', 'current']}>
-			<div class='setting-list-item-info'>
+		<button
+			type='button'
+			className={['btn', 'setting-list-item', 'current']}
+		>
+			<div className='setting-list-item-info'>
 				<Icon name={icons.plus} />
 				{tl(trans.add)}
 			</div>

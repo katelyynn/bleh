@@ -61,16 +61,16 @@ export function campfire() {
 	const top = createRef();
 
 	const container = (
-		<div class='campfire-panels'>
-			<div class={['campfire-bg', 'current']} ref={background} />
-			<div class='campfire-panel-main'>
-				<div class='campfire' ref={top}>
-					<div class='campfire-intro'>
-						<div class='campfire-intro-span' />
-						<h2 class='music-section-heading'>
+		<div className='campfire-panels'>
+			<div className={['campfire-bg', 'current']} ref={background} />
+			<div className='campfire-panel-main'>
+				<div className='campfire' ref={top}>
+					<div className='campfire-intro'>
+						<div className='campfire-intro-span' />
+						<h2 className='music-section-heading'>
 							{tl(trans.your_recent_30_days)}
 						</h2>
-						<div class='campfire-intro-span'>
+						<div className='campfire-intro-span'>
 							<ViewButtons>
 								<SeeMore
 									blend
@@ -87,8 +87,8 @@ export function campfire() {
 							</ViewButtons>
 						</div>
 					</div>
-					<div class='campfire-items' ref={itemsContainer} />
-					<div class='campfire-details' ref={itemDetails} />
+					<div className='campfire-items' ref={itemsContainer} />
+					<div className='campfire-details' ref={itemDetails} />
 				</div>
 			</div>
 		</div>
@@ -120,7 +120,7 @@ export function campfire() {
 		</SideActions>,
 	);
 
-	const wrapper = <div class='campfire-wrapper' />;
+	const wrapper = <div className='campfire-wrapper' />;
 
 	page.structure.main!.insertBefore(wrapper, page.structure.main.firstChild);
 
@@ -132,7 +132,7 @@ export function campfire() {
 	page.structure.side.appendChild(
 		<>
 			<Separator />
-			<section class='home-search'>
+			<section className='home-search'>
 				<PanelHead icon={icons.search}>{tl(trans.search)}</PanelHead>
 				<Input
 					search
@@ -273,14 +273,14 @@ export function campfire() {
 	if (useSettings.get('campfire_minimise')) {
 		itemsContainer.current.replaceChildren(
 			<div
-				class='campfire-stub'
+				className='campfire-stub'
 				onClick={() => {
 					itemsContainer.current.innerHTML = '';
 					open();
 				}}
 			>
 				<Icon name={icons.mouse} />
-				<p class='campfire-stub-text'>{tl(trans.click_to_view)}</p>
+				<p className='campfire-stub-text'>{tl(trans.click_to_view)}</p>
 			</div>,
 		);
 	} else {
@@ -366,13 +366,13 @@ export function campfire() {
 		itemDetails.current.replaceChildren(
 			<>
 				<a
-					class={['campfire-title', 'smart-title']}
+					className={['campfire-title', 'smart-title']}
 					href={`${root}music/${sanitise(album.artist)}/${sanitise(album.title)}`}
 					target='_blank'
 				>
 					{formatted_title}
 				</a>
-				<span class={['campfire-artist', 'smart-artist']}>
+				<span className={['campfire-artist', 'smart-artist']}>
 					{useSettings.get('format_guest_features') ? (
 						formatted_artist
 					) : (
@@ -384,7 +384,7 @@ export function campfire() {
 						</a>
 					)}
 				</span>
-				<div class='campfire-plays'>
+				<div className='campfire-plays'>
 					{tl(trans.count_plays, { c: album.plays.toLocaleString() })}
 				</div>
 			</>,

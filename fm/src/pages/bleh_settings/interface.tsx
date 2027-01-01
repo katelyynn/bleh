@@ -68,7 +68,7 @@ export function interface_page() {
 
 		track_preview.current.replaceChildren(
 			<table
-				class='chartlist chartlist--with-image chartlist--with-loved chartlist--with-artist chartlist--with-more'
+				className='chartlist chartlist--with-image chartlist--with-loved chartlist--with-artist chartlist--with-more'
 				data-theme={useSettings.get('theme')}
 			>
 				<tbody>
@@ -94,7 +94,7 @@ export function interface_page() {
 		const hide = useSettings.get('gendered_tags') as boolean;
 
 		tag_preview.current.replaceChildren(
-			<ul class='tags-list tags-list--global'>
+			<ul className='tags-list tags-list--global'>
 				<TagPreview>pop</TagPreview>
 				<TagPreview>country</TagPreview>
 				<TagPreview>singer-songwriter</TagPreview>
@@ -114,7 +114,7 @@ export function interface_page() {
 		const addition = page.mobile ? 3_000 : 1_000;
 
 		bar_preview.current.replaceChildren(
-			<div class={['bars', v2 && 'v2']}>
+			<div className={['bars', v2 && 'v2']}>
 				{Array.from(
 					{ length: Math.floor(max / addition) + 1 },
 					(_, i) => {
@@ -142,7 +142,7 @@ export function interface_page() {
 
 	page.structure.main!.replaceChildren(
 		<>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.album}>{tl(trans.overview)}</PanelHead>
 				<SettingGroup>
 					<SettingList
@@ -156,9 +156,9 @@ export function interface_page() {
 					<SettingSwitch bind='preload' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.tracks}>{tl(trans.tracks)}</PanelHead>
-				<div class='inner-preview pad' ref={track_preview} />
+				<div className='inner-preview pad' ref={track_preview} />
 				<SettingGroup>
 					<SettingRadio bind='track_layout' />
 					<SettingRadio bind='expand_tracks' />
@@ -176,25 +176,25 @@ export function interface_page() {
 					})}
 				</CardTip>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.play}>{tl(trans.scrobbles)}</PanelHead>
-				<div class='inner-preview pad' ref={bar_preview} />
+				<div className='inner-preview pad' ref={bar_preview} />
 				<SettingGroup>
 					<SettingSwitch bind='colourful_counts' />
 					<SettingRadio bind='count_bar_axis' />
 					<SettingRadio bind='count_bar_style' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.tag}>{tl(trans.tags)}</PanelHead>
-				<div class='inner-preview pad' ref={tag_preview} />
+				<div className='inner-preview pad' ref={tag_preview} />
 				<SettingGroup>
 					<SettingSwitch bind='gendered_tags' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.shoutbox}>{tl(trans.shouts)}</PanelHead>
-				<div class='inner-preview pad' ref={shout_preview} />
+				<div className='inner-preview pad' ref={shout_preview} />
 				<SettingGroup>
 					<SettingSwitch bind='shout_markdown' />
 				</SettingGroup>
@@ -211,7 +211,7 @@ export function interface_page() {
 				</CardTip>
 			</section>
 			{!page.mobile && (
-				<section class='bleh--panel'>
+				<section className='bleh--panel'>
 					<PanelHead icon={icons.rabbit}>
 						{tl(trans.quick_switcher)}
 					</PanelHead>
@@ -236,8 +236,8 @@ export function interface_page() {
 
 function TagPreview({ children }: WithChildren) {
 	return (
-		<li class='tag'>
-			<a class='btn tag-item'>{children}</a>
+		<li className='tag'>
+			<a className='btn tag-item'>{children}</a>
 		</li>
 	);
 }
@@ -267,7 +267,7 @@ export function TrackPreview({
 
 	return (
 		<tr
-			class={[
+			className={[
 				'chartlist-row',
 				'chartlist-row--with-artist',
 				playing && 'chartlist-row--now-scrobbling',
@@ -277,26 +277,26 @@ export function TrackPreview({
 			data-album-name-location={album_name_location}
 			data-theme={useSettings.get('theme')}
 		>
-			<td class='chartlist-image'>
-				<a class='cover-art'>
+			<td className='chartlist-image'>
+				<a className='cover-art'>
 					<img src={avatar} loading='lazy' />
 				</a>
 			</td>
-			<td class='kate-placeholder' />
+			<td className='kate-placeholder' />
 			<td
-				class='track-info'
+				className='track-info'
 				data-has-bar='false'
 				data-track-layout={track_layout}
 				data-album-name-location={album_name_location}
 			>
-				<span class='chartlist-name'>
+				<span className='chartlist-name'>
 					<a>{tl(trans.track_name)}</a>
 				</span>
-				<span class='chartlist-artist'>
+				<span className='chartlist-artist'>
 					<a>{tl(trans.artist_name)}</a>
 				</span>
 				{show_album_text && (
-					<span class='chartlist-album custom-album-text'>
+					<span className='chartlist-album custom-album-text'>
 						<a>{tl(trans.album_name)}</a>
 					</span>
 				)}
@@ -316,17 +316,17 @@ function BarPreview({ value, max, colourful }: BarPreviewProps) {
 	const val = createRef();
 
 	const elem = (
-		<div class={['chartlist-count-bar', 'colourful']}>
-			<a class='chartlist-count-bar-link'>
+		<div className={['chartlist-count-bar', 'colourful']}>
+			<a className='chartlist-count-bar-link'>
 				<span
-					class='chartlist-count-bar-slug'
+					className='chartlist-count-bar-slug'
 					ref={slug}
 					data-max-stat-value={max}
 					data-stat-value={value}
 					style={{ width: `${(value / max) * 100}%` }}
 				/>
 				<span
-					class={['chartlist-count-bar-value', 'colourful']}
+					className={['chartlist-count-bar-value', 'colourful']}
 					ref={val}
 				>
 					{value.toLocaleString(lang)}
@@ -377,20 +377,20 @@ function ShoutPreview({ image, name, children }: ShoutPreviewProps) {
 	const shout = createRef();
 
 	return (
-		<div class='shout icon-mask' data-kate-processed='true' ref={shout}>
-			<div class='shout-top'>
-				<div class='shout-basics'>
-					<h3 class='shout-user'>
+		<div className='shout icon-mask' data-kate-processed='true' ref={shout}>
+			<div className='shout-top'>
+				<div className='shout-basics'>
+					<h3 className='shout-user'>
 						<a href={`${root}user/${name}`}>{name}</a>
 					</h3>
 				</div>
 			</div>
 			<ShoutAction name={name} wrap={shout.current} interact={false}>
-				<span class='avatar shout-user-avatar'>
+				<span className='avatar shout-user-avatar'>
 					<img src={avatar(image, 'avatar170s')} loading='lazy' />
 				</span>
 			</ShoutAction>
-			<div class='shout-body'>
+			<div className='shout-body'>
 				{use_md ? markdown(String(children)) : children}
 			</div>
 		</div>

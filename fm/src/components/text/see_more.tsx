@@ -31,7 +31,7 @@ export function SeeMoreRow({
 }: SeeMoreRowProps) {
 	return (
 		<div
-			class={[
+			className={[
 				'see-more-row',
 				spaceBetween && 'space-between',
 				spaceAbove && 'space-above',
@@ -184,7 +184,7 @@ interface SeeMoreGroupProps {
 
 export function SeeMoreGroup({ children }: SeeMoreGroupProps) {
 	return (
-		<div class='see-more-row' {...exclude}>
+		<div className='see-more-row' {...exclude}>
 			{children}
 		</div>
 	);
@@ -192,7 +192,7 @@ export function SeeMoreGroup({ children }: SeeMoreGroupProps) {
 
 export function SeeMoreContainer({ children }: WithChildren) {
 	return (
-		<div class='see-more-cont' {...exclude}>
+		<div className='see-more-cont' {...exclude}>
 			{children}
 		</div>
 	);
@@ -205,7 +205,7 @@ interface PanelTopProps {
 
 export function PanelTop({ margin = true, children }: PanelTopProps) {
 	const elem = (
-		<div class={['top-container', !margin && 'no-margin']} {...exclude}>
+		<div className={['top-container', !margin && 'no-margin']} {...exclude}>
 			{children}
 		</div>
 	);
@@ -236,7 +236,7 @@ export function ViewButtons({
 }: ViewButtonsProps) {
 	return (
 		<div
-			class={[
+			className={[
 				'view-buttons',
 				blend && 'blend',
 				blendV2 && 'blend-v2',
@@ -251,7 +251,7 @@ export function ViewButtons({
 
 export function BlendText({ children }: WithChildren) {
 	return (
-		<p class='blend-text' {...exclude}>
+		<p className='blend-text' {...exclude}>
 			{children}
 		</p>
 	);

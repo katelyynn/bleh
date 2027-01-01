@@ -38,7 +38,7 @@ export function OracleCredits({ name, credits }: OracleCreditsProps) {
 	});
 
 	return (
-		<div class='oracle-credits'>
+		<div className='oracle-credits'>
 			{grouped.length > 0 ? (
 				grouped.map(([type, artists]) => (
 					<OracleCredit type={type} credits={artists} />
@@ -63,9 +63,9 @@ export function OracleCredit({ type, credits }: OracleCreditProps) {
 		: `${type} (unknown, please report as bug)`;
 
 	return (
-		<div class='oracle-credit-group'>
-			<h4 class='oracle-credit-group-title'>{text}</h4>
-			<div class='oracle-credit-list'>
+		<div className='oracle-credit-group'>
+			<h4 className='oracle-credit-group-title'>{text}</h4>
+			<div className='oracle-credit-list'>
 				{credits.map((credit, i) => (
 					<>
 						<OracleCreditArtist
@@ -82,11 +82,11 @@ export function OracleCredit({ type, credits }: OracleCreditProps) {
 
 function OracleCreditArtist({ name, attributes }: FormattedOracleCredit) {
 	return (
-		<div class='oracle-credit'>
-			<a class='oracle-credit-link'>
+		<div className='oracle-credit'>
+			<a className='oracle-credit-link'>
 				{name}
 				{attributes.length > 0 && (
-					<span class='oracle-credit-attributes'>
+					<span className='oracle-credit-attributes'>
 						({attributes.join(', ')})
 					</span>
 				)}

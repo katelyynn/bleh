@@ -127,7 +127,7 @@ export function patch_shouts() {
 
 			const indicator = (
 				<div
-					class='shout-vote-indicator colourful'
+					className='shout-vote-indicator colourful'
 					aria-checked='false'
 					{...exclude}
 				/>
@@ -181,8 +181,8 @@ export function patch_shouts() {
 			});
 
 			const top = (
-				<Div class='shout-top'>
-					<Div class='shout-basics'>
+				<Div className='shout-top'>
+					<Div className='shout-basics'>
 						{shout_name.parentElement}
 						{timestamp}
 					</Div>
@@ -278,7 +278,7 @@ export function patch_shouts() {
 								shout_body.appendChild(
 									<>
 										<TranslatedHeader from={detected} />
-										<p class='translated-body'>
+										<p className='translated-body'>
 											{res.translated}
 										</p>
 									</>,
@@ -422,7 +422,7 @@ export function patch_shouts() {
 			<>
 				{use_md && (
 					<div
-						class='tip preview icon-mask'
+						className='tip preview icon-mask'
 						onClick={() => markdown_preview(legacy_textarea.value)}
 						ref={preview}
 						disabled={legacy_textarea.value.length <= 0}
@@ -430,7 +430,7 @@ export function patch_shouts() {
 						{tl(trans.preview)}
 					</div>
 				)}
-				<div class='tip characters colourful' ref={chars}>
+				<div className='tip characters colourful' ref={chars}>
 					{tl(trans.value_characters_max, {
 						v: `${legacy_textarea.value.length}/1000`,
 					})}
@@ -515,7 +515,7 @@ export function shout_header(shout_controls?: HTMLDivElement) {
 					{tl(trans.shouts)}
 				</PanelHead>
 				<ViewButtons accompany>
-					<p class='notice'>{tl(trans.single_shout)}</p>
+					<p className='notice'>{tl(trans.single_shout)}</p>
 				</ViewButtons>
 				<ViewButtons>
 					<SeeMore
@@ -623,8 +623,8 @@ export function shout_header(shout_controls?: HTMLDivElement) {
 	const cant_shout = panel.querySelector('.shouting-unavailable');
 	if (cant_shout) {
 		cant_shout.replaceChildren(
-			<div class='loading-data-container'>
-				<div class='loading-data-text static' data-type='shouts'>
+			<div className='loading-data-container'>
+				<div className='loading-data-text static' data-type='shouts'>
 					{tl(trans.cant_shout)}
 				</div>
 			</div>,
@@ -697,12 +697,12 @@ export function join_the_conversation(blocked: boolean) {
 
 	const shoutbox = (
 		<section
-			class='shoutbox-preview lazy-shoutbox shoutbox--with-header'
+			className='shoutbox-preview lazy-shoutbox shoutbox--with-header'
 			id='shoutbox'
 		>
 			<PanelHead icon={icons.shoutbox}>{tl(trans.shouts)}</PanelHead>
-			<div class='loading-data-container'>
-				<div class='loading-data-text'>
+			<div className='loading-data-container'>
+				<div className='loading-data-text'>
 					{tl(trans.loading_conversations)}
 				</div>
 			</div>
@@ -749,8 +749,8 @@ export function join_the_conversation(blocked: boolean) {
 		shoutbox.replaceChildren(
 			<>
 				<PanelHead icon={icons.shoutbox}>{tl(trans.shouts)}</PanelHead>
-				<div class='loading-data-container'>
-					<div class='alert alert-error'>
+				<div className='loading-data-container'>
+					<div className='alert alert-error'>
 						{e && e instanceof Error
 							? e.message
 							: tl(trans.shoutbox_failed)}

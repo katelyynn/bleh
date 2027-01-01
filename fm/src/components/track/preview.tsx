@@ -26,32 +26,32 @@ export function TrackMenuPreview({
 	timestamp,
 }: TrackMenuPreviewProps) {
 	return (
-		<div class='track-preview'>
-			<div class='track-preview-image'>
-				<div class='inner-image'>
+		<div className='track-preview'>
+			<div className='track-preview-image'>
+				<div className='inner-image'>
 					{image ? (
 						<img src={image} alt={name} />
 					) : (
-						<img class='missing-track' />
+						<img className='missing-track' />
 					)}
 				</div>
 			</div>
-			<div class='track-preview-info'>
-				<h5 class={['track-preview-text', 'track-preview-title']}>
+			<div className='track-preview-info'>
+				<h5 className={['track-preview-text', 'track-preview-title']}>
 					{name}
 				</h5>
-				<p class={['track-preview-text', 'track-preview-title']}>
+				<p className={['track-preview-text', 'track-preview-title']}>
 					{artist}
 				</p>
 				{tags && <SongTags tags={tags} />}
 				{type == 'track' && album && (
-					<p class={['track-preview-text', 'track-preview-album']}>
+					<p className={['track-preview-text', 'track-preview-album']}>
 						{album}
 					</p>
 				)}
 				{timestamp && (
 					<p
-						class={[
+						className={[
 							'track-preview-text',
 							'track-preview-timestamp',
 						]}

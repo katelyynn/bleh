@@ -42,7 +42,7 @@ export function Switch({
 
 	const wrap = (
 		<div
-			class={[
+			className={[
 				'toggle-wrap',
 				className && className,
 				menu && 'menu-switch-wrap',
@@ -53,7 +53,7 @@ export function Switch({
 			<input type='checkbox' name={name} ref={checkbox} />
 			<button
 				type='button'
-				class={[
+				className={[
 					'btn',
 					'toggle',
 					'colourful',
@@ -69,8 +69,8 @@ export function Switch({
 				}}
 				{...exclude}
 			>
-				<div class='dot' {...exclude} />
-				<label class='switch-label' ref={label} {...exclude} />
+				<div className='dot' {...exclude} />
+				<label className='switch-label' ref={label} {...exclude} />
 			</button>
 		</div>
 	);

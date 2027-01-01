@@ -66,32 +66,32 @@ export function inbox_compose() {
 				<form method='post' action={form.getAttribute('action')!}>
 					{token}
 					<SettingGroup>
-						<div class='setting v' data-type='text'>
-							<div class='heading'>
+						<div className='setting v' data-type='text'>
+							<div className='heading'>
 								<h5>{tl(trans.username.name)}</h5>
 							</div>
-							<div class='input-container content-form wide'>
+							<div className='input-container content-form wide'>
 								{recipient}
 							</div>
 						</div>
-						<div class='setting v' data-type='text'>
-							<div class='heading'>
+						<div className='setting v' data-type='text'>
+							<div className='heading'>
 								<h5>{tl(trans.subject)}</h5>
 							</div>
-							<div class='input-container content-form wide'>
+							<div className='input-container content-form wide'>
 								{subject}
 							</div>
 						</div>
-						<div class='setting v' data-type='text'>
-							<div class='heading'>
+						<div className='setting v' data-type='text'>
+							<div className='heading'>
 								<h5>{tl(trans.message)}</h5>
 							</div>
-							<div class='input-container content-form textarea'>
+							<div className='input-container content-form textarea'>
 								{contents}
 							</div>
 						</div>
 						<div
-							class='alert alert-warning sponsor-related'
+							className='alert alert-warning sponsor-related'
 							ref={sponsor_alert}
 							data-hidden='true'
 						>
@@ -99,7 +99,7 @@ export function inbox_compose() {
 						</div>
 						{disclaimer}
 					</SettingGroup>
-					<div class='settings-footer end gap'>
+					<div className='settings-footer end gap'>
 						<Button primary type='submit'>
 							{tl(trans.send)}
 							<Icon name={icons.send} />

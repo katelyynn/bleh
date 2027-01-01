@@ -21,10 +21,14 @@ interface BreadcrumbProps {
 
 export function Breadcrumb({ items = [], current }: BreadcrumbProps) {
 	return (
-		<Div class='breadcrumb-history'>
+		<Div className='breadcrumb-history'>
 			{items.map((item) => (
 				<>
-					<a class='breadcrumb-item' href={item.href} {...exclude}>
+					<a
+						className='breadcrumb-item'
+						href={item.href}
+						{...exclude}
+					>
 						{item.children}
 					</a>
 					<Icon
@@ -33,7 +37,9 @@ export function Breadcrumb({ items = [], current }: BreadcrumbProps) {
 					/>
 				</>
 			))}
-			<Span class={['breadcrumb-item', 'current-item']}>{current}</Span>
+			<Span className={['breadcrumb-item', 'current-item']}>
+				{current}
+			</Span>
 		</Div>
 	);
 }

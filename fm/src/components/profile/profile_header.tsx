@@ -101,7 +101,7 @@ export function redesign_profile_header(
 
 			followWrap.classList.add('follow-combo');
 
-			const chibi_buttons = <div class='chibi-side-buttons' />;
+			const chibi_buttons = <div className='chibi-side-buttons' />;
 
 			followWrap.appendChild(chibi_buttons);
 

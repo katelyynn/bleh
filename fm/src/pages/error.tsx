@@ -81,10 +81,10 @@ export function bleh_error() {
 
 function error_404(content: HTMLElement) {
 	content.replaceChildren(
-		<div class='large-page-error'>
-			<h1 class='large-page-head'>404</h1>
-			<p class='large-page-body'>{window.location.pathname}</p>
-			<p class='error-page-sad'>(っ- ‸ - ς)</p>
+		<div className='large-page-error'>
+			<h1 className='large-page-head'>404</h1>
+			<p className='large-page-body'>{window.location.pathname}</p>
+			<p className='error-page-sad'>(っ- ‸ - ς)</p>
 			<ModalFooter>
 				<SeeMore iconPlacement='left' icon={icons.chevronLeft}>
 					{tl(trans.back)}
