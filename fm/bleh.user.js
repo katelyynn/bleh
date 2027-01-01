@@ -125036,7 +125036,7 @@ var bleh = (() => {
   };
 
   // src/build/seasonal.tsx
-  var seasonal_events = [
+  var seasons = [
     {
       id: "new_years",
       start: {
@@ -125057,9 +125057,6 @@ var bleh = (() => {
       end: {
         month: 4,
         day: 30
-      },
-      snowflakes: {
-        state: false
       }
     },
     {
@@ -125071,9 +125068,6 @@ var bleh = (() => {
       end: {
         month: 6,
         day: 30
-      },
-      snowflakes: {
-        state: false
       }
     },
     {
@@ -125085,9 +125079,6 @@ var bleh = (() => {
       end: {
         month: 9,
         day: 10
-      },
-      snowflakes: {
-        state: false
       }
     },
     {
@@ -125099,9 +125090,6 @@ var bleh = (() => {
       end: {
         month: 10,
         day: 31
-      },
-      snowflakes: {
-        state: false
       }
     },
     {
@@ -125113,9 +125101,6 @@ var bleh = (() => {
       end: {
         month: 11,
         day: 19
-      },
-      snowflakes: {
-        state: false
       }
     },
     {
@@ -125166,7 +125151,7 @@ var bleh = (() => {
       }, SEASON_CHECK_INTERVAL);
     }
     rebuild() {
-      const state = get_season_state();
+      const state = getState();
       if (!useSettings.get("seasonal")) {
         state.current = void 0;
       }
@@ -125188,7 +125173,7 @@ var bleh = (() => {
     }
     apply() {
       try {
-        apply_season(this.current);
+        applySeason(this.current);
       } catch (e4) {
         log("failed to apply", "season", "error", {
           e: e4,
@@ -125206,7 +125191,7 @@ var bleh = (() => {
       const last_season_seen = localStorage.getItem(keys3.last_season_seen) || "";
       if (!this.current) return;
       if (this.current.id != last_season_seen) {
-        new_season(this.current, this.now);
+        displaySeason(this.current, this.now);
       }
     }
     // members can subscribe to seasonal changes
@@ -125215,7 +125200,7 @@ var bleh = (() => {
       this.listeners.push(callback2);
     }
   };
-  function apply_season(current) {
+  function applySeason(current) {
     if (!current || useSettings.get("seasonal_particles") == "none") {
       if (page.state.snow && page.state.snowCanvas) {
         page.state.snowCanvas.updateOptions({
@@ -125240,7 +125225,7 @@ var bleh = (() => {
       page.state.snowflakes = current.snowflakes.count;
       page.state.snowflakes_decrease = decrease;
       log("let the snow start!", "season");
-      prep_snow();
+      prepareSnow();
       page.state.snow.classList.add("active");
       const snowflakes_enabled = true;
       let snowflakes_count = current.snowflakes.count || 0;
@@ -125251,7 +125236,7 @@ var bleh = (() => {
       beginSnowflakes(snowflakes_enabled, snowflakes_count);
     }
   }
-  function new_season(current, now2) {
+  function displaySeason(current, now2) {
     set_storage(keys3.last_season_seen, current.id);
     load_chart_colours();
     notify({
@@ -125265,45 +125250,45 @@ var bleh = (() => {
       persist: true
     });
   }
-  function get_season_state(now2 = DateTime.local()) {
+  function getState(now2 = DateTime.local()) {
     const year = now2.year;
-    const seasons = resolve_seasons(now2);
-    seasons.sort((a, b) => a.start.toMillis() - b.start.toMillis());
-    const current = seasons.find((season) => season.current) || void 0;
+    const seasons2 = resolveSeasons(now2);
+    seasons2.sort((a, b) => a.start.toMillis() - b.start.toMillis());
+    const current = seasons2.find((season) => season.current) || void 0;
     let prev;
     let next;
     if (current) {
-      const index3 = seasons.findIndex((season) => season.id == current.id);
-      prev = seasons[index3 - 1] || void 0;
-      next = seasons[index3 + 1] || void 0;
+      const index3 = seasons2.findIndex((season) => season.id == current.id);
+      prev = seasons2[index3 - 1] || void 0;
+      next = seasons2[index3 + 1] || void 0;
       if (!prev) {
-        const last = seasons[seasons.length - 1];
+        const last = seasons2[seasons2.length - 1];
         prev = {
           ...last,
-          start: process_date(last.start, "start", year - 1),
-          end: process_date(last.end, "end", year - 1)
+          start: processDate(last.start, "start", year - 1),
+          end: processDate(last.end, "end", year - 1)
         };
       }
       if (!next) {
-        const first = seasons[0];
+        const first = seasons2[0];
         next = {
           ...first,
-          start: process_date(first.start, "start", year + 1),
-          end: process_date(first.end, "end", year + 1)
+          start: processDate(first.start, "start", year + 1),
+          end: processDate(first.end, "end", year + 1)
         };
       }
     } else {
-      next = seasons.find((season) => now2 < season.start) || void 0;
+      next = seasons2.find((season) => now2 < season.start) || void 0;
       if (!next) {
-        const first = seasons[0];
+        const first = seasons2[0];
         next = {
           ...first,
-          start: process_date(first.start, "start", year + 1),
-          end: process_date(first.end, "end", year + 1)
+          start: processDate(first.start, "start", year + 1),
+          end: processDate(first.end, "end", year + 1)
         };
       }
-      const index3 = seasons.findIndex((season) => season.id == next.id);
-      prev = seasons[index3 - 1] || seasons[seasons.length - 1];
+      const index3 = seasons2.findIndex((season) => season.id == next.id);
+      prev = seasons2[index3 - 1] || seasons2[seasons2.length - 1];
     }
     return {
       now: now2,
@@ -125312,11 +125297,11 @@ var bleh = (() => {
       next
     };
   }
-  function resolve_seasons(now2 = DateTime.local()) {
+  function resolveSeasons(now2 = DateTime.local()) {
     const year = now2.year;
-    return seasonal_events.map((season) => {
-      const start2 = process_date(season.start, "start", year);
-      const end2 = process_date(season.end, "end", year);
+    return seasons.map((season) => {
+      const start2 = processDate(season.start, "start", year);
+      const end2 = processDate(season.end, "end", year);
       const current = now2 >= start2 && now2 <= end2;
       return {
         ...season,
@@ -125326,7 +125311,7 @@ var bleh = (() => {
       };
     });
   }
-  function process_date(date, type, year) {
+  function processDate(date, type, year) {
     let hour = date.hour || 0;
     let minute = date.minute || 0;
     let second = date.second || 0;
@@ -125349,7 +125334,7 @@ var bleh = (() => {
       }
     );
   }
-  function prep_snow() {
+  function prepareSnow() {
     if (page.state.snow) return;
     page.state.snow = /* @__PURE__ */ jsx("canvas", { class: "snow-container" });
     document.body.appendChild(page.state.snow);
@@ -137784,7 +137769,7 @@ ${version.build} (${version.sku})`;
     return enabledScales;
   }
   var chartStates = /* @__PURE__ */ new WeakMap();
-  function getState(chart) {
+  function getState2(chart) {
     let state = chartStates.get(chart);
     if (!state) {
       state = {
@@ -137878,7 +137863,7 @@ ${version.build} (${version.sku})`;
     return { min: min3, max: max3 };
   }
   function updateRange(scale2, { min: min3, max: max3 }, limits, zoom3 = false) {
-    const state = getState(scale2.chart);
+    const state = getState2(scale2.chart);
     const { options: scaleOpts } = scale2;
     const scaleLimits = getScaleLimits(scale2, limits);
     const { minRange = 0 } = scaleLimits;
@@ -138036,7 +138021,7 @@ ${version.build} (${version.sku})`;
   }
   function zoom2(chart, amount, transition = "none", trigger = "api") {
     const { x = 1, y = 1, focalPoint = getCenter(chart) } = typeof amount === "number" ? { x: amount, y: amount } : amount;
-    const state = getState(chart);
+    const state = getState2(chart);
     const { options: { limits, zoom: zoomOptions } } = state;
     storeOriginalScaleLimits(chart, state);
     const xEnabled = x !== 1;
@@ -138053,7 +138038,7 @@ ${version.build} (${version.sku})`;
     callback(zoomOptions.onZoom, [{ chart, trigger }]);
   }
   function zoomRect(chart, p0, p1, transition = "none", trigger = "api") {
-    const state = getState(chart);
+    const state = getState2(chart);
     const { options: { limits, zoom: zoomOptions } } = state;
     const { mode = "xy" } = zoomOptions;
     storeOriginalScaleLimits(chart, state);
@@ -138070,7 +138055,7 @@ ${version.build} (${version.sku})`;
     callback(zoomOptions.onZoom, [{ chart, trigger }]);
   }
   function zoomScale(chart, scaleId, range, transition = "none", trigger = "api") {
-    const state = getState(chart);
+    const state = getState2(chart);
     storeOriginalScaleLimits(chart, state);
     const scale2 = chart.scales[scaleId];
     updateRange(scale2, range, void 0, true);
@@ -138078,7 +138063,7 @@ ${version.build} (${version.sku})`;
     callback(state.options.zoom?.onZoom, [{ chart, trigger }]);
   }
   function resetZoom(chart, transition = "default") {
-    const state = getState(chart);
+    const state = getState2(chart);
     const originalScaleLimits = storeOriginalScaleLimits(chart, state);
     each(chart.scales, function(scale2) {
       const scaleOptions = scale2.options;
@@ -138103,7 +138088,7 @@ ${version.build} (${version.sku})`;
     return valueOrDefault(max3.options, max3.scale) - valueOrDefault(min3.options, min3.scale);
   }
   function getZoomLevel(chart) {
-    const state = getState(chart);
+    const state = getState2(chart);
     let min3 = 1;
     let max3 = 1;
     each(chart.scales, function(scale2) {
@@ -138131,7 +138116,7 @@ ${version.build} (${version.sku})`;
   }
   function pan(chart, delta, enabledScales, transition = "none") {
     const { x = 0, y = 0 } = typeof delta === "number" ? { x: delta, y: delta } : delta;
-    const state = getState(chart);
+    const state = getState2(chart);
     const { options: { pan: panOptions, limits } } = state;
     const { onPan } = panOptions || {};
     storeOriginalScaleLimits(chart, state);
@@ -138148,7 +138133,7 @@ ${version.build} (${version.sku})`;
     callback(onPan, [{ chart }]);
   }
   function getInitialScaleBounds(chart) {
-    const state = getState(chart);
+    const state = getState2(chart);
     storeOriginalScaleLimits(chart, state);
     const scaleBounds = {};
     for (const scaleId of Object.keys(chart.scales)) {
@@ -138158,7 +138143,7 @@ ${version.build} (${version.sku})`;
     return scaleBounds;
   }
   function getZoomedScaleBounds(chart) {
-    const state = getState(chart);
+    const state = getState2(chart);
     const scaleBounds = {};
     for (const scaleId of Object.keys(chart.scales)) {
       scaleBounds[scaleId] = state.updatedScaleLimits[scaleId];
@@ -138179,12 +138164,12 @@ ${version.build} (${version.sku})`;
     return false;
   }
   function isZoomingOrPanning(chart) {
-    const state = getState(chart);
+    const state = getState2(chart);
     return state.panning || state.dragging;
   }
   var clamp4 = (x, from2, to2) => Math.min(to2, Math.max(from2, x));
   function removeHandler(chart, type) {
-    const { handlers } = getState(chart);
+    const { handlers } = getState2(chart);
     const handler = handlers[type];
     if (handler && handler.target) {
       handler.target.removeEventListener(type, handler);
@@ -138192,7 +138177,7 @@ ${version.build} (${version.sku})`;
     }
   }
   function addHandler(chart, target, type, handler) {
-    const { handlers, options } = getState(chart);
+    const { handlers, options } = getState2(chart);
     const oldHandler = handlers[type];
     if (oldHandler && oldHandler.target === target) {
       return;
@@ -138204,7 +138189,7 @@ ${version.build} (${version.sku})`;
     target.addEventListener(type, handlers[type], { passive: passive2 });
   }
   function mouseMove(chart, event3) {
-    const state = getState(chart);
+    const state = getState2(chart);
     if (state.dragStart) {
       state.dragging = true;
       state.dragEnd = event3;
@@ -138212,7 +138197,7 @@ ${version.build} (${version.sku})`;
     }
   }
   function keyDown(chart, event3) {
-    const state = getState(chart);
+    const state = getState2(chart);
     if (!state.dragStart || event3.key !== "Escape") {
       return;
     }
@@ -138248,7 +138233,7 @@ ${version.build} (${version.sku})`;
         return;
       }
     }
-    const state = getState(chart);
+    const state = getState2(chart);
     const { pan: panOptions, zoom: zoomOptions = {} } = state.options;
     if (event3.button !== 0 || keyPressed(getModifierKey(panOptions), event3) || keyNotPressed(getModifierKey(zoomOptions.drag), event3)) {
       return callback(zoomOptions.onZoomRejected, [{ chart, event: event3 }]);
@@ -138310,7 +138295,7 @@ ${version.build} (${version.sku})`;
     };
   }
   function mouseUp(chart, event3) {
-    const state = getState(chart);
+    const state = getState2(chart);
     if (!state.dragStart) {
       return;
     }
@@ -138348,7 +138333,7 @@ ${version.build} (${version.sku})`;
     return true;
   }
   function wheel(chart, event3) {
-    const { handlers: { onZoomComplete }, options: { zoom: zoomOptions } } = getState(chart);
+    const { handlers: { onZoomComplete }, options: { zoom: zoomOptions } } = getState2(chart);
     if (!wheelPreconditions(chart, event3, zoomOptions)) {
       return;
     }
@@ -138368,7 +138353,7 @@ ${version.build} (${version.sku})`;
   }
   function addDebouncedHandler(chart, name, handler, delay) {
     if (handler) {
-      getState(chart).handlers[name] = debounce4(() => callback(handler, [{ chart }]), delay);
+      getState2(chart).handlers[name] = debounce4(() => callback(handler, [{ chart }]), delay);
     }
   }
   function addListeners(chart, options) {
@@ -138501,7 +138486,7 @@ ${version.build} (${version.sku})`;
   }
   var hammers = /* @__PURE__ */ new WeakMap();
   function startHammer(chart, options) {
-    const state = getState(chart);
+    const state = getState2(chart);
     const canvas = chart.canvas;
     const { pan: panOptions, zoom: zoomOptions } = options;
     const mc = new import_hammerjs.default.Manager(canvas);
@@ -138552,7 +138537,7 @@ ${version.build} (${version.sku})`;
   var version4 = "2.2.0";
   function draw2(chart, caller, options) {
     const dragOptions = options.zoom.drag;
-    const { dragStart: dragStart2, dragEnd } = getState(chart);
+    const { dragStart: dragStart2, dragEnd } = getState2(chart);
     if (dragOptions.drawTime !== caller || !dragEnd) {
       return;
     }
@@ -138597,7 +138582,7 @@ ${version.build} (${version.sku})`;
       }
     },
     start: function(chart, _args, options) {
-      const state = getState(chart);
+      const state = getState2(chart);
       state.options = options;
       if (Object.prototype.hasOwnProperty.call(options.zoom, "enabled")) {
         console.warn("The option `zoom.enabled` is no longer supported. Please use `zoom.wheel.enabled`, `zoom.drag.enabled`, or `zoom.pinch.enabled`.");
@@ -138624,7 +138609,7 @@ ${version.build} (${version.sku})`;
         return false;
       }
       if (event3.type === "click" || event3.type === "mouseup") {
-        const state = getState(chart);
+        const state = getState2(chart);
         if (state.filterNextClick) {
           state.filterNextClick = false;
           return false;
@@ -138632,7 +138617,7 @@ ${version.build} (${version.sku})`;
       }
     },
     beforeUpdate: function(chart, args, options) {
-      const state = getState(chart);
+      const state = getState2(chart);
       const previousOptions = state.options;
       state.options = options;
       if (hammerOptionsChanged(previousOptions, options)) {

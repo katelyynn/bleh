@@ -25,7 +25,23 @@ export const stored_season = {
 	id: 'none',
 	new_years_eve: false,
 };
-export const seasonal_events: season[] = [
+
+interface SeasonDefinition {
+	id: string;
+	start: SeasonDefinitionDate;
+	end: SeasonDefinitionDate;
+	snowflakes?: SnowflakesDefinition;
+}
+interface SeasonDefinitionDate {
+	month: number;
+	day: number;
+}
+interface SnowflakesDefinition {
+	state: boolean;
+	count: number;
+}
+
+const seasons: SeasonDefinition[] = [
 	{
 		id: 'new_years',
 		start: {
@@ -47,9 +63,6 @@ export const seasonal_events: season[] = [
 			month: 4,
 			day: 30,
 		},
-		snowflakes: {
-			state: false,
-		},
 	},
 	{
 		id: 'pride',
@@ -60,9 +73,6 @@ export const seasonal_events: season[] = [
 		end: {
 			month: 6,
 			day: 30,
-		},
-		snowflakes: {
-			state: false,
 		},
 	},
 	{
@@ -75,9 +85,6 @@ export const seasonal_events: season[] = [
 			month: 9,
 			day: 10,
 		},
-		snowflakes: {
-			state: false,
-		},
 	},
 	{
 		id: 'halloween',
@@ -89,9 +96,6 @@ export const seasonal_events: season[] = [
 			month: 10,
 			day: 31,
 		},
-		snowflakes: {
-			state: false,
-		},
 	},
 	{
 		id: 'pre_fall',
@@ -102,9 +106,6 @@ export const seasonal_events: season[] = [
 		end: {
 			month: 11,
 			day: 19,
-		},
-		snowflakes: {
-			state: false,
 		},
 	},
 	{
@@ -139,27 +140,27 @@ export const seasonal_events: season[] = [
 	},
 ];
 
-type listener = (state: seasonState) => void;
+type listener = (state: SeasonState) => void;
 
-type processedSeason = season & {
+type ProcessedSeason = season & {
 	start: DateTime;
 	end: DateTime;
 };
 
-type seasonState = {
+type SeasonState = {
 	now?: DateTime;
-	previous?: processedSeason | undefined;
-	current?: processedSeason | undefined;
-	next?: processedSeason | undefined;
+	previous?: ProcessedSeason | undefined;
+	current?: ProcessedSeason | undefined;
+	next?: ProcessedSeason | undefined;
 };
 
 const SEASON_CHECK_INTERVAL = 30 * 1000;
 
 export class Seasons {
 	private now: DateTime;
-	private previous: processedSeason | undefined;
-	private current: processedSeason | undefined;
-	private next: processedSeason | undefined;
+	private previous: ProcessedSeason | undefined;
+	private current: ProcessedSeason | undefined;
+	private next: ProcessedSeason | undefined;
 
 	private listeners: listener[] = [];
 
@@ -177,7 +178,7 @@ export class Seasons {
 	}
 
 	public rebuild() {
-		const state = get_season_state();
+		const state = getState();
 
 		if (!useSettings.get('seasonal')) {
 			state.current = undefined;
@@ -206,7 +207,7 @@ export class Seasons {
 
 	private apply() {
 		try {
-			apply_season(this.current);
+			applySeason(this.current);
 		} catch (e) {
 			log('failed to apply', 'season', 'error', {
 				e,
@@ -231,7 +232,7 @@ export class Seasons {
 		//console.error(this.current, this.current.id, last_season_seen);
 
 		if (this.current.id != last_season_seen) {
-			new_season(this.current, this.now);
+			displaySeason(this.current, this.now);
 		}
 	}
 
@@ -242,7 +243,7 @@ export class Seasons {
 	}
 }
 
-function apply_season(current?: processedSeason) {
+function applySeason(current?: ProcessedSeason) {
 	if (!current || useSettings.get('seasonal_particles') == 'none') {
 		if (page.state.snow && page.state.snowCanvas) {
 			page.state.snowCanvas.updateOptions({
@@ -280,7 +281,7 @@ function apply_season(current?: processedSeason) {
 		page.state.snowflakes_decrease = decrease;
 
 		log('let the snow start!', 'season');
-		prep_snow();
+		prepareSnow();
 		page.state.snow.classList.add('active');
 
 		const snowflakes_enabled = true;
@@ -296,7 +297,7 @@ function apply_season(current?: processedSeason) {
 	}
 }
 
-export function new_season(current: season, now: DateTime) {
+function displaySeason(current: season, now: DateTime) {
 	set_storage(keys.last_season_seen, current.id);
 	load_chart_colours();
 
@@ -312,18 +313,18 @@ export function new_season(current: season, now: DateTime) {
 	});
 }
 
-function get_season_state(now = DateTime.local()) {
+function getState(now = DateTime.local()) {
 	//now = DateTime.fromISO('2026-11-25');
 	const year = now.year;
 
-	const seasons = resolve_seasons(now);
+	const seasons = resolveSeasons(now);
 
 	seasons.sort((a, b) => a.start.toMillis() - b.start.toMillis());
 
 	const current = seasons.find((season) => season.current) || undefined;
 
-	let prev: processedSeason | undefined;
-	let next: processedSeason | undefined;
+	let prev: ProcessedSeason | undefined;
+	let next: ProcessedSeason | undefined;
 
 	if (current) {
 		const index = seasons.findIndex((season) => season.id == current.id);
@@ -335,8 +336,8 @@ function get_season_state(now = DateTime.local()) {
 			const last = seasons[seasons.length - 1];
 			prev = {
 				...last,
-				start: process_date(last.start, 'start', year - 1),
-				end: process_date(last.end, 'end', year - 1),
+				start: processDate(last.start, 'start', year - 1),
+				end: processDate(last.end, 'end', year - 1),
 			};
 		}
 
@@ -344,8 +345,8 @@ function get_season_state(now = DateTime.local()) {
 			const first = seasons[0];
 			next = {
 				...first,
-				start: process_date(first.start, 'start', year + 1),
-				end: process_date(first.end, 'end', year + 1),
+				start: processDate(first.start, 'start', year + 1),
+				end: processDate(first.end, 'end', year + 1),
 			};
 		}
 	} else {
@@ -355,8 +356,8 @@ function get_season_state(now = DateTime.local()) {
 			const first = seasons[0];
 			next = {
 				...first,
-				start: process_date(first.start, 'start', year + 1),
-				end: process_date(first.end, 'end', year + 1),
+				start: processDate(first.start, 'start', year + 1),
+				end: processDate(first.end, 'end', year + 1),
 			};
 		}
 
@@ -373,12 +374,12 @@ function get_season_state(now = DateTime.local()) {
 	};
 }
 
-function resolve_seasons(now = DateTime.local()) {
+function resolveSeasons(now = DateTime.local()) {
 	const year = now.year;
 
-	return seasonal_events.map((season) => {
-		const start = process_date(season.start, 'start', year);
-		const end = process_date(season.end, 'end', year);
+	return seasons.map((season) => {
+		const start = processDate(season.start, 'start', year);
+		const end = processDate(season.end, 'end', year);
 
 		const current = now >= start && now <= end;
 
@@ -391,7 +392,7 @@ function resolve_seasons(now = DateTime.local()) {
 	});
 }
 
-interface date {
+interface Date {
 	month: number;
 	day: number;
 	hour?: number;
@@ -399,7 +400,7 @@ interface date {
 	second?: number;
 }
 
-function process_date(date: date, type: 'start' | 'end', year: number) {
+function processDate(date: Date, type: 'start' | 'end', year: number) {
 	let hour = date.hour || 0;
 	let minute = date.minute || 0;
 	let second = date.second || 0;
@@ -425,7 +426,7 @@ function process_date(date: date, type: 'start' | 'end', year: number) {
 	);
 }
 
-function prep_snow() {
+function prepareSnow() {
 	if (page.state.snow) return;
 
 	page.state.snow = <canvas class='snow-container' />;

@@ -10,7 +10,7 @@ export interface season {
 	id: string;
 	start: DateTime;
 	end: DateTime;
-	snowflakes: {
+	snowflakes?: {
 		state: boolean;
 		count?: number;
 	};
