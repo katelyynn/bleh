@@ -13295,6 +13295,14 @@ export const trans = {
 			en: 'This improves performance by having the page ready for when you click. This increases network usage.',
 		},
 	},
+	collage_yearly: {
+		name: {
+			en: 'Create a collage of {year}',
+		},
+		body: {
+			en: 'Celebrate your {year} in music by generating and saving a collage of your top hits.',
+		},
+	},
 } as const satisfies Record<string, any>;
 
 // ’

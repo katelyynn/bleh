@@ -327,6 +327,26 @@
 .tippy-box[data-theme='popup'] {
 	padding: 12px;
 
+	&:before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+
+		background: radial-gradient(
+			at center bottom,
+			oklch(var(--k4) / 30%),
+			transparent 80%
+		);
+		box-shadow: inset 0 0 0 1px oklch(var(--k4));
+
+		--mask: linear-gradient(0deg, white, transparent);
+		mask-image: var(--mask);
+		-webkit-mask-image: var(--mask);
+
+		pointer-events: none;
+	}
+
 	& > .tippy-content {
 		display: flex;
 		flex-direction: column;

@@ -23,6 +23,17 @@ export function isWrappedEligible() {
 	return DateTime.now().year;
 }
 
+/**
+ * @returns Last year (if January) or false otherwise
+ */
+export function isYearOver() {
+	const month = DateTime.now().month;
+
+	if (month != 1) return false;
+
+	return DateTime.now().year - 1;
+}
+
 export function wrappedProfileCta() {
 	const artists = page.structure.main!.querySelector(
 		'#top-artists > .buffer-standard > .more-link:not([data-wrapped])',

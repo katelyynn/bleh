@@ -16,6 +16,7 @@ import { menu_tooltip } from '@/components/shared/tooltips.tsx';
 import { Tabbed } from '@/components/tab/tabbed.tsx';
 import { Alert } from '@/components/text/alert.tsx';
 import { useSettings } from '@/page.tsx';
+import { isWrappedEligible } from '@/pages/profile/wrapped';
 import { createRef } from 'jsx-dom';
 import { html, render } from 'lighterhtml';
 import { DateTime } from 'luxon';
@@ -642,7 +643,13 @@ export function timeframe_text(value: string) {
 		return tl(trans.last_count_days, { c: value.match(/\d+/)[0] });
 	} else if (value.startsWith('from=')) {
 		if (value.endsWith('rangetype=year')) {
-			return value.match(/\d{4}/)[0];
+			const year = value.match(/\d{4}/)[0];
+
+			const wrapped = isWrappedEligible();
+			if (year == String(wrapped))
+				return <strong className='wrapped-year'>{year}</strong>;
+
+			return year;
 		}
 
 		const params = new URLSearchParams(value);

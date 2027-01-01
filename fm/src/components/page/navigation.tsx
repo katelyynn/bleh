@@ -55,6 +55,7 @@ import {
 	load_profile_cache_externally,
 	open_starred_friend_window,
 } from '@/pages/profile/profile';
+import { isYearOver } from '@/pages/profile/wrapped';
 import { exclude } from '@/types/generic';
 import { createRef, CSSProperties, ReactElement, RefObject } from 'jsx-dom';
 import { html, render } from 'lighterhtml';
@@ -291,6 +292,7 @@ export function append_nav() {
 	const search_wrap = createRef();
 
 	const new_links = createRef();
+	const minis = createRef();
 
 	masthead_logo.replaceChildren(
 		<>
@@ -333,6 +335,7 @@ export function append_nav() {
 					<Button
 						className='masthead-nav-control'
 						href={`${root}bleh/minis`}
+						ref={minis}
 					>
 						<Icon name={icons.minis} />
 						{tl(trans.minis)}
@@ -430,6 +433,16 @@ export function append_nav() {
 			</Button>
 		</MenuContents>,
 	);
+
+	const year = isYearOver();
+	if (year) {
+		setTimeout(() => {
+			queue_popup(`collage_${year}`, minis.current, 'bottom', {
+				name: tl(trans.collage_yearly.name, { year }),
+				body: tl(trans.collage_yearly.body, { year }),
+			});
+		}, 100);
+	}
 
 	const navs = inner.querySelector('.masthead-nav-wrap');
 

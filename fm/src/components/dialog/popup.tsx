@@ -9,22 +9,23 @@ import { tl, trans, translation_fallback } from '@/build/trans';
 import { Tooltip, TooltipInstance } from '@/components/shared/tooltips.tsx';
 import { SeeMore } from '@/components/text/see_more.tsx';
 import { useSettings } from '@/page.tsx';
-import {
-	flip,
-	inline,
-	offset as offsetMiddleware,
-	Placement,
-	shift as shiftMiddleware,
-} from '@floating-ui/dom';
+import { Placement } from '@floating-ui/dom';
+import { ReactNode } from 'jsx-dom';
 import { Div } from '../jsx/elements';
 import { onIdle } from '../page/idle';
 import { notify } from './notify';
+
+interface PopupDetails {
+	name: ReactNode;
+	body: ReactNode;
+}
 
 interface Popup {
 	key: string;
 	host: HTMLElement;
 	prefer?: Placement;
 	visible?: boolean;
+	details?: PopupDetails;
 }
 
 type PopupQueue = Popup[];
@@ -35,6 +36,7 @@ export function queue_popup(
 	key: string,
 	host: HTMLElement,
 	prefer: Placement = 'top',
+	details?: PopupDetails,
 ) {
 	if (!host || !host.isConnected) {
 		log(
@@ -56,7 +58,7 @@ export function queue_popup(
 		return;
 	}
 
-	popup_queue.push({ key, host, prefer });
+	popup_queue.push({ key, host, prefer, details });
 
 	onIdle(() => {
 		check_queue();
@@ -80,9 +82,10 @@ function popup(instance: Popup) {
 	const key = instance.key;
 	const host = instance.host;
 	const prefer = instance.prefer;
+	const details = instance.details;
 
-	const title = tl(trans[`popup_${key}`]?.title);
-	const body = tl(trans[`popup_${key}`]?.body);
+	const title = details.name ?? tl(trans[`popup_${key}`]?.title);
+	const body = details.body ?? tl(trans[`popup_${key}`]?.body);
 
 	if ([title, body].includes(translation_fallback)) {
 		log(`popup_${key} not found in translations`, 'popup', 'error', {
@@ -133,15 +136,6 @@ function popup(instance: Popup) {
 
 	const tooltip = new TooltipInstance(host, elem, {
 		placement: prefer,
-		middleware: [
-			flip(),
-			inline(),
-			shiftMiddleware({
-				crossAxis: true,
-				padding: 6,
-			}),
-			offsetMiddleware(10),
-		],
 	});
 
 	tooltip.show();
