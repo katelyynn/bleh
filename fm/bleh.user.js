@@ -62916,7 +62916,7 @@ var bleh = (() => {
   // src/components/dialog/popup.tsx
   var popup_queue = [];
   function queue_popup(key, host, prefer = "top", details) {
-    if (!host || !host.isConnected || !host.checkVisibility()) {
+    if (!host || !host.isConnected || page.type == "bleh_setup") {
       log(
         `skipped adding ${key} as the host is not accessible (probably intentional)`,
         "popup",
@@ -62953,8 +62953,8 @@ var bleh = (() => {
     const host = instance.host;
     const prefer = instance.prefer;
     const details = instance.details;
-    const title = details.name ?? tl2(trans[`popup_${key}`]?.title);
-    const body2 = details.body ?? tl2(trans[`popup_${key}`]?.body);
+    const title = details?.name ?? tl2(trans[`popup_${key}`]?.title);
+    const body2 = details?.body ?? tl2(trans[`popup_${key}`]?.body);
     if ([title, body2].includes(translation_fallback)) {
       log(`popup_${key} not found in translations`, "popup", "error", {
         title,

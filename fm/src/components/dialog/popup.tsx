@@ -5,6 +5,7 @@
  */
 
 import { log } from '@/build/log';
+import { page } from '@/build/page';
 import { tl, trans, translation_fallback } from '@/build/trans';
 import { Tooltip, TooltipInstance } from '@/components/shared/tooltips.tsx';
 import { SeeMore } from '@/components/text/see_more.tsx';
@@ -38,7 +39,7 @@ export function queue_popup(
 	prefer: Placement = 'top',
 	details?: PopupDetails,
 ) {
-	if (!host || !host.isConnected || !host.checkVisibility()) {
+	if (!host || !host.isConnected || page.type == 'bleh_setup') {
 		log(
 			`skipped adding ${key} as the host is not accessible (probably intentional)`,
 			'popup',
@@ -84,8 +85,8 @@ function popup(instance: Popup) {
 	const prefer = instance.prefer;
 	const details = instance.details;
 
-	const title = details.name ?? tl(trans[`popup_${key}`]?.title);
-	const body = details.body ?? tl(trans[`popup_${key}`]?.body);
+	const title = details?.name ?? tl(trans[`popup_${key}`]?.title);
+	const body = details?.body ?? tl(trans[`popup_${key}`]?.body);
 
 	if ([title, body].includes(translation_fallback)) {
 		log(`popup_${key} not found in translations`, 'popup', 'error', {
