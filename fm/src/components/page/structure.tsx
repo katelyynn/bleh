@@ -6,10 +6,13 @@
 
 import { log } from '@/build/log';
 import { page, root } from '@/build/page';
+import { tl, trans } from '@/build/trans';
 import { chart_reflow } from '@/components/music/chart';
 import { ff } from '@/components/settings/sku';
+import { exclude } from '@/types/generic';
 import { html, render } from 'lighterhtml';
-import { tl, trans } from '@/build/trans';
+import { SideActions } from '../button/side';
+import { Div } from '../jsx/elements';
 import { PageToolbar } from './toolbar';
 
 export function basic_page_structure() {
@@ -105,17 +108,25 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 	page.structure.row.setAttribute('data-ifrita', String(ff('ifrita')));
 
 	page.structure.row.appendChild(
-		<div class='tab-line-helper' data-lacrimosa={ff('lacrimosa')} data-roxy={ff('roxy')} />,
+		<div
+			className='tab-line-helper'
+			data-lacrimosa={ff('lacrimosa')}
+			data-roxy={ff('roxy')}
+		/>,
 	);
 	page.structure.row.appendChild(
-		<div class='seasonal-decoration-top' data-lacrimosa={ff('lacrimosa')} data-roxy={ff('roxy')} />,
+		<div
+			className='seasonal-decoration-top'
+			data-lacrimosa={ff('lacrimosa')}
+			data-roxy={ff('roxy')}
+		/>,
 	);
 
 	if (!page.structure.main || !document.body.contains(page.structure.main)) {
 		log('page missing main, creating', 'page structure');
-		page.structure.main = html.node`
-            <div class="col-main" />
-        `;
+		page.structure.main = (
+			<div className='col-main' {...exclude} />
+		) as HTMLElement;
 
 		page.structure.row.appendChild(page.structure.main);
 	}
@@ -138,9 +149,9 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 			log('page missing side, creating', 'page structure');
 
 			// otherwise, make anew
-			page.structure.side = html.node`
-                <div class="col-sidebar" />
-            `;
+			page.structure.side = (
+				<div className='col-sidebar' {...exclude} />
+			) as HTMLElement;
 
 			page.structure.row.appendChild(page.structure.side);
 		}
@@ -148,19 +159,43 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 
 	if (ff('short')) {
 		page.structure.content = (
-			<main class='content' data-lacrimosa={String(ff('lacrimosa'))} data-roxy={ff('roxy')} data-ifrita={ff('ifrita')}>
-				<div class='content-main' data-roxy={ff('roxy')} data-ifrita={ff('ifrita')}>
+			<main
+				className='content'
+				data-lacrimosa={String(ff('lacrimosa'))}
+				data-roxy={ff('roxy')}
+				data-ifrita={ff('ifrita')}
+				{...exclude}
+			>
+				<Div
+					className='content-main'
+					data-roxy={ff('roxy')}
+					data-ifrita={ff('ifrita')}
+				>
 					{page.structure.main}
 					{ff('roxy') && (
-						<div class={['seasonal-overlay', 'seasonal-overlay-main']} />
+						<Div
+							className={[
+								'seasonal-overlay',
+								'seasonal-overlay-main',
+							]}
+						/>
 					)}
-				</div>
-				<div class='content-side' data-roxy={ff('roxy')} data-ifrita={ff('ifrita')}>
+				</Div>
+				<Div
+					className='content-side'
+					data-roxy={ff('roxy')}
+					data-ifrita={ff('ifrita')}
+				>
 					{page.structure.side}
 					{ff('roxy') && (
-						<div class={['seasonal-overlay', 'seasonal-overlay-side']} />
+						<Div
+							className={[
+								'seasonal-overlay',
+								'seasonal-overlay-side',
+							]}
+						/>
 					)}
-				</div>
+				</Div>
 			</main>
 		) as HTMLElement;
 		page.structure.row.appendChild(page.structure.content);
@@ -180,9 +215,7 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 		let navlist = header.querySelector('.navlist');
 
 		if (navlist) {
-			navlist.classList.add(
-				'redesigned-navigation',
-			);
+			navlist.classList.add('redesigned-navigation');
 
 			if (ff('header_refresh')) {
 				navlist.classList.add('header-refresh');
@@ -271,16 +304,14 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 
 					try {
 						page.structure.main.removeChild(subpage_title);
-					} catch (e) { }
+					} catch (e) {}
 				}
 
 				// is there another navlist?
 				navlist = page.structure.main.querySelector('.navlist');
 
 				if (navlist) {
-					navlist.classList.add(
-						'redesigned-navigation',
-					);
+					navlist.classList.add('redesigned-navigation');
 
 					if (ff('header_refresh')) {
 						navlist.classList.add('header-refresh');
@@ -304,23 +335,19 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 				// is there a btn-add?
 				let btn_add = page.structure.main.querySelector(
 					':scope > .btn-add',
-				);
+				) as HTMLAnchorElement;
 				if (!btn_add) {
 					btn_add = page.structure.main.querySelector(
 						':scope > section:first-child .btn-add',
-					);
+					) as HTMLAnchorElement;
 				}
 
 				if (btn_add) {
-					const side_actions = html.node`
-                        <section class="side-actions">
-                            ${btn_add}
-                        </section>
-                    `;
+					const side_actions = <SideActions>{btn_add}</SideActions>;
 
 					btn_add.classList = 'btn side-action icon-mask';
 					btn_add.setAttribute('data-type', 'add');
-					btn_add.textContent = tl(trans.add);
+					btn_add.textContent = tl(trans.add) as string;
 
 					if (!page.mobile) {
 						page.structure.side.insertBefore(
@@ -338,14 +365,10 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 				// is there a playlink?
 				const radio = page.structure.main.querySelector(
 					':scope > .section-controls > .section-playlink',
-				);
+				) as HTMLAnchorElement;
 
 				if (radio) {
-					const side_actions = html.node`
-                        <section class="side-actions">
-                            ${radio}
-                        </section>
-                    `;
+					const side_actions = <SideActions>{radio}</SideActions>;
 
 					radio.classList =
 						'btn stationlink js-playlink-station radio-button side-action icon-mask';
@@ -400,19 +423,14 @@ export function checkup_nav() {
 		page.structure.nav.setAttribute('data-assigned', 'true');
 	}
 
-	const navlists = page.structure.container.querySelectorAll(
-		':scope > .navlist',
-	);
+	const navlists =
+		page.structure.container.querySelectorAll(':scope > .navlist');
 	navlists.forEach((nav, index) => {
 		console.info(index);
 		if (index < 1) return;
 
 		if (ff('mualani')) {
-			const toolbar = (
-				<PageToolbar>
-					{nav as HTMLElement}
-				</PageToolbar>
-			);
+			const toolbar = <PageToolbar>{nav as HTMLElement}</PageToolbar>;
 
 			page.structure.row.insertBefore(toolbar, page.structure.content);
 			page.structure.toolbar = toolbar;
@@ -426,19 +444,13 @@ export function convert_to_toolbar() {
 	const nav = page.structure.content_top.querySelector('.navlist');
 	if (!nav) return;
 
-	nav.classList.add(
-		'redesigned-navigation',
-	);
+	nav.classList.add('redesigned-navigation');
 
 	if (ff('header_refresh')) {
 		nav.classList.add('header-refresh');
 	}
 
-	page.structure.toolbar = (
-		<PageToolbar>
-			{nav as HTMLElement}
-		</PageToolbar>
-	);
+	page.structure.toolbar = <PageToolbar>{nav as HTMLElement}</PageToolbar>;
 
 	page.structure.row.insertBefore(
 		page.structure.toolbar,
@@ -464,13 +476,11 @@ function single_column() {
 			'playlists_playlists',
 			'listeners_overview',
 			'auth',
-		].includes(page.subpage) || [
-			'charts',
-			'inbox',
-			'releases',
-			'recommended',
-			'bookmarks',
-		].includes(page.type) || page.subpage.startsWith('event_attendance_')
+		].includes(page.subpage) ||
+		['charts', 'inbox', 'releases', 'recommended', 'bookmarks'].includes(
+			page.type,
+		) ||
+		page.subpage.startsWith('event_attendance_')
 	) {
 		page.structure.content!.classList.add('single-column');
 	}

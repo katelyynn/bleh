@@ -5,27 +5,19 @@
  */
 
 import { page, root } from '@/build/page.ts';
-import { createRef } from 'jsx-dom';
-import { convert_to_select } from '@/components/select/select.tsx';
-import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { icons, SaveIcon } from '@/components/shared/icon.tsx';
 import { tl, trans } from '@/build/trans.ts';
-import { Tabbed, TabbedPage } from '@/components/tab/tabbed.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { SettingRange } from '@/components/settings/provider/range.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
-import { menu_tooltip } from '@/components/shared/tooltips.tsx';
-import {
-	FloatingWindow,
-	FloatingWindowContents,
-} from '@/components/menu/floating_window.tsx';
-import { SettingsFooter } from '@/components/form/footer.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { get_token, Token } from '@/components/form/token.tsx';
-import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import { select_prepare } from '@/components/settings/select.ts';
+import { MenuContents, MenuLabel, MenuSeparator } from '@/components/menu/menu';
+import { convert_to_select } from '@/components/select/select.tsx';
+import { MenuRadio } from '@/components/settings/provider/menu/radio';
+import { MenuRange } from '@/components/settings/provider/menu/range';
+import { MenuSwitch } from '@/components/settings/provider/menu/switch';
+import { prepareForRadio } from '@/components/settings/select.ts';
+import { icons, SaveIcon } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
+import { createRef } from 'jsx-dom';
 
 export function profile_artists() {
 	const panel = page.structure.main!.querySelector('#top-artists');
@@ -33,11 +25,12 @@ export function profile_artists() {
 
 	panel.classList.remove('section-with-settings');
 
-	const form = panel.querySelector('#artist-chart-settings');
+	const form = panel.querySelector(
+		'#artist-chart-settings',
+	) as HTMLFormElement;
 	const list = panel.querySelector('#artists_range')!;
 
 	const collage_btn = createRef();
-	const settings_btn = createRef();
 
 	const select_btn = panel.querySelector(
 		'.dropdown-menu-clickable-button',
@@ -53,70 +46,6 @@ export function profile_artists() {
 
 	const head = panel.querySelector(':scope > h2');
 	head?.remove();
-
-	panel.insertBefore(
-		<PanelTop>
-			<PanelHead top icon={icons.artists}>
-				{tl(trans.artists)}
-			</PanelHead>
-			<ViewButtons accompany>
-				{select_btn}
-			</ViewButtons>
-			<ViewButtons>
-				<SeeMore
-					blend
-					iconPlacement='left'
-					icon={icons.collage}
-					ref={collage_btn}
-					onClick={() => {
-						const btn = list.querySelector(
-							'.dropdown-menu-clickable-item--selected',
-						);
-						if (!btn) return;
-
-						const link = new URL(
-							'https://www.last.fm' + btn.getAttribute('href'),
-						);
-						const selected = link.searchParams.get(
-							'artists_date_preset',
-						);
-
-						window.location.href =
-							`${root}bleh/minis/collage?type=artists&timeframe=date_preset=${selected}&profile=${page.name}`;
-					}}
-				>
-					{tl(trans.collage)}
-				</SeeMore>
-				<SeeMore
-					blend
-					iconPlacement='left'
-					icon={icons.settings}
-					ref={settings_btn}
-				>
-					{tl(trans.settings)}
-				</SeeMore>
-			</ViewButtons>
-		</PanelTop>,
-		panel.firstElementChild,
-	);
-
-	let pages: Record<string, TabbedPage> = {
-		visual: {
-			icon: icons.visual,
-			label: tl(trans.visual),
-			content: () => (
-				<>
-					<SettingGroup minWidth>
-						<SettingSwitch bind='format_guest_features' />
-						<SettingSwitch bind='grid_glow' />
-						<SettingSwitch bind='seasonal_masks' />
-						<SettingRange bind='gloss' />
-					</SettingGroup>
-					<CardTip minWidth>{tl(trans.bleh_settings_notice)}</CardTip>
-				</>
-			),
-		},
-	};
 
 	if (form) {
 		if (page.token == '') {
@@ -142,56 +71,42 @@ export function profile_artists() {
 		form.classList = '';
 		form.replaceChildren(
 			<>
+				<MenuSeparator />
+				<MenuLabel>{tl(trans.behaviour)}</MenuLabel>
 				<Token value={page.token} />
-				<SettingGroup minWidth>
-					<SettingSelect
-						name={tl(trans.default_timeframe)}
-						values={select_prepare(timeframe)}
-						value={timeframe.value}
-						id={timeframe.name}
-					/>
-					<SettingSelect
-						name={tl(trans.chart_style)}
-						values={select_prepare(style)}
-						value={style.value}
-						id={style.name}
-						onChange={update}
-					/>
-					<SettingSelect
-						name={tl(trans.chart_size)}
-						values={select_prepare(grid_length)}
-						value={grid_length.value}
-						id={grid_length.name}
-						ref={grid}
-					/>
-					<SettingSelect
-						name={tl(trans.chart_size)}
-						values={select_prepare(chartlist_length)}
-						value={chartlist_length.value}
-						id={chartlist_length.name}
-						ref={chart}
-					/>
-				</SettingGroup>
-				<SettingsFooter gap>
-					<Button
-						primary
-						type='submit'
-					>
-						<SaveIcon />
-						{tl(trans.save)}
-					</Button>
-				</SettingsFooter>
+				<MenuRadio
+					name={tl(trans.default_timeframe)}
+					values={prepareForRadio(timeframe)}
+					value={timeframe.value}
+					id={timeframe.name}
+				/>
+				<MenuRadio
+					name={tl(trans.chart_style)}
+					values={prepareForRadio(style)}
+					value={style.value}
+					id={style.name}
+					onChange={update}
+				/>
+				<MenuRadio
+					name={tl(trans.chart_size)}
+					values={prepareForRadio(grid_length)}
+					value={grid_length.value}
+					id={grid_length.name}
+					ref={grid}
+				/>
+				<MenuRadio
+					name={tl(trans.chart_size)}
+					values={prepareForRadio(chartlist_length)}
+					value={chartlist_length.value}
+					id={chartlist_length.name}
+					ref={chart}
+				/>
+				<Button menu accented type='submit'>
+					<SaveIcon />
+					{tl(trans.save)}
+				</Button>
 			</>,
 		);
-
-		pages = {
-			behaviour: {
-				icon: icons.global,
-				label: tl(trans.behaviour),
-				content: form,
-			},
-			...pages,
-		};
 
 		form.remove();
 
@@ -203,13 +118,58 @@ export function profile_artists() {
 		update(style.value);
 	}
 
-	menu_tooltip(
-		settings_btn.current,
-		<FloatingWindow>
-			<FloatingWindowContents>
-				<Tabbed pages={pages} />
-			</FloatingWindowContents>
-		</FloatingWindow>,
+	panel.insertBefore(
+		<PanelTop>
+			<PanelHead top icon={icons.artists}>
+				{tl(trans.artists)}
+			</PanelHead>
+			<ViewButtons accompany>{select_btn}</ViewButtons>
+			<ViewButtons>
+				<SeeMore
+					blend
+					iconPlacement='left'
+					icon={icons.collage}
+					ref={collage_btn}
+					onClick={() => {
+						const btn = list.querySelector(
+							'.dropdown-menu-clickable-item--selected',
+						);
+						if (!btn) return;
+
+						const link = new URL(
+							'https://www.last.fm' + btn.getAttribute('href'),
+						);
+						const selected = link.searchParams.get(
+							'artists_date_preset',
+						);
+
+						window.location.href = `${root}bleh/minis/collage?type=artists&timeframe=date_preset=${selected}&profile=${page.name}`;
+					}}
+				>
+					{tl(trans.collage)}
+				</SeeMore>
+				<SeeMore
+					blend
+					iconPlacement='left'
+					icon={icons.settings}
+					chibi
+					opens={
+						<MenuContents>
+							<MenuLabel>{tl(trans.visual)}</MenuLabel>
+							<MenuSwitch bind='grid_glow' />
+							<MenuSwitch bind='seasonal_masks' />
+							<MenuRange bind='gloss' />
+							<MenuRadio bind='artist_radius' />
+							<MenuRadio bind='artist_size' />
+							{form}
+						</MenuContents>
+					}
+				>
+					{tl(trans.settings)}
+				</SeeMore>
+			</ViewButtons>
+		</PanelTop>,
+		panel.firstElementChild,
 	);
 
 	return panel;

@@ -6,11 +6,14 @@
 
 import { log } from '@/build/log';
 import { auth } from '@/build/page';
-import { header_colour } from '../page/colour';
+import { colourFromImage } from '../page/colour';
+import { onIdle } from '../page/idle';
 import { avatar } from '../shared/avatar';
 
 export function register_auth() {
-	const handler = document.body.querySelector('.site-auth.hidden-xs > .auth-link');
+	const handler = document.body.querySelector(
+		'.site-auth.hidden-xs > .auth-link',
+	);
 	if (handler) {
 		log('found handler', 'auth', 'info', { handler });
 
@@ -37,13 +40,20 @@ export function register_auth() {
 
 		if (auth.avatar != previous_avatar) {
 			image.onload = async () => {
-				const { hue, sat, lit } = await header_colour(
-					<img src={avatar(image.src, 'avatar300s')} crossOrigin='anonymous' /> as HTMLImageElement
-				);
+				onIdle(async () => {
+					const { hue, sat, lit } = await colourFromImage(
+						(
+							<img
+								src={avatar(image.src, 'avatar300s')}
+								crossOrigin='anonymous'
+							/>
+						) as HTMLImageElement,
+					);
 
-				auth.sets.hue = hue;
-				auth.sets.sat = sat;
-				auth.sets.lit = lit;
+					auth.sets.hue = hue;
+					auth.sets.sat = sat;
+					auth.sets.lit = lit;
+				});
 			};
 		}
 

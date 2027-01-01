@@ -4,22 +4,21 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { DateTime } from 'luxon';
 import { page, root } from '@/build/page.ts';
+import { lang, tl, trans } from '@/build/trans';
+import { HeatmapTooltip } from '@/components/date/heatmap.tsx';
+import { MenuContents } from '@/components/menu/menu.tsx';
 import { prep_chart_colours } from '@/components/music/chart.ts';
+import { graph_block_level } from '@/components/profile/summary.tsx';
+import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox.tsx';
+import { hover_tooltip } from '@/components/shared/tooltips.tsx';
+import { GraphBlockElement } from '@/components/summary/graph.tsx';
+import { PanelHead, PanelHeadExtra } from '@/components/text/head.tsx';
+import { SeeMore } from '@/components/text/see_more.tsx';
 import { Chart } from '@/main.ts';
 import { useSettings } from '@/page.tsx';
-import { GraphBlockElement } from '@/components/summary/graph.tsx';
-import { hover_tooltip, menu_tooltip } from '@/components/shared/tooltips.tsx';
-import { HeatmapTooltip } from '@/components/date/heatmap.tsx';
-import { lang, tl, trans } from '@/build/trans';
-import { graph_block_level } from '@/components/profile/summary.tsx';
-import { PanelHead, PanelHeadExtra } from '@/components/text/head.tsx';
+import { DateTime } from 'luxon';
 import { icons } from '../shared/icon';
-import { SeeMore } from '@/components/text/see_more.tsx';
-import { createRef } from 'jsx-dom';
-import { MenuContents } from '@/components/menu/menu.tsx';
-import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox.tsx';
 
 export async function collect_last_60(
 	container: Element,
@@ -58,8 +57,7 @@ export async function collect_last_60(
 
 	let sum = 0;
 	const max = Math.max(...slice);
-	const avg = slice.reduce((sum, val) => sum + val, 0) /
-		slice.length;
+	const avg = slice.reduce((sum, val) => sum + val, 0) / slice.length;
 
 	slice.forEach((value, i) => {
 		const date = dates.slice(-30)[i];
@@ -72,10 +70,7 @@ export async function collect_last_60(
 
 		hover_tooltip(
 			elem,
-			<HeatmapTooltip
-				date={date}
-				value={value.toLocaleString(lang)}
-			/>,
+			<HeatmapTooltip date={date} value={value.toLocaleString(lang)} />,
 		);
 
 		if (value > 0) {
@@ -130,12 +125,9 @@ function render_graph(
 	const scrobble_canvas = document.createElement('canvas');
 	scrobble_canvas.classList.add('scrobble-canvas', 'monthly-canvas');
 
-	let gradient = scrobble_canvas.getContext('2d')!.createLinearGradient(
-		0,
-		0,
-		0,
-		160,
-	);
+	let gradient = scrobble_canvas
+		.getContext('2d')!
+		.createLinearGradient(0, 0, 0, 160);
 	try {
 		gradient.addColorStop(0, page.state.chart_colours.link_bg_col);
 		gradient.addColorStop(1, page.state.chart_colours.link_bg_col_2);
@@ -167,9 +159,7 @@ function render_graph(
 	});
 
 	scrobble_canvas_container.appendChild(
-		<div class='monthly-chart-line'>
-			{scrobble_canvas}
-		</div>,
+		<div className='monthly-chart-line'>{scrobble_canvas}</div>,
 	);
 
 	const max = Math.max(...values);
@@ -177,8 +167,8 @@ function render_graph(
 
 	axes.replaceChildren(
 		<>
-			<div class='summary-line-value'>{max}</div>
-			<div class={['summary-line-value', 'minimum']}>{min}</div>
+			<div className='summary-line-value'>{max}</div>
+			<div className={['summary-line-value', 'minimum']}>{min}</div>
 		</>,
 	);
 
@@ -192,7 +182,7 @@ function render_graph(
 		});
 
 		const monthly_dates = Object.keys(monthly).map((date) =>
-			DateTime.fromISO(date).toFormat('MMM yyyy')
+			DateTime.fromISO(date).toFormat('MMM yyyy'),
 		);
 
 		const scrobble_canvas_2 = document.createElement('canvas');
@@ -225,9 +215,7 @@ function render_graph(
 		});
 
 		scrobble_canvas_container.appendChild(
-			<div class='monthly-chart-pie'>
-				{scrobble_canvas_2}
-			</div>,
+			<div className='monthly-chart-pie'>{scrobble_canvas_2}</div>,
 		);
 	}
 }
@@ -261,13 +249,12 @@ async function collect_day_range(
 			entry.querySelector('.js-scrobbles')?.textContent.trim(),
 		);
 
-		const link = `${root}user/${page.name}/library${period?.getAttribute('href')
-			}`;
+		const link = `${root}user/${page.name}/library${period?.getAttribute(
+			'href',
+		)}`;
 
 		const url = new URL(`https://www.last.fm${link}`);
-		const date = DateTime.fromISO(
-			url.searchParams.get('from') || '',
-		);
+		const date = DateTime.fromISO(url.searchParams.get('from') || '');
 
 		values.push(value);
 		dates.push(date.toLocaleString(DateTime.DATE_MED_WITH_WEEKDAY));

@@ -5,7 +5,8 @@
 	display: none !important;
 }
 
-:is(.music-bookmarks-artists-item-image, .music-bookmarks-albums-item-image)>img {
+:is(.music-bookmarks-artists-item-image, .music-bookmarks-albums-item-image)
+	> img {
 	border-radius: unset;
 }
 
@@ -30,9 +31,11 @@
 		right: 4px;
 
 		--col: oklch(var(--l3-c));
-		--mask-colour: color-mix(in oklch,
-				oklch(var(--l3-c)),
-				oklch(var(--l4-c)) 30%);
+		--mask-colour: color-mix(
+			in oklch,
+			oklch(var(--l3-c)),
+			oklch(var(--l4-c)) 30%
+		);
 		--mask: var(--icon-16-bookmark-saved);
 
 		--bg: oklch(var(--b6), 60%);
@@ -47,7 +50,9 @@
 		height: var(--button-height);
 
 		&:before {
-			--left: calc((var(--button-height) - var(--icon-size)) / 2) !important;
+			--left: calc(
+				(var(--button-height) - var(--icon-size)) / 2
+			) !important;
 			--right: none !important;
 		}
 	}
@@ -58,14 +63,13 @@
 	}
 
 	&:hover {
-
 		.music-bookmarks-tags-item-toggle,
 		.music-bookmarks-artists-item-toggle,
 		.music-bookmarks-albums-item-toggle {
 			transition-property: background, transform !important;
 		}
 
-		h3>a {
+		h3 > a {
 			text-decoration: var(--force-underline, none) !important;
 		}
 	}
@@ -77,7 +81,7 @@
 	.music-bookmarks-albums-item-artist {
 		color: oklch(var(--c2) / 80%);
 
-		&>a {
+		& > a {
 			color: inherit;
 		}
 	}
@@ -126,16 +130,16 @@
 			&.music-artists-featured--second {
 				text-align: right;
 
-				&>.music-featured-item {
+				& > .music-featured-item {
 					padding-left: unset;
 					padding-right: calc(var(--size) + var(--gap));
 
-					&>.music-featured-item-background {
+					& > .music-featured-item-background {
 						left: unset;
 						right: 0;
 					}
 
-					&>.music-featured-item-body {
+					& > .music-featured-item-body {
 						margin-left: auto;
 					}
 				}
@@ -248,8 +252,10 @@
 	margin: unset;
 	padding: unset;
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(var(--grid-item-size),
-				1fr));
+	grid-template-columns: repeat(
+		auto-fill,
+		minmax(var(--grid-item-size), 1fr)
+	);
 	gap: var(--card-padding-v) var(--card-gap);
 
 	&.music-recommended-artists,
@@ -303,7 +309,7 @@
 	position: relative;
 	min-width: var(--grid-item-size);
 
-	&>.media-item {
+	& > .media-item {
 		order: -1;
 		position: relative;
 	}
@@ -328,8 +334,7 @@
 	position: relative;
 	flex-shrink: 0;
 
-	animation: var(--motion,
-			grid 0.4s var(--trans-function)) !important;
+	animation: var(--motion, grid 0.4s var(--trans-function)) !important;
 
 	@media (max-width: 980px) {
 		--avatar-size: 100px;
@@ -337,7 +342,7 @@
 		padding-left: calc(var(--avatar-size) + 10px);
 		min-height: var(--avatar-size);
 
-		&>div>.media-item {
+		& > div > .media-item {
 			position: absolute;
 			top: 0;
 			left: calc(-1 * (var(--avatar-size) + 10px));
@@ -368,7 +373,7 @@
 			height: var(--avatar-size);
 		}
 
-		&>img {
+		& > img {
 			border-radius: inherit;
 
 			--mask2: var(--grid-mask, none);
@@ -402,7 +407,7 @@
 		}
 
 		&:after {
-			content: "" !important;
+			content: '' !important;
 			display: block !important;
 			position: absolute;
 			inset: 0;
@@ -428,6 +433,7 @@
 	&:hover,
 	&.link-block--hover,
 	.link-block--hover {
+		--link-underline-size: 100%;
 		--title-colour: oklch(var(--l3-c));
 		--item-hover: oklch(var(--l3-c) / 60%);
 	}
@@ -469,13 +475,19 @@
 	font-weight: var(--font-weight-medium);
 	margin-top: 10px !important;
 	margin-bottom: unset;
-	max-height: 36px;
+	max-height: unset;
 
 	transition-property: color;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
-	&>a {
+	display: -webkit-box;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+
+	& > a {
 		color: inherit;
 		text-decoration: none !important;
 	}
@@ -495,7 +507,7 @@
 	margin: unset;
 }
 
-.music-recommended-albums-album-info>p,
+.music-recommended-albums-album-info > p,
 .music-recommended-artists-artist-stats,
 .factbox-summary,
 .catalogue-overview-similar-artists-item-aux-text,
@@ -510,14 +522,14 @@
 .music-releases-item-aux-text,
 .music-more-artists-item-aux-text {
 	font-size: calc(var(--font-size) - 1px);
-	line-height: var(--line-height);
+	line-height: calc(var(--line-height) - 1px);
 	color: oklch(var(--c3)) !important;
-	margin-top: 4px;
+	margin-top: unset;
 	margin-bottom: unset;
 	cursor: default;
 
-	&+.resource-list--release-list-item-aux-text,
-	&+.artist-top-albums-item-aux-text {
+	& + .resource-list--release-list-item-aux-text,
+	& + .artist-top-albums-item-aux-text {
 		margin-top: unset;
 	}
 

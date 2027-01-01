@@ -6,38 +6,38 @@
 
 import { auth, page, root } from '@/build/page';
 import { tl, trans } from '@/build/trans';
+import { status } from '@/components/dialog/status.js';
 import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { icons } from '@/components/shared/icon.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { SettingOptions } from '@/components/settings/provider/options.tsx';
+import { ProfileSidebar } from '@/components/settings/previews/profile_sidebar.tsx';
+import { SettingAction } from '@/components/settings/provider/action.tsx';
 import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
+import { SettingList } from '@/components/settings/provider/list.tsx';
+import { SettingOptions } from '@/components/settings/provider/options.tsx';
+import { StarredFriend } from '@/components/settings/provider/starred_friend.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
+import { avatar } from '@/components/shared/avatar.tsx';
+import { icons } from '@/components/shared/icon.tsx';
+import { Alert } from '@/components/text/alert.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
 import { SeeMore } from '@/components/text/see_more.tsx';
+import { CardTip } from '@/components/text/tip.tsx';
+import { useSettings } from '@/page.tsx';
 import {
 	page_loading,
 	render_setting_page,
 } from '@/pages/bleh_settings/bleh_settings.tsx';
-import { SettingList } from '@/components/settings/provider/list.tsx';
-import { useSettings } from '@/page.tsx';
 import {
 	checkup_friend_cache,
 	load_profile_cache_externally,
 } from '@/pages/profile/profile.tsx';
-import { StarredFriend } from '@/components/settings/provider/starred_friend.tsx';
 import { createRef } from 'jsx-dom';
-import { avatar } from '@/components/shared/avatar.tsx';
-import { SettingAction } from '@/components/settings/provider/action.tsx';
-import { status } from '@/components/dialog/status.js';
-import { ProfileSidebar } from '@/components/settings/previews/profile_sidebar.tsx';
-import { Alert } from '@/components/text/alert.tsx';
 
 export async function profile() {
 	if (!auth.name) {
 		page.structure.main!.replaceChildren(
-			<section class='bleh--panel'>
-				<div class='loading-data-container'>
-					<div class='loading-data-text error'>
+			<section className='bleh--panel'>
+				<div className='loading-data-container'>
+					<div className='loading-data-text error'>
 						{tl(trans.not_logged_in)}
 					</div>
 				</div>
@@ -71,10 +71,8 @@ export async function profile() {
 
 	page.structure.main!.replaceChildren(
 		<>
-			<section class='bleh--panel'>
-				<PanelHead icon={icons.friends}>
-					{tl(trans.friends)}
-				</PanelHead>
+			<section className='bleh--panel'>
+				<PanelHead icon={icons.friends}>{tl(trans.friends)}</PanelHead>
 				<SettingGroup>
 					<SettingList
 						bind='friends'
@@ -94,7 +92,7 @@ export async function profile() {
 				</SettingGroup>
 				<CardTip>{tl(trans.friend_difference)}</CardTip>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.profile_info}>
 					{tl(trans.navigation_items.name)}
 				</PanelHead>
@@ -107,11 +105,9 @@ export async function profile() {
 					<SettingCheckbox bind='hybrid_inbox' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
-				<PanelHead icon={icons.user}>
-					{tl(trans.profile)}
-				</PanelHead>
-				<div class={['inner-preview', 'pad']}>
+			<section className='bleh--panel'>
+				<PanelHead icon={icons.user}>{tl(trans.profile)}</PanelHead>
+				<div className={['inner-preview', 'pad']}>
 					<ProfileSidebar ref={profile_preview} />
 				</div>
 				<Alert type='danger' ref={markdown_alert}>
@@ -137,11 +133,12 @@ export async function profile() {
 					<SettingSwitch bind='show_your_progress' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
-				<PanelHead icon={icons.banner}>
-					{tl(trans.banners)}
-				</PanelHead>
-				<div class={['inner-preview', 'pad']} ref={banner_preview} />
+			<section className='bleh--panel'>
+				<PanelHead icon={icons.banner}>{tl(trans.banners)}</PanelHead>
+				<div
+					className={['inner-preview', 'pad']}
+					ref={banner_preview}
+				/>
 				<SettingGroup>
 					<SettingOptions name={tl(trans.view_backgrounds_on)}>
 						<SettingCheckbox bind='profile_header_own' standalone />
@@ -155,16 +152,14 @@ export async function profile() {
 				<CardTip>
 					{tl(trans.related_setting, {
 						v: (
-							<a
-								href={`${root}settings`}
-							>
+							<a href={`${root}settings`}>
 								{tl(trans.edit_profile)}
 							</a>
 						),
 					})}
 				</CardTip>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.activity}>
 					{tl(trans.activity)}
 				</PanelHead>
@@ -212,19 +207,22 @@ export async function profile() {
 			'https://lastfm.freetls.fastly.net/i/u/ar0/818148bf682d429dc215c1705eb27b98.png';
 
 		banner_preview.current.replaceChildren(
-			<div class='banner-previews'>
-				<div class='banner-preview-item'>
-					<strong class='banner-preview-label'>{auth.name}</strong>
+			<div className='banner-previews'>
+				<div className='banner-preview-item'>
+					<strong className='banner-preview-label'>
+						{auth.name}
+					</strong>
 					<div
-						class='banner-preview-avatar'
+						className='banner-preview-avatar'
 						style={{
-							backgroundImage: `url(${
-								avatar(auth.avatar, 'ar0')
-							})`,
+							backgroundImage: `url(${avatar(
+								auth.avatar,
+								'ar0',
+							)})`,
 						}}
 					/>
 					<div
-						class={[
+						className={[
 							'banner-preview-img',
 							!own_banners && 'hide-banner',
 						]}
@@ -233,24 +231,24 @@ export async function profile() {
 								cache.banner
 									? cache.banner
 									: avatar_replace
-									? avatar(auth.avatar, 'ar0')
-									: fallback_url
+										? avatar(auth.avatar, 'ar0')
+										: fallback_url
 							})`,
 						}}
 					/>
 				</div>
-				<div class='banner-preview-item'>
-					<strong class='banner-preview-label'>
+				<div className='banner-preview-item'>
+					<strong className='banner-preview-label'>
 						{tl(trans.other_profiles)}
 					</strong>
 					<div
-						class='banner-preview-avatar'
+						className='banner-preview-avatar'
 						style={{
 							backgroundImage: `url(${fallback_avi})`,
 						}}
 					/>
 					<div
-						class={[
+						className={[
 							'banner-preview-img',
 							!other_banners && 'hide-banner',
 						]}

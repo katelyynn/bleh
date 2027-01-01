@@ -4,17 +4,17 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { tl, trans } from '@/build/trans.ts';
-import { DateTime } from 'luxon';
 import { root } from '@/build/page.ts';
-import { redirect } from '@/components/music/music.tsx';
 import { romanise, sanitise } from '@/build/tools.ts';
+import { tl, trans } from '@/build/trans.ts';
 import {
 	correct_artist,
 	correct_item_by_artist,
 } from '@/components/music/lotus.tsx';
+import { redirect } from '@/components/music/music.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import { WithChildren } from '@/types/generic.tsx';
+import { DateTime } from 'luxon';
 
 interface ActivityItemProps {
 	type: activity_type;
@@ -91,20 +91,20 @@ export function ActivityItem({
 	}
 
 	return (
-		<a class='activity-item' href={context}>
-			<div class={['activity-icon', `activity-icon-${type}`]}>
+		<a className='activity-item' href={context}>
+			<div className={['activity-icon', `activity-icon-${type}`]}>
 				<Icon name={icon_name} />
 			</div>
-			<div class='activity-info'>
-				<div class='activity-top'>
-					<span class='activity-type'>
+			<div className='activity-info'>
+				<div className='activity-top'>
+					<span className='activity-type'>
 						{tl(trans.activity.listing[type])}
 					</span>
-					<span class='activity-date'>
+					<span className='activity-date'>
 						{DateTime.fromISO(date).toRelative({ style: 'short' })}
 					</span>
 				</div>
-				<div class='activity-name'>
+				<div className='activity-name'>
 					{involved.map((party, i) => (
 						<>
 							<ActivityInvolved involved={party} />
@@ -117,23 +117,15 @@ export function ActivityItem({
 	);
 }
 
-export function ActivityList({
-	children,
-}: WithChildren) {
-	return (
-		<div class='activity-list'>
-			{children}
-		</div>
-	);
+export function ActivityList({ children }: WithChildren) {
+	return <div className='activity-list'>{children}</div>;
 }
 
 interface ActivityInvolvedProps {
 	involved: party;
 }
 
-export function ActivityInvolved({
-	involved,
-}: ActivityInvolvedProps) {
+export function ActivityInvolved({ involved }: ActivityInvolvedProps) {
 	let link;
 
 	switch (involved.type) {
@@ -144,14 +136,14 @@ export function ActivityInvolved({
 			link = `${root}music/${redirect()}${sanitise(involved.name)}`;
 			break;
 		case 'album':
-			link = `${root}music/${redirect()}${sanitise(involved.sister)}/${
-				sanitise(involved.name)
-			}`;
+			link = `${root}music/${redirect()}${sanitise(involved.sister)}/${sanitise(
+				involved.name,
+			)}`;
 			break;
 		case 'track':
-			link = `${root}music/${redirect()}${sanitise(involved.sister)}/_/${
-				sanitise(involved.name)
-			}`;
+			link = `${root}music/${redirect()}${sanitise(involved.sister)}/_/${sanitise(
+				involved.name,
+			)}`;
 			break;
 		case 'tag':
 			link = `${root}tag/${sanitise(involved.name)}`;
@@ -175,7 +167,7 @@ export function ActivityInvolved({
 	}
 
 	return (
-		<a class='wiki-link icon' data-link-type={involved.type} href={link}>
+		<a className='wiki-link icon' data-link-type={involved.type} href={link}>
 			{name}
 		</a>
 	);

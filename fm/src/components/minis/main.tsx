@@ -7,23 +7,14 @@
 import { WithChildren } from '@/types/generic.tsx';
 import { createRef, ReactNode } from 'jsx-dom';
 
-export function CompareHeader({
-	children,
-}: WithChildren) {
-	return (
-		<div class='compare-header'>
-			{children}
-		</div>
-	);
+export function CompareHeader({ children }: WithChildren) {
+	return <div className='compare-header'>{children}</div>;
 }
 
-export function CompareBody({
-	ref,
-	children,
-}: WithChildren) {
+export function CompareBody({ ref, children }: WithChildren) {
 	return (
 		<div
-			class='compare-body'
+			className='compare-body'
 			ref={ref as ReturnType<typeof createRef<HTMLDivElement>>}
 		>
 			{children}
@@ -53,7 +44,7 @@ export function PlotBody({
 }: PlotBodyProps) {
 	const elem = (
 		<div
-			class={['plot-body', freeform && 'freeform']}
+			className={['plot-body', freeform && 'freeform']}
 			ref={ref as ReturnType<typeof createRef<HTMLDivElement>>}
 		>
 			{children}
@@ -90,12 +81,6 @@ export function PlotBody({
 	return elem;
 }
 
-export function PlotBodyMessage({
-	children,
-}: WithChildren) {
-	return (
-		<div class={['plot-body-empty-message']}>
-			{children}
-		</div>
-	);
+export function PlotBodyMessage({ children }: WithChildren) {
+	return <div className={['plot-body-empty-message']}>{children}</div>;
 }

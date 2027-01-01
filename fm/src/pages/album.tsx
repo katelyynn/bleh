@@ -9,49 +9,44 @@ import { log } from '@/build/log';
 import { auth, page } from '@/build/page';
 import { clean_number } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { bleh_about_artist } from '@/components/music/about_artist.js';
+import { aboutArtist } from '@/components/music/about_artist.tsx';
+import { page_header_title, PageHeaderAvatar } from '@/components/music/header';
+import { save_hoshino_artwork } from '@/components/music/hoshino.js';
 import {
 	bleh_music_page_charts,
 	show_your_scrobbles,
 	similar_items,
 } from '@/components/music/music';
-import { checkup_page_structure } from '@/components/page/structure';
+import { decideOracleLoad } from '@/components/music/oracle';
 import {
-	is_same_page,
-	register_background,
-	update_page,
-	useSettings,
-} from '@/page';
+	append_header,
+	PageHeader,
+	PageHeaderArtist,
+	PageHeaderTitle,
+} from '@/components/page/header.tsx';
+import { checkup_page_structure } from '@/components/page/structure';
+import { convert_to_select } from '@/components/select/select.tsx';
+import { setting } from '@/components/settings/settings';
 import { ff } from '@/components/settings/sku';
+import { register_background, update_page, useSettings } from '@/page';
 import { bleh_gallery_list, bleh_gallery_upload } from '@/pages/music/gallery';
-import { bleh_tags_mini } from '@/pages/tag';
 import {
 	bleh_wiki,
 	bleh_wiki_editor,
 	bleh_wiki_history,
 } from '@/pages/music/wiki';
+import { bleh_tags_mini } from '@/pages/tag';
 import { html, render } from 'lighterhtml';
-import { setting } from '@/components/settings/settings';
 import tippy from 'tippy.js';
-import { oracle_process } from '@/components/music/oracle';
-import { save_hoshino_artwork } from '@/components/music/hoshino.js';
-import { page_header_title, PageHeaderAvatar } from '@/components/music/header';
-import { convert_to_select } from '@/components/select/select.tsx';
-import {
-	append_header,
-	PageHeader,
-	PageHeaderArtist,
-	PageHeaderPosition,
-	PageHeaderTitle,
-} from '@/components/page/header.tsx';
 
 export function bleh_albums() {
 	const album_header = document.body.querySelector(
 		'.header-new--album',
 	) as HTMLElement;
 
-	page.sister =
-		album_header.querySelector('.header-new-crumb span').textContent;
+	page.sister = album_header.querySelector(
+		'.header-new-crumb span',
+	).textContent;
 	page.name = document.body
 		.querySelector('[data-page-resource-name]')
 		.getAttribute('data-page-resource-name');
@@ -75,6 +70,7 @@ export function bleh_albums() {
 			page.structure.container = document.body.querySelector(
 				'.full-bleed-ad-container + .page-content:not(.visible-xs)',
 			);
+
 			// newer ads - 2026
 			if (!page.structure.container) {
 				page.structure.container = document.body.querySelector(
@@ -84,9 +80,8 @@ export function bleh_albums() {
 
 			// death grips for some reason
 			if (!page.structure.container) {
-				page.structure.container = document.body.querySelector(
-					'.page-content',
-				);
+				page.structure.container =
+					document.body.querySelector('.page-content');
 			}
 		} else {
 			page.structure.container = document.body.querySelector(
@@ -108,7 +103,7 @@ export function bleh_albums() {
 				'.col-sidebar.hidden-xs',
 			);
 		}
-	} catch (e) {
+	} catch {
 		log('unable to find elements', 'page structure');
 	}
 
@@ -128,17 +123,16 @@ export function bleh_albums() {
 			'.header-new-chart-position-number',
 		) as HTMLAnchorElement;
 
-		const avatar_img = avatar?.getAttribute('content')?.replace(
-			'/ar0/',
-			'/avatar300s/',
-		);
+		const avatarImage = avatar
+			?.getAttribute('content')
+			?.replace('/ar0/', '/avatar300s/');
 
 		const listeners = document.body.querySelector(
 			'.header-new-info-desktop .header-metadata-tnew-display > p > abbr',
 		) as HTMLElement;
 
 		save_hoshino_artwork(
-			avatar_img,
+			avatarImage,
 			page.name,
 			page.sister,
 			clean_number(listeners?.title),
@@ -148,31 +142,27 @@ export function bleh_albums() {
 
 		//const same_page = is_same_page();
 
-		const redesigned_album_header = (
+		const pageHeader = (
 			<PageHeader
 				type='album'
 				avatar={
 					<PageHeaderAvatar
-						url={avatar_img}
+						url={avatarImage}
 						paint={useSettings.get('hue_from_album') as boolean}
 						type='album'
 					/>
 				}
 				position={position?.textContent}
 			>
-				<PageHeaderTitle>
-					{title}
-				</PageHeaderTitle>
-				<PageHeaderArtist type='album'>
-					{artist}
-				</PageHeaderArtist>
+				<PageHeaderTitle>{title}</PageHeaderTitle>
+				<PageHeaderArtist type='album'>{artist}</PageHeaderArtist>
 			</PageHeader>
 		);
 
 		if (avatar) register_background(avatar.getAttribute('content'));
 		else register_background(null);
 
-		append_header(redesigned_album_header);
+		append_header(pageHeader);
 		album_header.classList.add('legacy-header');
 	}
 
@@ -183,7 +173,7 @@ export function bleh_albums() {
 
 		album_missing_a_tracklist();
 
-		bleh_about_artist();
+		aboutArtist();
 
 		bleh_tags_mini();
 
@@ -199,21 +189,19 @@ export function bleh_albums() {
 		else if (page.subpage == 'wiki_edit') bleh_wiki_editor();
 	}
 
-	if (ff('oracle') && settings.oracle_beta) {
-		oracle_process();
-	} else {
-		const old_tracklist = page.structure.main.querySelector('#tracklist');
-		if (old_tracklist) {
-			const buffer = old_tracklist.querySelector('.buffer-standard');
+	const old_tracklist = page.structure.main.querySelector('#tracklist');
+	if (old_tracklist) {
+		const buffer = old_tracklist.querySelector('.buffer-standard');
 
-			if (buffer) {
-				const more = buffer.querySelectorAll('.more-items');
-				more.forEach((item) => {
-					item.classList.add('more-tracklist-items');
-				});
-			}
+		if (buffer) {
+			const more = buffer.querySelectorAll('.more-items');
+			more.forEach((item) => {
+				item.classList.add('more-tracklist-items');
+			});
 		}
 	}
+
+	decideOracleLoad();
 
 	log('status is', 'page', 'info', page);
 	update_page();
@@ -244,16 +232,15 @@ function album_missing_a_tracklist() {
             </div>
             <div class="view-buttons blend blend-v2">
                 <button class="btn left-icon blend-v2-btn" data-type="settings" ref=${(
-			el,
-		) => (settings_btn = el)}>
+					el,
+				) => (settings_btn = el)}>
                     ${tl(trans.settings)}
                 </button>
             </div>
         `);
 	} else if (!ff('oracle') || !settings.oracle_beta) {
-		const top_overview = page.structure.main.querySelector(
-			'.music-summary',
-		);
+		const top_overview =
+			page.structure.main.querySelector('.music-summary');
 		if (!top_overview) return;
 
 		const top = html.node`
@@ -261,8 +248,8 @@ function album_missing_a_tracklist() {
                 <h3 class="text-18">${tl(trans.tracklist)}</h3>
                 <div class="view-buttons blend blend-v2">
                     <button class="btn left-icon blend-v2-btn" data-type="settings" ref=${(
-			el,
-		) => (settings_btn = el)}>
+						el,
+					) => (settings_btn = el)}>
                         ${tl(trans.settings)}
                     </button>
                 </div>
@@ -273,8 +260,9 @@ function album_missing_a_tracklist() {
             <section>
                 ${top}
                 <div class="loading-data-container">
-                    <p class="loading-data-text">${tl(trans.gathering_your_plays)
-			}</p>
+                    <p class="loading-data-text">${tl(
+						trans.gathering_your_plays,
+					)}</p>
                 </div>
             </section>
         `;
@@ -287,11 +275,13 @@ function album_missing_a_tracklist() {
 		let url = document.querySelector('.header-metadata-display a');
 		if (!url) {
 			const url_split = window.location.href.split('/');
-			const album_url = `${url_split[url_split.length - 2]}/${url_split[url_split.length - 1]
-				}`;
+			const album_url = `${url_split[url_split.length - 2]}/${
+				url_split[url_split.length - 1]
+			}`;
 			const album_as_track_url = window.location.href.replace(
 				album_url,
-				`${url_split[url_split.length - 2]}/_/${url_split[url_split.length - 1]
+				`${url_split[url_split.length - 2]}/_/${
+					url_split[url_split.length - 1]
 				}`,
 			);
 
@@ -301,11 +291,11 @@ function album_missing_a_tracklist() {
 					${top}
 					<div class="loading-data-container">
 						<p class="loading-data-text failed">
-					        ${tl(trans.failed_to_find_tracks)}
-					    </p>
+							${tl(trans.failed_to_find_tracks)}
+						</p>
 						<a class="see-more" href="${album_as_track_url}">
-					        ${tl(trans.open_album_as_track)}
-					    </a>
+							${tl(trans.open_album_as_track)}
+						</a>
 					</div>
 				`,
 			);
@@ -331,11 +321,13 @@ function album_missing_a_tracklist() {
 				);
 				if (inner_tracklist == null) {
 					const url_split = window.location.href.split('/');
-					const album_url = `${url_split[url_split.length - 2]}/${url_split[url_split.length - 1]
-						}`;
+					const album_url = `${url_split[url_split.length - 2]}/${
+						url_split[url_split.length - 1]
+					}`;
 					const album_as_track_url = window.location.href.replace(
 						album_url,
-						`${url_split[url_split.length - 2]}/_/${url_split[url_split.length - 1]
+						`${url_split[url_split.length - 2]}/_/${
+							url_split[url_split.length - 1]
 						}`,
 					);
 
@@ -345,11 +337,11 @@ function album_missing_a_tracklist() {
 							${top}
 							<div class="loading-data-container">
 								<p class="loading-data-text failed">
-							        ${tl(trans.failed_to_find_tracks)}
-							    </p>
+									${tl(trans.failed_to_find_tracks)}
+								</p>
 								<a class="see-more" href=${album_as_track_url}>
-							        ${tl(trans.open_album_as_track)}
-							    </a>
+									${tl(trans.open_album_as_track)}
+								</a>
 							</div>
 						`,
 					);
@@ -363,7 +355,7 @@ function album_missing_a_tracklist() {
 					html`
 						${top}
 						<div class="alert alert-info">
-						    ${tl(trans.sourced_from_own_plays)}
+							${tl(trans.sourced_from_own_plays)}
 						</div>
 						${inner_tracklist}
 					`,

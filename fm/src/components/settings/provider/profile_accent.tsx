@@ -4,33 +4,33 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { useSettings } from '@/page.tsx';
-import { tl, trans } from '@/build/trans.ts';
 import { settings_store } from '@/build/config.ts';
+import { page } from '@/build/page.ts';
+import { clamp_lit, clamp_sat, hex_to_oklch } from '@/build/tools.ts';
+import { tl, trans } from '@/build/trans.ts';
+import { Button } from '@/components/button/button.tsx';
+import { dialog_rm, modal } from '@/components/dialog/dialog.tsx';
+import { notify, notify_rm } from '@/components/dialog/notify.tsx';
+import { SettingsFooter } from '@/components/form/footer.tsx';
+import { MenuContents } from '@/components/menu/menu.tsx';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import {
+	ColourTile,
+	ColourTiles,
+} from '@/components/settings/provider/colour.tsx';
+import { SettingInfo } from '@/components/settings/provider/info.tsx';
+import { SettingInput } from '@/components/settings/provider/input.tsx';
+import { SettingLabel } from '@/components/settings/provider/main.tsx';
+import { SettingRange } from '@/components/settings/provider/range.tsx';
 import {
 	Icon,
 	IconArrowIcon,
 	icons,
 	SaveIcon,
 } from '@/components/shared/icon.tsx';
-import { SettingInput } from '@/components/settings/provider/input.tsx';
-import { SettingLabel } from '@/components/settings/provider/main.tsx';
-import { createRef } from 'jsx-dom';
-import { Button } from '@/components/button/button.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { dialog_rm, modal } from '@/components/dialog/dialog.tsx';
-import { SettingRange } from '@/components/settings/provider/range.tsx';
-import { SettingInfo } from '@/components/settings/provider/info.tsx';
-import {
-	ColourTile,
-	ColourTiles,
-} from '@/components/settings/provider/colour.tsx';
-import { clamp_lit, clamp_sat, hex_to_oklch } from '@/build/tools.ts';
+import { useSettings } from '@/page.tsx';
 import { formatHex } from 'culori';
-import { page } from '@/build/page.ts';
-import { MenuContents } from '@/components/menu/menu.tsx';
-import { notify, notify_rm } from '@/components/dialog/notify.tsx';
-import { SettingsFooter } from '@/components/form/footer.tsx';
+import { createRef } from 'jsx-dom';
 
 interface ProfileAccentProps {
 	disabled?: boolean;
@@ -64,16 +64,16 @@ export function ProfileAccent({
 	const preview = createRef();
 
 	const elem = (
-		<div class='setting' data-type='info' ref={ref} disabled={disabled}>
+		<div className='setting' data-type='info' ref={ref} disabled={disabled}>
 			<SettingLabel
 				name={tl(trans.profile_accent.name)}
 				body={tl(trans.profile_accent.body)}
 				icon={icons.accent}
 				sponsorOnly
 			/>
-			<div class={['info', 'setting-inner']}>
-				<div class='colour-tile-and-button'>
-					<div class={['colour-tile', 'colourful']} ref={preview} />
+			<div className={['info', 'setting-inner']}>
+				<div className='colour-tile-and-button'>
+					<div className={['colour-tile', 'colourful']} ref={preview} />
 					<Button onClick={present}>
 						<Icon name={icons.edit} />
 						{tl(trans.edit)}
@@ -129,8 +129,10 @@ export function ProfileAccent({
 						<SettingRange
 							id='hue'
 							name={tl(trans.hue)}
-							value={value.hue ||
-								settings_store.hue.default as number}
+							value={
+								value.hue ??
+								(settings_store.hue.default as number)
+							}
 							min={settings_store.hue.min}
 							max={settings_store.hue.max}
 							step={settings_store.hue.step}
@@ -140,8 +142,10 @@ export function ProfileAccent({
 						/>
 						<SettingRange
 							name={tl(trans.sat)}
-							value={value.sat ||
-								settings_store.sat.default as number}
+							value={
+								value.sat ??
+								(settings_store.sat.default as number)
+							}
 							min={settings_store.sat.min}
 							max={settings_store.sat.max}
 							step={settings_store.sat.step}
@@ -151,8 +155,10 @@ export function ProfileAccent({
 						/>
 						<SettingRange
 							name={tl(trans.lit)}
-							value={value.lit ||
-								settings_store.lit.default as number}
+							value={
+								value.lit ??
+								(settings_store.lit.default as number)
+							}
 							min={settings_store.lit.min}
 							max={settings_store.lit.max}
 							step={settings_store.lit.step}
@@ -168,12 +174,15 @@ export function ProfileAccent({
 									<Button
 										menu
 										onClick={() => {
-											hue.current.value = useSettings
-												.get('hue') as number;
-											sat.current.value = useSettings
-												.get('sat') as number;
-											lit.current.value = useSettings
-												.get('lit') as number;
+											hue.current.value = useSettings.get(
+												'hue',
+											) as number;
+											sat.current.value = useSettings.get(
+												'sat',
+											) as number;
+											lit.current.value = useSettings.get(
+												'lit',
+											) as number;
 
 											update_preview();
 											copy.current.menu.hide();
@@ -182,15 +191,12 @@ export function ProfileAccent({
 										<IconArrowIcon
 											icon1={
 												<Icon
-													name={icons
-														.bleh_settings}
+													name={icons.bleh_settings}
 													className='icon-highlight'
 												/>
 											}
 											icon2={
-												<Icon
-													name={icons.profile}
-												/>
+												<Icon name={icons.profile} />
 											}
 										/>
 										{tl(trans.apply_global_accent)}
@@ -200,12 +206,9 @@ export function ProfileAccent({
 										onClick={() => {
 											const warn = notify({
 												id: 'confirm_accent',
-												title: tl(
-													trans.are_you_sure,
-												),
+												title: tl(trans.are_you_sure),
 												body: tl(
-													trans
-														.this_will_replace_your_global_accent,
+													trans.this_will_replace_your_global_accent,
 												),
 												type: 'warning',
 												actions: [
@@ -233,8 +236,7 @@ export function ProfileAccent({
 															<>
 																<SaveIcon />
 																{tl(
-																	trans
-																		.continue,
+																	trans.continue,
 																)}
 															</>
 														),
@@ -247,14 +249,11 @@ export function ProfileAccent({
 									>
 										<IconArrowIcon
 											icon1={
-												<Icon
-													name={icons.profile}
-												/>
+												<Icon name={icons.profile} />
 											}
 											icon2={
 												<Icon
-													name={icons
-														.bleh_settings}
+													name={icons.bleh_settings}
 													className='icon-highlight'
 												/>
 											}
@@ -294,8 +293,7 @@ export function ProfileAccent({
 		});
 
 		function update_preview() {
-			const style =
-				`--hue-over: ${hue.current.value}; --sat-over: ${sat.current.value}; --lit-over: ${lit.current.value}`;
+			const style = `--hue-over: ${hue.current.value}; --sat-over: ${sat.current.value}; --lit-over: ${lit.current.value}`;
 
 			current_preview.current.replaceChildren(
 				<>
@@ -321,9 +319,7 @@ export function ProfileAccent({
 	function update(v: Accent) {
 		value = v;
 
-		if (
-			isNaN(v.hue) || isNaN(v.sat) || isNaN(v.lit)
-		) {
+		if (isNaN(v.hue) || isNaN(v.sat) || isNaN(v.lit)) {
 			preview.current.style.removeProperty('--hue-over');
 			preview.current.style.removeProperty('--sat-over');
 			preview.current.style.removeProperty('--lit-over');

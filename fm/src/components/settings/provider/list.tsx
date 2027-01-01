@@ -4,16 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
-import {
-	get_from_store,
-	is_incompatible,
-	SettingIncompatibleWith,
-	SettingLabel,
-} from '@/components/settings/provider/main.tsx';
 import { tl, translation } from '@/build/trans.ts';
-import { SettingIcon } from '@/components/settings/provider/icon.tsx';
-import { useSettings } from '@/page.tsx';
 import {
 	EmptyListText,
 	List,
@@ -21,6 +12,14 @@ import {
 	ListCandidate,
 	ListItem,
 } from '@/components/settings/clickables/list.tsx';
+import {
+	get_from_store,
+	is_incompatible,
+	SettingIncompatibleWith,
+	SettingLabel,
+} from '@/components/settings/provider/main.tsx';
+import { useSettings } from '@/page.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 import Sortable from 'sortablejs';
 
 interface SettingListProps {
@@ -119,9 +118,7 @@ export function SettingList({
 				incompatible,
 				list: incompatible_list,
 				list_strings: incompatible_strings,
-			} = is_incompatible(
-				store,
-			));
+			} = is_incompatible(store));
 		}
 
 		if (incompatible) {
@@ -138,7 +135,9 @@ export function SettingList({
 
 		if (predefined) {
 			available = Object.fromEntries(
-				Object.entries(values).filter(([key]) => !(value || []).includes(key)),
+				Object.entries(values).filter(
+					([key]) => !(value || []).includes(key),
+				),
 			);
 		}
 
@@ -158,17 +157,17 @@ export function SettingList({
 				/>
 				<List>
 					<List ref={inner_list}>
-						{value!.length > 0
-							? value!.map((val, i) => (
+						{value!.length > 0 ? (
+							value!.map((val, i) => (
 								<ListItem
 									icon={values[val]?.icon}
 									host={values[val]?.host}
-									name={values[val]
-										? tl(values[val].name)
-										: val}
+									name={
+										values[val] ? tl(values[val].name) : val
+									}
 									onRemove={() => {
-										const new_list = value!.filter((item) =>
-											item != val
+										const new_list = value!.filter(
+											(item) => item != val,
 										);
 
 										set(new_list);
@@ -176,19 +175,20 @@ export function SettingList({
 									key={i}
 								/>
 							))
-							: <EmptyListText />}
+						) : (
+							<EmptyListText />
+						)}
 					</List>
-					{!predefined
-						? (
-							<ListAdd
-								onAdd={(val) => {
-									const new_list = [...value!, val];
+					{!predefined ? (
+						<ListAdd
+							onAdd={(val) => {
+								const new_list = [...value!, val];
 
-									set(new_list);
-								}}
-							/>
-						)
-						: Object.entries(available).map(([val, formal], i) => (
+								set(new_list);
+							}}
+						/>
+					) : (
+						Object.entries(available).map(([val, formal], i) => (
 							<ListCandidate
 								icon={formal.icon}
 								host={formal.host}
@@ -200,7 +200,8 @@ export function SettingList({
 								}}
 								key={i}
 							/>
-						))}
+						))
+					)}
 				</List>
 				{Object.keys(incompatible_list).length > 0 && (
 					<SettingIncompatibleWith
@@ -232,7 +233,7 @@ export function SettingList({
 
 	const elem = (
 		<div
-			class={['setting', standalone && 'standalone']}
+			className={['setting', standalone && 'standalone']}
 			data-type='list'
 			id={`setting_${bind}`}
 			onMouseEnter={onMouseEnter}

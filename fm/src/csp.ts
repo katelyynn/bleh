@@ -33,7 +33,7 @@ const CspPolicies: PolicyMap = {
 		'https://*.html-load.com',
 		'https://*.error-report.com',
 		'https://*.html-load.cc',
-		'https://github.com'
+		'https://github.com',
 	],
 	'script-src': [
 		"'self'",
@@ -62,7 +62,7 @@ const CspPolicies: PolicyMap = {
 		'https://*.error-report.com',
 		'https://*.html-load.cc',
 		'https://*.googlesyndication.com',
-		'https://html-load.cc'
+		'https://html-load.cc',
 	],
 	'script-src-elem': [
 		"'self'",
@@ -92,7 +92,7 @@ const CspPolicies: PolicyMap = {
 		'https://*.error-report.com',
 		'https://*.html-load.cc',
 		'https://*.googlesyndication.com',
-		'https://html-load.cc'
+		'https://html-load.cc',
 	],
 	'style-src': [
 		"'self'",
@@ -109,6 +109,7 @@ const CspPolicies: PolicyMap = {
 		"'unsafe-inline'",
 
 		'https://fonts.googleapis.com',
+		'https://cdn.jsdelivr.net',
 	],
 	'img-src': [
 		"'self'",
@@ -147,7 +148,7 @@ const CspPolicies: PolicyMap = {
 
 		'https://i.pinimg.com',
 		'https://i.ibb.co',
-		'https://*.html-load.com'
+		'https://*.html-load.com',
 	],
 	'connect-src': [
 		"'self'",
@@ -170,19 +171,21 @@ const CspPolicies: PolicyMap = {
 		'https://*.adthrive.com',
 		'https://*.jsdelivfr.net',
 		'https://shrillypants.com',
-		'https://api.spotify.com'
+		'https://api.spotify.com',
+		'wss://dealer.spotify.com',
 	],
 	'font-src': [
 		"'self'",
 		'https://fonts.gstatic.com',
 		'https://*.github.io',
+		'https://cdn.jsdelivr.net',
 	],
 	'frame-src': [
 		"'self'",
 		'https://*.google.com',
 		'https://*.youtube-nocookie.com',
 		'https://*.error-report.com',
-		'https://*.html-load.com'
+		'https://*.html-load.com',
 	],
 };
 

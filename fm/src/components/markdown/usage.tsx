@@ -8,14 +8,8 @@ import { tl, trans } from '@/build/trans.ts';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { WithChildren } from '@/types/generic.tsx';
 
-export function MarkdownUsage({
-	children,
-}: WithChildren) {
-	return (
-		<div class='markdown-usage'>
-			{children}
-		</div>
-	);
+export function MarkdownUsage({ children }: WithChildren) {
+	return <div className='markdown-usage'>{children}</div>;
 }
 
 interface MarkdownUsageItemProps {
@@ -23,10 +17,7 @@ interface MarkdownUsageItemProps {
 	value?: string;
 }
 
-export function MarkdownUsageItem({
-	type,
-	value,
-}: MarkdownUsageItemProps) {
+export function MarkdownUsageItem({ type, value }: MarkdownUsageItemProps) {
 	let text = '';
 	let icon = '';
 
@@ -42,10 +33,10 @@ export function MarkdownUsageItem({
 	}
 
 	return (
-		<div class='markdown-usage-item'>
+		<div className='markdown-usage-item'>
 			<Icon name={icon} />
-			<strong class='markdown-usage-type'>{text}</strong>
-			<p class='markdown-usage-value'>{value}</p>
+			<strong className='markdown-usage-type'>{text}</strong>
+			<p className='markdown-usage-value'>{value}</p>
 		</div>
 	);
 }

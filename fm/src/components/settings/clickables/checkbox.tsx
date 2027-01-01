@@ -4,8 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef } from 'jsx-dom';
+import { Icon, icons } from '@/components/shared/icon';
 import { useSettings } from '@/page.tsx';
+import { exclude } from '@/types/generic';
+import { createRef } from 'jsx-dom';
 
 interface CheckboxProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -32,29 +34,24 @@ export function Checkbox({
 
 		checkbox.current.checked = checked;
 		elem.current.setAttribute('aria-checked', checked);
-		elem.current.setAttribute(
-			'data-theme',
-			theme,
-		);
-		wrap.setAttribute(
-			'data-theme',
-			theme,
-		);
+		elem.current.setAttribute('data-theme', theme);
+		wrap.setAttribute('data-theme', theme);
 	}
 
 	const wrap = (
 		<div
-			class={[
+			className={[
 				'checkbox-wrap',
 				className && className,
 				menu && 'menu-checkbox-wrap',
 			]}
 			ref={ref}
+			{...exclude}
 		>
-			<input type='checkbox' name={name} ref={checkbox} />
+			<input type='checkbox' name={name} ref={checkbox} {...exclude} />
 			<button
 				type='button'
-				class={[
+				className={[
 					'btn',
 					'check-box',
 					!interact && 'no-interact',
@@ -69,8 +66,9 @@ export function Checkbox({
 					checked = !checked;
 					update();
 				}}
+				{...exclude}
 			>
-				<div class='bleh-icon' />
+				<Icon name={icons.check_thick} />
 			</button>
 		</div>
 	);

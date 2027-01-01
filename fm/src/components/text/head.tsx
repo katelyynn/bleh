@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactElement, ReactNode } from 'jsx-dom';
 import { Icon, icons } from '@/components/shared/icon.tsx';
-import { useSettings } from '@/page.tsx';
-import { WithChildren } from '@/types/generic.tsx';
 import { hover_tooltip } from '@/components/shared/tooltips.tsx';
+import { useSettings } from '@/page.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
+import { ReactElement, ReactNode } from 'jsx-dom';
 
 interface PanelHeadProps {
 	icon?: string;
@@ -29,12 +29,13 @@ export function PanelHead({
 }: PanelHeadProps) {
 	const elem = (
 		<h4
-			class={[
+			className={[
 				icon && 'header-with-icon',
 				margin && 'with-margin',
 				small && 'is-small',
 				top && 'is-top',
 			]}
+			{...exclude}
 		>
 			{icon && <Icon name={icon} />}
 			{children}
@@ -50,20 +51,15 @@ export function PanelHead({
 	useSettings.on('theme', update);
 
 	if (hover) {
-		hover_tooltip(
-			elem,
-			hover,
-		);
+		hover_tooltip(elem, hover);
 	}
 
 	return elem;
 }
 
-export function PanelHeadExtra({
-	children,
-}: WithChildren) {
+export function PanelHeadExtra({ children }: WithChildren) {
 	return (
-		<div class='panel-head-extra'>
+		<div className='panel-head-extra' {...exclude}>
 			<Icon name={icons.dot} />
 			{children}
 		</div>

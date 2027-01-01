@@ -7,10 +7,11 @@
 
 	aspect-ratio: 1300 / 325;
 
-	&[data-page-type="bleh_now"],
-	&[data-page-subpage="obsessions_obsession"],
-	&[data-page-type="api"],
-	&[data-page-type="bleh_setup"] {
+	&[data-page-type='charts'][data-page-subpage='overview'],
+	&[data-page-type='bleh_now'],
+	&[data-page-subpage='obsessions_obsession'],
+	&[data-page-type='api'],
+	&[data-page-type='bleh_setup'] {
 		display: none;
 	}
 
@@ -24,7 +25,7 @@
 	display: flex;
 	justify-content: end;
 
-	&[data-refresh="true"] {
+	&[data-refresh='true'] {
 		justify-content: start;
 	}
 
@@ -53,12 +54,18 @@
 
 		background: oklch(var(--b6));
 
-		--mask: linear-gradient(90deg, transparent 0%, white 50%, white 70%, transparent 100%);
+		--mask: linear-gradient(
+			90deg,
+			transparent 0%,
+			white 50%,
+			white 70%,
+			transparent 100%
+		);
 		mask-image: var(--mask);
 		-webkit-mask-image: var(--mask);
 	}
 
-	&[data-theme="yuzu"] {
+	&[data-theme='yuzu'] {
 		--w: 1100px;
 		height: 70px;
 
@@ -66,7 +73,7 @@
 			display: none;
 		}
 
-		&>.background-inner {
+		& > .background-inner {
 			&:before {
 				display: none;
 			}
@@ -82,7 +89,13 @@
 	background-size: cover;
 	background-repeat: no-repeat;
 
-	--mask: linear-gradient(90deg, transparent 0%, white 50%, white 70%, transparent 100%);
+	--mask: linear-gradient(
+		90deg,
+		transparent 0%,
+		white 50%,
+		white 70%,
+		transparent 100%
+	);
 	mask-image: var(--mask);
 	-webkit-mask-image: var(--mask);
 
@@ -109,12 +122,15 @@
 .page-banner,
 .bleh-background {
 	--header-size: var(--page-header-banner-size-default);
-	--h: calc(66px + var(--main-content-padding) + var(--tab-size) + var(--header-size));
+	--h: calc(
+		66px + var(--main-content-padding) + var(--tab-size) +
+			var(--header-size)
+	);
 
-	&[data-page-type="events"],
-	&[data-page-type="festival"],
-	&[data-page-type="tag"],
-	&[data-page-type="search"] {
+	&[data-page-type='events'],
+	&[data-page-type='festival'],
+	&[data-page-type='tag'],
+	&[data-page-type='search'] {
 		--header-size: 48px;
 	}
 }
@@ -135,7 +151,7 @@
 		animation: banner 0.5s var(--trans-function-ani);
 		transition: none !important;
 
-		&[data-page-type="bleh_now"] {
+		&[data-page-type='bleh_now'] {
 			opacity: 0.6;
 		}
 	}
@@ -144,9 +160,8 @@
 	transition-duration: 0.5s;
 	transition-timing-function: var(--trans-function-ani);
 
-
 	&:after {
-		content: "";
+		content: '';
 		position: absolute;
 		inset: 0;
 
@@ -158,18 +173,22 @@
 		z-index: 20;
 	}
 
-	&[data-lacrimosa="true"] {
+	&[data-page-type='charts'][data-page-subpage='overview'] {
+		display: none;
+	}
+
+	&[data-lacrimosa='true'] {
 		height: 500px;
 	}
 
-	&[data-page-type="user"] {
-		&[data-page-subpage="obsessions_obsession"] {
+	&[data-page-type='user'] {
+		&[data-page-subpage='obsessions_obsession'] {
 			height: 700px;
 		}
 	}
 
 	&:before {
-		content: "";
+		content: '';
 		position: absolute;
 		inset: 0;
 		background: var(--background-overlay);
@@ -177,8 +196,8 @@
 		z-index: 10;
 	}
 
-	&[data-page-type="api"],
-	&[data-page-type="error"] {
+	&[data-page-type='api'],
+	&[data-page-type='error'] {
 		height: 450px;
 	}
 }

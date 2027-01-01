@@ -4,19 +4,14 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { dialog, dialog_rm, modal, ModalFooter } from '@/components/dialog/dialog.tsx';
 import { log } from '@/build/log.ts';
 import { tl, trans } from '@/build/trans.ts';
-import { save_setting } from '@/components/settings/settings.tsx';
-import { toggle } from '@/components/settings/toggle.js';
-import { settings } from '@/build/config.ts';
-import { useSettings } from '@/page.tsx';
+import { dialog_rm, modal } from '@/components/dialog/dialog.tsx';
 import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
-import { createRef } from 'jsx-dom';
-import { SeeMore } from '@/components/text/see_more.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
-import { Button } from '@/components/button/button.tsx';
-import { IconLabel } from '../text/text';
+import { useSettings } from '@/page.tsx';
+import { createRef } from 'jsx-dom';
+import { Div, Span } from '../jsx/elements';
 
 export function external_url_prompt(url: string, dangerous = false) {
 	log(
@@ -33,29 +28,27 @@ export function external_url_prompt(url: string, dangerous = false) {
 
 	modal({
 		id: 'external_url',
-		title: !dangerous ? tl(trans.leaving_site.name) : tl(trans.leaving_site_dangerous.name),
+		title: !dangerous
+			? tl(trans.leaving_site.name)
+			: tl(trans.leaving_site_dangerous.name),
 		body: (
 			<>
 				<p>{tl(trans.leaving_site.body)}</p>
-				<div
-					class={['external-warn-input']}
+				<Div
+					className={['external-warn-input']}
 					data-dangerous={String(dangerous)}
 				>
-					<span class='scheme'>
+					<Span className='scheme'>
 						{scheme}
 						{'//'}
-					</span>
-					<span class='hostname'>
-						{hostname || path}
-					</span>
-					{(path != '/' && hostname)
-						? (
-							<span class='path'>
-								{path}
-							</span>
-						)
-						: ''}
-				</div>
+					</Span>
+					<Span className='hostname'>{hostname || path}</Span>
+					{path != '/' && hostname ? (
+						<Span className='path'>{path}</Span>
+					) : (
+						''
+					)}
+				</Div>
 				{hostname != '' && (
 					<SettingCheckbox
 						name={tl(trans.leaving_site_checkbox, {
@@ -73,10 +66,7 @@ export function external_url_prompt(url: string, dangerous = false) {
 				onClick: () => {
 					if (trust_site.current.value) {
 						useSettings.append('trusted_sites', hostname);
-						log(
-							`added ${hostname} to trusted sites`,
-							'markdown',
-						);
+						log(`added ${hostname} to trusted sites`, 'markdown');
 					}
 
 					open(url, '_blank');
@@ -87,8 +77,8 @@ export function external_url_prompt(url: string, dangerous = false) {
 						{!dangerous ? tl(trans.visit) : tl(trans.open)}
 						<Icon name={icons.external} />
 					</>
-				)
-			}
-		]
+				),
+			},
+		],
 	});
 }

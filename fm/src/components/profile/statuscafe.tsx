@@ -7,9 +7,9 @@
 import { log } from '@/build/log';
 import { set_storage } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
+import { external_url_prompt } from '@/components/dialog/external_link.tsx';
 import { can_trust_link } from '@/pages/music/wiki';
 import { text_decode } from '../shared/text_decode';
-import { external_url_prompt } from '@/components/dialog/external_link.tsx';
 
 export async function fetch_status(username) {
 	const current = new Date();
@@ -101,9 +101,7 @@ async function fetch_status_api(username: string) {
 			return (
 				<div className='status-cafe'>
 					<div className='status-cafe-content is-loading'>
-						<span className='status-cafe-text'>
-							{error}
-						</span>
+						<span className='status-cafe-text'>{error}</span>
 					</div>
 				</div>
 			);

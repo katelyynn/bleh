@@ -4,15 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
-import { Button } from '@/components/button/button.tsx';
-import { Icon, icons } from '@/components/shared/icon.tsx';
 import { tl, trans } from '@/build/trans.ts';
-import { menu_tooltip } from '@/components/shared/tooltips.tsx';
+import { Button } from '@/components/button/button.tsx';
 import {
 	FloatingWindow,
 	FloatingWindowContents,
 } from '@/components/menu/floating_window.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { menu_tooltip } from '@/components/shared/tooltips.tsx';
+import { exclude } from '@/types/generic';
+import { createRef, ReactNode } from 'jsx-dom';
 
 export interface CarouselItem {
 	value: string;
@@ -48,7 +49,7 @@ export function Carousel({
 	const modal = createRef();
 
 	const elem = (
-		<div class='select-carousel'>
+		<div className='select-carousel' {...exclude}>
 			<CarouselArrow
 				onClick={() => {
 					let new_val = i - 1;
@@ -64,10 +65,14 @@ export function Carousel({
 					if (onChange) onChange(value);
 				}}
 			>
-				<Icon name={icons.arrow_left} />
+				<Icon name={icons.chevronLeft} />
 				{tl(trans.prev)}
 			</CarouselArrow>
-			<div class={['carousel-inner', className]} ref={inner} />
+			<div
+				className={['carousel-inner', className]}
+				ref={inner}
+				{...exclude}
+			/>
 			<CarouselArrow
 				onClick={() => {
 					let new_val = i + 1;
@@ -83,7 +88,7 @@ export function Carousel({
 					if (onChange) onChange(value);
 				}}
 			>
-				<Icon name={icons.arrow_right} />
+				<Icon name={icons.chevronRight} />
 				{tl(trans.next)}
 			</CarouselArrow>
 		</div>
@@ -98,13 +103,17 @@ export function Carousel({
 
 	function update() {
 		inner.current.replaceChildren(
-			<div class='carousel-inner-value' data-direction={direction}>
+			<div
+				className='carousel-inner-value'
+				data-direction={direction}
+				{...exclude}
+			>
 				{values[i].display()}
 			</div>,
 		);
 
 		modal.current.replaceChildren(
-			<div class='carousel-dialog'>
+			<div className='carousel-dialog' {...exclude}>
 				{values.map((val, index) => (
 					<Button
 						className='carousel-dialog-item'
@@ -142,12 +151,9 @@ interface CarouselArrowProps {
 	children: ReactNode;
 }
 
-function CarouselArrow({
-	onClick,
-	children,
-}: CarouselArrowProps) {
+function CarouselArrow({ onClick, children }: CarouselArrowProps) {
 	const elem = (
-		<Button className='carousel-arrow' onClick={onClick}>
+		<Button className='carousel-arrow' onClick={onClick} {...exclude}>
 			{children}
 		</Button>
 	);

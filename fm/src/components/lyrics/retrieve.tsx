@@ -1,6 +1,11 @@
-import { page } from "@/build/page";
-import { download_with_progress, sanitise } from "@/build/tools";
-import { name_includes } from "../music/lotus";
+/**
+ * bleh, an extension for the music site Last.fm
+ * Copyright (c) 2024-2026 katelyn and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import { download_with_progress, sanitise } from '@/build/tools';
+import { name_includes } from '../music/lotus';
 
 export interface LrcLibResponse {
 	id: number;
@@ -16,7 +21,10 @@ export interface LrcLibResponse {
 	lyricsfile: string;
 }
 
-export async function getLyrics(name: string, artist: string): Promise<LrcLibResponse> {
+export async function getLyrics(
+	name: string,
+	artist: string,
+): Promise<LrcLibResponse> {
 	// remove tags
 	const formatted = name_includes(name, artist);
 

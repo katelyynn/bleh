@@ -17,23 +17,23 @@
 		--love-offset: calc(var(--button-height) + var(--side-left));
 	}
 
-	&+.chartlist {
+	& + .chartlist {
 		margin-top: 4px !important;
 	}
 
-	&>tbody {
+	& > tbody {
 		display: flex;
 		flex-direction: column;
 		gap: var(--track-gap);
 	}
 
-	&[data-theme="yuzu"] {
+	&[data-theme='yuzu'] {
 		--track-gap: 0px;
 	}
 }
 
-.section-controls+.buffer-standard {
-	&>.chartlist {
+.section-controls + .buffer-standard {
+	& > .chartlist {
 		margin-top: var(--card-gap) !important;
 	}
 }
@@ -47,7 +47,8 @@
 	--col-alt: var(--c3);
 	color: oklch(var(--col));
 	background: transparent !important;
-	padding: var(--track-verts) calc(var(--side-left) + var(--love-offset, 0px)) var(--track-verts) var(--side-left) !important;
+	padding: var(--track-verts) calc(var(--side-left) + var(--love-offset, 0px))
+		var(--track-verts) var(--side-left) !important;
 	min-height: 40px;
 	max-height: fit-content;
 	border-radius: var(--track-radius);
@@ -58,11 +59,15 @@
 	gap: var(--item-list-gap);
 	align-items: center;
 
-	animation: var(--motion, chartlist 0.4s var(--trans-function-ani)) !important;
+	animation: var(
+		--motion,
+		chartlist 0.4s var(--trans-function-ani)
+	) !important;
 	animation-delay: var(--delay, 0s) !important;
 	animation-fill-mode: backwards !important;
 
 	contain: layout;
+	will-change: transform;
 
 	--track-image-size: 38px;
 	--track-image-mask: var(--cover-size-32);
@@ -99,36 +104,38 @@
 		-webkit-mask-repeat: repeat !important;
 		mask-size: contain !important;
 		-webkit-mask-size: contain !important;
+
+		will-change: background-color;
 	}
 
 	--cover-radius: var(--album-radius, var(--chart-cover-radius));
 
-	&[data-track-type="artist"] {
+	&[data-track-type='artist'] {
 		--cover-radius: var(--chart-cover-radius);
 	}
 
-	&[data-track-type="user"] {
+	&[data-track-type='user'] {
 		--cover-radius: var(--avatar-radius);
 	}
 
-	&>td {
+	& > td {
 		display: block;
 		position: relative;
 		margin: unset !important;
 	}
 
-	&[data-album-name-location="column"][data-show-album-text="true"][data-has-bar="false"] {
+	&[data-album-name-location='column'][data-show-album-text='true'][data-has-bar='false'] {
 		--track-image-size: 56px;
 		--track-image-mask: var(--cover-size-50);
 
-		&[data-theme="yuzu"] {
+		&[data-theme='yuzu'] {
 			--track-image-size: 64px;
 		}
 	}
 
 	position: relative;
 
-	&[data-ajax-form-state="deleted"] {
+	&[data-ajax-form-state='deleted'] {
 		pointer-events: none !important;
 	}
 
@@ -136,7 +143,7 @@
 		margin: unset !important;
 	}
 
-	&[data-theme="nier"] {
+	&[data-theme='nier'] {
 		margin: unset !important;
 
 		--bg: var(--nier-raised);
@@ -148,7 +155,7 @@
 		}
 	}
 
-	&[data-theme="yuzu"] {
+	&[data-theme='yuzu'] {
 		border-radius: unset !important;
 		margin: unset !important;
 		border-bottom: 1px solid #ccc;
@@ -159,7 +166,7 @@
 		--artist-name-size: calc(var(--font-size) - 1px);
 		--artist-name-height: calc(var(--line-height) - 3px);
 
-		&>.chartlist-image {
+		& > .chartlist-image {
 			--w: 44px;
 			width: var(--w) !important;
 			height: var(--w) !important;
@@ -170,15 +177,19 @@
 		}
 	}
 
+	&[data-show-album-text='false'] {
+		--album-text-display: none;
+	}
+
 	@media (max-width: 980px) {
-		&>td {
+		& > td {
 			display: inline-block;
 		}
 
 		.chartlist-timestamp {
 			max-width: 60px;
 
-			&>span {
+			& > span {
 				overflow: hidden;
 				text-overflow: ellipsis;
 				-webkit-box-orient: vertical;
@@ -246,13 +257,15 @@
 	width: 40% !important;
 	margin-bottom: unset !important;
 
+	display: var(--album-text-display, block) !important;
+
 	/* fix weird hover effect */
 	&:before {
 		display: none !important;
 	}
 
 	/* fix duplication */
-	&+.chartlist-album {
+	& + .chartlist-album {
 		display: none !important;
 	}
 }
@@ -263,30 +276,32 @@
 	flex: 1;
 	overflow: hidden;
 
-	&[data-track-layout="column"][data-album-name-location="column"] {
-		&>.chartlist-album {
+	&[data-track-layout='column'][data-album-name-location='column'] {
+		& > .chartlist-album {
 			width: 100% !important;
 		}
 	}
 
-	&[data-track-layout="column"][data-album-name-location="row"]:not([data-has-bar="true"]) {
+	&[data-track-layout='column'][data-album-name-location='row']:not(
+			[data-has-bar='true']
+		) {
 		display: grid !important;
 		grid-template-columns: 60% 40%;
 		grid-template-rows: auto auto;
 		gap: 0 var(--item-list-gap);
 		align-items: center;
 
-		&>.chartlist-name {
+		& > .chartlist-name {
 			grid-column: 1 / 2;
 			grid-row: 1 / 2;
 		}
 
-		&>.chartlist-artist {
+		& > .chartlist-artist {
 			grid-column: 1 / 2;
 			grid-row: 2 / 3;
 		}
 
-		&>.chartlist-album {
+		& > .chartlist-album {
 			grid-column: 2 / 3;
 			grid-row: 1 / 3;
 			align-self: center;
@@ -295,16 +310,16 @@
 		}
 	}
 
-	&[data-track-layout="row"]:not([data-has-bar="true"]) {
+	&[data-track-layout='row']:not([data-has-bar='true']) {
 		gap: var(--item-list-gap);
 		flex-direction: row;
 
-		&>.chartlist-name,
-		&>.chartlist-artist {
+		& > .chartlist-name,
+		& > .chartlist-artist {
 			flex: 1 !important;
 		}
 
-		&>.chartlist-album {
+		& > .chartlist-album {
 			display: none;
 		}
 	}
@@ -418,13 +433,13 @@
 		padding: 0;
 	}
 
-	&[data-season="halloween"] {
+	&[data-season='halloween'] {
 		--hue-seasonal: 70;
 		--sat-seasonal: 1;
 		--lit-seasonal: 1;
 	}
 
-	&[data-season="christmas"] {
+	&[data-season='christmas'] {
 		--hue-seasonal: 352;
 		--sat-seasonal: 1.8;
 		--lit-seasonal: 0.925;
@@ -456,7 +471,7 @@
 		transition-timing-function: var(--trans-function);
 	}
 
-	&[data-toggle-button-current-state="unloved"] {
+	&[data-toggle-button-current-state='unloved'] {
 		&:before {
 			opacity: 0;
 		}
@@ -489,7 +504,6 @@
 }
 
 @keyframes chartlist_loading {
-
 	from,
 	to {
 		opacity: 1;
@@ -512,7 +526,9 @@
 	--chart-button-hov: oklch(var(--h4) / 20%) !important;
 	--chart-button-atv: oklch(var(--h4) / 40%) !important;
 
-	&[data-theme="nier"] {
+	box-shadow: 0 0 30px oklch(var(--k4) / 15%);
+
+	&[data-theme='nier'] {
 		--bg: var(--nier-selected) !important;
 		--bg-hov: var(--bg) !important;
 		--col: var(--b5);
@@ -525,22 +541,6 @@
 
 		--l3-c: var(--b5) !important;
 		--c3: var(--col-alt) !important;
-	}
-
-	&:before {
-		animation: var(--flash, active_track 7s var(--trans-function-ani) infinite);
-	}
-}
-
-@keyframes active_track {
-
-	from,
-	to {
-		box-shadow: 0 0 0 1px transparent;
-	}
-
-	40% {
-		box-shadow: 0 0 30px oklch(var(--k4) / 15%);
 	}
 }
 
@@ -558,7 +558,7 @@
 }
 
 .chartlist-now-scrobbling:before,
-.chartlist-now-scrobbling>a {
+.chartlist-now-scrobbling > a {
 	color: oklch(var(--l2-c-theme-switch)) !important;
 }
 
@@ -590,7 +590,7 @@
 	}
 }
 
-.chartlist-name>a {
+.chartlist-name > a {
 	font-weight: inherit;
 	text-decoration: var(--force-underline, none) !important;
 	width: fit-content;
@@ -605,13 +605,13 @@
 .chartlist-name,
 .chartlist-artist,
 .chartlist-album {
-	&>a {
+	& > a {
 		--mask-colour: currentColor;
 	}
 }
 
 .obsession-candidate-artist,
-.chartlist-artist>a,
+.chartlist-artist > a,
 .featured-item-artist,
 .similar-albums-item-artist,
 .track-similar-tracks-item-artist {
@@ -619,7 +619,7 @@
 	font-weight: var(--font-weight);
 }
 
-.chartlist-artist>a {
+.chartlist-artist > a {
 	color: oklch(var(--col) / 80%) !important;
 }
 
@@ -664,26 +664,26 @@
 	overflow: hidden;
 	background: var(--avatar-generic-background);
 
-	&>.cover-art,
-	&>.avatar {
+	& > .cover-art,
+	& > .avatar {
 		border-radius: inherit !important;
 
-		--mask2: var(--grid-mask, none);
+		/*--mask2: var(--grid-mask, none);
 		mask-image: var(--mask2) !important;
 		-webkit-mask-image: var(--mask2) !important;
 		mask-repeat: repeat !important;
 		-webkit-mask-repeat: repeat !important;
 		mask-size: contain !important;
-		-webkit-mask-size: contain !important;
+		-webkit-mask-size: contain !important;*/
 
-		&>img {
+		& > img {
 			--mask-size: var(--track-image-mask);
 			border-radius: inherit !important;
 			font-size: 0 !important;
 		}
 	}
 
-	&>.avatar {
+	& > .avatar {
 		font-size: 0 !important;
 
 		&:after {
@@ -693,7 +693,7 @@
 			opacity: var(--gloss, 0);
 		}
 
-		&>.avatar-status-dot {
+		& > .avatar-status-dot {
 			display: none;
 		}
 	}
@@ -759,17 +759,15 @@
 	}
 }
 
-.chartlist-loved>[data-toggle-button-current-state="loved"] {
+.chartlist-loved > [data-toggle-button-current-state='loved'] {
 	--heart-icon: var(--icon-16-heart-solid);
-	--heart-icon-size: 18px;
 	--heart-colour: oklch(var(--l3-c));
 }
 
 .chartlist-buylinks,
 .chartlist-artist:before
 
-/* artist field shrink on hover */
-	{
+/* artist field shrink on hover */ {
 	display: none !important;
 }
 
@@ -822,12 +820,12 @@
 		}
 
 		&:hover {
-			&>.chartlist-count-bar-link {
-				&>.chartlist-count-bar-value {
+			& > .chartlist-count-bar-link {
+				& > .chartlist-count-bar-value {
 					font-weight: var(--font-weight-bold) !important;
 				}
 
-				&>.chartlist-count-bar-slug {
+				& > .chartlist-count-bar-slug {
 					&:after {
 						opacity: 1;
 						scale: 1;
@@ -837,13 +835,13 @@
 		}
 	}
 
-	&[data-season="halloween"] {
+	&[data-season='halloween'] {
 		--hue-seasonal: 70;
 		--sat-seasonal: 1;
 		--lit-seasonal: 1;
 	}
 
-	&[data-season="christmas"] {
+	&[data-season='christmas'] {
 		--hue-seasonal: 130;
 		--sat-seasonal: 0.45;
 		--lit-seasonal: 0.75;
@@ -861,7 +859,10 @@
 
 		&.v2 {
 			background: transparent;
-			box-shadow: var(--bar-shadow), 0 2px 1px 0 oklch(var(--k4) / 60%), 0 2px 8px oklch(var(--h4) / 40%);
+			box-shadow:
+				var(--bar-shadow),
+				0 2px 1px 0 oklch(var(--k4) / 60%),
+				0 2px 8px oklch(var(--h4) / 40%);
 			position: relative;
 			inset: unset !important;
 			z-index: 3;
@@ -873,8 +874,11 @@
 				content: '';
 				position: absolute;
 				inset: 0;
-				background: linear-gradient(90deg, oklch(var(--l2-c-theme-switch)),
-						oklch(var(--l3-c)) 20%) !important;
+				background: linear-gradient(
+					90deg,
+					oklch(var(--l2-c-theme-switch)),
+					oklch(var(--l3-c)) 20%
+				) !important;
 
 				/*--mask2: var(--bar-loop-mask, none);
 				mask-image: var(--mask2) !important;
@@ -950,7 +954,7 @@
 	gap: 4px;
 	padding-right: calc(18px + 6px);
 
-	&>.chartlist-count-bar {
+	& > .chartlist-count-bar {
 		line-height: 18px;
 
 		.avatar {

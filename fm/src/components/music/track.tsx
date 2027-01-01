@@ -4,8 +4,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
-import { settings } from '@/build/config';
 import { log } from '@/build/log.ts';
 import { auth, page, root } from '@/build/page';
 import {
@@ -14,50 +12,52 @@ import {
 	romanise,
 	sanitise,
 } from '@/build/tools';
-import { bleh_glacier_insights } from '@/pages/profile/glacier.tsx';
+import { tl, trans } from '@/build/trans';
+import {
+	Button,
+	ButtonCombo,
+	ButtonComboSeparator,
+} from '@/components/button/button.tsx';
+import { notify } from '@/components/dialog/notify';
+import { queue_popup } from '@/components/dialog/popup.tsx';
+import { Token } from '@/components/form/token.tsx';
+import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
 import { patch_artist_ranks_in_list_view } from '@/components/music/colourful_counts';
 import {
 	correct_artist,
 	correct_item_by_artist,
 	name_includes,
-	smart_artists,
 } from '@/components/music/lotus';
-import { tl, trans } from '@/build/trans';
-import { notify } from '@/components/dialog/notify';
 import { redirect } from '@/components/music/music';
-import { hoshino } from '@/components/music/hoshino';
+import { non_pro_edit } from '@/components/music/non_pro_edit.tsx';
 import { submit_scrobble } from '@/components/music/scrobble';
-import { header_colour } from '../page/colour';
-import { symbol } from '@/main';
-import { useSettings } from '@/page.tsx';
-import { count_bar } from '@/components/track/bar.tsx';
+import { SmartArtist, SmartTitle } from '@/components/music/smart_title.tsx';
+import { ff } from '@/components/settings/sku.ts';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import {
 	context_menu_tooltip,
 	hover_tooltip,
 	menu_tooltip,
 	Tooltip,
 } from '@/components/shared/tooltips.tsx';
-import {
-	Button,
-	ButtonCombo,
-	ButtonComboSeparator,
-} from '@/components/button/button.tsx';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
+import { count_bar } from '@/components/track/bar.tsx';
 import { TrackMenuPreview } from '@/components/track/preview.tsx';
 import { GenericUsername } from '@/components/user/name.tsx';
-import { Token } from '@/components/form/token.tsx';
+import { symbol } from '@/main';
+import { useSettings } from '@/page.tsx';
+import { bleh_glacier_insights } from '@/pages/profile/glacier.tsx';
+import { exclude } from '@/types/generic';
 import { createRef, ReactElement } from 'jsx-dom';
-import { SmartArtist, SmartTitle } from '@/components/music/smart_title.tsx';
-import { ff } from '@/components/settings/sku.ts';
-import { non_pro_edit } from '@/components/music/non_pro_edit.tsx';
-import { queue_popup } from '@/components/dialog/popup.tsx';
+import { html } from 'lighterhtml';
+import { Div } from '../jsx/elements';
 import { lyricsFromMenu } from '../lyrics/lyrics';
+import { colourFromImage } from '../page/colour';
+import { onIdle } from '../page/idle';
 
 export type TrackElement = HTMLElement & {
 	symbol: symbol;
 	preview?: ReactElement;
-}
+};
 
 export function patch_titles(search = page.structure.main) {
 	if (!search) {
@@ -110,8 +110,11 @@ export function patch_titles(search = page.structure.main) {
 		},
 	};
 
-	const track_layout = useSettings.get('track_layout');
-	const album_name_location = useSettings.get('track_album_name_location');
+	let expand_tracks = useSettings.get('expand_tracks') as string;
+	let track_layout = useSettings.get('track_layout') as string;
+	let album_name_location = useSettings.get(
+		'track_album_name_location',
+	) as string;
 	const season = page.state.seasons.current?.id || 'none';
 
 	tracklists.forEach((tracklist) => {
@@ -141,10 +144,7 @@ export function patch_titles(search = page.structure.main) {
 		function update() {
 			const theme = useSettings.get('theme') as string;
 
-			tracklist.setAttribute(
-				'data-theme',
-				theme,
-			);
+			tracklist.setAttribute('data-theme', theme);
 		}
 
 		useSettings.on('theme', update);
@@ -167,7 +167,6 @@ export function patch_titles(search = page.structure.main) {
 			}
 
 			track.style.setProperty('--delay', index * 0.04 + 's');
-			track.setAttribute('data-album-name-location', album_name_location);
 
 			if (track[symbol]) {
 				log('returning as track has patched data', 'tracks');
@@ -175,18 +174,47 @@ export function patch_titles(search = page.structure.main) {
 			}
 			track[symbol] = true;
 
+			const is_active = track.classList.contains(
+				'chartlist-row--now-scrobbling',
+			);
+			let track_info = track.querySelector(':scope > .track-info');
+
 			function update() {
 				const theme = useSettings.get('theme') as string;
+				track_layout = useSettings.get('track_layout') as string;
+				album_name_location = useSettings.get(
+					'track_album_name_location',
+				) as string;
+				expand_tracks = useSettings.get('expand_tracks') as string;
+
+				track.setAttribute('data-theme', theme);
 
 				track.setAttribute(
-					'data-theme',
-					theme,
+					'data-album-name-location',
+					album_name_location,
 				);
+				const show_album_text =
+					(is_active || expand_tracks == 'always') &&
+					expand_tracks != 'never' &&
+					track_layout == 'column';
+				track.setAttribute(
+					'data-show-album-text',
+					String(show_album_text),
+				);
+
+				if (track_info) {
+					track_info.setAttribute('data-track-layout', track_layout);
+					track_info.setAttribute(
+						'data-album-name-location',
+						album_name_location,
+					);
+				}
 			}
 
 			useSettings.on('theme', update);
-
-			update();
+			useSettings.on('track_layout', update);
+			useSettings.on('track_album_name_location', update);
+			useSettings.on('expand_tracks', update);
 
 			const track_title = track.querySelector(
 				'.chartlist-name a:not(.offset-section-anchor)',
@@ -205,40 +233,30 @@ export function patch_titles(search = page.structure.main) {
 				track_title.removeAttribute('title');
 			}
 
-			let track_info = track.querySelector(':scope > .track-info');
+			const hasBar = tracklist.classList.contains('chartlist--with-bar');
+
 			if (!track_info) {
 				track_info = (
-					<div
-						class='track-info'
-						data-has-bar={String(
-							tracklist.classList.contains('chartlist--with-bar'),
-						)}
-					>
+					<Div className='track-info' data-has-bar={String(hasBar)}>
 						{track_title.parentElement}
-					</div>
+					</Div>
 				);
 				track.appendChild(track_info);
 
 				// add a stub to fix bulk edit being fragile as hell
 				track.insertBefore(
-					<div
-						class='chartlist-name chartlist-stub'
+					<Div
+						className='chartlist-name chartlist-stub'
 						style={{ display: 'none' }}
 					>
 						{track_title.textContent}
-					</div>,
+					</Div>,
 					track.firstElementChild,
 				);
 			}
-			track_info.setAttribute('data-track-layout', track_layout);
-			track_info.setAttribute(
-				'data-album-name-location',
-				album_name_location,
-			);
-			track.setAttribute(
-				'data-has-bar',
-				tracklist.classList.contains('chartlist--with-bar'),
-			);
+			track.setAttribute('data-has-bar', String(hasBar));
+
+			update();
 
 			// for albums and tracks 'avatar' is replaced with 'cover-art'
 			// we can use this to detect if the item is either a user or an artist
@@ -343,8 +361,9 @@ export function patch_titles(search = page.structure.main) {
 				is_album,
 			);
 			log(
-				`returned ${track_artist} from url ${track_title.getAttribute('href')
-				}`,
+				`returned ${track_artist} from url ${track_title.getAttribute(
+					'href',
+				)}`,
 				'track',
 			);
 			// when focused on a track in a library, an artist field is redundant
@@ -371,10 +390,6 @@ export function patch_titles(search = page.structure.main) {
 				}
 			}
 
-			const is_active = track.classList.contains(
-				'chartlist-row--now-scrobbling',
-			);
-
 			// menu
 			const track_legacy_menu = track.querySelector(
 				'.chartlist-more-menu',
@@ -385,14 +400,12 @@ export function patch_titles(search = page.structure.main) {
 			) as HTMLElement;
 			let track_timestamp_contents;
 			if (track_timestamp && !is_active) {
-				track_timestamp_contents = track_timestamp.getAttribute(
-					'title',
-				);
+				track_timestamp_contents =
+					track_timestamp.getAttribute('title');
 
 				if (!track_timestamp_contents) {
-					track_timestamp_contents = track_timestamp.getAttribute(
-						'data-title',
-					);
+					track_timestamp_contents =
+						track_timestamp.getAttribute('data-title');
 				}
 
 				if (track_timestamp_contents) {
@@ -419,12 +432,6 @@ export function patch_titles(search = page.structure.main) {
 
 			const album_link = track.querySelector('.chartlist-image a');
 
-			const show_album_text =
-				(is_active || settings.expand_tracks == 'always') &&
-				settings.expand_tracks != 'never' &&
-				useSettings.get('track_layout') == 'column';
-			track.setAttribute('data-show-album-text', String(show_album_text));
-
 			const image_wrap = track.querySelector('.chartlist-image');
 			let link;
 			let image;
@@ -445,19 +452,16 @@ export function patch_titles(search = page.structure.main) {
 					),
 				);
 
-				hover_tooltip(
-					image_wrap,
-					<Tooltip>{alt}</Tooltip>,
-				);
+				hover_tooltip(image_wrap, <Tooltip>{alt}</Tooltip>);
 
-				if (!is_album && has_bar) {
+				/*if (!is_album && has_bar) {
 					hoshino(
 						image,
 						track_title.getAttribute('data-name'),
 						track_artist,
 						link,
 					);
-				}
+				}*/
 			}
 
 			let song_artist_element = track.querySelector('.chartlist-artist');
@@ -488,9 +492,7 @@ export function patch_titles(search = page.structure.main) {
 				);
 
 				if (!song_artist_element && !is_user) {
-					song_artist_element = (
-						<td class='chartlist-artist' />
-					);
+					song_artist_element = <td className='chartlist-artist' />;
 					track_info.appendChild(song_artist_element);
 				}
 
@@ -508,15 +510,19 @@ export function patch_titles(search = page.structure.main) {
 					// replaces with corrected artist if applicable
 					song_artist_element.classList.add('smart-artist');
 					song_artist_element.replaceChildren(
-						<SmartArtist artist={formatted.song_artist} guests={formatted.song_guests} />
+						<SmartArtist
+							artist={formatted.song_artist}
+							guests={formatted.song_guests}
+						/>,
 					);
 				}
 
 				if (track.getAttribute('data-disambig') == 'explicit') {
 					song_artist_element.insertBefore(
 						html.node`
-                        <span class="track-explicit icon">${tl(trans.explicit)
-							}</span>
+                        <span class="track-explicit icon">${tl(
+							trans.explicit,
+						)}</span>
                     `,
 						song_artist_element.firstChild,
 					);
@@ -527,17 +533,21 @@ export function patch_titles(search = page.structure.main) {
 						<TrackMenuPreview
 							image={image?.src}
 							name={formatted.song_title}
-							artist={song_artist_element.querySelector('a')
-								?.textContent}
+							artist={
+								song_artist_element.querySelector('a')
+									?.textContent
+							}
 							tags={formatted.song_tags}
-							album={(image && album_link)
-								? correct_item_by_artist(
-									image.getAttribute('alt'),
-									track_artist,
-								)
-								: album
-									? album.textContent
-									: undefined}
+							album={
+								image && album_link
+									? correct_item_by_artist(
+											image.getAttribute('alt'),
+											track_artist,
+										)
+									: album
+										? album.textContent
+										: undefined
+							}
 							timestamp={track_timestamp_contents}
 						/>
 					);
@@ -590,24 +600,33 @@ export function patch_titles(search = page.structure.main) {
 				// then we need to decide for ourselves whether u can delete or obsess
 				// since we cant rely on the elements existing anymore
 				const is_own_profile = user == auth.name;
-				const can_edit = is_own_profile && !is_active &&
+				const can_edit =
+					is_own_profile &&
+					!is_active &&
 					(!is_album ? !has_bar : true) &&
 					(auth.pro || ff('non_pro_edit')) &&
 					['user', 'overview'].includes(page.type);
-				const can_delete = is_own_profile && !is_active && !has_bar &&
-					!is_album && ['user', 'overview'].includes(page.type);
+				const can_delete =
+					is_own_profile &&
+					!is_active &&
+					!has_bar &&
+					!is_album &&
+					['user', 'overview'].includes(page.type);
 
-				const can_copy_scrobble = !is_album && !has_bar && !is_active &&
+				const can_copy_scrobble =
+					!is_album &&
+					!has_bar &&
+					!is_active &&
 					['user', 'overview'].includes(page.type);
 
 				const timestamp =
 					parseInt(track.getAttribute('data-timestamp')) ||
 					Math.floor(
 						new Date(
-							track_timestamp_contents?.replace(
-								/^[A-Za-z]+\s+/,
-								'',
-							).replace(',', '').trim(),
+							track_timestamp_contents
+								?.replace(/^[A-Za-z]+\s+/, '')
+								.replace(',', '')
+								.trim(),
 						).getTime() / 1000,
 					);
 
@@ -648,21 +667,20 @@ export function patch_titles(search = page.structure.main) {
 					);*/
 
 				track.appendChild(
-					<td class='more-button-wrapper'>
+					<td className='more-button-wrapper' {...exclude}>
 						{more_button}
 					</td>,
 				);
 
-				setTimeout(() => {
+				onIdle(() => {
 					const edit_button = track_legacy_menu.querySelector(
 						'[data-analytics-action="EditScrobbleOpen"]:not([href$="login?next=/pro"])',
 					);
 					const bulk_edit_button = track_legacy_menu.querySelector(
 						'[data-analytics-action="BulkEditScrobblesOpen"]',
 					);
-					const delete_button = track_legacy_menu.querySelector(
-						'.more-item--delete',
-					);
+					const delete_button =
+						track_legacy_menu.querySelector('.more-item--delete');
 
 					if (edit_button) {
 						log('has edit button', 'track', 'info', {
@@ -807,9 +825,9 @@ export function patch_titles(search = page.structure.main) {
 					const album_name = sanitise(
 						image
 							? correct_item_by_artist(
-								image.getAttribute('alt'),
-								track_artist,
-							)
+									image.getAttribute('alt'),
+									track_artist,
+								)
 							: album
 								? album.textContent
 								: '',
@@ -873,13 +891,14 @@ export function patch_titles(search = page.structure.main) {
 						if (menu.is_mounted) menu.hide();
 						if (ctx_menu.is_mounted) ctx_menu.hide();
 					}
-				}, 100);
+				});
 			}
 
 			if (is_album) {
 				log(
-					`pushed insight album label of ${track_title.getAttribute('data-name')
-					}`,
+					`pushed insight album label of ${track_title.getAttribute(
+						'data-name',
+					)}`,
 					'glacier library',
 					'log',
 				);
@@ -888,8 +907,9 @@ export function patch_titles(search = page.structure.main) {
 				);
 			} else {
 				log(
-					`pushed insight track label of ${track_title.getAttribute('data-name')
-					}`,
+					`pushed insight track label of ${track_title.getAttribute(
+						'data-name',
+					)}`,
 					'glacier library',
 					'log',
 				);
@@ -906,14 +926,13 @@ export function patch_titles(search = page.structure.main) {
 				const container = loved.firstElementChild;
 				container?.classList.add('chartlist-loved-form');
 
-				const love = loved.querySelector('.chartlist-love-button') as HTMLButtonElement;
+				const love = loved.querySelector(
+					'.chartlist-love-button',
+				) as HTMLButtonElement;
 
 				love.classList.add('btn', 'icon-mask');
 
-				hover_tooltip(
-					love,
-					<Tooltip>{tl(trans.love_track)}</Tooltip>,
-				);
+				hover_tooltip(love, <Tooltip>{tl(trans.love_track)}</Tooltip>);
 			}
 
 			const album_text = track.querySelector(
@@ -921,10 +940,15 @@ export function patch_titles(search = page.structure.main) {
 			);
 
 			if (image_wrap) {
-				if (!is_album && show_album_text && !has_bar && !album_text) {
+				if (!is_album && !has_bar && !album_text) {
 					track_info.appendChild(
-						<td class={['chartlist-album', 'custom-album-text']}>
-							<a href={link.getAttribute('href')}>{alt}</a>
+						<td
+							className={['chartlist-album', 'custom-album-text']}
+							{...exclude}
+						>
+							<a href={link.getAttribute('href')} {...exclude}>
+								{alt}
+							</a>
 						</td>,
 					);
 				}
@@ -936,12 +960,13 @@ export function patch_titles(search = page.structure.main) {
 					return;
 				}
 
-				if (!useSettings.get('colourful_tracks_all') && !is_active) return;
+				if (!useSettings.get('colourful_tracks_all') && !is_active)
+					return;
 
 				image.setAttribute('crossorigin', 'anonymous');
 				try {
 					image.onload = async () => {
-						const { hue, sat, lit } = await header_colour(image);
+						const { hue, sat, lit } = await colourFromImage(image);
 
 						const to_colour = track.querySelectorAll(
 							'.chartlist-count-bar, .chartlist-loved',
@@ -962,7 +987,7 @@ export function patch_titles(search = page.structure.main) {
 							});
 						}
 					};
-				} catch (e) { }
+				} catch (e) {}
 			}
 		}
 	});
@@ -974,11 +999,12 @@ interface TrackStarProps {
 	active?: boolean;
 }
 
-export function TrackStar({
-	active,
-}: TrackStarProps) {
+export function TrackStar({ active }: TrackStarProps) {
 	const elem = (
-		<div class={['track-star', active && 'track-star-active']}>
+		<div
+			className={['track-star', active && 'track-star-active']}
+			{...exclude}
+		>
 			<Icon name={active ? icons.star_fill : icons.star} />
 			{active && tl(trans.track_in_top_listeners)}
 		</div>
@@ -998,48 +1024,40 @@ function BulkEditButton({
 	chibi,
 	button,
 	onClick,
-}: { chibi?: boolean; button: HTMLButtonElement; onClick: () => void }) {
+}: {
+	chibi?: boolean;
+	button: HTMLButtonElement;
+	onClick: () => void;
+}) {
 	if (!button.classList.contains('chibi')) {
-		button.classList = `dropdown-menu-clickable-item ${chibi && 'chibi'
-			} v2 bulk-edit-host`;
+		button.classList = `dropdown-menu-clickable-item ${
+			chibi && 'chibi'
+		} v2 bulk-edit-host`;
 
 		button.addEventListener('click', onClick);
 
 		button.replaceChildren(
 			<>
-				<Icon
-					name={icons
-						.bulk_edit}
-				/>
+				<Icon name={icons.bulk_edit} />
 				{tl(trans.bulk_edit)}
 			</>,
 		);
 
 		if (chibi) {
-			hover_tooltip(
-				button,
-				<Tooltip>
-					{tl(trans.bulk_edit)}
-				</Tooltip>,
-			);
+			hover_tooltip(button, <Tooltip>{tl(trans.bulk_edit)}</Tooltip>);
 		}
 	}
 
 	return button;
 }
 
-function PlayButton({
-	container,
-}: { container: HTMLElement }) {
+function PlayButton({ container }: { container: HTMLElement }) {
 	const button = container.querySelector(
 		'.chartlist-play-button',
 	) as HTMLButtonElement;
 	if (!button) return;
 
-	button.classList.add(
-		'dropdown-menu-clickable-item',
-		'v2',
-	);
+	button.classList.add('dropdown-menu-clickable-item', 'v2');
 	button.classList.remove('chartlist-play-button');
 
 	button.replaceChildren(
@@ -1082,6 +1100,7 @@ function ObsessButton({
 			method='post'
 			action={`${root}user/${auth.name}/obsessions`}
 			data-submit-to-modal
+			{...exclude}
 		>
 			<Token value={page.token} />
 			<input type='hidden' name='name' value={name!} />
@@ -1100,11 +1119,7 @@ interface DeleteButtonProps {
 	onClick: () => void;
 }
 
-function DeleteButton({
-	track,
-	track_title,
-	onClick,
-}: DeleteButtonProps) {
+function DeleteButton({ track, track_title, onClick }: DeleteButtonProps) {
 	const button = (
 		<Button
 			type='submit'
@@ -1123,7 +1138,7 @@ function DeleteButton({
 
 	return (
 		<>
-			<div class='sep' />
+			<MenuSeparator />
 			<form
 				style={{ margin: 0 }}
 				method='post'
@@ -1143,58 +1158,50 @@ function DeleteButton({
 							body: form_data,
 						}).then((res) => {
 							if (!res.ok) {
-								log(
-									'failed to delete',
-									'form',
-									'error',
-									{ res: res },
-								);
-								track.removeAttribute(
-									'data-ajax-form-state',
-								);
+								log('failed to delete', 'form', 'error', {
+									res: res,
+								});
+								track.removeAttribute('data-ajax-form-state');
 								return;
 							}
 
-							log(
-								'received response',
-								'form',
-								'info',
-								{ res: res },
-							);
+							log('received response', 'form', 'info', {
+								res: res,
+							});
 
 							notify({
 								id: 'delete',
 								title: tl(trans.deleted),
-								body: track_title.getAttribute(
-									'data-name',
-								),
+								body: track_title.getAttribute('data-name'),
 								icon: icons.delete,
 								type: 'error',
 							});
 						});
 					} catch (e) {
 						console.error(e);
-						track.removeAttribute(
-							'data-ajax-form-state',
-						);
+						track.removeAttribute('data-ajax-form-state');
 					}
 				}}
+				{...exclude}
 			>
 				<Token value={page.token} />
 				<input
 					type='hidden'
 					name='track_name'
 					value={track.getAttribute('data-track-name')!}
+					{...exclude}
 				/>
 				<input
 					type='hidden'
 					name='artist_name'
 					value={track.getAttribute('data-artist-name')!}
+					{...exclude}
 				/>
 				<input
 					type='hidden'
 					name='timestamp'
 					value={track.getAttribute('data-timestamp')!}
+					{...exclude}
 				/>
 				{button}
 			</form>
@@ -1239,292 +1246,229 @@ export function TrackMenu({
 	user,
 	playContainer,
 	bulkEdit,
-	requestClose
+	requestClose,
 }: TrackMenuProps) {
 	return (
 		<>
-			{(canEdit && auth.pro)
-				? (
-					<>
-						<ButtonCombo>
-							{isAlbum
-								? (
-									<form
-										style={{ margin: '0' }}
-										method='post'
-										action={track
-											.getAttribute(
-												'data-action',
-											)}
-										data-edit-scrobble
-									>
-										<Token
-											value={page.token}
-										/>
-										<input
-											type='hidden'
-											name='album_name'
-											value={track
-												.getAttribute(
-													'data-album-name',
-												)}
-										/>
-										<input
-											type='hidden'
-											name='album_artist_name'
-											value={track
-												.getAttribute(
-													'data-album-artist-name',
-												)}
-										/>
-										<input
-											type='hidden'
-											name='album_image'
-											value={track
-												.getAttribute(
-													'data-album-image',
-												)}
-										/>
-										<input
-											type='hidden'
-											name='album_name_original'
-											value={track
-												.getAttribute(
-													'data-album-name-original',
-												)}
-										/>
-										<input
-											type='hidden'
-											name='album_artist_name_original'
-											value={track
-												.getAttribute(
-													'data-album-artist-name-original',
-												)}
-										/>
-										<input
-											type='hidden'
-											name='count'
-											value={track
-												.getAttribute(
-													'data-count',
-												)}
-										/>
-										<Button
-											type='submit'
-											menu
-											onClick={requestClose}
-										>
-											<Icon
-												name={icons
-													.edit}
-											/>
-											{tl(trans.edit_scrobble)}
-										</Button>
-									</form>
-								)
-								: (
-									<form
-										style={{ margin: '0' }}
-										method='post'
-										action={track
-											.getAttribute(
-												'data-action',
-											)}
-										data-edit-scrobble
-									>
-										<Token
-											value={page.token}
-										/>
-										<input
-											type='hidden'
-											name='artist_name'
-											value={track
-												.getAttribute(
-													'data-artist-name',
-												)}
-										/>
-										<input
-											type='hidden'
-											name='track_name'
-											value={track
-												.getAttribute(
-													'data-track-name',
-												)}
-										/>
-										<input
-											type='hidden'
-											name='album_name'
-											value={track
-												.getAttribute(
-													'data-album-name',
-												)}
-										/>
-										<input
-											type='hidden'
-											name='album_artist_name'
-											value={track
-												.getAttribute(
-													'data-artist-name',
-												)}
-										/>
-										<input
-											type='hidden'
-											name='timestamp'
-											value={track
-												.getAttribute(
-													'data-timestamp',
-												)}
-										/>
-										<Button
-											type='submit'
-											menu
-											onClick={requestClose}
-										>
-											<Icon
-												name={icons
-													.edit}
-											/>
-											{tl(trans.edit_scrobble)}
-										</Button>
-									</form>
-								)}
-							{bulkEdit && (
-								<>
-									<ButtonComboSeparator />
-									<BulkEditButton
-										chibi
-										button={bulkEdit}
-										onClick={requestClose}
-									/>
-								</>
-							)}
-						</ButtonCombo>
-						{canCopyScrobble && (
-							<>
+			{canEdit && auth.pro ? (
+				<>
+					<ButtonCombo>
+						{isAlbum ? (
+							<form
+								style={{ margin: '0' }}
+								method='post'
+								action={track.getAttribute('data-action')}
+								data-edit-scrobble
+								{...exclude}
+							>
+								<Token value={page.token} />
+								<input
+									type='hidden'
+									name='album_name'
+									value={track.getAttribute(
+										'data-album-name',
+									)}
+								/>
+								<input
+									type='hidden'
+									name='album_artist_name'
+									value={track.getAttribute(
+										'data-album-artist-name',
+									)}
+								/>
+								<input
+									type='hidden'
+									name='album_image'
+									value={track.getAttribute(
+										'data-album-image',
+									)}
+								/>
+								<input
+									type='hidden'
+									name='album_name_original'
+									value={track.getAttribute(
+										'data-album-name-original',
+									)}
+								/>
+								<input
+									type='hidden'
+									name='album_artist_name_original'
+									value={track.getAttribute(
+										'data-album-artist-name-original',
+									)}
+								/>
+								<input
+									type='hidden'
+									name='count'
+									value={track.getAttribute('data-count')}
+								/>
 								<Button
+									type='submit'
 									menu
-									onClick={() => {
-										requestClose();
-										submit_scrobble({
-											pre_track: name
-												.getAttribute(
-													'data-name',
-												),
-											pre_artist:
-												artist,
-											pre_album: alt,
-											pre_album_artist:
-												albumArtist,
-											pre_timestamp:
-												timestamp,
-										});
-									}}
+									onClick={requestClose}
 								>
-									<Icon
-										name={icons.copy_scrobble}
-									/>
-									{tl(trans.copy_scrobble)}
+									<Icon name={icons.edit} />
+									{tl(trans.edit_scrobble)}
 								</Button>
-								<MenuSeparator />
+							</form>
+						) : (
+							<form
+								style={{ margin: '0' }}
+								method='post'
+								action={track.getAttribute('data-action')}
+								data-edit-scrobble
+							>
+								<Token value={page.token} />
+								<input
+									type='hidden'
+									name='artist_name'
+									value={track.getAttribute(
+										'data-artist-name',
+									)}
+								/>
+								<input
+									type='hidden'
+									name='track_name'
+									value={track.getAttribute(
+										'data-track-name',
+									)}
+								/>
+								<input
+									type='hidden'
+									name='album_name'
+									value={track.getAttribute(
+										'data-album-name',
+									)}
+								/>
+								<input
+									type='hidden'
+									name='album_artist_name'
+									value={track.getAttribute(
+										'data-artist-name',
+									)}
+								/>
+								<input
+									type='hidden'
+									name='timestamp'
+									value={track.getAttribute('data-timestamp')}
+								/>
+								<Button
+									type='submit'
+									menu
+									onClick={requestClose}
+								>
+									<Icon name={icons.edit} />
+									{tl(trans.edit_scrobble)}
+								</Button>
+							</form>
+						)}
+						{bulkEdit && (
+							<>
+								<ButtonComboSeparator />
+								<BulkEditButton
+									chibi
+									button={bulkEdit}
+									onClick={requestClose}
+								/>
 							</>
 						)}
-					</>
-				)
-				: (canEdit && !auth.pro)
-					? (
+					</ButtonCombo>
+					{canCopyScrobble && (
 						<>
 							<Button
 								menu
 								onClick={() => {
 									requestClose();
-									non_pro_edit({
-										pre_track: name
-											.getAttribute(
-												'data-name',
-											),
+									submit_scrobble({
+										pre_track:
+											name.getAttribute('data-name'),
 										pre_artist: artist,
 										pre_album: alt,
-										pre_album_artist:
-											albumArtist,
-										timestamp: timestamp,
+										pre_album_artist: albumArtist,
+										pre_timestamp: timestamp,
 									});
 								}}
 							>
-								<Icon
-									name={icons
-										.edit}
-								/>
-								{tl(trans.edit_scrobble)}
+								<Icon name={icons.copy_scrobble} />
+								{tl(trans.copy_scrobble)}
 							</Button>
-							{canCopyScrobble && (
-								<>
-									<Button
-										menu
-										onClick={() => {
-											requestClose();
-											submit_scrobble({
-												pre_track: name
-													.getAttribute(
-														'data-name',
-													),
-												pre_artist:
-													artist,
-												pre_album: alt,
-												pre_album_artist:
-													albumArtist,
-												pre_timestamp:
-													timestamp,
-											});
-										}}
-									>
-										<Icon
-											name={icons.copy_scrobble}
-										/>
-										{tl(trans.copy_scrobble)}
-									</Button>
-									<MenuSeparator />
-								</>
-							)}
+							<MenuSeparator />
 						</>
-					)
-					: canCopyScrobble
-						? (
-							<>
-								<Button
-									menu
-									onClick={() => {
-										requestClose();
-										submit_scrobble({
-											pre_track: name
-												.getAttribute(
-													'data-name',
-												),
-											pre_artist: artist,
-											pre_album: alt,
-											pre_album_artist:
-												albumArtist,
-											pre_timestamp: timestamp,
-										});
-									}}
-								>
-									<Icon name={icons.copy_scrobble} />
-									{tl(trans.copy_scrobble)}
-								</Button>
-								<MenuSeparator />
-							</>
-						)
-						: bulkEdit && (
-							<>
-								<BulkEditButton
-									button={bulkEdit}
-									onClick={requestClose}
-								/>
-								<MenuSeparator />
-							</>
-						)}
-			{playContainer && (
-				<PlayButton container={playContainer} />
+					)}
+				</>
+			) : canEdit && !auth.pro ? (
+				<>
+					<Button
+						menu
+						onClick={() => {
+							requestClose();
+							non_pro_edit({
+								pre_track: name.getAttribute('data-name'),
+								pre_artist: artist,
+								pre_album: alt,
+								pre_album_artist: albumArtist,
+								timestamp: timestamp,
+							});
+						}}
+					>
+						<Icon name={icons.edit} />
+						{tl(trans.edit_scrobble)}
+					</Button>
+					{canCopyScrobble && (
+						<>
+							<Button
+								menu
+								onClick={() => {
+									requestClose();
+									submit_scrobble({
+										pre_track:
+											name.getAttribute('data-name'),
+										pre_artist: artist,
+										pre_album: alt,
+										pre_album_artist: albumArtist,
+										pre_timestamp: timestamp,
+									});
+								}}
+							>
+								<Icon name={icons.copy_scrobble} />
+								{tl(trans.copy_scrobble)}
+							</Button>
+							<MenuSeparator />
+						</>
+					)}
+				</>
+			) : canCopyScrobble ? (
+				<>
+					<Button
+						menu
+						onClick={() => {
+							requestClose();
+							submit_scrobble({
+								pre_track: name.getAttribute('data-name'),
+								pre_artist: artist,
+								pre_album: alt,
+								pre_album_artist: albumArtist,
+								pre_timestamp: timestamp,
+							});
+						}}
+					>
+						<Icon name={icons.copy_scrobble} />
+						{tl(trans.copy_scrobble)}
+					</Button>
+					<MenuSeparator />
+				</>
+			) : (
+				bulkEdit && (
+					<>
+						<BulkEditButton
+							button={bulkEdit}
+							onClick={requestClose}
+						/>
+						<MenuSeparator />
+					</>
+				)
 			)}
+			{playContainer && <PlayButton container={playContainer} />}
 			{!isAlbum && (
 				<ButtonCombo>
 					<Button
@@ -1540,26 +1484,47 @@ export function TrackMenu({
 						menu
 						chibi
 						onClick={requestClose}
-						tooltip={tl(
-							trans.explore_in_library,
-						)}
-						href={`${root}user/${user}/library${name.getAttribute('href')
-							}`}
+						tooltip={tl(trans.explore_in_library)}
+						href={`${root}user/${user}/library${name.getAttribute(
+							'href',
+						)}`}
 					>
-						<Icon name={icons.arrow_right} />
+						<Icon name={icons.chevronRight} />
 						{tl(trans.explore_in_library)}
 					</Button>
 				</ButtonCombo>
 			)}
-			{(album && albumLink)
-				? (
+			{album && albumLink ? (
+				<ButtonCombo>
+					<Button
+						menu
+						onClick={requestClose}
+						href={albumLink.getAttribute('href')}
+					>
+						<Icon name={icons.album} />
+						{tl(trans.album)}
+					</Button>
+					<ButtonComboSeparator />
+					<Button
+						menu
+						chibi
+						onClick={requestClose}
+						tooltip={tl(trans.explore_in_library)}
+						href={`${root}user/${user}/library${albumLink.getAttribute(
+							'href',
+						)}`}
+					>
+						<Icon name={icons.chevronRight} />
+						{tl(trans.explore_in_library)}
+					</Button>
+				</ButtonCombo>
+			) : (
+				isAlbum && (
 					<ButtonCombo>
 						<Button
 							menu
 							onClick={requestClose}
-							href={albumLink.getAttribute(
-								'href',
-							)}
+							href={name.getAttribute('href')}
 						>
 							<Icon name={icons.album} />
 							{tl(trans.album)}
@@ -1569,51 +1534,22 @@ export function TrackMenu({
 							menu
 							chibi
 							onClick={requestClose}
-							tooltip={tl(
-								trans.explore_in_library,
-							)}
-							href={`${root}user/${user}/library${albumLink.getAttribute('href')
-								}`}
+							tooltip={tl(trans.explore_in_library)}
+							href={`${root}user/${user}/library${name.getAttribute(
+								'href',
+							)}`}
 						>
-							<Icon name={icons.arrow_right} />
+							<Icon name={icons.chevronRight} />
 							{tl(trans.explore_in_library)}
 						</Button>
 					</ButtonCombo>
 				)
-				: isAlbum && (
-					<ButtonCombo>
-						<Button
-							menu
-							onClick={requestClose}
-							href={name.getAttribute(
-								'href',
-							)}
-						>
-							<Icon name={icons.album} />
-							{tl(trans.album)}
-						</Button>
-						<ButtonComboSeparator />
-						<Button
-							menu
-							chibi
-							onClick={requestClose}
-							tooltip={tl(
-								trans.explore_in_library,
-							)}
-							href={`${root}user/${user}/library${name.getAttribute('href')
-								}`}
-						>
-							<Icon name={icons.arrow_right} />
-							{tl(trans.explore_in_library)}
-						</Button>
-					</ButtonCombo>
-				)}
+			)}
 			<ButtonCombo>
 				<Button
 					menu
 					onClick={requestClose}
-					href={`${root}music/${redirect()}${sanitise(artist)
-						}`}
+					href={`${root}music/${redirect()}${sanitise(artist)}`}
 				>
 					<Icon name={icons.artist} />
 					{tl(trans.artist)}
@@ -1623,17 +1559,16 @@ export function TrackMenu({
 					menu
 					chibi
 					onClick={requestClose}
-					tooltip={tl(
-						trans.explore_in_library,
-					)}
-					href={`${root}user/${user}/library/music/${redirect()}${sanitise(artist)
-						}`}
+					tooltip={tl(trans.explore_in_library)}
+					href={`${root}user/${user}/library/music/${redirect()}${sanitise(
+						artist,
+					)}`}
 				>
-					<Icon name={icons.arrow_right} />
+					<Icon name={icons.chevronRight} />
 					{tl(trans.explore_in_library)}
 				</Button>
 			</ButtonCombo>
-			{(isOwnProfile && !isAlbum) && (
+			{isOwnProfile && !isAlbum && (
 				<ObsessButton
 					track={track}
 					track_title={name}
@@ -1646,7 +1581,7 @@ export function TrackMenu({
 				<Button
 					menu
 					onClick={() => {
-						lyricsFromMenu(name.getAttribute('data-name'), artist)
+						lyricsFromMenu(name.getAttribute('data-name'), artist);
 						requestClose();
 					}}
 				>
@@ -1664,7 +1599,7 @@ export function TrackMenu({
 				<Icon name={icons.link} />
 				{tl(trans.copy_link)}
 			</Button>
-			{(isOwnProfile && canDelete) && (
+			{isOwnProfile && canDelete && (
 				<DeleteButton
 					track={track}
 					track_title={name}

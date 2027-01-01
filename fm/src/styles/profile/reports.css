@@ -125,6 +125,10 @@
 	}
 }
 
+.top-item-buttons {
+	height: var(--button-height);
+}
+
 .album-grid-button,
 .report-dropdown-button {
 	--bg: oklch(var(--b7) / 20%);
@@ -132,6 +136,7 @@
 	--bg-atv: oklch(var(--b7) / 60%);
 	--shadow: none;
 	--filter: var(--card-blur);
+	--mask2: unset;
 
 	--col: #fff !important;
 	--mask-colour: #fff !important;
@@ -144,6 +149,7 @@
 		width: var(--button-height) !important;
 		height: var(--button-height) !important;
 		--font-size: 0 !important;
+		--radius: 50px;
 
 		--btn-left: var(--button-sides) !important;
 		--btn-right: var(--button-sides) !important;
@@ -151,12 +157,14 @@
 		--mask: var(--icon-16-dots);
 
 		&:before {
-			--left: calc((var(--button-height) - var(--icon-size)) / 2) !important;
+			--left: calc(
+				(var(--button-height) - var(--icon-size)) / 2
+			) !important;
 			--right: none !important;
 		}
 	}
 
-	&[id$="colors-button"] {
+	&[id$='colors-button'] {
 		--b7: var(--b4);
 		--show-icon: none;
 
@@ -164,19 +172,19 @@
 		right: 0;
 	}
 
-	&>img {
+	& > img {
 		margin: unset !important;
 		width: var(--icon-size) !important;
 		height: var(--icon-size) !important;
 	}
 
-	&:not([id$="colors-button"])>img {
+	&:not([id$='colors-button']) > img {
 		display: none;
 	}
 }
 
 /* fix reports */
-.report-headline-border+.page-content {
+.report-headline-border + .page-content {
 	display: block !important;
 }
 
@@ -191,7 +199,10 @@
 	color: oklch(var(--c1));
 }
 
-.user-dashboard-layout--version-3 .listening-report-top-item-wrap--version-3 .listening-report-top-item-heading .listening-report-top-item-heading-name {
+.user-dashboard-layout--version-3
+	.listening-report-top-item-wrap--version-3
+	.listening-report-top-item-heading
+	.listening-report-top-item-heading-name {
 	font-size: 22px;
 }
 
@@ -200,7 +211,7 @@
 	width: var(--cards-width) !important;
 }
 
-.container--full-width>.listening-report-row__col {
+.container--full-width > .listening-report-row__col {
 	margin: 0 auto;
 }
 
@@ -221,7 +232,10 @@
 	}
 }
 
-.report-box-container .user-dashboard-musical-matches .header-metadata-display strong {
+.report-box-container
+	.user-dashboard-musical-matches
+	.header-metadata-display
+	strong {
 	font-size: 18px;
 	font-weight: 700;
 }
@@ -304,7 +318,7 @@
 	overflow: hidden;
 }
 
-[data-bleh--show_your_progress="false"] .your-progress-component {
+[data-bleh--show_your_progress='false'] .your-progress-component {
 	/* while loading, this would get overrided */
 	display: none !important;
 }
@@ -335,30 +349,29 @@ text:has(> .your-progress-label-position) {
 		line-height: var(--line-height);
 		cursor: default;
 
-		&>span {
+		& > span {
 			color: oklch(var(--c2));
 			font-weight: var(--font-weight-medium);
 		}
 	}
 
 	.highcharts-point {
-
-		&[fill^="rgb(2"],
-		&[fill="#d92323"] {
+		&[fill^='rgb(2'],
+		&[fill='#d92323'] {
 			fill: oklch(var(--l3-c)) !important;
 			stroke: oklch(var(--b5)) !important;
 			width: 7px !important;
 		}
 
-		&[fill^="rgb(1"],
-		&[fill="#999999"] {
+		&[fill^='rgb(1'],
+		&[fill='#999999'] {
 			fill: oklch(var(--l4-c)) !important;
 			stroke: oklch(var(--b5)) !important;
 			width: 7px !important;
 		}
 	}
 
-	[data-analytics-label="UpsellCTA"] {
+	[data-analytics-label='UpsellCTA'] {
 		display: flex;
 		text-decoration: none !important;
 

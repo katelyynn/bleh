@@ -15,8 +15,11 @@
 		position: absolute;
 		inset: 0 -100px;
 		pointer-events: none;
-		background: radial-gradient(at center top, oklch(var(--f4) / 70%),
-				oklch(var(--f5) / 10%) 67%);
+		background: radial-gradient(
+			at center top,
+			oklch(var(--f4) / 70%),
+			oklch(var(--f5) / 10%) 67%
+		);
 		border-radius: inherit;
 
 		z-index: 1;
@@ -85,18 +88,47 @@
 
 .present-badge {
 	--icon-size: 100px;
-	filter: drop-shadow(0 6px 2px oklch(var(--f4) / 60%));
+
+	position: relative;
+
+	&:before {
+		content: '';
+		position: absolute;
+		inset: -20px;
+		border-radius: 20px;
+		background-color: oklch(var(--k4) / 10%);
+
+		rotate: -10deg;
+
+		animation: badgeRotate 12s linear infinite;
+		z-index: -1;
+	}
+}
+
+@keyframes badgeRotate {
+	from {
+		rotate: 0deg;
+	}
+	to {
+		rotate: 360deg;
+	}
 }
 
 .present-badge-icon {
 	--icon: var(--mask);
-	background: linear-gradient(180deg, oklch(var(--l2-c)), oklch(var(--l3-c)) 30%);
+	background: linear-gradient(
+		180deg,
+		oklch(var(--l2-c)),
+		oklch(var(--l3-c)) 30%
+	);
 }
 
 .present-badge-name {
-	font-size: 18px;
-	line-height: 22px;
-	font-weight: var(--font-weight-medium);
+	font-family: var(--font-head);
+	letter-spacing: var(--font-head-spacing);
+	font-size: 26px;
+	line-height: 30px;
+	font-weight: var(--font-weight-head);
 	color: oklch(var(--l3-c));
 	position: relative;
 	max-width: 240px;
@@ -151,7 +183,7 @@
 	max-width: 240px;
 }
 
-.bleh-modal[data-modal-type="badge"] {
+.bleh-modal[data-modal-type='badge'] {
 	background: unset;
 	backdrop-filter: unset;
 	-webkit-backdrop-filter: unset;
@@ -160,8 +192,8 @@
 	border: unset;
 	box-shadow: unset !important;
 
-	&>.modal-close-button,
-	&>.bleh-modal-title {
+	& > .modal-close-button,
+	& > .bleh-modal-title {
 		display: none;
 	}
 }
@@ -178,8 +210,9 @@
 	position: static;
 	display: block;
 	border-radius: var(--card-radius) !important;
-	box-shadow: 0 20px 60px oklch(var(--f5) / 15%), var(--override-full-shadow,
-			var(--overlay-shadow));
+	box-shadow:
+		0 20px 60px oklch(var(--f5) / 15%),
+		var(--override-full-shadow, var(--overlay-shadow));
 
 	--hypercard-glow-color: oklch(var(--l4-c));
 	--hypercard-glow-opacity: 0.15;
@@ -235,7 +268,7 @@
 	mask-image: var(--mask);
 	-webkit-mask-image: var(--mask);
 
-	&>img {
+	& > img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -253,4 +286,46 @@
 	text-transform: uppercase;
 	letter-spacing: 1px;
 	padding: 0 20px;
+}
+
+.present-badge-head,
+.present-badge-top,
+.present-badge-name,
+.present-badge-reason,
+.present-badge-type,
+.present-badge-count {
+	animation: badgeIn 0.8s var(--trans-function-ani);
+	animation-fill-mode: backwards;
+	animation-delay: calc(var(--mult, 0) * 0.08s);
+}
+
+.present-badge-top {
+	--mult: 2;
+}
+
+.present-badge-name {
+	--mult: 3;
+}
+
+.present-badge-reason {
+	--mult: 4;
+}
+
+.present-badge-type {
+	--mult: 5;
+}
+
+.present-badge-count {
+	--mult: 6;
+}
+
+@keyframes badgeIn {
+	from {
+		opacity: 0;
+		translate: 0 -10%;
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
 }

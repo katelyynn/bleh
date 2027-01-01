@@ -4,105 +4,80 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { log } from '@/build/log';
+import { auth, discord, page, root, shout_parse_queue } from '@/build/page';
+import { Seasons } from '@/build/seasonal';
+import { copy } from '@/build/tools.ts';
+import { lookup_lang, tl, trans, translation_stats } from '@/build/trans';
+import { load_dialogs, modal } from '@/components/dialog/dialog';
+import { dialog_extender } from '@/components/dialog/dialog_extender.tsx';
+import { load_dismissed } from '@/components/dialog/dismissed';
+import { notices } from '@/components/dialog/notices';
+import { load_notifications, notify } from '@/components/dialog/notify';
+import { clear_popup_queue } from '@/components/dialog/popup';
+import { register_rabbit } from '@/components/dialog/rabbit';
+import { load_status } from '@/components/dialog/status.js';
+import { page_menu } from '@/components/menu.js';
+import {
+	correct_generic_artist,
+	correct_generic_combo,
+	correct_generic_combo_no_artist,
+	lotus,
+} from '@/components/music/lotus';
+import { prepare_music } from '@/components/music/music';
+import { music_grids } from '@/components/music/music_grid';
+import { oracle_data } from '@/components/music/oracle';
+import { tag_page } from '@/components/music/tags';
+import { patch_titles } from '@/components/music/track.tsx';
+import { bleh_footer } from '@/components/page/footer';
+import { append_nav, update_branding_type } from '@/components/page/navigation';
+import { start_rain } from '@/components/page/rain';
+import {
+	append_style,
+	remove_lastfm_styles,
+	update_check,
+} from '@/components/page/style';
+import { dynamic_theming } from '@/components/settings/dynamic_theming';
+import { seasonal_colour_switch } from '@/components/settings/settings';
+import { ff } from '@/components/settings/sku';
 import {
 	load_activities,
 	subscribe_to_events,
 } from '@/components/shared/activity';
-import { settings } from '@/build/config';
-import { log } from '@/build/log';
-import {
-	auth,
-	discord,
-	page,
-	root,
-	shout_parse_queue,
-	urls,
-} from '@/build/page';
-import { Seasons, stored_season } from '@/build/seasonal';
-import { lang, lookup_lang, tl, trans, translation_stats } from '@/build/trans';
-import { load_dialogs, modal } from '@/components/dialog/dialog';
-import {
-	correct_artist,
-	correct_generic_artist,
-	correct_generic_combo,
-	correct_generic_combo_no_artist,
-	correct_item_by_artist,
-	lotus,
-} from '@/components/music/lotus';
-import { music_grids } from '@/components/music/music_grid';
-import { nag_bar } from '@/components/dialog/nag_bar';
-import { load_notifications, notify } from '@/components/dialog/notify';
-import { patch_titles } from '@/components/music/track.tsx';
-import { load_settings, Settings } from '@/config';
-import { version } from '@/main';
-import { append_nav, update_branding_type } from '@/components/page/navigation';
-import { bleh_albums } from '@/pages/album';
-import { bleh_artists } from '@/pages/artist';
-import { bleh_settings } from '@/pages/bleh_settings/bleh_settings.tsx';
-import { bleh_setup } from '@/pages/bleh_setup';
-import { bleh_error } from '@/pages/error';
-import { bleh_events } from '@/pages/event';
-import { bleh_gallery, bleh_gallery_upload_check } from '@/pages/music/gallery';
-import {
-	bleh_glacier_library,
-	bleh_glacier_library_bulk_edit,
-} from '@/pages/profile/glacier.tsx';
-import { bleh_home, bleh_home_legacy } from '@/pages/home';
-import { bleh_inbox } from '@/pages/inbox';
-import { bleh_profiles, checkup_friend_cache } from '@/pages/profile/profile';
-import { bleh_search } from '@/pages/home/search';
-import { bleh_tags, bleh_tags_large } from '@/pages/tag';
-import { bleh_tracks } from '@/pages/track';
-import { patch_wiki } from '@/pages/music/wiki';
-import { start_rain } from '@/components/page/rain';
 import {
 	parse_shout_queue,
 	patch_shouts,
 	shout_header,
 	shout_messages,
 } from '@/components/shared/shout';
-import { ff } from '@/components/settings/sku';
-import { bleh_sponsor_page, sponsors } from '@/components/sponsor';
+import { sponsors } from '@/components/sponsor';
+import { load_settings, Settings } from '@/config';
+import { applyCSP } from '@/csp.ts';
+import { version } from '@/main';
+import { bleh_gallery, bleh_gallery_upload_check } from '@/pages/music/gallery';
 import {
-	append_style,
-	remove_lastfm_styles,
-	update_check,
-} from '@/components/page/style';
-import { bleh_radio } from '@/components/radio/radio';
-import { bleh_api } from '@/pages/home/api';
-import { bleh_users } from '@/components/shared/users';
-import { html, render } from 'lighterhtml';
-import { bleh_footer } from '@/components/page/footer';
-import { register_rabbit } from '@/components/dialog/rabbit';
-import { dialog_extender } from '@/components/dialog/dialog_extender.tsx';
-import { bleh_auth } from '@/pages/home/auth';
-import { bleh_labs } from '@/pages/profile/labs';
-import { bleh_minis } from '@/pages/home/minis.js';
-import { mualani } from '@/pages/home/mualani';
-import { load_status } from '@/components/dialog/status.js';
-import { load_dismissed } from '@/components/dialog/dismissed';
-import { oracle_data } from '@/components/music/oracle';
-import { dynamic_theming } from '@/components/settings/dynamic_theming';
-import { prepare_music } from '@/components/music/music';
-import { page_menu } from '@/components/menu.js';
-import { seasonal_colour_switch } from '@/components/settings/settings';
+	bleh_glacier_library,
+	bleh_glacier_library_bulk_edit,
+} from '@/pages/profile/glacier.tsx';
+import { checkup_friend_cache } from '@/pages/profile/profile';
 import florence from '@tealmiku/florence';
 import { hideAll } from 'tippy.js';
-import { notices } from '@/components/dialog/notices';
-import { tag_page } from '@/components/music/tags';
-import { clear_popup_queue } from '@/components/dialog/popup';
-import { verified } from './components/shared/badge';
+import { onIdle } from './components/page/idle';
+import { onBodyInput } from './components/page/keyboard';
+import { linkPreloader } from './components/page/preload/preload';
 import { see_more } from './components/page/see_more';
-import { Icon, icons } from './components/shared/icon';
-import { avatar } from './components/shared/avatar';
-import { clean_storage } from './components/settings/storage';
-import { register_auth } from './components/profile/auth';
 import { notify_if_new_update } from './components/page/update';
-import { bleh_now } from './pages/now/now';
-import { applyCSP } from '@/csp.ts';
-import { auth_page } from '@/pages/auth/main.tsx';
-import { copy } from '@/build/tools.ts';
-import { lastfm_generic_page } from './pages/home/lastfm_about';
+import { register_auth } from './components/profile/auth';
+import { clean_storage } from './components/settings/storage';
+import { avatar } from './components/shared/avatar';
+import { verified } from './components/shared/badge';
+import { Icon, icons } from './components/shared/icon';
+import { artistOverview } from './pages/artist';
+import { processBackground } from './pages/load/banner';
+import { getBlacklistLevel } from './pages/load/blacklist';
+import { decidePageLoad } from './pages/load/decide';
+import { detectPlatform } from './pages/load/platform';
+import { pageTitle } from './pages/load/title';
 import { wrappedProfileCta } from './pages/profile/wrapped';
 
 export const useSettings: Settings = new Settings();
@@ -123,7 +98,7 @@ export function bleh() {
 		},
 		on_body_load: body,
 		on_mutation: main_flow,
-		on_page_change: load_page,
+		on_page_change: loadPage,
 		on_subpage_change: () => {
 			//useSettings.rebuild();
 			//load_settings();
@@ -132,12 +107,12 @@ export function bleh() {
 				page.state.settings_reload = false;
 			}
 
-			if (page.structure.indicator) page_indicator();
+			//if (page.structure.indicator) page_indicator();
 
 			hideAll();
 		},
 		on_error: handle_error,
-		on_dedicated_page: (type) => {
+		on_dedicated_page: (type: string) => {
 			if (type == 'now') {
 				if (page.state.notified_now) return;
 
@@ -161,7 +136,12 @@ function body() {
 		document.body.classList.toggle('paused', document.hidden);
 	});
 
-	clean_storage();
+	/*window.addEventListener('resize', () => {
+		if (!page.state.snowCanvas) return;
+
+		page.state.snowCanvas.resize();
+	});*/
+
 	favi();
 
 	const logo = document.querySelector('.masthead-logo a');
@@ -170,11 +150,6 @@ function body() {
 		return;
 	}
 
-	page.state.colour_preview = (
-		<div class={['colour-preview', 'colourful']} />
-	);
-	document.body.appendChild(page.state.colour_preview);
-
 	register_auth();
 
 	load_settings();
@@ -182,19 +157,43 @@ function body() {
 	dynamic_theming();
 	solarium();
 
-	translation_stats();
+	onIdle(() => {
+		clean_storage();
 
-	page_menu();
+		translation_stats();
+		verified();
+		page_menu();
 
-	verified();
+		start_rain();
+
+		notify_if_new_update();
+
+		checkup_friend_cache();
+
+		document.documentElement.classList.toggle(
+			'show-scrollbar',
+			useSettings.get('show_scroller') as boolean,
+		);
+		useSettings.on('show_scroller', (v) => {
+			document.documentElement.classList.toggle(
+				'show-scrollbar',
+				v as boolean,
+			);
+		});
+
+		remove_lastfm_styles();
+
+		setTimeout(() => {
+			linkPreloader();
+		}, 500);
+
+		register_rabbit();
+	});
 
 	// messaging
 	load_dialogs();
-	register_rabbit();
 
 	notices();
-
-	remove_lastfm_styles();
 
 	update_check(false, null);
 
@@ -202,38 +201,41 @@ function body() {
 	load_status();
 	useSeasons = new Seasons();
 
-	checkup_friend_cache();
-
-	detect_mobile();
-	page.platform = detect_platform();
-
-	// load seasonal data
-	start_rain();
-
 	load_activities();
-	notify_if_new_update();
 
 	lotus();
 	oracle_data();
 	sponsors();
 
+	page.state.colour_preview = (
+		<div className={['colour-preview', 'colourful']} />
+	);
+	document.body.appendChild(page.state.colour_preview);
+
 	useSettings.on('branding_type', update_branding_type);
 	useSeasons.on(() => update_branding_type());
 
-	document.documentElement.classList.toggle('show-scrollbar', useSettings.get('show_scroller') as boolean);
-	useSettings.on('show_scroller', (v) => {
-		document.documentElement.classList.toggle('show-scrollbar', v as boolean);
-	});
+	document.body.addEventListener('keydown', onBodyInput);
 }
 
 function solarium() {
 	document.body.appendChild(
-		<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
-			<filter id="solarium" x="-30%" y="-30%" width="160%" height="160%">
-				<feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="10" result="noise" />
-				<feDisplacementMap in="SourceGraphic" in2="noise" scale="61" />
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='0'
+			height='0'
+			style={{ position: 'absolute' }}
+		>
+			<filter id='solarium' x='-30%' y='-30%' width='160%' height='160%'>
+				<feTurbulence
+					type='fractalNoise'
+					baseFrequency='0.5'
+					numOctaves='10'
+					result='noise'
+				/>
+				<feDisplacementMap in='SourceGraphic' in2='noise' scale='61' />
 			</filter>
-		</svg>
+		</svg>,
 	);
 }
 
@@ -257,16 +259,17 @@ ${version.build} (${version.sku})`;
 		title: 'Something went wrong',
 		body: (
 			<>
-				<pre class={['error-info', 'colourful']}>
+				<pre className={['error-info', 'colourful']}>
 					{e && (
 						<>
-							<span class='error-type'>{e.name}</span>: {e.message}
+							<span className='error-type'>{e.name}</span>:{' '}
+							{e.message}
 						</>
 					)}
 					{e.stack && (
 						<>
 							<br />
-							<span class='error-stack'>{e.stack}</span>
+							<span className='error-stack'>{e.stack}</span>
 						</>
 					)}
 					<br />
@@ -364,7 +367,6 @@ function main_flow() {
 			page.type == 'album' ||
 			page.type == 'track' ||
 			page.type == 'events' ||
-			page.type == 'festival' ||
 			page.type == 'tag'
 		) {
 			patch_shouts();
@@ -372,31 +374,37 @@ function main_flow() {
 			if (shout_parse_queue.length > 0) parse_shout_queue();
 		}
 
-		if (page.type == 'user' && page.subpage == 'overview') {
-			wrappedProfileCta();
+		if (page.type == 'user') {
+			if (page.subpage == 'overview') {
+				wrappedProfileCta();
+			} else {
+				if (
+					page.subpage.startsWith('library') &&
+					page.subpage != 'library_overview' &&
+					!page.subpage.startsWith('library_artist_') &&
+					!page.subpage.startsWith('library_album_') &&
+					!page.subpage.startsWith('library_track_')
+				) {
+					bleh_glacier_library();
+				}
+
+				// bulk edit check
+				if (
+					(auth.pro &&
+						page.name == auth.name &&
+						page.subpage == 'library_artist_overview') ||
+					page.subpage == 'library_album_overview' ||
+					page.subpage == 'library_track_overview'
+				) {
+					bleh_glacier_library_bulk_edit();
+				}
+			}
 		}
 
-		if (
-			page.type == 'user' &&
-			page.subpage.startsWith('library') &&
-			page.subpage != 'library_overview' &&
-			!page.subpage.startsWith('library_artist_') &&
-			!page.subpage.startsWith('library_album_') &&
-			!page.subpage.startsWith('library_track_')
-		) {
-			bleh_glacier_library();
-		}
-
-		// bulk edit check
-		if (
-			(auth.pro &&
-				page.type == 'user' &&
-				page.name == auth.name &&
-				page.subpage == 'library_artist_overview') ||
-			page.subpage == 'library_album_overview' ||
-			page.subpage == 'library_track_overview'
-		) {
-			bleh_glacier_library_bulk_edit();
+		if (page.type == 'artist') {
+			if (page.subpage == 'overview') {
+				artistOverview();
+			}
 		}
 
 		if (
@@ -427,10 +435,13 @@ function main_flow() {
 		}
 
 		if (useSettings.get('corrections')) {
-			correct_generic_combo('resource-list--release-list-item');
-			correct_generic_combo('similar-albums-item');
-			correct_generic_combo('track-similar-tracks-item');
-			correct_generic_combo('similar-items-sidebar-item');
+			if (['artist', 'album', 'track'].includes(page.type)) {
+				// TODO: review
+				correct_generic_combo('resource-list--release-list-item');
+				correct_generic_combo('similar-albums-item');
+				correct_generic_combo('track-similar-tracks-item');
+				correct_generic_combo('similar-items-sidebar-item');
+			}
 
 			if (page.type == 'bookmarks' || page.type == 'releases') {
 				correct_generic_artist('music-bookmarks-artists-item');
@@ -467,7 +478,9 @@ function main_flow() {
 
 		shout_messages();
 
-		subscribe_to_events();
+		onIdle(() => {
+			subscribe_to_events();
+		});
 
 		dialog_extender();
 
@@ -478,13 +491,9 @@ function main_flow() {
 				page.type,
 			)
 		) {
-			if (
-				page.subpage.startsWith('shoutbox')
-			) {
+			if (page.subpage.startsWith('shoutbox')) {
 				shout_header(
-					page.structure.main.querySelector(
-						'.section-controls',
-					),
+					page.structure.main.querySelector('.section-controls'),
 				);
 			} else if (page.subpage == 'overview' || page.subpage == 'image') {
 				shout_header(page.structure.main.querySelector('.shoutbox'));
@@ -500,12 +509,8 @@ export function is_url(url: string) {
 	return window.location.pathname.startsWith(`${root}${url}`);
 }
 
-function load_page(main_content?: HTMLElement) {
+function loadPage(main_content?: HTMLElement) {
 	load_settings();
-
-	if (page.state.activity_preview_timer) {
-		clearInterval(page.state.activity_preview_timer);
-	}
 
 	page.state.settings_page = '';
 	page.state.on_tour = false;
@@ -514,21 +519,15 @@ function load_page(main_content?: HTMLElement) {
 	page.continue = true;
 
 	if (main_content) {
-		const blacklist_level = Number(
-			main_content.getAttribute('data-page-resource-blacklist-level') ||
-			'0',
-		);
-		page.restricted = blacklist_level == 1;
-	}
+		page.restricted = getBlacklistLevel(main_content);
 
-	hideAll({ duration: 0 });
-	clear_popup_queue();
-
-	if (main_content) {
 		auth.pro = !!main_content.querySelector(
 			':scope > .masthead > .masthead-pro-wrap',
 		);
 	}
+
+	hideAll({ duration: 0 });
+	clear_popup_queue();
 
 	page.structure.notifications.setAttribute('data-auth-open', 'false');
 
@@ -536,174 +535,22 @@ function load_page(main_content?: HTMLElement) {
 	lookup_lang();
 
 	detect_mobile();
-	page.platform = detect_platform();
-
-	bleh_footer();
+	page.platform = detectPlatform();
 
 	remove_lastfm_styles();
 
 	prepare_music();
 
-	if (is_url(urls.setup)) {
-		bleh_setup();
-	} else if (is_url(urls.sponsor)) {
-		bleh_sponsor_page();
-	} else if (is_url(urls.api)) {
-		bleh_auth();
-	} else if (is_url(urls.mualani)) {
-		mualani();
-	} else if (is_url(urls.now)) {
-		bleh_now();
-	} else if (is_url(urls.minis)) {
-		page.type = 'minis';
-		bleh_home();
-		bleh_minis();
-	} else if (is_url(urls.settings)) {
-		page.type = 'bleh_settings';
-		bleh_home();
-		bleh_settings();
-	} else if (is_url(urls.explore_charts) || is_url(urls.geo_charts)) {
-		page.type = 'charts';
-		bleh_home();
-	} else {
-		bleh_error();
+	// main
+	decidePageLoad();
 
-		if (page.state.error) {
-			append_nav();
-			page_title();
-			return;
-		}
-
-		if (
-			page.type == 'user' ||
-			page.type == 'artist' ||
-			page.type == 'album' ||
-			page.type == 'track'
-		) {
-			nag_bar();
-		}
-
-		if (
-			useSettings.get('corrections') ||
-			useSettings.get('format_guest_features')
-		) {
-			if (page.type == 'track' && page.subpage == 'overview') {
-				correct_generic_combo('source-album-details');
-			}
-		}
-
-		if (page.type == 'user') bleh_profiles();
-		else if (page.type == 'artist') bleh_artists();
-		else if (page.type == 'album') bleh_albums();
-		else if (page.type == 'track') bleh_tracks();
-		else if (page.type == 'events' || page.type == 'festival') {
-			bleh_events();
-		} else if (page.type == 'tag') bleh_tags();
-		else if (page.type == 'search') bleh_search();
-		else if (page.type == 'inbox') bleh_inbox();
-		else if (['home', 'anonymoushome'].includes(page.type)) {
-			bleh_home_legacy();
-		} else if (
-			page.type == 'overview' ||
-			page.type == 'recommended' ||
-			page.type == 'releases' ||
-			page.type == 'bookmarks' ||
-			page.type == 'charts' ||
-			page.type == 'settings'
-		) {
-			bleh_home();
-		} else if (page.type == 'api') bleh_api();
-		else if (page.type == 'labs') bleh_labs();
-		else if (page.type == 'auth') auth_page();
-		else if (['about', 'features'].includes(page.type)) lastfm_generic_page();
-
-		if (
-			['user', 'events'].includes(page.type) &&
-			[
-				'following',
-				'followers',
-				'neighbours',
-				'event_attendance_going',
-				'event_attendance_interested',
-			].includes(page.subpage)
-		) {
-			bleh_users();
-		}
-
-		if (
-			(page.type == 'artist' ||
-				page.type == 'album' ||
-				page.type == 'track' ||
-				page.type == 'tag') &&
-			page.subpage == 'overview'
-		) {
-			patch_wiki();
-		}
-
-		if (
-			(page.type == 'user' ||
-				page.type == 'tag' ||
-				page.type == 'events') &&
-			(page.subpage == 'overview' || page.subpage == 'event_overview')
-		) {
-			bleh_radio();
-		}
-
-		if (
-			(page.type == 'artist' ||
-				page.type == 'album' ||
-				page.type == 'track') &&
-			page.subpage == 'tags_overview'
-		) {
-			bleh_tags_large();
-		}
-
-		if (page.subpage == 'images_overview') {
-			const sort_button = page.structure.main!.querySelector(
-				'.dropdown-menu-clickable-button',
-			) as HTMLButtonElement;
-			const sort_menu = page.structure.main!.querySelector(
-				'.dropdown-menu-clickable',
-			) as HTMLDivElement;
-
-			if (sort_button && sort_menu) {
-				page.structure.main!.insertBefore(
-					<div class='dropdown-top-wrap'>
-						{sort_button}
-						{sort_menu}
-					</div>,
-					page.structure.main!.firstChild,
-				);
-			}
-		}
-
-		if (page.subpage == 'image') {
-			const images = page.structure.row!.querySelectorAll(
-				'.gallery-image',
-			);
-			images.forEach((image) => {
-				const star = image.querySelector(
-					'.gallery-image-preferred-container',
-				);
-				if (!star) return;
-
-				star.replaceChildren(
-					<>
-						<Icon />
-						{tl(trans.starred)}
-					</>,
-				);
-			});
-		}
-	}
+	// defer to let pages decide info
+	pageTitle();
+	append_nav();
 
 	seasonal_colour_switch();
 
-	append_nav();
-
-	page_title();
-
-	setTimeout(() => {
+	/*setTimeout(() => {
 		if (page.structure.row) {
 			const rect = page.structure.row.getBoundingClientRect();
 			const y = rect.top + window.scrollY;
@@ -712,138 +559,13 @@ function load_page(main_content?: HTMLElement) {
 				page.structure.rain.style.setProperty('--y', `${y}px`);
 			}
 		}
-	}, 10);
+	}, 10);*/
+
+	bleh_footer();
 
 	setTimeout(() => {
 		load_dismissed();
 	}, 1000);
-}
-
-function page_title() {
-	let template = tl(trans.page_templates.type);
-	if (!page.state.error) {
-		if (
-			(page.type == 'user' ||
-				page.type == 'artist' ||
-				page.type == 'events' ||
-				page.type == 'tag') &&
-			page.subpage != 'home' &&
-			!(page.subpage.startsWith('playlists_') &&
-				page.subpage.endsWith('_overview'))
-		) {
-			template = tl(trans.page_templates.name_type);
-		} else if (page.type == 'album' || page.type == 'track') {
-			template = tl(trans.page_templates.name_sister_type);
-		}
-	}
-
-	let name = page.name;
-	let sister = page.sister;
-
-	if (page.type == 'album' || page.type == 'track') {
-		name = correct_item_by_artist(name, sister);
-		sister = correct_artist(sister);
-	} else if (page.type == 'artist') {
-		name = correct_artist(name);
-	}
-
-	let title;
-	if (
-		page.subpage != 'overview' &&
-		page.subpage != 'event_overview' &&
-		page.subpage != 'home' &&
-		(page.type == 'user' ||
-			page.type == 'artist' ||
-			page.type == 'album' ||
-			page.type == 'track' ||
-			page.type == 'events' ||
-			page.type == 'tag')
-	) {
-		title = tl(trans[page.subpage]);
-	}
-
-	if (page.type == 'settings' || page.type == 'bleh_settings') {
-		title = tl(trans.settings);
-	} else if (page.type == 'bleh_setup') title = tl(trans.bleh_setup);
-	else if (page.type == 'bleh_sponsor') title = tl(trans.sponsor);
-	else if (page.type == 'search') title = tl(trans.search);
-	else if (page.type == 'overview' || page.type == 'home') {
-		title = tl(trans.home);
-	} else if (page.type == 'recommended') title = tl(trans.recommendations);
-	else if (page.type == 'releases') title = tl(trans.releases);
-	else if (page.type == 'events' && page.subpage == 'home') {
-		title = tl(trans.events);
-	} else if (page.type == 'bookmarks') title = tl(trans.bookmarks);
-	else if (page.type == 'charts') title = tl(trans.charts);
-	else if (page.type == 'labs') title = tl(trans.labs);
-	else if (page.type == 'minis') title = tl(trans.minis);
-
-	if (page.type == 'inbox') {
-		if (page.subpage == 'notifications') {
-			title = tl(trans.notifications);
-		} else title = tl(trans.messages);
-	}
-
-	if (page.subpage.replace('event_', '').startsWith('shoutbox')) {
-		title = tl(trans.shouts);
-	} else if (page.subpage.startsWith('library')) title = tl(trans.library);
-	else if (['obsessions_overview', 'obsessions_set'].includes(page.subpage)) {
-		title = tl(trans.obsessions);
-	} else if (page.subpage == 'obsessions_obsession') {
-		title = tl(trans.obsession);
-	} else if (page.subpage.startsWith('tags')) title = tl(trans.tags);
-	else if (page.subpage.startsWith('listening-report')) {
-		title = tl(trans.reports);
-	} else if (page.subpage.startsWith('event_attendance')) {
-		title = tl(trans.attendance);
-	} else if (page.subpage == 'event_lineup') title = tl(trans.lineup);
-	else if (
-		page.subpage == 'playlists_playlists' ||
-		(page.subpage.startsWith('playlists_') &&
-			page.subpage.endsWith('_overview'))
-	) {
-		title = tl(trans.playlists);
-	} else if (page.subpage == 'auth') title = tl(trans.connect_app);
-	else if (page.subpage.startsWith('image') && page.type == 'artist') {
-		title = tl(trans.photos);
-	} else if (page.subpage.startsWith('image') && page.type == 'album') {
-		title = tl(trans.artwork);
-	} else if (page.subpage.startsWith('listeners')) {
-		title = tl(trans.listeners);
-	} else if (page.subpage == 'similar') title = tl(trans.similar_artists);
-	else if (page.subpage.startsWith('wiki')) title = tl(trans.wiki);
-	else if (page.subpage == 'lyrics') title = tl(trans.lyrics);
-
-	if (page.subpage == 'overview' || page.subpage == 'event_overview') {
-		if (page.type == 'user') title = tl(trans.profile);
-		else if (page.type == 'artist') title = tl(trans.artist);
-		else if (page.type == 'album') title = tl(trans.album);
-		else if (page.type == 'track') title = tl(trans.track);
-		else if (page.type == 'events') title = tl(trans.event);
-		else if (page.type == 'tag') title = tl(trans.tag);
-	}
-
-	if (page.state.error) title = tl(trans.error);
-
-	template = (template as string)
-		.replace('{page}', title as string)
-		.replace('{name}', name)
-		.replace('{sister}', sister)
-		.replace('{build}', version.build)
-		.replace('{sku}', version.sku);
-
-	if (settings.branding_type == 'bleh') {
-		template = template.replace('{brand}', version.brand);
-	} else if (settings.branding_type == 'lastfm') {
-		template = template.replace(
-			'{brand}',
-			`Last.fm (${version.brand})`,
-		);
-	}
-
-	document.title = template as string;
-
-	if (page.structure.indicator) page_indicator();
 }
 
 function detect_mobile() {
@@ -871,65 +593,6 @@ function detect_mobile() {
 	}
 }
 
-function detect_platform() {
-	const platform = navigator.userAgentData?.platform || navigator.platform ||
-		'';
-	const ua = navigator.userAgent || '';
-	if (/^Win/i.test(platform)) {
-		return 'win32';
-	} else if (/^Mac/i.test(platform)) {
-		return 'darwin';
-	} else if (/iP(hone|ad|od)/i.test(ua)) {
-		return 'ios';
-	} else if (/Android/i.test(ua)) {
-		return 'android';
-	} else if (/^Linux/i.test(platform) || /Linux/i.test(ua)) {
-		return 'linux';
-	} else {
-		return 'other';
-	}
-}
-
-function page_indicator() {
-	render(
-		page.structure.indicator,
-		html`
-			<div class="page-indicator-elem bleh">
-				<strong class="page-indicator-sub page-indicator-head">ver</strong>
-				<span class="page-indicator-sub">${version.brand}</span>
-				<span class="page-indicator-sub">${version.build}</span>
-				<span class="page-indicator-sub">${version.sku}</span>
-			</div>
-			<div class="page-indicator-elem page">
-				<strong class="page-indicator-sub page-indicator-head">auth</strong>
-				<span class="page-indicator-sub">${auth.name}</span>
-				<span class="page-indicator-sub">${lang}</span>
-			</div>
-			<div class="page-indicator-elem page">
-				<strong class="page-indicator-sub page-indicator-head"
-					onclick=${() => console.info(page)}>page</strong>
-				<span class="page-indicator-sub">${page.type}</span>
-				<span class="page-indicator-sub">${page.subpage}</span>
-			</div>
-			<div class="page-indicator-elem page">
-				<strong class="page-indicator-sub page-indicator-head"></strong>
-				<span class="page-indicator-sub">${page.name || '?'}</span>
-				<span class="page-indicator-sub">${page.sister || '?'}</span>
-			</div>
-			<div class="page-indicator-elem page">
-				<strong class="page-indicator-sub page-indicator-head">season</strong>
-				<span class="page-indicator-sub">${stored_season.id}</span>
-				<span class="page-indicator-sub">${stored_season.year}</span>
-				<span class="page-indicator-sub">${stored_season.offset}</span>
-			</div>
-			<div class="page-indicator-elem page">
-				<strong class="page-indicator-sub page-indicator-head">solarium</strong>
-				<span class="page-indicator-sub">${settings.solarium}</span>
-			</div>
-		`,
-	);
-}
-
 export function update_page() {
 	if (!page.structure.container) return;
 
@@ -939,7 +602,10 @@ export function update_page() {
 	page.structure.container.setAttribute('data-page-subpage', page.subpage);
 	page.structure.container.setAttribute('data-beret', ff('beret'));
 	page.structure.container.setAttribute('data-short', ff('short'));
-	page.structure.container.setAttribute('data-lacrimosa', String(ff('lacrimosa')));
+	page.structure.container.setAttribute(
+		'data-lacrimosa',
+		String(ff('lacrimosa')),
+	);
 
 	page.structure.row?.setAttribute('data-lacrimosa', String(ff('lacrimosa')));
 
@@ -959,7 +625,7 @@ export async function register_background(
 
 	if (!background) {
 		background = (
-			<div class={['bleh-background', 'katsune-bleh-background']} />
+			<div className={['bleh-background', 'katsune-bleh-background']} />
 		);
 
 		document.body.appendChild(background);
@@ -990,35 +656,7 @@ export async function register_background(
 
 		const currentPage = `${page.type}-${page.subpage}`;
 
-		const res = await GM.xmlHttpRequest({
-			method: 'GET',
-			url,
-			responseType: 'blob',
-		});
-
-		console.error(res, res.response);
-		const blob = URL.createObjectURL(res.response);
-
-		const img = (
-			<img src={blob} crossOrigin='anonymous' />
-		) as HTMLImageElement;
-
-		await img.decode();
-
-		const canvas = document.createElement('canvas');
-		const ctx = canvas.getContext('2d');
-
-		const scale = 1300;
-
-		canvas.width = scale;
-		canvas.height = scale;
-
-		ctx.imageSmoothingEnabled = true;
-		ctx.imageSmoothingQuality = 'high';
-		ctx.filter = 'url(#solarium) blur(6px) contrast(130%)';
-		ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-		url = canvas.toDataURL();
+		url = await processBackground(url);
 
 		if (`${page.type}-${page.subpage}` != currentPage) return;
 	}
@@ -1036,12 +674,11 @@ export async function register_background(
 	*/
 
 	background.innerHTML = '';
-	render(background, html``);
 	if (url) {
 		background.replaceChildren(
-			<div class='page-background-image'>
+			<div className='page-background-image'>
 				<div
-					class='page-background-image-inner'
+					className='page-background-image-inner'
 					style={{ backgroundImage: `url(${url})` }}
 				/>
 			</div>,
@@ -1065,9 +702,7 @@ export function register_banner(url: string | null, origin = null) {
 	let background = page.structure.banner;
 
 	if (!background) {
-		background = (
-			<div class='page-banner' />
-		);
+		background = <div className='page-banner' />;
 		document.body.appendChild(background);
 		page.structure.banner = background;
 	} else {
@@ -1096,7 +731,10 @@ export function register_banner(url: string | null, origin = null) {
 	}
 
 	background.replaceChildren(
-		<span class='background-inner' style={{ backgroundImage: `url(${url})` }} />
+		<span
+			className='background-inner'
+			style={{ backgroundImage: `url(${url})` }}
+		/>,
 	);
 
 	background.setAttribute('data-url', url);
@@ -1131,10 +769,10 @@ function favi() {
 	window
 		.matchMedia('(prefers-color-scheme: dark)')
 		.addEventListener('change', function () {
-			favicon.href =
-				window.matchMedia('(prefers-color-scheme: dark)').matches
-					? dark
-					: light;
+			favicon.href = window.matchMedia('(prefers-color-scheme: dark)')
+				.matches
+				? dark
+				: light;
 		});
 }
 
@@ -1143,6 +781,8 @@ export function is_same_page() {
 		return false;
 	}
 
-	return page.previous.type == page.type &&
-		page.previous.name.toLowerCase() == page.name.toLowerCase();
+	return (
+		page.previous.type == page.type &&
+		page.previous.name.toLowerCase() == page.name.toLowerCase()
+	);
 }

@@ -37,10 +37,6 @@
 	width: fit-content;
 	text-transform: lowercase !important;
 
-	&:not(.tags-add-cta, .tags-add, .tags-view-all) {
-		font-size: calc(var(--font-size) - 1px) !important;
-	}
-
 	--left: calc((var(--button-height) - var(--icon-size)) / 2);
 	--icon-size: 14px !important;
 
@@ -56,8 +52,10 @@
 	the underground hip-hop tag */
 	max-width: 400px !important;
 
-	&:not([href]) {
-		cursor: default;
+	cursor: default;
+
+	&[href] {
+		cursor: pointer;
 	}
 
 	&.user-created-tag {
@@ -68,6 +66,8 @@
 }
 
 .tag-item {
+	font-size: calc(var(--font-size) - 1px) !important;
+
 	--radius: var(--radius-s);
 	align-items: center;
 }

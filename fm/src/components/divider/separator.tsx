@@ -1,17 +1,33 @@
-import { WithChildren } from "@/types/generic";
-import { hideScreenSizeClasses, showScreenSizeClasses, shrinkScreenSizeClasses } from "../responsive/responsive";
+/**
+ * bleh, an extension for the music site Last.fm
+ * Copyright (c) 2024-2026 katelyn and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import { exclude, WithChildren } from '@/types/generic';
+import { cl } from '../jsx/class';
+import {
+	hideScreenSizeClasses,
+	showScreenSizeClasses,
+	shrinkScreenSizeClasses,
+} from '../responsive/responsive';
 
 export function Separator({
 	hideBelow,
 	shrinkBelow,
-	showAbove
+	showAbove,
+	className,
 }: WithChildren) {
 	return (
-		<div class={[
-			'sep',
-			hideBelow && hideScreenSizeClasses[hideBelow],
-			shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
-			showAbove && showScreenSizeClasses[showAbove]
-		]} />
+		<div
+			className={[
+				'sep',
+				cl(className),
+				hideBelow && hideScreenSizeClasses[hideBelow],
+				shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
+				showAbove && showScreenSizeClasses[showAbove],
+			]}
+			{...exclude}
+		/>
 	);
 }

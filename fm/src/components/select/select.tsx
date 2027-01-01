@@ -4,16 +4,17 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
+import { tl, trans } from '@/build/trans.ts';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { menu_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import { exclude } from '@/types/generic';
 import {
 	flip,
 	inline,
 	offset as offsetMiddleware,
 	shift as shiftMiddleware,
 } from '@floating-ui/dom';
-import { menu_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
-import { tl, trans } from '@/build/trans.ts';
-import { Icon, icons } from '@/components/shared/icon.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 export interface SelectOption {
 	value?: string;
@@ -61,24 +62,30 @@ export function Select({
 
 	const wrap = (
 		<div
-			class={['select-wrap', 'custom-selector', className && className]}
+			className={['select-wrap', 'custom-selector', className && className]}
 			ref={ref}
+			{...exclude}
 		>
-			<select name={name} ref={select} />
+			<select name={name} ref={select} {...exclude} />
 			<button
 				type='button'
-				class={[
+				className={[
 					'btn',
 					'select-button',
 					inSettings && 'select-in-settings',
 					allowArbitrary && 'arbitrary',
 				]}
 				ref={button}
+				{...exclude}
 			>
-				<span class='select-value-indicator' ref={indicator} />
+				<span
+					className='select-value-indicator'
+					ref={indicator}
+					{...exclude}
+				/>
 			</button>
 			<input
-				class={['select-input']}
+				className={['select-input']}
 				onInput={() => {
 					temporary_focus = -1;
 					search();
@@ -92,10 +99,7 @@ export function Select({
 						if (temporary_focus < 0) find_temporary_focus();
 					}
 
-					if (
-						e.key == 'ArrowUp' &&
-						temporary_focus - 1 >= 0
-					) {
+					if (e.key == 'ArrowUp' && temporary_focus - 1 >= 0) {
 						temporary_focus--;
 						search();
 					} else if (
@@ -115,6 +119,7 @@ export function Select({
 					}
 				}}
 				ref={input}
+				{...exclude}
 			/>
 		</div>
 	) as SelectElement;
@@ -169,14 +174,14 @@ export function Select({
 						const padding = 100;
 
 						const visible_top = element.scrollTop + padding;
-						const visible_bottom = element.scrollTop +
-							element.clientHeight - padding;
+						const visible_bottom =
+							element.scrollTop + element.clientHeight - padding;
 
 						if (top < visible_top) {
 							element.scrollTop = top - padding;
 						} else if (bottom > visible_bottom) {
-							element.scrollTop = bottom - element.clientHeight +
-								padding;
+							element.scrollTop =
+								bottom - element.clientHeight + padding;
 						}
 					}, 1);
 				}
@@ -210,16 +215,13 @@ export function Select({
 
 			if (typeof val.text == 'function') {
 				const text = (val.text() as Element).textContent
-					.trim().toLowerCase();
+					.trim()
+					.toLowerCase();
 				console.info('testing elem', text);
 				if (!text.includes(query)) return false;
 			} else {
 				console.info('testing', val.text);
-				if (
-					!(val.text as string).toLowerCase().includes(
-						query,
-					)
-				) {
+				if (!(val.text as string).toLowerCase().includes(query)) {
 					return false;
 				}
 			}
@@ -229,7 +231,8 @@ export function Select({
 
 		if (
 			!results.find((v) => v.value == query.toLowerCase()) &&
-			query != '' && allowArbitrary
+			query != '' &&
+			allowArbitrary
 		) {
 			results = [
 				{
@@ -246,7 +249,8 @@ export function Select({
 		}
 
 		if (
-			query && (temporary_focus < 0 || temporary_focus > results.length)
+			query &&
+			(temporary_focus < 0 || temporary_focus > results.length)
 		) {
 			find_temporary_focus();
 		}
@@ -269,7 +273,7 @@ export function Select({
 							return (
 								<button
 									type='button'
-									class={[
+									className={[
 										'btn',
 										'dropdown-menu-clickable-item',
 										'icon-mask',
@@ -287,11 +291,11 @@ export function Select({
 						}
 
 						if (val.text == 'sep') {
-							return <div class='sep' key={i} />;
+							return <div className='sep' key={i} />;
 						}
 
 						return (
-							<div class='select-header' key={i}>
+							<div className='select-header' key={i}>
 								{select_text(val.text)}
 							</div>
 						);
@@ -302,12 +306,13 @@ export function Select({
 					return (
 						<button
 							type='button'
-							class={[
+							className={[
 								'btn',
 								'dropdown-menu-clickable-item',
 								'select-item',
-								(i == temporary_focus && val.value != value) &&
-								'candidate',
+								i == temporary_focus &&
+									val.value != value &&
+									'candidate',
 							]}
 							aria-checked={String(selected)}
 							onClick={() => {
@@ -322,8 +327,8 @@ export function Select({
 						</button>
 					);
 				})}
-				{(allowArbitrary && !query) && (
-					<div class='select-header'>
+				{allowArbitrary && !query && (
+					<div className='select-header'>
 						{tl(trans.select_arbitrary)}
 					</div>
 				)}
@@ -376,6 +381,7 @@ export function Select({
 							value={val.value}
 							selected={val.value == value}
 							key={i}
+							{...exclude}
 						>
 							{select_text(val.text)}
 						</option>
@@ -394,7 +400,7 @@ export function Select({
 		const val = values.find((v) => v.value == value) || { text: value };
 		if (val?.text) indicator.current.replaceChildren(select_text(val.text));
 
-		console.error(value, val);
+		//console.error(value, val);
 
 		select.current.value = value;
 
@@ -430,7 +436,7 @@ export function convert_to_select(button: Element | null) {
 	return;
 
 	button.appendChild(
-		<span class='select-indicator'>
+		<span className='select-indicator'>
 			<Icon name={icons.arrow_down} identifier='select' />
 		</span>,
 	);

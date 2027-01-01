@@ -4,26 +4,26 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { createRef, CSSProperties, ReactNode, Ref } from 'jsx-dom';
-import { SettingLabel } from '@/components/settings/provider/main.tsx';
+import { settings_store } from '@/build/config.ts';
+import { auth, page } from '@/build/page.ts';
+import { clamp_lit, clamp_sat, hex_to_oklch } from '@/build/tools.ts';
 import { tl, trans, translation } from '@/build/trans.ts';
-import { Icon, seasonalIcons } from '@/components/shared/icon.tsx';
+import { season } from '@/components/seasonal.ts';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingInput } from '@/components/settings/provider/input.tsx';
+import { SettingLabel } from '@/components/settings/provider/main.tsx';
+import { SettingRange } from '@/components/settings/provider/range.tsx';
 import {
 	colour,
 	colour_set,
 	colour_type,
 } from '@/components/settings/swatch.ts';
-import { season } from '@/components/seasonal.ts';
-import { formatHex } from 'culori';
-import namer from 'color-namer';
-import { SettingRange } from '@/components/settings/provider/range.tsx';
-import { SettingInput } from '@/components/settings/provider/input.tsx';
-import { clamp_lit, clamp_sat, hex_to_oklch } from '@/build/tools.ts';
-import { auth, page } from '@/build/page.ts';
+import { Icon, seasonalIcons } from '@/components/shared/icon.tsx';
 import { useSeasons, useSettings } from '@/page.tsx';
-import { settings_store } from '@/build/config.ts';
 import { WithChildren } from '@/types/generic.tsx';
+import namer from 'color-namer';
+import { formatHex } from 'culori';
+import { createRef, CSSProperties, ReactNode, Ref } from 'jsx-dom';
 
 interface SettingColourProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -332,10 +332,9 @@ export function SettingColour({
 				lit: recent.lit,
 			},
 		})),
-		...Array.from(
-			{ length: Math.max(0, 5 - 1 - recents.length) },
-			() => ({ type: 'placeholder' }),
-		),
+		...Array.from({ length: Math.max(0, 5 - 1 - recents.length) }, () => ({
+			type: 'placeholder',
+		})),
 	];
 
 	const info = createRef();
@@ -377,8 +376,8 @@ export function SettingColour({
 
 	const wrap = (
 		<SettingGroup ref={ref}>
-			<div class='setting' data-type='action' ref={presets} />
-			<div class='setting' data-type='action' ref={seasonalPresets} />
+			<div className='setting' data-type='action' ref={presets} />
+			<div className='setting' data-type='action' ref={seasonalPresets} />
 			<SettingInput
 				name={tl(trans.convert_from_hex)}
 				type='colour'
@@ -440,19 +439,17 @@ export function SettingColour({
 		list = [];
 
 		if (
-			colour.type == 'default' && (
-				colour.hue != defaultColour.sets!.hue ||
+			colour.type == 'default' &&
+			(colour.hue != defaultColour.sets!.hue ||
 				colour.sat != defaultColour.sets!.sat ||
-				colour.lit != defaultColour.sets!.lit
-			)
+				colour.lit != defaultColour.sets!.lit)
 		) {
 			colour.type = 'customise';
 		} else if (
-			colour.type == 'avatar' && (
-				colour.hue != avatarColour.sets!.hue ||
+			colour.type == 'avatar' &&
+			(colour.hue != avatarColour.sets!.hue ||
 				colour.sat != avatarColour.sets!.sat ||
-				colour.lit != avatarColour.sets!.lit
-			)
+				colour.lit != avatarColour.sets!.lit)
 		) {
 			colour.type = 'customise';
 		}
@@ -468,15 +465,18 @@ export function SettingColour({
 					lit: colour.lit,
 				},
 				displays: {
-					hue: colour.hue == settings_store.hue.default
-						? `var(--hue-seasonal, ${settings_store.hue.default})`
-						: String(colour.hue),
-					sat: colour.sat == settings_store.sat.default
-						? `var(--sat-seasonal, ${settings_store.sat.default})`
-						: String(colour.sat),
-					lit: colour.lit == settings_store.lit.default
-						? `var(--lit-seasonal, ${settings_store.lit.default})`
-						: String(colour.lit),
+					hue:
+						colour.hue == settings_store.hue.default
+							? `var(--hue-seasonal, ${settings_store.hue.default})`
+							: String(colour.hue),
+					sat:
+						colour.sat == settings_store.sat.default
+							? `var(--sat-seasonal, ${settings_store.sat.default})`
+							: String(colour.sat),
+					lit:
+						colour.lit == settings_store.lit.default
+							? `var(--lit-seasonal, ${settings_store.lit.default})`
+							: String(colour.lit),
 				},
 			},
 		];
@@ -485,7 +485,7 @@ export function SettingColour({
 			<>
 				<SettingLabel name={tl(trans.presets)} />
 				<div
-					class={['info', 'swatch-info']}
+					className={['info', 'swatch-info']}
 					ref={info}
 					onMouseEnter={() => {
 						info.current.classList.add('has-hover');
@@ -535,15 +535,22 @@ export function SettingColour({
 			</>,
 		);
 
-		seasonalPresets.current.setAttribute('data-hidden', String(seasonal.length == 0 || !season));
+		seasonalPresets.current.setAttribute(
+			'data-hidden',
+			String(seasonal.length == 0 || !season),
+		);
 
 		if (seasonal.length > 0 && season) {
 			seasonalPresets.current.setAttribute('data-season', season.id);
 			seasonalPresets.current.replaceChildren(
 				<>
-					<SettingLabel icon={seasonalIcons[season.id]} name={tl(trans.seasonal.listing[season.id])} body={tl(trans.seasonal.exclusive)} />
+					<SettingLabel
+						icon={seasonalIcons[season.id]}
+						name={tl(trans.seasonal.listing[season.id])}
+						body={tl(trans.seasonal.exclusive)}
+					/>
 					<div
-						class={['info', 'swatch-info']}
+						className={['info', 'swatch-info']}
 						ref={seasonalInfo}
 						onMouseEnter={() => {
 							seasonalInfo.current.classList.add('has-hover');
@@ -612,11 +619,9 @@ export function SettingColour({
 
 		if (
 			colour.type == 'avatar' &&
-			(
-				colour.hue != avatarColour.sets?.hue ||
+			(colour.hue != avatarColour.sets?.hue ||
 				colour.sat != avatarColour.sets?.sat ||
-				colour.lit != avatarColour.sets?.lit
-			)
+				colour.lit != avatarColour.sets?.lit)
 		) {
 			colour.type = 'customise';
 		}
@@ -645,25 +650,29 @@ export function SettingColour({
 	}
 }
 
-function isActive(
-	entry: colour,
-	colour: ColourResponse,
-) {
+function isActive(entry: colour, colour: ColourResponse) {
 	if (
 		entry.type == 'placeholder' &&
 		!['colour', 'customise'].includes(colour.type)
-	) return false;
+	)
+		return false;
 
 	if (colour.type == 'season') {
 		if (!entry.sets || entry.type != 'season') return false;
 
-		return entry.sets.hue == colour.hue && entry.sets.sat == colour.sat &&
-			entry.sets.lit == colour.lit;
+		return (
+			entry.sets.hue == colour.hue &&
+			entry.sets.sat == colour.sat &&
+			entry.sets.lit == colour.lit
+		);
 	} else if (colour.type == 'colour' || entry.type == 'placeholder') {
 		if (!entry.sets) return false;
 
-		return entry.sets.hue == colour.hue && entry.sets.sat == colour.sat &&
-			entry.sets.lit == colour.lit;
+		return (
+			entry.sets.hue == colour.hue &&
+			entry.sets.sat == colour.sat &&
+			entry.sets.lit == colour.lit
+		);
 	} else {
 		return entry.type == colour.type;
 	}
@@ -673,52 +682,40 @@ interface SwatchGroupProps {
 	children: ReactNode;
 }
 
-function SwatchGroup({
-	children,
-}: SwatchGroupProps) {
-	return (
-		<div class={['swatch-group', 'palette']}>
-			{children}
-		</div>
-	);
+function SwatchGroup({ children }: SwatchGroupProps) {
+	return <div className={['swatch-group', 'palette']}>{children}</div>;
 }
 
 type SwatchLabelElement = HTMLElement & {
 	displays: colour_set;
 	label: string | translation;
-}
+};
 
-function SwatchLabel({
-	ref
-}: WithChildren) {
+function SwatchLabel({ ref }: WithChildren) {
 	let displays: colour_set | null;
 	let label: string | null;
 
 	const elem = (
-		<strong
-			class={['swatch-name', 'colourful']}
-			ref={ref}
-		>
+		<strong className={['swatch-name', 'colourful']} ref={ref}>
 			...
 		</strong>
 	) as SwatchLabelElement;
 
 	function update() {
 		elem.style.removeProperty('--hue-over');
-		if (displays) elem.style.setProperty('--hue-over', String(displays.hue));
+		if (displays)
+			elem.style.setProperty('--hue-over', String(displays.hue));
 
 		elem.style.removeProperty('--sat-over');
-		if (displays) elem.style.setProperty('--sat-over', String(displays.sat));
+		if (displays)
+			elem.style.setProperty('--sat-over', String(displays.sat));
 
 		elem.style.removeProperty('--lit-over');
-		if (displays) elem.style.setProperty('--lit-over', String(displays.lit));
+		if (displays)
+			elem.style.setProperty('--lit-over', String(displays.lit));
 
 		if (label) {
-			elem.replaceChildren(
-				<>
-					{tl(label)}
-				</>
-			);
+			elem.replaceChildren(<>{tl(label)}</>);
 		}
 	}
 
@@ -726,21 +723,21 @@ function SwatchLabel({
 		set(v: colour_set) {
 			displays = v;
 			update();
-		}
+		},
 	});
 
 	Object.defineProperty(elem, 'label', {
 		set(v: string) {
 			label = v;
 			update();
-		}
+		},
 	});
 
 	return elem;
 }
 
 function SwatchSeparator() {
-	return <div class={['sep', 'swatch-sep']} />;
+	return <div className={['sep', 'swatch-sep']} />;
 }
 
 interface ColourSwatchProps {
@@ -752,11 +749,12 @@ interface ColourSwatchProps {
 	onMouseLeave?: () => void;
 }
 
-type ColourSwatchElement = ReactNode & HTMLButtonElement & {
-	colour: colour;
-	label: ReactNode | null;
-	active: boolean;
-};
+type ColourSwatchElement = ReactNode &
+	HTMLButtonElement & {
+		colour: colour;
+		label: ReactNode | null;
+		active: boolean;
+	};
 
 export function ColourSwatch({
 	colour,
@@ -764,7 +762,7 @@ export function ColourSwatch({
 	onChange,
 	onActive,
 	onMouseEnter,
-	onMouseLeave
+	onMouseLeave,
 }: ColourSwatchProps) {
 	if (!colour.type) colour.type = 'colour';
 
@@ -776,15 +774,17 @@ export function ColourSwatch({
 	) {
 		const preview = (
 			<div
-				class='colour-preview colourful'
+				className='colour-preview colourful'
 				data-bleh--theme='oled'
 				data-bleh--theme_type='dark'
-				style={displays &&
-					{
+				style={
+					displays &&
+					({
 						'--hue-over': displays.hue,
 						'--sat-over': displays.sat,
 						'--lit-over': displays.lit,
-					} as CSSProperties}
+					} as CSSProperties)
+				}
 			/>
 		);
 
@@ -801,16 +801,17 @@ export function ColourSwatch({
 	const swatch = (
 		<button
 			type='button'
-			class={['swatch-container']}
+			className={['swatch-container']}
 			onClick={() => {
 				active = !active;
 
 				if (onChange) {
 					onChange({
 						...colour,
-						type: colour.type == 'placeholder'
-							? 'customise'
-							: colour.type,
+						type:
+							colour.type == 'placeholder'
+								? 'customise'
+								: colour.type,
 					});
 				}
 
@@ -822,31 +823,35 @@ export function ColourSwatch({
 			onMouseLeave={onMouseLeave}
 		>
 			<div
-				class={['swatch', 'colourful']}
+				className={['swatch', 'colourful']}
 				data-swatch-type={colour.type}
-				style={displays &&
-					{
+				style={
+					displays &&
+					({
 						'--hue-over': displays.hue,
 						'--sat-over': displays.sat,
 						'--lit-over': displays.lit,
-					} as CSSProperties}
+					} as CSSProperties)
+				}
 			>
 				<span
-					class='swatch-icon-container'
+					className='swatch-icon-container'
 					data-season={colour.seasonal || 'none'}
 				>
 					<Icon mask={false} identifier='swatch' />
 				</span>
 			</div>
-			<div class='swatch-inner'>
+			<div className='swatch-inner'>
 				<strong
-					class={['swatch-name', 'colourful']}
-					style={displays &&
-						{
+					className={['swatch-name', 'colourful']}
+					style={
+						displays &&
+						({
 							'--hue-over': displays.hue,
 							'--sat-over': displays.sat,
 							'--lit-over': displays.lit,
-						} as CSSProperties}
+						} as CSSProperties)
+					}
 				>
 					{colour.label && tl(colour.label)}
 				</strong>
@@ -896,10 +901,7 @@ interface ColourTileProps {
 	style?: string;
 }
 
-export function ColourTile({
-	type,
-	style,
-}: ColourTileProps) {
+export function ColourTile({ type, style }: ColourTileProps) {
 	let text: ReactNode;
 	const number = type.slice(-1);
 
@@ -912,22 +914,19 @@ export function ColourTile({
 	}
 
 	return (
-		<div class='colour-tile-wrap'>
+		<div className='colour-tile-wrap'>
 			<div
-				class={['colour-tile', 'mini', 'colourful', type]}
+				className={['colour-tile', 'mini', 'colourful', type]}
 				style={style}
 			/>
-			<div class='colour-tile-type'>{text}</div>
+			<div className='colour-tile-type'>{text}</div>
 		</div>
 	);
 }
 
-export function ColourTiles({
-	ref,
-	children,
-}: WithChildren) {
+export function ColourTiles({ ref, children }: WithChildren) {
 	return (
-		<div class='colour-tiles' ref={ref as Ref<HTMLDivElement>}>
+		<div className='colour-tiles' ref={ref as Ref<HTMLDivElement>}>
 			{children}
 		</div>
 	);

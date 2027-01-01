@@ -13,12 +13,13 @@
 .artist-similar-artists-sidebar-item-image,
 .column-tracks-item-image {
 	&:after {
-		content: "" !important;
+		content: '' !important;
 		display: block !important;
 		position: absolute;
 		inset: 0;
 		background-image: var(--gloss-image) !important;
-		background-size: 100% !important;
+		background-size: cover !important;
+		background-repeat: no-repeat !important;
 		opacity: var(--gloss);
 		mix-blend-mode: var(--gloss-mix);
 		pointer-events: none;
@@ -27,12 +28,12 @@
 		border-radius: inherit;
 
 		--mask2: var(--grid-mask, none);
-		mask-image: var(--mask2) !important;
-		-webkit-mask-image: var(--mask2) !important;
-		mask-repeat: repeat !important;
-		-webkit-mask-repeat: repeat !important;
-		mask-size: contain !important;
-		-webkit-mask-size: contain !important;
+		mask-image: var(--mask2);
+		-webkit-mask-image: var(--mask2);
+		mask-repeat: repeat;
+		-webkit-mask-repeat: repeat;
+		mask-size: contain;
+		-webkit-mask-size: contain;
 	}
 }
 
@@ -40,7 +41,8 @@
 .artist-similar-artists-sidebar-item-image img,
 .cover-art > img,
 .similar-items-sidebar-item-image img,
-:is(.music-bookmarks-artists-item-image, .music-bookmarks-albums-item-image) img {
+:is(.music-bookmarks-artists-item-image, .music-bookmarks-albums-item-image)
+	img {
 	position: static;
 	aspect-ratio: 1 / 1;
 	display: block;

@@ -23,7 +23,15 @@ h3 {
 }
 
 /*     CARD HEAD     */
-h2:not(.count, .mask-multi-text, .mask-text, .sr-only, .js-gallery-heading, .top-item-modal-header, .page-header-artist),
+h2:not(
+	.count,
+	.mask-multi-text,
+	.mask-text,
+	.sr-only,
+	.js-gallery-heading,
+	.top-item-modal-header,
+	.page-header-artist
+),
 h3.text-18,
 h2.text-18,
 .subpage-title:not(.subpage-breadcrumb + .subpage-title, .js-gallery-heading),
@@ -81,6 +89,10 @@ h2.text-18,
 	}
 
 	&.music-section-heading {
+		font-family: var(--font-head) !important;
+		letter-spacing: var(--font-head-spacing);
+		font-size: 24px !important;
+		line-height: 28px !important;
 		margin: 0 !important;
 		text-align: left;
 
@@ -89,7 +101,7 @@ h2.text-18,
 		}
 	}
 
-	&>.new-badge {
+	& > .new-badge {
 		margin-left: 6px;
 	}
 }
@@ -109,6 +121,7 @@ h2.text-18,
 
 .chart-heading {
 	font-family: var(--font-head) !important;
+	letter-spacing: var(--font-head-spacing);
 	font-size: 40px !important;
 	line-height: 50px !important;
 	margin-bottom: unset !important;

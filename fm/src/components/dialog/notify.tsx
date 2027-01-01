@@ -7,14 +7,14 @@
 import { log } from '@/build/log';
 import { page } from '@/build/page';
 import { tl, trans } from '@/build/trans';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { createRef, ReactNode } from 'jsx-dom';
 import { Button } from '@/components/button/button.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import { IconLabel } from '@/components/text/text.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 export function load_notifications() {
 	if (!page.structure.notifications) {
-		const notification_host = <div class='bleh-notifications' />;
+		const notification_host = <div className='bleh-notifications' />;
 		page.structure.notifications = notification_host;
 		document.body.appendChild(notification_host);
 	}
@@ -103,11 +103,7 @@ export function notify({
 
 	actions.push({
 		onClick: () => notify_rm(notif),
-		children: (
-			<IconLabel icon={icons.x}>
-				{tl(trans.close)}
-			</IconLabel>
-		),
+		children: <IconLabel icon={icons.x}>{tl(trans.close)}</IconLabel>,
 	});
 
 	if (progress && persist) persist = false;
@@ -115,16 +111,16 @@ export function notify({
 	const information = createRef();
 	const bar = createRef();
 
-	console.error(actions);
+	//console.error(actions);
 
 	const notif = (
-		<div class={['bleh-notification']} data-notification-type={type}>
+		<div className={['bleh-notification']} data-notification-type={type}>
 			<div
-				class='bleh-notification-icon-wrap'
+				className='bleh-notification-icon-wrap'
 				data-notification-type={type}
 			>
 				<div
-					class={['bleh-notification-icon-back', 'colourful']}
+					className={['bleh-notification-icon-back', 'colourful']}
 					data-notification-type={type}
 				/>
 				<Icon
@@ -133,13 +129,13 @@ export function notify({
 					data-notification-type={type}
 				/>
 			</div>
-			<div class='bleh-notification-body' ref={information} />
+			<div className='bleh-notification-body' ref={information} />
 			{!persist && (
-				<div class='notification-progress'>
-					<div class='notification-progress-fill' ref={bar} />
+				<div className='notification-progress'>
+					<div className='notification-progress-fill' ref={bar} />
 				</div>
 			)}
-			<div class='notification-actions'>
+			<div className='notification-actions'>
 				{actions.map((action) => {
 					return (
 						<Button

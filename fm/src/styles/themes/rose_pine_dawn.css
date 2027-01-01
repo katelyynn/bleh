@@ -89,7 +89,7 @@ body,
 
 		--shout-tree: oklch(var(--b2) / 30%);
 
-		--auth-bg-opacity: 0.5;
+		--auth-bg-opacity: 0.1;
 		--snowflake-opacity: 1;
 
 		--card-gradient: oklch(var(--k4) / 16%);

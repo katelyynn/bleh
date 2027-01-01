@@ -18,7 +18,7 @@ export function SettingsFooter({
 	children,
 }: SettingsFooterProps) {
 	return (
-		<div class={['settings-footer', end && 'end', gap && 'gap']}>
+		<div className={['settings-footer', end && 'end', gap && 'gap']}>
 			{children}
 		</div>
 	);

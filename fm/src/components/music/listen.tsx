@@ -4,22 +4,22 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
-import { load_profile_cache_externally } from '@/pages/profile/profile.tsx';
-import { SponsorUsername } from '@/components/user/name.tsx';
-import { lang, tl, trans } from '@/build/trans.ts';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { avatar } from '@/components/shared/avatar.ts';
-import { header_colour } from '@/components/page/colour.ts';
-import { SeeMore } from '@/components/text/see_more.tsx';
 import { root } from '@/build/page.ts';
-import { redirect } from '@/components/music/music.tsx';
 import { clean_number, lazy } from '@/build/tools.ts';
+import { lang, tl, trans } from '@/build/trans.ts';
 import { parse_scrobbles_as_rank } from '@/components/music/colourful_counts.js';
+import { redirect } from '@/components/music/music.tsx';
+import { colourFromImage } from '@/components/page/colour.ts';
 import {
 	Keybind,
 	KeybindList,
 } from '@/components/settings/clickables/keybind.tsx';
+import { avatar } from '@/components/shared/avatar.ts';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { SeeMore } from '@/components/text/see_more.tsx';
+import { SponsorUsername } from '@/components/user/name.tsx';
+import { load_profile_cache_externally } from '@/pages/profile/profile.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface ListenBoardProps {
 	url?: string;
@@ -45,11 +45,11 @@ export function ListenBoard({
 	const expand_hint = createRef();
 
 	const elem = (
-		<div class='listen-board-wrap'>
-			<div class='listen-board' ref={board}>
+		<div className='listen-board-wrap'>
+			<div className='listen-board' ref={board}>
 				{children}
-				{(extra > 0) && (
-					<div class='listen-board-expand-hint' ref={expand_hint}>
+				{extra > 0 && (
+					<div className='listen-board-expand-hint' ref={expand_hint}>
 						<SeeMore
 							icon={icons.arrow_down}
 							onClick={() => {
@@ -65,9 +65,9 @@ export function ListenBoard({
 				)}
 			</div>
 			{(url || others) && (
-				<div class='listen-board-row'>
-					{(others && url) && (
-						<div class='left-align-row'>
+				<div className='listen-board-row'>
+					{others && url && (
+						<div className='left-align-row'>
 							<SeeMore
 								href={`${root}music/${url}/+listeners/you-know`}
 								iconPlacement='left'
@@ -78,7 +78,7 @@ export function ListenBoard({
 						</div>
 					)}
 					{url && (
-						<div class='right-align-row'>
+						<div className='right-align-row'>
 							<SeeMore
 								iconPlacement='left'
 								icon={icons.plus}
@@ -96,9 +96,9 @@ export function ListenBoard({
 					)}
 				</div>
 			)}
-			<div class='listen-board-input-wrap' ref={input_wrap}>
+			<div className='listen-board-input-wrap' ref={input_wrap}>
 				<input
-					class='listen-board-input'
+					className='listen-board-input'
 					ref={input}
 					placeholder={tl(trans.enter_username) as string}
 					onKeyDown={(e) => {
@@ -113,8 +113,7 @@ export function ListenBoard({
 
 						e.preventDefault();
 
-						window.location.href =
-							`${root}user/${input.current.value.trim()}/library/music/${redirect()}${url}`;
+						window.location.href = `${root}user/${input.current.value.trim()}/library/music/${redirect()}${url}`;
 					}}
 					onBlur={() => {
 						if (typing) {
@@ -123,7 +122,7 @@ export function ListenBoard({
 						}
 					}}
 				/>
-				<span class='listen-board-input-hint'>
+				<span className='listen-board-input-hint'>
 					{tl(trans.value_to_close, {
 						v: (
 							<KeybindList text>
@@ -188,25 +187,26 @@ export function Listen({
 
 	const elem = (
 		<a
-			class={['listen-board-item', 'colourful']}
-			href={url &&
-				`${root}user/${name}/library/music/${redirect()}${url}`}
+			className={['listen-board-item', 'colourful']}
+			href={
+				url && `${root}user/${name}/library/music/${redirect()}${url}`
+			}
 		>
-			<span class='listen-board-item-bg' ref={bg} />
+			<span className='listen-board-item-bg' ref={bg} />
 			<span
-				class={['listen-board-item-image', 'avatar']}
+				className={['listen-board-item-image', 'avatar']}
 				ref={item_image}
 			/>
-			<span class='listen-board-item-info'>
+			<span className='listen-board-item-info'>
 				<span
-					class={['listen-board-item-name', 'colourful']}
+					className={['listen-board-item-name', 'colourful']}
 					ref={item_name}
 				>
 					<SponsorUsername>{name}</SponsorUsername>
 				</span>
-				<span class='listen-board-item-plays' ref={item_plays} />
+				<span className='listen-board-item-plays' ref={item_plays} />
 			</span>
-			<Icon name={icons.arrow_right} />
+			<Icon name={icons.chevronRight} />
 		</a>
 	);
 
@@ -223,7 +223,7 @@ export function Listen({
 			if (last_image != image) {
 				last_image = image;
 
-				header_colour(
+				colourFromImage(
 					(
 						<img src={avatar(image, 'avatar300s')} />
 					) as HTMLImageElement,
@@ -234,7 +234,7 @@ export function Listen({
 		} else {
 			bg.current.style.removeProperty('background-image');
 			item_image.current.replaceChildren(
-				<img class='missing-image' />,
+				<img className='missing-image' />,
 			);
 		}
 
@@ -274,6 +274,8 @@ export function Listen({
 					);
 				}
 			}
+
+			elem.removeAttribute('data-no-preload');
 		} else {
 			if (waitForHover) {
 				item_plays.current.classList.add('waiting-for-hover');
@@ -288,6 +290,8 @@ export function Listen({
 					<Icon name={icons.spinner} />,
 				);
 			}
+
+			elem.setAttribute('data-no-preload', '');
 		}
 	}
 
@@ -311,13 +315,17 @@ export function Listen({
 				request();
 			});
 		} else {
-			elem.addEventListener('mouseenter', () => {
-				request();
-				waitForHover = false;
-				update();
-			}, {
-				once: true,
-			});
+			elem.addEventListener(
+				'mouseenter',
+				() => {
+					request();
+					waitForHover = false;
+					update();
+				},
+				{
+					once: true,
+				},
+			);
 		}
 	}
 

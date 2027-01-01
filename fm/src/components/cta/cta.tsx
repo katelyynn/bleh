@@ -4,8 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactNode } from 'jsx-dom';
 import { Icon } from '@/components/shared/icon.tsx';
+import { ReactNode } from 'jsx-dom';
+import { Div } from '../jsx/elements';
 
 interface CtaProps {
 	icon?: string;
@@ -27,26 +28,31 @@ export function Cta({
 	if (label) {
 		return (
 			<section
-				class={[
+				className={[
 					'cta',
 					colourful && 'colourful',
 					className,
 					first && 'first priority',
+					'new-cta',
 				]}
 			>
-				<label class='cta-label'>
-					{icon && <Icon name={icon} />}
-					<strong>{label}</strong>
-				</label>
-				<div class='cta-actions'>
-					{children}
-				</div>
+				{icon && (
+					<Div className='cta-icon'>
+						<Icon name={icon} />
+					</Div>
+				)}
+				<Div className='cta-content'>
+					<label className='cta-label'>
+						<strong>{label}</strong>
+					</label>
+					<div className='cta-actions'>{children}</div>
+				</Div>
 			</section>
 		);
 	}
 
 	return (
-		<section class={['cta', colourful && 'colourful', className]}>
+		<section className={['cta', colourful && 'colourful', className]}>
 			<strong>{children}</strong>
 		</section>
 	);

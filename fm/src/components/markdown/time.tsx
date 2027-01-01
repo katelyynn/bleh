@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { tl, trans } from '@/build/trans.ts';
 import { ReactElement } from 'jsx-dom';
 import { DateTime } from 'luxon';
-import { tl, trans } from '@/build/trans.ts';
 import tippy from 'tippy.js';
 
 export function time(body: ReactElement) {

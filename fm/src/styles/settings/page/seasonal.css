@@ -18,8 +18,12 @@
 	display: flex;
 	justify-content: center;
 	height: 2px;
-	background: linear-gradient(90deg, transparent, oklch(var(--b2) / 60%),
-			transparent);
+	background: linear-gradient(
+		90deg,
+		transparent,
+		oklch(var(--b2) / 60%),
+		transparent
+	);
 	border-radius: var(--radius-s);
 }
 
@@ -31,7 +35,7 @@
 
 	margin-top: -2px;
 
-	&:not([data-season="none"]) {
+	&:not([data-season='none']) {
 		--hue-over: var(--hue-seasonal);
 		--sat-over: var(--sat-seasonal);
 		--lit-over: var(--lit-seasonal);
@@ -56,15 +60,15 @@
 	width: 130px;
 	flex: 1;
 
-	&:not([data-season-type="current"]) {
+	&:not([data-season-type='current']) {
 		opacity: 0.7;
 	}
 
 	position: relative;
 
-	&[data-season-type="prev"],
-	&[data-season-type="next"] {
-		&>.seasonal-icon {
+	&[data-season-type='prev'],
+	&[data-season-type='next'] {
+		& > .seasonal-icon {
 			scale: 0.8;
 		}
 	}
@@ -76,8 +80,8 @@
 	background-color: oklch(var(--k4));
 	pointer-events: none;
 
-	&:not([data-season-type="current"]),
-	&[data-season="none"] {
+	&:not([data-season-type='current']),
+	&[data-season='none'] {
 		display: none;
 	}
 
@@ -85,21 +89,29 @@
 	--sat-over: var(--sat-seasonal);
 	--lit-over: var(--lit-seasonal);
 
-	&[data-season="pride"] {
-		background-image: linear-gradient(180deg, var(--graph-colour-0) 10%,
-				var(--graph-colour-1) 23%, var(--graph-colour-2) 38%,
-				var(--graph-colour-5) 55%, var(--graph-colour-7) 67%,
-				var(--graph-colour-9) 100%);
+	&[data-season='pride'] {
+		background-image: linear-gradient(
+			180deg,
+			var(--graph-colour-0) 10%,
+			var(--graph-colour-1) 23%,
+			var(--graph-colour-2) 38%,
+			var(--graph-colour-5) 55%,
+			var(--graph-colour-7) 67%,
+			var(--graph-colour-9) 100%
+		);
 	}
 
-	&[data-season="fall"] {
-		background-image: linear-gradient(180deg, oklch(var(--k4)) 30%,
-				oklch(var(--white)));
+	&[data-season='fall'] {
+		background-image: linear-gradient(
+			180deg,
+			oklch(var(--k4)) 30%,
+			oklch(var(--white))
+		);
 	}
 
 	z-index: 0;
 
-	--mask: radial-gradient(at bottom center, #FFFFFF, transparent 60%);
+	--mask: radial-gradient(at bottom center, #ffffff, transparent 60%);
 	mask-image: var(--mask);
 	-webkit-mask-image: var(--mask);
 
@@ -114,8 +126,14 @@
 
 	z-index: 3;
 
-	&:not([data-season="none"]) {
-		--mask-colour: linear-gradient(180deg, oklch(var(--l2-c)) 10%, oklch(var(--l3-c)) 40%, oklch(var(--l3-c)) 65%, oklch(var(--l4-c)) 90%);
+	&:not([data-season='none']) {
+		--mask-colour: linear-gradient(
+			180deg,
+			oklch(var(--l2-c)) 10%,
+			oklch(var(--l3-c)) 40%,
+			oklch(var(--l3-c)) 65%,
+			oklch(var(--l4-c)) 90%
+		);
 
 		--hue-over: var(--hue-seasonal);
 		--sat-over: var(--sat-seasonal);
@@ -128,7 +146,7 @@
 
 	z-index: 3;
 
-	&:not([data-season="none"]) {
+	&:not([data-season='none']) {
 		color: oklch(var(--l3-c));
 
 		--hue-over: var(--hue-seasonal);
@@ -136,11 +154,16 @@
 		--lit-over: var(--lit-seasonal);
 	}
 
-	&[data-season="pride"] {
-		background-image: linear-gradient(90deg, var(--graph-colour-0) 10%,
-				var(--graph-colour-1) 23%, var(--graph-colour-2) 38%,
-				var(--graph-colour-5) 55%, var(--graph-colour-7) 67%,
-				var(--graph-colour-9) 100%);
+	&[data-season='pride'] {
+		background-image: linear-gradient(
+			90deg,
+			var(--graph-colour-0) 10%,
+			var(--graph-colour-1) 23%,
+			var(--graph-colour-2) 38%,
+			var(--graph-colour-5) 55%,
+			var(--graph-colour-7) 67%,
+			var(--graph-colour-9) 100%
+		);
 		background-clip: text;
 		-webkit-background-clip: text;
 		-webkit-text-fill-color: transparent;
@@ -154,44 +177,44 @@
 	z-index: 3;
 }
 
-.seasonal-icon>.bleh-icon,
+.seasonal-icon > .bleh-icon,
 .bleh-seasonal-icon {
 	--icon: var(--mask, var(--icon-16-season));
 
-	&[data-season="easter"] {
+	&[data-season='easter'] {
 		--mask: var(--icon-16-egg);
 	}
 
-	&[data-season="pride"] {
+	&[data-season='pride'] {
 		--mask: var(--icon-16-pride);
 	}
 
-	&[data-season="summer"] {
+	&[data-season='summer'] {
 		--mask: var(--icon-16-summer);
 	}
 
-	&[data-season="halloween"] {
+	&[data-season='halloween'] {
 		--mask: var(--icon-16-pumpkin);
 	}
 
-	&[data-season="pre_fall"] {
+	&[data-season='pre_fall'] {
 		--mask: var(--icon-16-fall);
 	}
 
-	&[data-season="fall"] {
+	&[data-season='fall'] {
 		--mask: var(--icon-16-snow);
 	}
 
-	&[data-season="christmas"] {
+	&[data-season='christmas'] {
 		--mask: var(--icon-16-christmas);
 	}
 
-	&[data-season="new_years"] {
+	&[data-season='new_years'] {
 		--mask: var(--icon-16-new-years);
 	}
 }
 
-.bleh-icon[data-season="pride"] {
+.bleh-icon[data-season='pride'] {
 	background-color: unset !important;
 	background-image: var(--pride) !important;
 	background-size: 100% !important;

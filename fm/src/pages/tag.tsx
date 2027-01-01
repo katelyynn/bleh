@@ -8,21 +8,14 @@ import { log } from '@/build/log';
 import { gendered_pattern, page } from '@/build/page';
 import { desanitise } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { checkup_page_structure } from '@/components/page/structure';
-import { register_background, update_page, useSettings } from '../page';
-import {
-	bleh_wiki,
-	bleh_wiki_editor,
-	bleh_wiki_history,
-} from '@/pages/music/wiki';
+import { SideActions } from '@/components/button/side.tsx';
 import { page_header_title } from '@/components/music/header';
+import { colourFromImage } from '@/components/page/colour.ts';
+import { append_header, PageHeader } from '@/components/page/header.tsx';
+import { checkup_page_structure } from '@/components/page/structure';
+import { avatar } from '@/components/shared/avatar.ts';
 import { Icon, icons } from '@/components/shared/icon';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
-import { SideActions } from '@/components/button/side.tsx';
-import { append_header, PageHeader } from '@/components/page/header.tsx';
-import { SubText } from '@/components/text/sub.tsx';
-import { createRef, ReactNode } from 'jsx-dom';
-import { PanelTop } from '@/components/text/see_more.tsx';
 import {
 	ProfileSummary,
 	ProfileSummaryAside,
@@ -30,8 +23,15 @@ import {
 	ProfileSummaryMain,
 	ProfileSummarySeparator,
 } from '@/components/summary/summary.tsx';
-import { avatar } from '@/components/shared/avatar.ts';
-import { header_colour } from '@/components/page/colour.ts';
+import { PanelTop } from '@/components/text/see_more.tsx';
+import { SubText } from '@/components/text/sub.tsx';
+import {
+	bleh_wiki,
+	bleh_wiki_editor,
+	bleh_wiki_history,
+} from '@/pages/music/wiki';
+import { createRef, ReactNode } from 'jsx-dom';
+import { register_background, update_page, useSettings } from '../page';
 
 export function bleh_tags() {
 	const tag_header = document.body.querySelector(
@@ -67,11 +67,7 @@ export function bleh_tags() {
 	//const same_page = is_same_page();
 
 	const redesigned_tag_header = (
-		<PageHeader
-			icon={icons.tag}
-			type='tag'
-			name={title}
-		/>
+		<PageHeader icon={icons.tag} type='tag' name={title} />
 	);
 
 	const background = document.body.querySelector(
@@ -79,10 +75,10 @@ export function bleh_tags() {
 	);
 	if (background) {
 		register_background(
-			background.style.getPropertyValue('background-image').replace(
-				'url("',
-				'',
-			).replace('")', ''),
+			background.style
+				.getPropertyValue('background-image')
+				.replace('url("', '')
+				.replace('")', ''),
 		);
 	} else {
 		register_background();
@@ -115,13 +111,13 @@ export function bleh_tags() {
 		}
 
 		const row = (
-			<div class='metadata-row'>
+			<div className='metadata-row'>
 				{related && (
-					<div class='metadata-group'>
+					<div className='metadata-group'>
 						<SubText className='music-small-header'>
 							{tl(trans.related_to)}
 						</SubText>
-						<div class='catalogue-tags' ref={tags}>
+						<div className='catalogue-tags' ref={tags}>
 							{related as ReactNode}
 						</div>
 					</div>
@@ -134,7 +130,7 @@ export function bleh_tags() {
 		page.structure.main!.insertBefore(
 			<ProfileSummary music>
 				<PanelTop margin={false}>
-					<h2 class='summary-title'>{tl(trans.about)}</h2>
+					<h2 className='summary-title'>{tl(trans.about)}</h2>
 				</PanelTop>
 				<ProfileSummaryMain>
 					<ProfileSummaryContent>
@@ -157,9 +153,8 @@ export function bleh_tags() {
 			page.structure.main!.firstElementChild,
 		);
 
-		const bookmark_form = page.structure.side!.querySelector(
-			':scope > div',
-		);
+		const bookmark_form =
+			page.structure.side!.querySelector(':scope > div');
 
 		const side = <SideActions />;
 
@@ -207,8 +202,9 @@ export function bleh_tags() {
 export function bleh_tags_large(observer = page.structure.main) {
 	const tags = observer.querySelectorAll('.big-tags-item-wrap');
 	tags.forEach((tag) => {
-		const text = tag.querySelector('.big-tags-item-name').textContent
-			.trim();
+		const text = tag
+			.querySelector('.big-tags-item-name')
+			.textContent.trim();
 
 		const result = tag_test(text);
 
@@ -263,45 +259,37 @@ interface RecommendedProps {
 	image: HTMLImageElement;
 }
 
-function Recommended({
-	name,
-	image,
-}: RecommendedProps) {
+function Recommended({ name, image }: RecommendedProps) {
 	const name_elem = createRef();
 
 	const elem = (
 		<a
-			class={['recommended-goto', 'colourful']}
+			className={['recommended-goto', 'colourful']}
 			href={name.getAttribute('href')!}
 		>
 			<span
-				class='recommended-goto-bg'
+				className='recommended-goto-bg'
 				style={{
-					backgroundImage: `url(${
-						avatar(
-							image.src,
-							'avatar300s',
-						)
-					})`,
+					backgroundImage: `url(${avatar(image.src, 'avatar300s')})`,
 				}}
 			/>
-			<span class='recommended-goto-text'>
-				<span class='recommended-goto-label'>
+			<span className='recommended-goto-text'>
+				<span className='recommended-goto-label'>
 					{tl(trans.recommended)}
 				</span>
 				<span
-					class={['recommended-goto-name', 'colourful']}
+					className={['recommended-goto-name', 'colourful']}
 					ref={name_elem}
 				>
 					{name.textContent.trim()}
 				</span>
 			</span>
-			<Icon name={icons.arrow_right} />
+			<Icon name={icons.chevronRight} />
 		</a>
 	);
 
-	header_colour(
-		<img src={avatar(image.src, 'avatar300s')} /> as HTMLImageElement,
+	colourFromImage(
+		(<img src={avatar(image.src, 'avatar300s')} />) as HTMLImageElement,
 		false,
 		[elem, name_elem.current],
 	);

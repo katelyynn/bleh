@@ -4,21 +4,20 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
+import { settings } from '@/build/config';
+import { log } from '@/build/log.ts';
 import { page } from '@/build/page';
 import { markdown } from '@/components/markdown/markdown';
+import { correct_artist } from '@/components/music/lotus';
 import {
 	patch_avatar,
 	style_name_from_badge,
 } from '@/components/shared/avatar';
-import { correct_artist } from '@/components/music/lotus';
-import { log } from '@/build/log.ts';
+import { html, render } from 'lighterhtml';
+import { colourFromImage } from '../page/colour';
+import { setting } from '../settings/settings';
 import { keys } from '../settings/storage';
 import { is_sponsor } from '../sponsor';
-import { header_colour } from '../page/colour';
-import { useSettings } from '@/page';
-import { setting } from '../settings/settings';
-import { settings } from '@/build/config';
 
 export function bleh_users() {
 	const users = page.structure.main?.querySelectorAll(
@@ -63,10 +62,11 @@ export function patch_user_list_item(user, index, cache = {}) {
 			render(
 				name,
 				html`
-					<span class="username-custom">${cache[name_text]
-						.username}</span>
+					<span class="username-custom"
+						>${cache[name_text].username}</span
+					>
 					<span class="username-original">
-					    <span class="at">@</span>${name_text}
+						<span class="at">@</span>${name_text}
 					</span>
 				`,
 			);
@@ -109,11 +109,13 @@ export function patch_user_list_item(user, index, cache = {}) {
 	const img = avatar.querySelector('img');
 	if (!img.src.endsWith('818148bf682d429dc215c1705eb27b98.png')) {
 		user.appendChild(html.node`
-            <div class="user-background" style="background-image: url(${img.src.replace('/avatar70s/', '/avatar300s/')
-			})" />
+            <div class="user-background" style="background-image: url(${img.src.replace(
+				'/avatar70s/',
+				'/avatar300s/',
+			)})" />
         `);
 
-		header_colour(img, false, [user]);
+		colourFromImage(img, false, [user]);
 	}
 	img.src = img.src.replace('/avatar70s/', '/avatar170s/');
 
@@ -121,36 +123,47 @@ export function patch_user_list_item(user, index, cache = {}) {
 }
 
 export function page_with_users() {
-	const no_data = page.structure.main!.querySelector('.no-data-message') as HTMLElement;
-	const pagination = page.structure.main!.querySelector('.pagination') as HTMLElement;
+	const no_data = page.structure.main!.querySelector(
+		'.no-data-message',
+	) as HTMLElement;
+	const pagination = page.structure.main!.querySelector(
+		'.pagination',
+	) as HTMLElement;
 
-	let no_data_neighbours = page.structure.main!.querySelector(':scope > p') as HTMLElement | undefined;
+	let no_data_neighbours = page.structure.main!.querySelector(
+		':scope > p',
+	) as HTMLElement | undefined;
 	if (no_data_neighbours) no_data_neighbours.classList.add('no-data-message');
 
-	const user_list = page.structure.main!.querySelector('.user-list') as HTMLElement;
+	const user_list = page.structure.main!.querySelector(
+		'.user-list',
+	) as HTMLElement;
 	user_list?.setAttribute('data-list-view', settings.list_view as string);
 
 	const items = user_list?.querySelectorAll('.user-list-item') || [];
-	items.forEach(item => {
+	items.forEach((item) => {
 		item.setAttribute('data-list-view', settings.list_view as string);
 	});
 
 	if (user_list) no_data_neighbours = undefined;
 
 	page.structure.main!.replaceChildren(
-		<section class='users'>
-			{(!no_data && !no_data_neighbours) && setting({
-				id: 'list_view', func: (val: string) => {
-					user_list?.setAttribute('data-list-view', val);
-					items.forEach(item => {
-						item.setAttribute('data-list-view', val);
-					});
-				}
-			})}
+		<section className='users'>
+			{!no_data &&
+				!no_data_neighbours &&
+				setting({
+					id: 'list_view',
+					func: (val: string) => {
+						user_list?.setAttribute('data-list-view', val);
+						items.forEach((item) => {
+							item.setAttribute('data-list-view', val);
+						});
+					},
+				})}
 			{no_data}
 			{no_data_neighbours}
 			{user_list}
 			{pagination}
-		</section>
+		</section>,
 	);
 }

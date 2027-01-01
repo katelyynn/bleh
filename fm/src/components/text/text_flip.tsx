@@ -1,31 +1,31 @@
-import { ReactElement, ReactNode } from "jsx-dom";
+/**
+ * bleh, an extension for the music site Last.fm
+ * Copyright (c) 2024-2026 katelyn and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import { ReactElement, ReactNode } from 'jsx-dom';
+import { Span } from '../jsx/elements';
 
 interface TextFlipProps {
 	items: ReactNode[];
 	interval?: number;
 }
 
-export function TextFlip({
-	items,
-	interval = 2000
-}: TextFlipProps) {
+export function TextFlip({ items, interval = 2000 }: TextFlipProps) {
 	let index = 0;
 	const references: ReactElement[] = [];
 
 	const wrapper = (
-		<span class='text-flipper'>
+		<Span className='text-flipper'>
 			{items.map((item) => {
-				const elem = (
-					<span class='text-flipper-inner'>
-						{item}
-					</span>
-				);
+				const elem = <span className='text-flipper-inner'>{item}</span>;
 
 				references.push(elem);
 
 				return elem;
 			})}
-		</span>
+		</Span>
 	);
 
 	function flip() {

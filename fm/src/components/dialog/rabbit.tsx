@@ -5,22 +5,21 @@
  */
 
 import { auth, page, root } from '@/build/page';
-import { dialog, dialog_rm } from '@/components/dialog/dialog';
-import { html, render } from 'lighterhtml';
-import { input } from '@/components/settings/input';
-import { tl, trans } from '@/build/trans';
-import { save_setting } from '@/components/settings/settings';
 import { sanitise } from '@/build/tools';
-import { compare } from '@/components/minis/compare';
+import { tl, trans } from '@/build/trans';
+import { dialog, dialog_rm } from '@/components/dialog/dialog';
 import { collage } from '@/components/minis/collage';
-import { settings } from '@/build/config';
-import { news } from '@/components/news';
-import { ff } from '@/components/settings/sku';
+import { compare } from '@/components/minis/compare';
 import { redirect } from '@/components/music/music';
-import { open_starred_friend_window } from '@/pages/profile/profile';
+import { news } from '@/components/news';
 import { match } from '@/components/settings/dynamic_theming';
-import { useSettings } from '@/page.tsx';
+import { input } from '@/components/settings/input';
+import { save_setting } from '@/components/settings/settings';
+import { ff } from '@/components/settings/sku';
 import { is_keybind_active } from '@/components/text/keybind.ts';
+import { useSettings } from '@/page.tsx';
+import { open_starred_friend_window } from '@/pages/profile/profile';
+import { html, render } from 'lighterhtml';
 
 export function register_rabbit() {
 	let input_box;
@@ -137,9 +136,9 @@ export function register_rabbit() {
 				e.preventDefault();
 
 				if (useSettings.get('starred_friend') != '') {
-					window.location.href = `${root}user/${
-						useSettings.get('starred_friend')
-					}`;
+					window.location.href = `${root}user/${useSettings.get(
+						'starred_friend',
+					)}`;
 				} else {
 					open_starred_friend_window();
 				}
@@ -177,16 +176,16 @@ export function register_rabbit() {
 			title: 'rabbit',
 			body: html.node`
                 ${() => {
-				input_box = input({
-					maxlength: 100,
-					placeholder: tl(trans.switch_placeholder),
-					focus: true,
-				});
+					input_box = input({
+						maxlength: 100,
+						placeholder: tl(trans.switch_placeholder),
+						focus: true,
+					});
 
-				input_box.classList.add('rabbit-search');
+					input_box.classList.add('rabbit-search');
 
-				return input_box;
-			}}
+					return input_box;
+				}}
                 <div class="rabbit-hole" ref=${(el) => (rabbit_hole = el)} />
                 <div class="tip" ref=${(el) => (tip = el)} />
             `,
@@ -262,9 +261,8 @@ export function register_rabbit() {
 						tl(trans.profile),
 					),
 					keywords: ['profile', 'user', 'me'],
-					action:
-						() => (window.location.href =
-							`${root}user/${auth.name}`),
+					action: () =>
+						(window.location.href = `${root}user/${auth.name}`),
 					keybind: useSettings.get('rabbit_profile'),
 				},
 				{
@@ -281,10 +279,10 @@ export function register_rabbit() {
 						'friends',
 						'starred',
 					],
-					action:
-						() => (window.location.href = `${root}user/${
-							useSettings.get('starred_friend')
-						}`),
+					action: () =>
+						(window.location.href = `${root}user/${useSettings.get(
+							'starred_friend',
+						)}`),
 					hide: useSettings.get('starred_friend') == '',
 					keybind: useSettings.get('rabbit_shortcut'),
 				},
@@ -296,9 +294,8 @@ export function register_rabbit() {
 						tl(trans.notifications),
 					),
 					keywords: ['bell', 'updates'],
-					action:
-						() => (window.location.href =
-							`${root}inbox/notifications`),
+					action: () =>
+						(window.location.href = `${root}inbox/notifications`),
 				},
 				{
 					type: 'messages',
@@ -419,16 +416,15 @@ export function register_rabbit() {
 			matches = [];
 
 			feed.forEach((item) => {
-				const extended = `${item.text} ${item.body} ${
-					item.keywords.join(' ')
-				} ${
-					item.keybind
-						? item.keybind.join(' ').replace('⌘', 'Ctrl').replace(
-							'⇧',
-							'Shift',
-						)
-						: ''
-				}`.toLowerCase();
+				const extended =
+					`${item.text} ${item.body} ${item.keywords.join(' ')} ${
+						item.keybind
+							? item.keybind
+									.join(' ')
+									.replace('⌘', 'Ctrl')
+									.replace('⇧', 'Shift')
+							: ''
+					}`.toLowerCase();
 
 				const words = value.split(' ');
 				let match = false;
@@ -446,9 +442,10 @@ export function register_rabbit() {
 			render(
 				rabbit_hole,
 				html`
-					${matches.length > 0
-						? matches.map((item, index) => () => {
-							const button = html.node`
+					${
+						matches.length > 0
+							? matches.map((item, index) => () => {
+									const button = html.node`
                         <button class="dropdown-menu-clickable-item rabbit-hole-item" data-type=${item.type} onclick=${item.action} disabled=${item.disabled}>
                             <div class="info">
                                 <div class="text">${item.text}</div>
@@ -457,23 +454,27 @@ export function register_rabbit() {
                         </button>
                     `;
 
-							if (!item.disabled) {
-								button.addEventListener('mouseover', () => {
-									selected = index;
-									rabbit_select(false, true);
-								});
-							}
+									if (!item.disabled) {
+										button.addEventListener(
+											'mouseover',
+											() => {
+												selected = index;
+												rabbit_select(false, true);
+											},
+										);
+									}
 
-							return button;
-						})
-						: html.node`
+									return button;
+								})
+							: html.node`
                     <div class="placeholder-block">
                         <div class="placeholder-head">₍ᐢ. .ᐢ₎</div>
-                        <div class="placeholder-summary">${
-							tl(trans.nothing_matches_your_search)
-						}</div>
+                        <div class="placeholder-summary">${tl(
+							trans.nothing_matches_your_search,
+						)}</div>
                     </div>
-                `}
+                `
+					}
 				`,
 			);
 
@@ -530,13 +531,15 @@ export function register_rabbit() {
 			tip,
 			html`
 				<div class="left">
-				    ${depth == 0
-					? html.node`
+					${
+						depth == 0
+							? html.node`
             <kbd>Esc</kbd> ${tl(trans.close)}
             `
-					: html.node`
+							: html.node`
             <kbd>Esc</kbd> ${tl(trans.back)}
-            `}
+            `
+					}
 				</div>
 				<div class="right">${text}</div>
 			`,
@@ -684,8 +687,9 @@ export function register_rabbit() {
 						'playback',
 						'spotify',
 					],
-					action: () => (window.location.href = url_start +
-						'/listening-report'),
+					action: () =>
+						(window.location.href =
+							url_start + '/listening-report'),
 				},
 				{
 					type: 'library',
@@ -702,8 +706,8 @@ export function register_rabbit() {
 						'scrobbles',
 						'history',
 					],
-					action:
-						() => (window.location.href = url_start + '/library'),
+					action: () =>
+						(window.location.href = url_start + '/library'),
 				},
 				{
 					type: 'friends',
@@ -718,8 +722,8 @@ export function register_rabbit() {
 						'neighbours',
 						'similar',
 					],
-					action:
-						() => (window.location.href = url_start + '/following'),
+					action: () =>
+						(window.location.href = url_start + '/following'),
 				},
 				{
 					type: 'following',
@@ -728,8 +732,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.following))
 						.replace('{t}', page.name),
 					keywords: ['friends', 'following'],
-					action:
-						() => (window.location.href = url_start + '/following'),
+					action: () =>
+						(window.location.href = url_start + '/following'),
 				},
 				{
 					type: 'followers',
@@ -738,8 +742,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.followers))
 						.replace('{t}', page.name),
 					keywords: ['friends', 'followers'],
-					action:
-						() => (window.location.href = url_start + '/followers'),
+					action: () =>
+						(window.location.href = url_start + '/followers'),
 				},
 				{
 					type: 'neighbours',
@@ -748,8 +752,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.neighbours))
 						.replace('{t}', page.name),
 					keywords: ['friends', 'neighbours', 'similar'],
-					action: () => (window.location.href = url_start +
-						'/neighbours'),
+					action: () =>
+						(window.location.href = url_start + '/neighbours'),
 				},
 				{
 					type: 'shouts',
@@ -758,8 +762,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.shouts))
 						.replace('{t}', page.name),
 					keywords: ['shout', 'shoutbox', 'shouts', 'comments'],
-					action:
-						() => (window.location.href = url_start + '/shoutbox'),
+					action: () =>
+						(window.location.href = url_start + '/shoutbox'),
 				},
 				{
 					type: 'loved',
@@ -790,8 +794,8 @@ export function register_rabbit() {
 						'obsessions',
 						'looping',
 					],
-					action: () => (window.location.href = url_start +
-						'/obsessions'),
+					action: () =>
+						(window.location.href = url_start + '/obsessions'),
 				},
 				{
 					type: 'events',
@@ -800,8 +804,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.events))
 						.replace('{t}', page.name),
 					keywords: ['events', 'festivals', 'tour', 'live'],
-					action:
-						() => (window.location.href = url_start + '/events'),
+					action: () =>
+						(window.location.href = url_start + '/events'),
 				},
 				{
 					type: 'playlists',
@@ -810,8 +814,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.playlists))
 						.replace('{t}', page.name),
 					keywords: ['playlists', 'folders'],
-					action:
-						() => (window.location.href = url_start + '/playlists'),
+					action: () =>
+						(window.location.href = url_start + '/playlists'),
 				},
 				{
 					type: 'tags',
@@ -865,8 +869,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.tracks))
 						.replace('{t}', page.name),
 					keywords: ['music', 'top'],
-					action:
-						() => (window.location.href = url_start + '/+tracks'),
+					action: () =>
+						(window.location.href = url_start + '/+tracks'),
 				},
 				{
 					type: 'albums',
@@ -875,8 +879,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.albums))
 						.replace('{t}', page.name),
 					keywords: ['music', 'top'],
-					action:
-						() => (window.location.href = url_start + '/+albums'),
+					action: () =>
+						(window.location.href = url_start + '/+albums'),
 				},
 				{
 					type: 'photos',
@@ -891,8 +895,8 @@ export function register_rabbit() {
 						'picture',
 						'avatar',
 					],
-					action:
-						() => (window.location.href = url_start + '/+images'),
+					action: () =>
+						(window.location.href = url_start + '/+images'),
 				},
 				{
 					type: 'similar',
@@ -901,8 +905,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.similar_artists))
 						.replace('{t}', page.name),
 					keywords: ['music'],
-					action:
-						() => (window.location.href = url_start + '/+similar'),
+					action: () =>
+						(window.location.href = url_start + '/+similar'),
 				},
 				{
 					type: 'wiki',
@@ -920,8 +924,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.listeners))
 						.replace('{t}', page.name),
 					keywords: ['top'],
-					action: () => (window.location.href = url_start +
-						'/+listeners'),
+					action: () =>
+						(window.location.href = url_start + '/+listeners'),
 				},
 				{
 					type: 'listeners_you_know',
@@ -930,8 +934,9 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.listeners_you_know))
 						.replace('{t}', page.name),
 					keywords: ['friends'],
-					action: () => (window.location.href = url_start +
-						'/+listeners/you-know'),
+					action: () =>
+						(window.location.href =
+							url_start + '/+listeners/you-know'),
 				},
 				{
 					type: 'shouts',
@@ -940,8 +945,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.shouts))
 						.replace('{t}', page.name),
 					keywords: ['shout', 'shoutbox', 'shouts', 'comments'],
-					action:
-						() => (window.location.href = url_start + '/+shoutbox'),
+					action: () =>
+						(window.location.href = url_start + '/+shoutbox'),
 				},
 				{
 					type: 'events',
@@ -950,8 +955,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.events))
 						.replace('{t}', page.name),
 					keywords: ['events', 'festivals', 'tour', 'live'],
-					action:
-						() => (window.location.href = url_start + '/+events'),
+					action: () =>
+						(window.location.href = url_start + '/+events'),
 				},
 				{
 					type: 'tags',
@@ -1002,8 +1007,8 @@ export function register_rabbit() {
 						'picture',
 						'avatar',
 					],
-					action:
-						() => (window.location.href = url_start + '/+images'),
+					action: () =>
+						(window.location.href = url_start + '/+images'),
 				},
 				{
 					type: 'shouts',
@@ -1012,8 +1017,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.shouts))
 						.replace('{t}', page.name),
 					keywords: ['shout', 'shoutbox', 'shouts', 'comments'],
-					action:
-						() => (window.location.href = url_start + '/+shoutbox'),
+					action: () =>
+						(window.location.href = url_start + '/+shoutbox'),
 				},
 				{
 					type: 'tags',
@@ -1049,8 +1054,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.albums))
 						.replace('{t}', page.name),
 					keywords: ['music', 'top'],
-					action:
-						() => (window.location.href = url_start + '/+albums'),
+					action: () =>
+						(window.location.href = url_start + '/+albums'),
 				},
 				{
 					type: 'wiki',
@@ -1068,8 +1073,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.shouts))
 						.replace('{t}', page.name),
 					keywords: ['shout', 'shoutbox', 'shouts', 'comments'],
-					action:
-						() => (window.location.href = url_start + '/+shoutbox'),
+					action: () =>
+						(window.location.href = url_start + '/+shoutbox'),
 				},
 				{
 					type: 'tags',
@@ -1105,8 +1110,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.artists))
 						.replace('{t}', page.name),
 					keywords: ['music', 'top'],
-					action:
-						() => (window.location.href = url_start + '/artists'),
+					action: () =>
+						(window.location.href = url_start + '/artists'),
 				},
 				{
 					type: 'albums',
@@ -1115,8 +1120,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.albums))
 						.replace('{t}', page.name),
 					keywords: ['music', 'top'],
-					action:
-						() => (window.location.href = url_start + '/albums'),
+					action: () =>
+						(window.location.href = url_start + '/albums'),
 				},
 				{
 					type: 'tracks',
@@ -1125,8 +1130,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.tracks))
 						.replace('{t}', page.name),
 					keywords: ['music', 'top'],
-					action:
-						() => (window.location.href = url_start + '/tracks'),
+					action: () =>
+						(window.location.href = url_start + '/tracks'),
 				},
 				{
 					type: 'wiki',
@@ -1144,8 +1149,8 @@ export function register_rabbit() {
 						.replace('{v}', tl(trans.shouts))
 						.replace('{t}', page.name),
 					keywords: ['shout', 'shoutbox', 'shouts', 'comments'],
-					action:
-						() => (window.location.href = url_start + '/shoutbox'),
+					action: () =>
+						(window.location.href = url_start + '/shoutbox'),
 				},
 			]);
 		}
@@ -1181,8 +1186,9 @@ export function register_rabbit() {
 			render(
 				fake,
 				html`
-					<label class="rabbit-label">${searching.primary
-						.type}:</label>
+					<label class="rabbit-label"
+						>${searching.primary.type}:</label
+					>
 					<p class="rabbit-text">${searching.primary.name}</p>
 					<label>${searching.secondary.type}:</label>
 					<p class="rabbit-text">${searching.secondary.name}</p>
@@ -1192,8 +1198,9 @@ export function register_rabbit() {
 			render(
 				fake,
 				html`
-					<label class="rabbit-label">${searching.primary
-						.type}:</label>
+					<label class="rabbit-label"
+						>${searching.primary.type}:</label
+					>
 					<p class="rabbit-text">${searching.primary.name}</p>
 				`,
 			);
@@ -1361,26 +1368,26 @@ export function register_rabbit() {
 	function search_finish() {
 		if (searching.primary.type == 'artist') {
 			if (searching.secondary.type == 'album') {
-				window.location.href = `${root}music/${redirect()}${
-					sanitise(searching.primary.name)
-				}/${sanitise(searching.secondary.name)}`;
+				window.location.href = `${root}music/${redirect()}${sanitise(
+					searching.primary.name,
+				)}/${sanitise(searching.secondary.name)}`;
 			} else if (searching.secondary.type == 'track') {
-				window.location.href = `${root}music/${redirect()}${
-					sanitise(searching.primary.name)
-				}/_/${sanitise(searching.secondary.name)}`;
+				window.location.href = `${root}music/${redirect()}${sanitise(
+					searching.primary.name,
+				)}/_/${sanitise(searching.secondary.name)}`;
 			} else {
-				window.location.href = `${root}music/${redirect()}${
-					sanitise(searching.primary.name)
-				}`;
+				window.location.href = `${root}music/${redirect()}${sanitise(
+					searching.primary.name,
+				)}`;
 			}
 		} else if (searching.primary.type == 'user') {
-			window.location.href = `${root}user/${
-				sanitise(searching.primary.name)
-			}`;
+			window.location.href = `${root}user/${sanitise(
+				searching.primary.name,
+			)}`;
 		} else if (searching.primary.type == 'tag') {
-			window.location.href = `${root}tag/${
-				sanitise(searching.primary.name)
-			}`;
+			window.location.href = `${root}tag/${sanitise(
+				searching.primary.name,
+			)}`;
 		}
 	}
 }
@@ -1400,20 +1407,18 @@ export function keybind(list) {
 
 	return html.node`
         <div class="keybind">
-            ${
-		list.map((key, index) => {
-			const label = darwin ? key : keymap[key] || key;
+            ${list.map((key, index) => {
+				const label = darwin ? key : keymap[key] || key;
 
-			return html.node`
+				return html.node`
                     <kbd>${label}</kbd>
                     ${
-				!darwin && index < list.length - 1
-					? html.node`<kbd class="kbd-sep">+</kbd>`
-					: ''
-			}
+						!darwin && index < list.length - 1
+							? html.node`<kbd class="kbd-sep">+</kbd>`
+							: ''
+					}
                 `;
-		})
-	}
+			})}
         </div>
     `;
 }

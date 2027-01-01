@@ -9,23 +9,23 @@ import { auth, page, root } from '@/build/page';
 import { sponsor_list } from '@/build/sponsor';
 import { romanise } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { ff } from '@/components/settings/sku';
-import { correct_artist } from '@/components/music/lotus';
-import { html } from 'lighterhtml';
-import { sponsor } from '@/components/sponsor';
-import tippy from 'tippy.js';
-import { register_menu } from '@/components/menu';
-import { notify } from '@/components/dialog/notify';
-import { dialog, dialog_rm } from '@/components/dialog/dialog';
-import { manage_user } from '@/components/profile/manage_user';
-import { queue_popup } from '@/components/dialog/popup';
-import { profileTaste, ProfileTaste } from './taste';
-import { beta_indicator, new_indicator } from '../shared/indicator';
-import { useSettings } from '@/page.tsx';
 import { Button } from '@/components/button/button.tsx';
-import { ReactElement } from 'jsx-dom';
-import { Icon, icons } from '@/components/shared/icon.tsx';
 import { SideAction, SideActions } from '@/components/button/side.tsx';
+import { dialog, dialog_rm } from '@/components/dialog/dialog';
+import { notify } from '@/components/dialog/notify';
+import { queue_popup } from '@/components/dialog/popup';
+import { register_menu } from '@/components/menu';
+import { correct_artist } from '@/components/music/lotus';
+import { manage_user } from '@/components/profile/manage_user';
+import { ff } from '@/components/settings/sku';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { sponsor } from '@/components/sponsor';
+import { useSettings } from '@/page.tsx';
+import { ReactElement } from 'jsx-dom';
+import { html } from 'lighterhtml';
+import tippy from 'tippy.js';
+import { beta_indicator, new_indicator } from '../shared/indicator';
+import { profileTaste, ProfileTaste } from './taste';
 
 export function redesign_profile_header(
 	isOwnProfile: boolean,
@@ -50,7 +50,10 @@ export function redesign_profile_header(
 		const tasteMeter = baseHeader.querySelector('.tasteometer');
 
 		if (tasteMeter) {
-			taste = tasteMeter.classList[1].replace('tasteometer-compat-', '') as profileTaste;
+			taste = tasteMeter.classList[1].replace(
+				'tasteometer-compat-',
+				'',
+			) as profileTaste;
 
 			const artists = tasteMeter.querySelectorAll('a');
 			artists.forEach((artist) => {
@@ -92,20 +95,13 @@ export function redesign_profile_header(
 			followButton.toggleAttribute('data-followed', isFollowing);
 			sideActions.appendChild(followWrap.parentElement!);
 
-			followButton.insertBefore(
-				(
-					<Icon />
-				),
-				followButton.firstChild
-			);
+			followButton.insertBefore(<Icon />, followButton.firstChild);
 
-			followButton.appendChild(
-				<i>{tl(trans.following_mutuals)}</i>
-			);
+			followButton.appendChild(<i>{tl(trans.following_mutuals)}</i>);
 
 			followWrap.classList.add('follow-combo');
 
-			const chibi_buttons = <div class='chibi-side-buttons' />;
+			const chibi_buttons = <div className='chibi-side-buttons' />;
 
 			followWrap.appendChild(chibi_buttons);
 
@@ -117,7 +113,7 @@ export function redesign_profile_header(
 				<SideAction disabled>
 					<Icon name={icons.block} />
 					{tl(trans.blocked)}
-				</SideAction>
+				</SideAction>,
 			);
 		}
 	}
@@ -131,20 +127,20 @@ export function redesign_profile_header(
 					<SideAction href={msg_button.getAttribute('href')}>
 						<Icon name={icons.message} />
 						{tl(trans.send_message)}
-					</SideAction>
+					</SideAction>,
 				);
 			} else {
 				sideActions.appendChild(
 					<SideAction onClick={sponsor}>
 						<Icon name={icons.sponsor} />
 						{tl(trans.sponsor)}
-					</SideAction>
+					</SideAction>,
 				);
 				sideActions.appendChild(
 					<SideAction href={msg_button.getAttribute('href')}>
 						<Icon name={icons.message_sponsor} />
 						{tl(trans.message_sponsor)}
-					</SideAction>
+					</SideAction>,
 				);
 			}
 		}
@@ -157,17 +153,19 @@ export function redesign_profile_header(
 				<SideAction onClick={sponsor}>
 					<Icon name={icons.sponsor} />
 					{tl(trans.sponsor)}
-				</SideAction>
+				</SideAction>,
 			);
 		}
 
 		if (page.name != sponsor_list.related.account_name) {
 			if (ff('compare')) {
 				sideActions.appendChild(
-					<SideAction href={`${root}bleh/minis/compare?profile=${page.name}`}>
+					<SideAction
+						href={`${root}bleh/minis/compare?profile=${page.name}`}
+					>
 						<Icon name={icons.compare} />
 						{tl(trans.compare_plays)}
-					</SideAction>
+					</SideAction>,
 				);
 			}
 		}
@@ -177,25 +175,25 @@ export function redesign_profile_header(
 			<SideAction href={`${root}settings`}>
 				<Icon name={icons.edit} />
 				{tl(trans.edit_profile)}
-			</SideAction>
+			</SideAction>,
 		);
 		sideActions.appendChild(
 			<SideAction href={`${root}bleh/minis/collage`}>
 				<Icon name={icons.collage} />
 				{tl(trans.create_collage)}
-			</SideAction>
+			</SideAction>,
 		);
 		sideActions.appendChild(
 			<SideAction href={`${root}user/${page.name}/obsessions/set`}>
 				<Icon name={icons.obsession} />
 				{tl(trans.set_obsession)}
-			</SideAction>
+			</SideAction>,
 		);
 		sideActions.appendChild(
 			<SideAction href={`${root}bleh/minis`}>
 				<Icon name={icons.minis} />
 				{tl(trans.explore_minis)}
-			</SideAction>
+			</SideAction>,
 		);
 	}
 
@@ -220,13 +218,21 @@ export function redesign_profile_header(
 	) {
 		const today = new Date();
 		const february = today.getMonth() == 1 && today.getDate() == 14;
-		const friended = (useSettings.get('friends') as string[]).includes(page.name);
+		const friended = (useSettings.get('friends') as string[]).includes(
+			page.name,
+		);
 		const highTier = ['super', 'very_high', 'high'].includes(taste);
 
 		const valentine = ff('sandrone') && february && friended && highTier;
 
 		sideActions.after(
-			<ProfileTaste tier={taste} formal={tasteFormal} percentage={tastePercentage} artists={tasteArtists} valentine={valentine} />
+			<ProfileTaste
+				tier={taste}
+				formal={tasteFormal}
+				percentage={tastePercentage}
+				artists={tasteArtists}
+				valentine={valentine}
+			/>,
 		);
 	}
 }
@@ -259,10 +265,11 @@ export function create_profile_top_item(
             >
                 ${text || tl(trans[type])}
                 ${new_release ? new_indicator() : ''}
-                ${updated
-				? html.node`<div class="new-badge">${tl(trans.updated)}</div>`
-				: ''
-			}
+                ${
+					updated
+						? html.node`<div class="new-badge">${tl(trans.updated)}</div>`
+						: ''
+				}
                 ${beta ? beta_indicator() : ''}
             </button>
         `;
@@ -275,10 +282,11 @@ export function create_profile_top_item(
             >
                 ${text || tl(trans[type])}
                 ${new_release ? new_indicator() : ''}
-                ${updated
-				? html.node`<div class="new-badge">${tl(trans.updated)}</div>`
-				: ''
-			}
+                ${
+					updated
+						? html.node`<div class="new-badge">${tl(trans.updated)}</div>`
+						: ''
+				}
                 ${beta ? beta_indicator() : ''}
             </a>
         `;
@@ -289,7 +297,9 @@ export function create_profile_top_item(
 }
 
 function friends_button(parent: ReactElement) {
-	let friendState = (useSettings.get('friends') as string[]).includes(page.name);
+	let friendState = (useSettings.get('friends') as string[]).includes(
+		page.name,
+	);
 	let starredState = useSettings.get('starred_friend') == page.name;
 
 	if (!friendState && starredState) {
@@ -311,34 +321,37 @@ function friends_button(parent: ReactElement) {
 						}}</p>
                         <div class="modal-footer">
                             <button class="see-more cancel left-icon" onclick=${() =>
-							dialog_rm({ id: 'remove_friend' })}>
+								dialog_rm({ id: 'remove_friend' })}>
                                 ${tl(trans.cancel)}
                             </button>
                             <div class="fill" />
                             <button class="btn primary icon danger" data-type="minus" onclick=${() => {
-							friendState = false;
-							starredState = false;
+								friendState = false;
+								starredState = false;
 
-							const new_list = (useSettings.get('friends') as string[]).filter(
-								(item) => item != page.name,
-							);
+								const new_list = (
+									useSettings.get('friends') as string[]
+								).filter((item) => item != page.name);
 
-							useSettings.set('friends', new_list);
-							if (page.name == useSettings.get('starred_friend')) {
-								useSettings.set('starred_friend', '');
-							}
+								useSettings.set('friends', new_list);
+								if (
+									page.name ==
+									useSettings.get('starred_friend')
+								) {
+									useSettings.set('starred_friend', '');
+								}
 
-							dialog_rm({ id: 'remove_friend' });
-							update_visual();
+								dialog_rm({ id: 'remove_friend' });
+								update_visual();
 
-							notify({
-								id: 'friends',
-								title: tl(trans.removed_friend),
-								body: page.name,
-								icon: icons.minus,
-								type: 'error',
-							});
-						}}>
+								notify({
+									id: 'friends',
+									title: tl(trans.removed_friend),
+									body: page.name,
+									icon: icons.minus,
+									type: 'error',
+								});
+							}}>
                                 ${tl(trans.remove)}
                             </button>
                         </div>
@@ -411,10 +424,11 @@ function friends_button(parent: ReactElement) {
 						});
 					}
 				}}>
-                    ${starredState
-					? tl(trans.remove_as_star_friend)
-					: tl(trans.add_as_starred_friend)
-				}
+                    ${
+						starredState
+							? tl(trans.remove_as_star_friend)
+							: tl(trans.add_as_starred_friend)
+					}
                 </button>
             `);
 		},
@@ -437,8 +451,9 @@ function friends_button(parent: ReactElement) {
 		}
 
 		tip.setContent(html.node`
-            <span>${elem.textContent} (${tl(trans.friend_difference_min)
-			})</span>
+            <span>${elem.textContent} (${tl(
+				trans.friend_difference_min,
+			)})</span>
             <div class="hint">${tl(trans.right_click_for_more_options)}</div>
         `);
 	}

@@ -4,16 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { tl, trans } from '@/build/trans.ts';
-import { icons, SaveIcon } from '@/components/shared/icon.tsx';
-import { SettingLabel } from '@/components/settings/provider/main.tsx';
-import { Input } from '@/components/input/input.tsx';
-import { createRef, ReactNode } from 'jsx-dom';
-import { dialog_rm, modal } from '@/components/dialog/dialog.tsx';
 import { auth, page } from '@/build/page.ts';
+import { tl, trans } from '@/build/trans.ts';
+import { dialog_rm, modal } from '@/components/dialog/dialog.tsx';
+import { Input } from '@/components/input/input.tsx';
 import { Carousel, CarouselItem } from '@/components/select/carousel.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
+import { SettingLabel } from '@/components/settings/provider/main.tsx';
+import { icons, SaveIcon } from '@/components/shared/icon.tsx';
 import { NewIndicator } from '@/components/shared/indicator.tsx';
+import { CardTip } from '@/components/text/tip.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface ProfileNameProps {
 	disabled?: boolean;
@@ -48,14 +48,14 @@ export function ProfileName({
 	const input = createRef();
 
 	const elem = (
-		<div class='setting' data-type='text' ref={ref} disabled={disabled}>
+		<div className='setting' data-type='text' ref={ref} disabled={disabled}>
 			<SettingLabel
 				name={tl(trans.display_name.name)}
 				body={tl(trans.display_name.body)}
 				icon={icons.username}
 				sponsorOnly
 			/>
-			<div class={['info', 'v', 'setting-inner']}>
+			<div className={['info', 'v', 'setting-inner']}>
 				<Input
 					value={value.name}
 					ref={input}
@@ -70,14 +70,14 @@ export function ProfileName({
 								<>
 									{' '}
 									<span
-										class='font-name-preview-mini'
+										className='font-name-preview-mini'
 										ref={preview}
 									/>
 								</>
 							),
 						})}
 					</span>
-					<a class='card-tip-link' onClick={present}>
+					<a className='card-tip-link' onClick={present}>
 						{tl(trans.change_font)}
 					</a>
 				</CardTip>
@@ -98,10 +98,10 @@ export function ProfileName({
 			title: tl(trans.profile_font.name),
 			body: (
 				<>
-					<div class='font-name-preview'>
+					<div className='font-name-preview'>
 						<span ref={current_preview} />
 					</div>
-					<div class='font-name-options'>
+					<div className='font-name-options'>
 						<NameStyles
 							value={font}
 							values={convert_name_fonts(page.state.fonts)}
@@ -287,7 +287,7 @@ export function convert_name_styles() {
 	return ['solid', 'pop', 'out', 'glow', 'grad', 'post'].map((item) => ({
 		value: item,
 		display: () => (
-			<div class='name-style-container'>
+			<div className='name-style-container'>
 				<NameStyle value={item} type='style'>
 					{tl(trans.font_style[item])}
 				</NameStyle>
@@ -303,11 +303,7 @@ interface NameStylesProps {
 	onChange?: (v: string) => void;
 }
 
-export function NameStyles({
-	value,
-	values,
-	onChange,
-}: NameStylesProps) {
+export function NameStyles({ value, values, onChange }: NameStylesProps) {
 	return (
 		<Carousel
 			className='name-style-block'
@@ -324,16 +320,8 @@ interface NameStyleProps {
 	children: ReactNode;
 }
 
-function NameStyle({
-	value,
-	type,
-	children,
-}: NameStyleProps) {
-	const elem = (
-		<div class='name-style'>
-			{children}
-		</div>
-	);
+function NameStyle({ value, type, children }: NameStyleProps) {
+	const elem = <div className='name-style'>{children}</div>;
 
 	if (type == 'font') {
 		elem.setAttribute('data-font', value);

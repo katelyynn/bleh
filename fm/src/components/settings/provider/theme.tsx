@@ -4,23 +4,23 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { createRef, ReactElement, ReactNode } from 'jsx-dom';
-import { SettingLabel } from '@/components/settings/provider/main.tsx';
-import { tl, trans } from '@/build/trans.ts';
-import { dark_themes, getThemes, light_themes, theme } from '@/build/theme.ts';
-import { avatar } from '@/components/shared/avatar.tsx';
 import { auth } from '@/build/page.ts';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
-import { match } from '@/components/settings/dynamic_theming.js';
+import { dark_themes, getThemes, light_themes, theme } from '@/build/theme.ts';
+import { tl, trans } from '@/build/trans.ts';
 import {
 	theme_min,
 	theme_schedule_dialog,
 } from '@/components/dialog/theme_schedule.tsx';
-import { useSettings } from '@/page.tsx';
-import { SettingIcon } from '@/components/settings/provider/icon.tsx';
+import { match } from '@/components/settings/dynamic_theming.ts';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
+import { SettingLabel } from '@/components/settings/provider/main.tsx';
+import { avatar } from '@/components/shared/avatar.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import { useSettings } from '@/page.tsx';
+import { exclude } from '@/types/generic';
+import { createRef, ReactElement, ReactNode } from 'jsx-dom';
 
 interface SettingThemeProps {
 	theme: theme_response;
@@ -34,10 +34,7 @@ interface theme_response {
 	theme_night: string;
 }
 
-export function SettingTheme({
-	theme,
-	onChange,
-}: SettingThemeProps) {
+export function SettingTheme({ theme, onChange }: SettingThemeProps) {
 	const themes = getThemes();
 
 	const bright: ThemeBubbleElement[] = [];
@@ -90,7 +87,8 @@ export function SettingTheme({
 								id={id}
 								active={is_active(id, theme)}
 								onChange={(id: string) =>
-									set({ id, adaptive: false })}
+									set({ id, adaptive: false })
+								}
 								key={i}
 							/>
 						) as ThemeBubbleElement;
@@ -105,16 +103,14 @@ export function SettingTheme({
 					label={tl(trans.moody.name)}
 					body={tl(trans.moody.body)}
 				>
-					{dark_themes.map((
-						id: string,
-						i: number,
-					) => {
+					{dark_themes.map((id: string, i: number) => {
 						const elem = (
 							<ThemeBubble
 								id={id}
 								active={is_active(id, theme)}
 								onChange={(id: string) =>
-									set({ id, adaptive: false })}
+									set({ id, adaptive: false })
+								}
 								key={i}
 							/>
 						) as ThemeBubbleElement;
@@ -138,10 +134,10 @@ export function SettingTheme({
 					ref={adaptive}
 				/>
 			</SettingGroup>
-			<p class='card-tip' ref={adaptive_tip_wrap}>
+			<p className='card-tip' ref={adaptive_tip_wrap}>
 				<span ref={adaptive_tip} />
 				<a
-					class='card-tip-link'
+					className='card-tip-link'
 					onClick={() =>
 						theme_schedule_dialog({
 							onChange: (val: theme_min) => {
@@ -150,7 +146,8 @@ export function SettingTheme({
 								});
 								match();
 							},
-						})}
+						})
+					}
 				>
 					{tl(trans.change_schedule)}
 				</a>
@@ -163,10 +160,7 @@ export function SettingTheme({
 			adaptive.current.value = theme.adaptive;
 		}
 
-		adaptive_tip_wrap.current.setAttribute(
-			'aria-hidden',
-			!theme.adaptive,
-		);
+		adaptive_tip_wrap.current.setAttribute('aria-hidden', !theme.adaptive);
 		adaptive_tip.current.textContent = tl(trans.adaptive_tip, {
 			day: tl(themes[theme.theme_day].name),
 			night: tl(themes[theme.theme_night].name),
@@ -186,14 +180,12 @@ export function SettingTheme({
 
 	return wrap;
 
-	function set(
-		val: {
-			id?: string;
-			adaptive?: boolean;
-			theme_day?: string;
-			theme_night?: string;
-		},
-	) {
+	function set(val: {
+		id?: string;
+		adaptive?: boolean;
+		theme_day?: string;
+		theme_night?: string;
+	}) {
 		theme = {
 			...theme,
 			...val,
@@ -222,17 +214,11 @@ interface ThemeRowProps {
 	children: ReactNode;
 }
 
-export function ThemeRow({
-	ref,
-	icon,
-	label,
-	body,
-	children,
-}: ThemeRowProps) {
+export function ThemeRow({ ref, icon, label, body, children }: ThemeRowProps) {
 	return (
-		<div class={['setting', 'theme-row']} ref={ref}>
+		<div className={['setting', 'theme-row']} ref={ref} {...exclude}>
 			<SettingLabel name={label} body={body} icon={icon} />
-			<div class='theme-bubbles'>
+			<div className='theme-bubbles' {...exclude}>
 				{children}
 			</div>
 		</div>
@@ -245,21 +231,18 @@ interface ThemeBubbleProps {
 	onChange?: (val: string) => void;
 }
 
-type ThemeBubbleElement = ReactElement & HTMLButtonElement & {
-	active: boolean;
-};
+type ThemeBubbleElement = ReactElement &
+	HTMLButtonElement & {
+		active: boolean;
+	};
 
-export function ThemeBubble({
-	active,
-	id,
-	onChange,
-}: ThemeBubbleProps) {
+export function ThemeBubble({ active, id, onChange }: ThemeBubbleProps) {
 	const source: theme = getThemes()[id];
 
 	const bubble = (
 		<button
 			type='button'
-			class={['btn', 'theme-bubble']}
+			className={['btn', 'theme-bubble']}
 			onClick={() => {
 				active = true;
 
@@ -267,20 +250,21 @@ export function ThemeBubble({
 
 				update();
 			}}
+			{...exclude}
 		>
 			<ThemePreview id={id} type={source.type} />
 			{source.icon && (
-				<div class='theme-icon'>
+				<div className='theme-icon' {...exclude}>
 					<Icon name={source.icon} />
 				</div>
 			)}
 			<strong>
-				<span class='theme-name'>
+				<span className='theme-name' {...exclude}>
 					{tl(source.name)}
 				</span>
 			</strong>
 			{source.new_release && (
-				<label class='theme-bubble-new colourful'>
+				<label className='theme-bubble-new colourful' {...exclude}>
 					{tl(trans.new)}
 				</label>
 			)}
@@ -309,13 +293,9 @@ export function ThemeBubble({
 
 	update();
 
-	hover_tooltip(
-		bubble,
-		<Tooltip>{tl(source.name)}</Tooltip>,
-		{
-			delay: [100, 0],
-		},
-	);
+	hover_tooltip(bubble, <Tooltip>{tl(source.name)}</Tooltip>, {
+		delay: [100, 0],
+	});
 
 	return bubble;
 }
@@ -325,33 +305,42 @@ interface ThemePreviewProps {
 	type: 'light' | 'dark';
 }
 
-function ThemePreview({
-	id,
-	type,
-}: ThemePreviewProps) {
+function ThemePreview({ id, type }: ThemePreviewProps) {
 	return (
-		<div class='bubble'>
+		<div className='bubble' {...exclude}>
 			<div
-				class={['inner', 'theme-preview']}
+				className={['inner', 'theme-preview']}
 				data-bleh--theme={id}
 				data-bleh--theme_type={type}
+				{...exclude}
 			>
-				<div class='preview-inner'>
+				<div className='preview-inner' {...exclude}>
 					<div
-						class='preview-image'
+						className='preview-image'
 						style={{
-							backgroundImage: `url(${avatar(auth.avatar, 'avatar300s')
-								})`,
+							backgroundImage: `url(${avatar(
+								auth.avatar,
+								'avatar300s',
+							)})`,
 						}}
+						{...exclude}
 					/>
-					<div class='preview-card'>
-						<div class='preview-card-main'>
-							<div class='preview-header'>Aa</div>
-							<div class='preview-text' />
-							<div class={['preview-text', 'row-2']} />
-							<div class={['preview-text', 'row-3']} />
+					<div className='preview-card' {...exclude}>
+						<div className='preview-card-main' {...exclude}>
+							<div className='preview-header' {...exclude}>
+								Aa
+							</div>
+							<div className='preview-text' {...exclude} />
+							<div
+								className={['preview-text', 'row-2']}
+								{...exclude}
+							/>
+							<div
+								className={['preview-text', 'row-3']}
+								{...exclude}
+							/>
 						</div>
-						<div class='preview-card-side' />
+						<div className='preview-card-side' {...exclude} />
 					</div>
 				</div>
 			</div>

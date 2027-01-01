@@ -1,15 +1,22 @@
+/**
+ * bleh, an extension for the music site Last.fm
+ * Copyright (c) 2024-2026 katelyn and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import { auth, root } from '@/build/page';
+import { tl, trans } from '@/build/trans';
 import {
-	flip, inline,
+	flip,
+	inline,
 	offset as offsetMiddleware,
 	shift as shiftMiddleware,
-} from "@floating-ui/dom";
-import { NavWindow, NavWindowContents } from "../menu/nav_window";
-import { menu_tooltip, Tooltip, TooltipInstance } from "../shared/tooltips";
-import { ReactNode } from "jsx-dom";
-import { Button } from "../button/button";
-import { tl, trans } from "@/build/trans";
-import { Icon, icons } from "../shared/icon";
-import { auth, root } from "@/build/page";
+} from '@floating-ui/dom';
+import { ReactNode } from 'jsx-dom';
+import { Button } from '../button/button';
+import { NavWindowContents } from '../menu/nav_window';
+import { Icon, icons } from '../shared/icon';
+import { Tooltip, TooltipInstance } from '../shared/tooltips';
 
 export function page_search(form: HTMLFormElement, input: HTMLInputElement) {
 	return;
@@ -19,40 +26,52 @@ export function page_search(form: HTMLFormElement, input: HTMLInputElement) {
 		<Tooltip theme='search'>
 			<NavWindowContents>
 				<SearchSection label={tl(trans.own_profile)}>
-					<div class='browse-for-items'>
+					<div className='browse-for-items'>
 						<BrowseFor href={`${root}user/${auth.name}/library`}>
 							<Icon name={icons.play} />
 							{tl(trans.scrobbles)}
 						</BrowseFor>
-						<BrowseFor href={`${root}user/${auth.name}/library/artists`}>
+						<BrowseFor
+							href={`${root}user/${auth.name}/library/artists`}
+						>
 							<Icon name={icons.artists} />
 							{tl(trans.artists)}
 						</BrowseFor>
-						<BrowseFor href={`${root}user/${auth.name}/library/albums`}>
+						<BrowseFor
+							href={`${root}user/${auth.name}/library/albums`}
+						>
 							<Icon name={icons.albums} />
 							{tl(trans.albums)}
 						</BrowseFor>
-						<BrowseFor href={`${root}user/${auth.name}/library/tracks`}>
+						<BrowseFor
+							href={`${root}user/${auth.name}/library/tracks`}
+						>
 							<Icon name={icons.tracks} />
 							{tl(trans.tracks)}
 						</BrowseFor>
 					</div>
 				</SearchSection>
 				<SearchSection label={tl(trans.own_profile)}>
-					<div class='browse-for-items'>
+					<div className='browse-for-items'>
 						<BrowseFor href={`${root}user/${auth.name}/library`}>
 							<Icon name={icons.play} />
 							{tl(trans.scrobbles)}
 						</BrowseFor>
-						<BrowseFor href={`${root}user/${auth.name}/library/artists`}>
+						<BrowseFor
+							href={`${root}user/${auth.name}/library/artists`}
+						>
 							<Icon name={icons.artists} />
 							{tl(trans.artists)}
 						</BrowseFor>
-						<BrowseFor href={`${root}user/${auth.name}/library/albums`}>
+						<BrowseFor
+							href={`${root}user/${auth.name}/library/albums`}
+						>
 							<Icon name={icons.albums} />
 							{tl(trans.albums)}
 						</BrowseFor>
-						<BrowseFor href={`${root}user/${auth.name}/library/tracks`}>
+						<BrowseFor
+							href={`${root}user/${auth.name}/library/tracks`}
+						>
 							<Icon name={icons.tracks} />
 							{tl(trans.tracks)}
 						</BrowseFor>
@@ -96,8 +115,10 @@ export function page_search(form: HTMLFormElement, input: HTMLInputElement) {
 		// below:
 		const target = t as HTMLElement | null;
 		if (
-			target && target instanceof HTMLElement &&
-			target != tooltip.element && target != host &&
+			target &&
+			target instanceof HTMLElement &&
+			target != tooltip.element &&
+			target != host &&
 			!tooltip.element.contains(target) &&
 			!target.closest('.tippy-box') &&
 			!tooltip.element.querySelector('[aria-expanded="true"]') &&
@@ -140,18 +161,13 @@ interface SearchSectionProps {
 	children: ReactNode;
 }
 
-function SearchSection({
-	label,
-	children
-}: SearchSectionProps) {
+function SearchSection({ label, children }: SearchSectionProps) {
 	return (
-		<div class='search-section'>
-			<label class='search-section-label'>{label}</label>
-			<div class='search-section-items'>
-				{children}
-			</div>
+		<div className='search-section'>
+			<label className='search-section-label'>{label}</label>
+			<div className='search-section-items'>{children}</div>
 		</div>
-	)
+	);
 }
 
 interface BrowseForProps {
@@ -159,13 +175,10 @@ interface BrowseForProps {
 	children: ReactNode;
 }
 
-function BrowseFor({
-	href,
-	children
-}: BrowseForProps) {
+function BrowseFor({ href, children }: BrowseForProps) {
 	return (
 		<Button className='browse-for' href={href}>
 			{children}
 		</Button>
-	)
+	);
 }

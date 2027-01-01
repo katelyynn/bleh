@@ -4,17 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
+import { tl, translation } from '@/build/trans.ts';
+import { Radio } from '@/components/settings/clickables/radio.tsx';
 import {
 	get_from_store,
 	is_incompatible,
 	SettingIncompatibleWith,
 	SettingLabel,
 } from '@/components/settings/provider/main.tsx';
-import { tl, translation } from '@/build/trans.ts';
-import { SettingIcon } from '@/components/settings/provider/icon.tsx';
 import { useSettings } from '@/page.tsx';
-import { Radio } from '@/components/settings/clickables/radio.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface SettingRadioProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -100,9 +99,7 @@ export function SettingRadio({
 				incompatible,
 				list: incompatible_list,
 				list_strings: incompatible_strings,
-			} = is_incompatible(
-				store,
-			));
+			} = is_incompatible(store));
 		}
 
 		if (incompatible) {
@@ -133,7 +130,7 @@ export function SettingRadio({
 					new_release={store?.new_release}
 					ref={reset}
 				/>
-				<div class='primary-selections'>
+				<div className='primary-selections'>
 					{Object.entries(values).map(
 						(
 							[key, val]: [key: string, val: RadioOption],
@@ -171,7 +168,7 @@ export function SettingRadio({
 
 	const elem = (
 		<div
-			class={['setting', standalone && 'standalone']}
+			className={['setting', standalone && 'standalone']}
 			data-type='options'
 			id={`setting_${bind}`}
 			onMouseEnter={onMouseEnter}
@@ -229,13 +226,7 @@ interface RadioItemProps {
 	onChange: (val: string) => void;
 }
 
-function RadioItem({
-	id,
-	value,
-	name,
-	checked,
-	onChange,
-}: RadioItemProps) {
+function RadioItem({ id, value, name, checked, onChange }: RadioItemProps) {
 	const radio = createRef();
 
 	function update() {
@@ -244,7 +235,7 @@ function RadioItem({
 
 	const wrap = (
 		<div
-			class={['setting', 'standalone']}
+			className={['setting', 'standalone']}
 			data-type='radio'
 			onClick={() => {
 				onChange(value);

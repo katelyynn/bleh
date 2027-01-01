@@ -4,14 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
 import { log } from '@/build/log';
 import { dialogs, page } from '@/build/page';
 import { tl, trans } from '@/build/trans';
-import { createRef, ReactElement, ReactNode } from 'jsx-dom';
-import { PanelHead } from '@/components/text/head.tsx';
-import { WithChildren } from '@/types/generic.tsx';
-import { useSettings } from '@/page.tsx';
 import { Button } from '@/components/button/button.tsx';
 import {
 	CancelIcon,
@@ -19,11 +14,17 @@ import {
 	icons,
 	SaveIcon,
 } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
+import { useSettings } from '@/page.tsx';
+import { WithChildren } from '@/types/generic.tsx';
+import { createRef, ReactElement, ReactNode } from 'jsx-dom';
+import { html } from 'lighterhtml';
+import { Div } from '../jsx/elements';
 
 export function load_dialogs() {
 	const elem = (
-		<div
-			class='bleh-modals'
+		<Div
+			className='bleh-modals'
 			onClick={() => {
 				const latest = Object.keys(dialogs).at(-1);
 				if (!latest) return;
@@ -45,7 +46,8 @@ export function load_dialogs() {
 		if (!latest) return;
 
 		if (
-			dialogs[latest].dismiss && !dialogs[latest].handle_escape_manually
+			dialogs[latest].dismiss &&
+			!dialogs[latest].handle_escape_manually
 		) {
 			dialog_rm({ id: latest, modal_bg: true });
 		}
@@ -119,8 +121,8 @@ export function dialog({
 	}
 
 	const modal = (
-		<div
-			class={[
+		<Div
+			className={[
 				'bleh-modal',
 				colourful && 'colourful',
 				colourful_bg && 'colourful-bg',
@@ -137,12 +139,14 @@ export function dialog({
 		modal.setAttribute('aria-labelledby', 'modal_title');
 		modal.appendChild(
 			<div
-				class='bleh-modal-title'
+				className='bleh-modal-title'
 				id='modal_title'
 				data-theme={useSettings.get('theme')}
 			>
-				<PanelHead top margin={false} icon={icon}>{title}</PanelHead>
-				{subtitle && <p class='bleh-modal-subtitle'>{subtitle}</p>}
+				<PanelHead top margin={false} icon={icon}>
+					{title}
+				</PanelHead>
+				{subtitle && <p className='bleh-modal-subtitle'>{subtitle}</p>}
 			</div>,
 		);
 	}
@@ -151,7 +155,7 @@ export function dialog({
 		modal.appendChild(
 			<button
 				type='button'
-				class='modal-close-button'
+				className='modal-close-button'
 				onClick={() => dialog_rm({ id })}
 			>
 				{tl(trans.close)}
@@ -160,7 +164,7 @@ export function dialog({
 	}
 
 	modal.appendChild(
-		<div class='bleh-modal-body' data-allow-scroll={String(allow_scroll)}>
+		<div className='bleh-modal-body' data-allow-scroll={String(allow_scroll)}>
 			{body}
 		</div>,
 	);
@@ -183,11 +187,7 @@ export function dialog({
 	return modal;
 }
 
-export function dialog_rm({
-	id = '',
-	all = false,
-	modal_bg = false,
-}) {
+export function dialog_rm({ id = '', all = false, modal_bg = false }) {
 	// prevents clicks inside modal being broken
 	if (modal_bg) {
 		// @ts-ignore
@@ -231,18 +231,12 @@ export function dialog_rm({
 	}
 }
 
-export function ModalFooter({
-	children,
-}: WithChildren) {
-	return (
-		<div class='modal-footer'>
-			{children}
-		</div>
-	);
+export function ModalFooter({ children }: WithChildren) {
+	return <div className='modal-footer'>{children}</div>;
 }
 
 export function FooterFill() {
-	return <div class='fill' />;
+	return <div className='fill' />;
 }
 
 type close = 'close' | 'cancel' | 'back' | 'done' | ReactNode;
@@ -342,7 +336,7 @@ export function Modal({
 	if (close == 'back') {
 		close = (
 			<>
-				<Icon name={icons.arrow_left} />
+				<Icon name={icons.chevronLeft} />
 				{tl(trans.back)}
 			</>
 		);
@@ -372,19 +366,19 @@ export function Modal({
 	const body = createRef();
 
 	const elem = (
-		<div
+		<Div
 			className={['bleh-modal-v2']}
 			data-reduced-motion={useSettings.get('reduced_motion')}
 		>
-			<div class='bleh-modal-v2-content'>
+			<Div className='bleh-modal-v2-content'>
 				<h1 className='bleh-modal-v2-title'>{title}</h1>
 				{children && (
-					<div class='bleh-modal-v2-body' ref={body}>
+					<Div className='bleh-modal-v2-body' ref={body}>
 						{children}
-					</div>
+					</Div>
 				)}
-			</div>
-			<div class='bleh-modal-v2-actions'>
+			</Div>
+			<Div className='bleh-modal-v2-actions'>
 				{canClose && (
 					<Button className='bleh-modal-v2-action' onClick={onClose}>
 						{close}
@@ -394,15 +388,20 @@ export function Modal({
 					if (canClose) i++;
 
 					if (action.reference) {
-						action.reference.classList.add('btn', 'flex-button', 'bleh-modal-v2-action');
-						if (action.className) action.reference.classList.add(action.className);
-						if (action.colourful) action.reference.classList.add('colourful');
-						if (action.primary) action.reference.classList.add('action-primary');
+						action.reference.classList.add(
+							'btn',
+							'flex-button',
+							'bleh-modal-v2-action',
+						);
+						if (action.className)
+							action.reference.classList.add(action.className);
+						if (action.colourful)
+							action.reference.classList.add('colourful');
+						if (action.primary)
+							action.reference.classList.add('action-primary');
 
 						action.reference.replaceChildren(
-							<>
-								{action.children}
-							</>
+							<>{action.children}</>,
 						);
 
 						return (
@@ -410,15 +409,16 @@ export function Modal({
 								{i > 0 && <ModalActionSeparator />}
 								{action.reference}
 							</>
-						)
+						);
 					}
 
 					return (
 						<>
 							{i > 0 && <ModalActionSeparator />}
 							<Button
-								className={`bleh-modal-v2-action ${action.className} ${action.colourful && 'colourful'
-									} ${action.primary && 'action-primary'}`}
+								className={`bleh-modal-v2-action ${action.className} ${
+									action.colourful && 'colourful'
+								} ${action.primary && 'action-primary'}`}
 								onClick={action.onClick}
 							>
 								{action.children}
@@ -426,8 +426,8 @@ export function Modal({
 						</>
 					);
 				})}
-			</div>
-		</div>
+			</Div>
+		</Div>
 	) as ModalElement;
 
 	Object.defineProperty(elem, 'body', {
@@ -450,5 +450,5 @@ export function Modal({
 }
 
 function ModalActionSeparator() {
-	return <div class='modal-action-separator' />;
+	return <Div className='modal-action-separator' />;
 }

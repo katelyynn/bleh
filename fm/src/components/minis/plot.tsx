@@ -4,35 +4,37 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
+import { log } from '@/build/log';
 import { auth, page, random_list, root } from '@/build/page';
+import { romanise, sanitise } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
 import { dialog, dialog_rm } from '@/components/dialog/dialog';
 import { input } from '@/components/settings/input';
-import { icon, icons } from '../shared/icon';
-import { select } from '../settings/select';
-import { hybrid_timeframe_picker } from '../date/timeframe';
-import { romanise, sanitise } from '@/build/tools';
-import JSON5 from 'json5';
-import { log } from '@/build/log';
-import { load_chart_colours, prep_chart_colours } from '../music/chart';
-import { Chart } from 'chart.js';
-import { correct_artist, correct_item_by_artist } from '../music/lotus';
-import { keys } from '../settings/storage';
-import { load_profile_cache_externally } from '@/pages/profile/profile';
-import { is_sponsor } from '../sponsor';
-import { settings } from '@/build/config';
-import tippy from 'tippy.js';
-import { DateTime } from 'luxon';
-import { chart_bucket } from '@/types/library';
-import { redirect } from '../music/music';
-import { notify } from '../dialog/notify';
-import { toggle } from '../settings/toggle';
-import { save_setting } from '../settings/settings';
 import { useSettings } from '@/page.tsx';
+import { MiniElements } from '@/pages/home/minis';
+import { load_profile_cache_externally } from '@/pages/profile/profile';
+import { chart_bucket } from '@/types/library';
+import { Chart } from 'chart.js';
+import JSON5 from 'json5';
+import { html, render } from 'lighterhtml';
+import { DateTime } from 'luxon';
+import tippy from 'tippy.js';
+import { hybrid_timeframe_picker } from '../date/timeframe';
+import { notify } from '../dialog/notify';
+import { Div } from '../jsx/elements';
+import { Section } from '../jsx/page';
+import { load_chart_colours, prep_chart_colours } from '../music/chart';
+import { correct_artist, correct_item_by_artist } from '../music/lotus';
+import { redirect } from '../music/music';
+import { select } from '../settings/select';
+import { save_setting } from '../settings/settings';
+import { keys } from '../settings/storage';
+import { toggle } from '../settings/toggle';
+import { icon, icons } from '../shared/icon';
+import { is_sponsor } from '../sponsor';
 
-export function plot({ host, sidebar } = {}) {
-	if (!host || !sidebar) return;
+export function plot({ content, settings }: MiniElements) {
+	if (!content || !settings) return;
 
 	const data_points = [];
 
@@ -76,73 +78,108 @@ export function plot({ host, sidebar } = {}) {
 	let chart_bucket: chart_bucket;
 
 	render(
-		host,
+		content,
 		html`
 			<div class="plot-header">
 				<div class="plot-header-side plot-header-side-main">
-					<label class="plot-header-label">${tl(
-						trans.add_to_graph,
-					)}</label>
-					<div class="plot-header-options" ref=${(el) =>
-						plot_header_options = el} />
+					<label class="plot-header-label"
+						>${tl(trans.add_to_graph)}</label
+					>
+					<div
+						class="plot-header-options"
+						ref=${(el) => (plot_header_options = el)}
+					/>
 				</div>
 				<div class="plot-header-side">
-					<label class="plot-header-label">${tl(
-						trans.graph_options,
-					)}</label>
+					<label class="plot-header-label"
+						>${tl(trans.graph_options)}</label
+					>
 					<div class="plot-header-options">
-			            ${timeframe = hybrid_timeframe_picker({
-				initial: 'date_preset=LAST_365_DAYS',
-				func: (val: string) => {
-					if (!timeframe_matches && val != current_timeframe) return;
+						${(timeframe = hybrid_timeframe_picker({
+							initial: 'date_preset=LAST_365_DAYS',
+							func: (val: string) => {
+								if (
+									!timeframe_matches &&
+									val != current_timeframe
+								)
+									return;
 
-					if (current_timeframe != val && data_points.length > 0) {
-						timeframe_matches = false;
-						timeframe_mismatch();
-						proposed_timeframe = val;
-						return;
-					}
+								if (
+									current_timeframe != val &&
+									data_points.length > 0
+								) {
+									timeframe_matches = false;
+									timeframe_mismatch();
+									proposed_timeframe = val;
+									return;
+								}
 
-					current_timeframe = val;
-					timeframe_matches = true;
-					refresh_graph_btn.disabled = true;
-					refresh_graph_btn.classList.remove('primary');
-					proposed_timeframe = val;
-					check_if_allow();
-				},
-			})}
-			            <button class="btn icon" data-type="reload" disabled onclick=${() =>
-				match_timeframe()} ref=${(el) => refresh_graph_btn = el}>
-			                ${tl(trans.refresh)}
-			            </button>
-			        </div>
+								current_timeframe = val;
+								timeframe_matches = true;
+								refresh_graph_btn.disabled = true;
+								refresh_graph_btn.classList.remove('primary');
+								proposed_timeframe = val;
+								check_if_allow();
+							},
+						}))}
+						<button
+							class="btn icon"
+							data-type="reload"
+							disabled
+							onclick=${() => match_timeframe()}
+							ref=${(el) => (refresh_graph_btn = el)}
+						>
+							${tl(trans.refresh)}
+						</button>
+					</div>
 				</div>
 			</div>
-			<div class="plot-alert" data-hidden="true" ref=${(el) =>
-				alert = el} />
-			<div class="plot-body empty" ref=${(el) => body = el}>
+			<div
+				class="plot-alert"
+				data-hidden="true"
+				ref=${(el) => (alert = el)}
+			/>
+			<div class="plot-body empty" ref=${(el) => (body = el)}>
 				<div class="plot-body-empty-message">
 					<div class="placeholder-block">
 						<div class="placeholder-head">( ╹ -╹)?</div>
-						<div class="placeholder-summary">${tl(
-							trans.no_data_to_display,
-						)}</div>
-						<button class="see-more left-icon" data-type="plus"
-							onclick=${() => data_source.open()}>
-			                ${tl(trans.add_to_graph)}
-			            </button>
+						<div class="placeholder-summary">
+							${tl(trans.no_data_to_display)}
+						</div>
+						<button
+							class="see-more left-icon"
+							data-type="plus"
+							onclick=${() => data_source.open()}
+						>
+							${tl(trans.add_to_graph)}
+						</button>
 					</div>
 				</div>
 				<div class="plot-body-loading-message">
 					<div class="loading-data-container">
-						<div class="loading-data-text">${tl(
-							trans.plotting_your_data,
-						)}</div>
+						<div class="loading-data-text">
+							${tl(trans.plotting_your_data)}
+						</div>
 					</div>
 				</div>
 			</div>
-			<div class="plot-footer" ref=${(el) => footer = el} />
+			<div class="plot-footer" ref=${(el) => (footer = el)} />
 		`,
+	);
+
+	page.structure.side!.insertBefore(
+		<Section className='summary'>
+			<h2>{tl(trans.how_to_plot)}</h2>
+			<Div className='step-list'>
+				{Array.from({ length: 4 }, (_, i) => (
+					<Div className='step'>
+						<Div className='step-number'>{i + 1}</Div>
+						<Div className='step-text'>{tl(trans.plot_explain[i])}</Div>
+					</Div>
+				))}
+			</Div>
+		</Section>,
+		settings,
 	);
 
 	const refresh_tooltip = tippy(refresh_graph_btn, {
@@ -235,7 +272,8 @@ export function plot({ host, sidebar } = {}) {
 				media_point.artist == '' ||
 				(media_point.artist != '' &&
 					(media_point.album == '' || media_point.track == ''))
-			) return;
+			)
+				return;
 
 			const media_string = JSON5.stringify(media_point);
 
@@ -292,15 +330,17 @@ export function plot({ host, sidebar } = {}) {
 			},
 		];
 
-		const unique_users_not_self = unique_users.filter((user) =>
-			user != auth.name && !settings.friends.includes(user)
+		const unique_users_not_self = unique_users.filter(
+			(user) =>
+				user != auth.name &&
+				!(useSettings.get('friends') as string[]).includes(user),
 		);
 
 		console.info('unique', unique_users, unique_users_not_self);
 
 		if (
 			temporary_user == auth.name ||
-			settings.friends.includes(temporary_user) ||
+			(useSettings.get('friends') as string[]).includes(temporary_user) ||
 			unique_users_not_self.includes(temporary_user)
 		) {
 			temporary_user = '';
@@ -335,7 +375,9 @@ export function plot({ host, sidebar } = {}) {
 		}
 
 		const starred = useSettings.get('starred_friend') || '';
-		const friends = settings.friends.filter((f) => f != starred);
+		const friends = (useSettings.get('friends') as string[]).filter(
+			(f) => f != starred,
+		);
 
 		if (starred || friends.length > 0) {
 			user_list.push({
@@ -363,31 +405,34 @@ export function plot({ host, sidebar } = {}) {
 		render(
 			plot_header_options,
 			html`
-				${data_source = select({
+				${(data_source = select({
 					values: media_list,
 					func: (val: string) => {
 						selected_data_source = val;
 						check_if_allow();
 					},
 					initial: selected_data_source,
-				})}
-				${user = select({
+				}))}
+				${(user = select({
 					values: user_list,
 					func: (val: string) => {
 						selected_user = val;
 						check_if_allow();
 					},
-					initial: user_list.find((user) =>
-							user.value && user.value == selected_user
-						)
+					initial: user_list.find(
+						(user) => user.value && user.value == selected_user,
+					)
 						? selected_user
 						: '',
-				})}
+				}))}
 				${icon({ name: icons.animated_dots })}
-				<button class="btn primary icon" data-type="plot" onclick=${() =>
-					add_data_point()}
-					ref=${(el) => add_data_point_btn = el}>
-				    ${tl(trans.plot.name)}
+				<button
+					class="btn primary icon"
+					data-type="plot"
+					onclick=${() => add_data_point()}
+					ref=${(el) => (add_data_point_btn = el)}
+				>
+					${tl(trans.plot.name)}
 				</button>
 			`,
 		);
@@ -413,11 +458,12 @@ export function plot({ host, sidebar } = {}) {
 						user_name,
 						html`
 							<strong class="username-combo">
-								<span class="username-custom">${cache
-									.username}</span>
+								<span class="username-custom"
+									>${cache.username}</span
+								>
 								<span class="username-original">
-							        <span class="at">@</span>${point.user}
-							    </span>
+									<span class="at">@</span>${point.user}
+								</span>
 							</strong>
 						`,
 					);
@@ -425,8 +471,9 @@ export function plot({ host, sidebar } = {}) {
 					render(
 						user_name,
 						html`
-							<strong><span class="at">@</span>${point
-								.user}</strong>
+							<strong
+								><span class="at">@</span>${point.user}</strong
+							>
 						`,
 					);
 				}
@@ -434,14 +481,16 @@ export function plot({ host, sidebar } = {}) {
 				const elem = html.node`
                     <div class="plot-footer-item">
                         <div class="plot-footer-colour" style="background-color: var(--graph-colour-${
-					index % graph_colour_length
-				})" />
+							index % graph_colour_length
+						})" />
                         <div class="plot-footer-info">
                             <div class="plot-footer-header">
                                 <div class="plot-header-avatar avatar">
                                     <img src=${
-					auth.name == point.user ? auth.avatar : cache.avatar
-				} alt=${point.user} />
+										auth.name == point.user
+											? auth.avatar
+											: cache.avatar
+									} alt=${point.user} />
                                 </div>
                                 ${user_name}
                             </div>
@@ -451,28 +500,35 @@ export function plot({ host, sidebar } = {}) {
                         </div>
                         <div class="plot-footer-action">
                             <button class="btn icon-mask chibi plot-footer-action-btn" data-type="x" onclick=${() => {
-					for (let i = data_points.length - 1; i >= 0; i--) {
-						const p = data_points[i];
-						if (
-							(p.user == point.user) && (p.media == point.media)
-						) {
-							data_points.splice(i, 1);
-						}
-					}
+								for (
+									let i = data_points.length - 1;
+									i >= 0;
+									i--
+								) {
+									const p = data_points[i];
+									if (
+										p.user == point.user &&
+										p.media == point.media
+									) {
+										data_points.splice(i, 1);
+									}
+								}
 
-					if (data_points.length == 0) {
-						timeframe.disabled = false;
-						refresh_graph_btn.disabled = true;
-						refresh_graph_btn.classList.remove('primary');
-						timeframe_matches = true;
-						current_timeframe = proposed_timeframe;
-						check_if_allow();
-					}
+								if (data_points.length == 0) {
+									timeframe.disabled = false;
+									refresh_graph_btn.disabled = true;
+									refresh_graph_btn.classList.remove(
+										'primary',
+									);
+									timeframe_matches = true;
+									current_timeframe = proposed_timeframe;
+									check_if_allow();
+								}
 
-					update_plot_options();
-					plot_footer();
-					update_chart();
-				}}>
+								update_plot_options();
+								plot_footer();
+								update_chart();
+							}}>
                                 ${tl(trans.close)}
                             </button>
                         </div>
@@ -491,12 +547,7 @@ export function plot({ host, sidebar } = {}) {
 			}),
 		);
 
-		render(
-			footer,
-			html`
-				${nodes}
-			`,
-		);
+		render(footer, html` ${nodes} `);
 	}
 
 	prep_chart_colours();
@@ -611,8 +662,8 @@ export function plot({ host, sidebar } = {}) {
 				localStorage.getItem(keys.plot_data_history) || '[]',
 			);
 			if (
-				!data_source_history.some((item) =>
-					JSON5.stringify(item) == JSON5.stringify(media)
+				!data_source_history.some(
+					(item) => JSON5.stringify(item) == JSON5.stringify(media),
 				)
 			) {
 				data_source_history.push(media);
@@ -639,19 +690,18 @@ export function plot({ host, sidebar } = {}) {
 		let type;
 
 		if (data_point.album && data_point.artist) {
-			media_url = `${sanitise(data_point.artist)}/${
-				sanitise(data_point.album)
-			}`;
+			media_url = `${sanitise(data_point.artist)}/${sanitise(
+				data_point.album,
+			)}`;
 		} else if (data_point.track && data_point.artist) {
-			media_url = `${sanitise(data_point.artist)}/_/${
-				sanitise(data_point.track)
-			}`;
+			media_url = `${sanitise(data_point.artist)}/_/${sanitise(
+				data_point.track,
+			)}`;
 		} else {
 			media_url = sanitise(data_point.artist);
 		}
 
-		const url =
-			`${root}user/${user}/library/music/${redirect()}${media_url}?${timeframe.value}`;
+		const url = `${root}user/${user}/library/music/${redirect()}${media_url}?${timeframe.value}`;
 		console.info('timeframe url', url);
 
 		const res = await fetch(url);
@@ -690,9 +740,9 @@ export function plot({ host, sidebar } = {}) {
 		const length = Array.from(entries).length;
 
 		entries.forEach((entry, index) => {
-			const period = entry.querySelector('.js-period > a')?.getAttribute(
-				'href',
-			);
+			const period = entry
+				.querySelector('.js-period > a')
+				?.getAttribute('href');
 			const params = new URLSearchParams(period);
 
 			const from = params.get('from');
@@ -700,7 +750,7 @@ export function plot({ host, sidebar } = {}) {
 			const scrobbles = Number(
 				entry.querySelector('.js-scrobbles').textContent.trim(),
 			);
-			if (scrobbles > 0 || (index + 1) >= length / 2) seen_over_0 = true;
+			if (scrobbles > 0 || index + 1 >= length / 2) seen_over_0 = true;
 
 			//if (!seen_over_0 && scrobbles == 0) return;
 
@@ -735,12 +785,16 @@ export function plot({ host, sidebar } = {}) {
 		const media = data_source.value;
 		const user_name = user.value;
 
-		const existing = data_points.find((point) =>
-			point.user == user_name && JSON5.stringify(point.media) == media
+		const existing = data_points.find(
+			(point) =>
+				point.user == user_name &&
+				JSON5.stringify(point.media) == media,
 		);
 
 		if (
-			existing || !timeframe_matches || data_source.value == '' ||
+			existing ||
+			!timeframe_matches ||
+			data_source.value == '' ||
 			user.value == ''
 		) {
 			allow_adding = false;
@@ -752,7 +806,7 @@ export function plot({ host, sidebar } = {}) {
 					alert,
 					html`
 						<div class="alert alert-warning">
-						    ${tl(trans.refresh_plot_alert)}
+							${tl(trans.refresh_plot_alert)}
 						</div>
 					`,
 				);
@@ -780,12 +834,9 @@ export function plot({ host, sidebar } = {}) {
 		const graph_colour_gradient = Array.from(
 			{ length: graph_colour_length },
 			(_, i) =>
-				`${
-					computed.getPropertyValue(`--graph-colour-${i}`).slice(
-						0,
-						-1,
-					)
-				} / 10%)`,
+				`${computed
+					.getPropertyValue(`--graph-colour-${i}`)
+					.slice(0, -1)} / 10%)`,
 		);
 
 		chart.options.color = page.state.chart_colours.text_col;
@@ -897,56 +948,62 @@ export function plot({ host, sidebar } = {}) {
                     <div class="form-combo">
                         <div class="form-inner">
                             <p class="generic-label">${tl(trans.track)}</p>
-                            ${track = input({
-				type: 'text',
-				placeholder: tl(trans.example, { v: random.track }),
-				func: check_if_matching,
-				submit_on_character: true,
-			})}
+                            ${(track = input({
+								type: 'text',
+								placeholder: tl(trans.example, {
+									v: random.track,
+								}),
+								func: check_if_matching,
+								submit_on_character: true,
+							}))}
                             <p class="generic-label">${tl(trans.album)}</p>
-                            ${album = input({
-				type: 'text',
-				placeholder: tl(trans.example, { v: random.album }),
-				func: check_if_matching,
-				submit_on_character: true,
-			})}
+                            ${(album = input({
+								type: 'text',
+								placeholder: tl(trans.example, {
+									v: random.album,
+								}),
+								func: check_if_matching,
+								submit_on_character: true,
+							}))}
                         </div>
                         <div class="form-actions">
                             ${() => {
-				const btn = html.node`
+								const btn = html.node`
                                     <button class="btn chibi icon subtle" data-type="switch" onclick=${() => {
-					const track_val = track.value;
-					const album_val = album.value;
+										const track_val = track.value;
+										const album_val = album.value;
 
-					if (!track_val && !album_val) return;
+										if (!track_val && !album_val) return;
 
-					track.value = album_val;
-					album.value = track_val;
-				}}>
+										track.value = album_val;
+										album.value = track_val;
+									}}>
                                         ${tl(trans.switch)}
                                     </button>
                                 `;
 
-				tippy(btn, {
-					content: btn.textContent,
-				});
+								tippy(btn, {
+									content: btn.textContent,
+								});
 
-				return btn;
-			}}
+								return btn;
+							}}
                         </div>
                     </div>
                     <div class="form-inner">
                         <p class="generic-label">${tl(trans.artist)}</p>
-                        ${artist = input({
-				type: 'text',
-				placeholder: tl(trans.example, { v: random.artist }),
-				warn_if_empty: true,
-			})}
+                        ${(artist = input({
+							type: 'text',
+							placeholder: tl(trans.example, {
+								v: random.artist,
+							}),
+							warn_if_empty: true,
+						}))}
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button class="see-more cancel left-icon" onclick=${() =>
-				dialog_rm({ id: 'add_new_data_source' })}>
+						dialog_rm({ id: 'add_new_data_source' })}>
                         ${tl(trans.cancel)}
                     </button>
                     <div class="fill" />
@@ -1010,8 +1067,8 @@ export function plot({ host, sidebar } = {}) {
 				localStorage.getItem(keys.plot_data_history) || '[]',
 			);
 
-			const existing = data_source_history.find((point) =>
-				point == JSON5.stringify(temporary_data_source)
+			const existing = data_source_history.find(
+				(point) => point == JSON5.stringify(temporary_data_source),
 			);
 			if (existing) {
 				notify({
@@ -1039,21 +1096,21 @@ export function plot({ host, sidebar } = {}) {
                 <div class="new-scrobble-form">
                     <div class="form-inner">
                         <p class="generic-label">${tl(trans.username.name)}</p>
-                        ${user_name = input({
-				type: 'text',
-				submit_on_character: true,
-			})}
+                        ${(user_name = input({
+							type: 'text',
+							submit_on_character: true,
+						}))}
                     </div>
                     <div class="form-inner">
-                        ${add_as_close_friend = toggle({
-				type: 'checkbox',
-				title: tl(trans.add_as_friend),
-			})}
+                        ${(add_as_close_friend = toggle({
+							type: 'checkbox',
+							title: tl(trans.add_as_friend),
+						}))}
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button class="see-more cancel left-icon" onclick=${() =>
-				dialog_rm({ id: 'add_new_user' })}>
+						dialog_rm({ id: 'add_new_user' })}>
                         ${tl(trans.cancel)}
                     </button>
                     <div class="fill" />
@@ -1075,8 +1132,9 @@ export function plot({ host, sidebar } = {}) {
 			}
 
 			if (add_as_close_friend.checked()) {
-				const existing = settings.friends.find((user) =>
-					user.toLowerCase() == user_name.value.toLowerCase()
+				const existing = (useSettings.get('friends') as string[]).find(
+					(user) =>
+						user.toLowerCase() == user_name.value.toLowerCase(),
 				);
 				if (existing) {
 					notify({
@@ -1085,8 +1143,13 @@ export function plot({ host, sidebar } = {}) {
 						body: tl(trans.already_a_close_friend),
 					});
 				} else {
-					settings.friends.push(user_name.value);
-					save_setting('friends', settings.friends);
+					(useSettings.get('friends') as string[]).push(
+						user_name.value,
+					);
+					save_setting(
+						'friends',
+						useSettings.get('friends') as string[],
+					);
 				}
 			}
 
@@ -1121,14 +1184,14 @@ function plot_media_title(data: plot_media, fancy = false) {
 	let icon_name;
 
 	if (data.album) {
-		text = `${romanise(correct_artist(data.artist))} - ${
-			romanise(correct_item_by_artist(data.album, data.artist))
-		}`;
+		text = `${romanise(correct_artist(data.artist))} - ${romanise(
+			correct_item_by_artist(data.album, data.artist),
+		)}`;
 		icon_name = icons.album;
 	} else if (data.track) {
-		text = `${romanise(correct_artist(data.artist))} - ${
-			romanise(correct_item_by_artist(data.track, data.artist))
-		}`;
+		text = `${romanise(correct_artist(data.artist))} - ${romanise(
+			correct_item_by_artist(data.track, data.artist),
+		)}`;
 		icon_name = icons.track;
 	} else {
 		text = romanise(correct_artist(data.artist));
@@ -1137,8 +1200,11 @@ function plot_media_title(data: plot_media, fancy = false) {
 
 	if (fancy) {
 		return html`
-			<span class="bleh-icon" data-type=${icon_name}
-				style="--icon: var(--mask)" />${text}
+			<span
+				class="bleh-icon"
+				data-type=${icon_name}
+				style="--icon: var(--mask)"
+			/>${text}
 		`;
 	}
 
@@ -1158,8 +1224,11 @@ function generic_user_title(user: string, type = 'user', fancy = false) {
 
 	if (fancy) {
 		return html`
-			<span class="bleh-icon" data-type=${icon_name}
-				style="--icon: var(--mask)" />${user}
+			<span
+				class="bleh-icon"
+				data-type=${icon_name}
+				style="--icon: var(--mask)"
+			/>${user}
 		`;
 	}
 

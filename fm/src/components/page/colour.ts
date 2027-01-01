@@ -5,22 +5,29 @@
  */
 
 import { log } from '@/build/log';
-import { chart_reflow } from '../music/chart';
-import { clamp_lit, clamp_sat, rgb_to_hsl } from '@/build/tools';
 import { page } from '@/build/page';
+import { clamp_lit, clamp_sat, rgb_to_hsl } from '@/build/tools';
 import { fac } from '@/main';
+import { chart_reflow } from '../music/chart';
 
-export async function header_colour(
+/**
+ * Calculates a hue, sat, lit combo based on the image's average colour
+ * @param source Source image
+ * @param applyPage Sets '--hue-album'
+ * @param elements An array of elements to apply to
+ * @returns 0, 0, 0 on failure
+ */
+export async function colourFromImage(
 	source: HTMLImageElement,
-	apply_to_page = false,
-	apply_to_elem?: Element[],
+	applyPage = false,
+	elements?: Element[],
 ) {
-	if (!apply_to_elem) apply_to_elem = [];
+	if (!elements) elements = [];
 
 	log('applying header colour', 'accent', 'info', {
 		source,
-		apply_to_page,
-		apply_to_elem,
+		applyPage,
+		elements,
 	});
 	apply(0, 0, 0.5, true);
 
@@ -48,35 +55,41 @@ export async function header_colour(
 		apply(hue, sat, lit);
 
 		log(
-			`sourced rgb of (${colour[0]}, ${colour[1]}, ${colour[2]
+			`sourced rgb of (${colour[0]}, ${colour[1]}, ${
+				colour[2]
 			}), hsl of (${hsl.h}, ${hsl.s}, ${hsl.l}) - using final value of (${hue}, ${sat}, ${lit})`,
 			'accent',
 		);
 
 		return { hue, sat, lit };
 	} catch (e) {
-		log('error calculating colour', 'accent', 'error', { e, source, apply_to_page, apply_to_elem });
+		log('error calculating colour', 'accent', 'error', {
+			e,
+			source,
+			applyPage,
+			elements,
+		});
 		return { hue: 0, sat: 0, lit: 0 };
 	}
 
 	function apply(hue: number, sat: number, lit: number, skip = false) {
-		if (apply_to_page && !skip) {
+		if (applyPage && !skip) {
 			page.state.replaced_accent = true;
 
-			document.body.style.setProperty('--hue-album', hue);
-			document.body.style.setProperty('--sat-album', sat);
-			document.body.style.setProperty('--lit-album', lit);
+			document.body.style.setProperty('--hue-album', String(hue));
+			document.body.style.setProperty('--sat-album', String(sat));
+			document.body.style.setProperty('--lit-album', String(lit));
 
 			chart_reflow();
 		}
 
-		if (apply_to_elem.length > 0) {
-			apply_to_elem.forEach((elem) => {
+		if (elements.length > 0) {
+			elements.forEach((elem) => {
 				if (!(elem instanceof HTMLElement)) return;
 
-				elem.style.setProperty('--hue-over', hue);
-				elem.style.setProperty('--sat-over', sat);
-				elem.style.setProperty('--lit-over', lit);
+				elem.style.setProperty('--hue-over', String(hue));
+				elem.style.setProperty('--sat-over', String(sat));
+				elem.style.setProperty('--lit-over', String(lit));
 			});
 		}
 	}

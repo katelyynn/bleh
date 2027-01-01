@@ -4,19 +4,38 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { exclude } from '@/types/generic';
 import { ReactNode } from 'jsx-dom';
 
 interface SubTextProps {
 	className?: string;
+	flex?: boolean;
+	spaceBelow?: boolean;
+	spaceBetween?: boolean;
+	smallHeader?: boolean;
 	children: ReactNode;
 }
 
 export function SubText({
 	className,
+	flex,
+	spaceBelow,
+	spaceBetween,
+	smallHeader,
 	children,
 }: SubTextProps) {
 	return (
-		<label class={['sub-text', className]}>
+		<label
+			className={[
+				'sub-text',
+				className,
+				flex && 'flex',
+				spaceBelow && 'space-below',
+				spaceBetween && 'space-between',
+				smallHeader && 'music-small-header',
+			]}
+			{...exclude}
+		>
 			{children}
 		</label>
 	);

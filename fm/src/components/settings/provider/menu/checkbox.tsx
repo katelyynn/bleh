@@ -4,16 +4,17 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
+import { Button } from '@/components/button/button.tsx';
+import { Checkbox } from '@/components/settings/clickables/checkbox.tsx';
+import { SettingIcon } from '@/components/settings/provider/icon.tsx';
 import {
 	get_from_store,
 	is_incompatible,
 	SettingLabel,
 } from '@/components/settings/provider/main.tsx';
-import { SettingIcon } from '@/components/settings/provider/icon.tsx';
 import { useSettings } from '@/page.tsx';
-import { Button } from '@/components/button/button.tsx';
-import { Checkbox } from '@/components/settings/clickables/checkbox.tsx';
+import { exclude } from '@/types/generic';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface MenuCheckboxProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -86,9 +87,7 @@ export function MenuCheckbox({
 				incompatible,
 				list: incompatible_list,
 				list_strings: incompatible_strings,
-			} = is_incompatible(
-				store,
-			));
+			} = is_incompatible(store));
 		}
 
 		if (incompatible) {
@@ -127,6 +126,7 @@ export function MenuCheckbox({
 				set(!value);
 			}}
 			ref={ref}
+			{...exclude}
 		/>
 	) as MenuCheckboxElement;
 

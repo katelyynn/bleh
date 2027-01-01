@@ -1,19 +1,19 @@
 .content.cards-view {
-	margin-top: 100px;
+	margin-top: 30px;
 	margin-bottom: 600px !important;
 
 	&.obsession-view {
 		margin-top: unset;
 	}
 
-	&>.content-main {
+	& > .content-main {
 		min-width: unset;
 		width: unset;
 		background: unset;
 		transition: none;
 	}
 
-	&>.content-side {
+	& > .content-side {
 		display: none;
 	}
 
@@ -22,9 +22,9 @@
 }
 
 .has-error,
-[data-page-type="bleh_auth"],
-[data-page-type="bleh_setup"],
-[data-page-subpage="auth"] {
+[data-page-type='bleh_auth'],
+[data-page-type='bleh_setup'],
+[data-page-subpage='auth'] {
 	.col-main {
 		display: flex !important;
 		align-items: center;
@@ -104,7 +104,7 @@
 		transition-duration: 0.4s;
 		transition-timing-function: var(--trans-function);
 
-		&>.mini-list {
+		& > .mini-list {
 			width: 100%;
 		}
 	}
@@ -136,24 +136,24 @@
 		width: 100%;
 	}
 
-	&[data-page="themes"] {
+	&[data-page='themes'] {
 		width: 700px;
 	}
 
-	&[data-page="colours"] {
+	&[data-page='colours'] {
 		width: 680px;
 	}
 
-	&[data-page="music"] {
+	&[data-page='music'] {
 		width: 570px;
 	}
 
-	&[data-page="seasonal"] {
+	&[data-page='seasonal'] {
 		width: 700px;
 	}
 
-	&[data-animating="true"] {
-		&>.setup-content {
+	&[data-animating='true'] {
+		& > .setup-content {
 			opacity: 0;
 			max-height: 200px;
 			transform: scaleY(0.8);
@@ -161,11 +161,11 @@
 		}
 	}
 
-	[data-bleh--reduced_motion="true"] & {
+	[data-bleh--reduced_motion='true'] & {
 		transition: none;
 		opacity: unset;
 
-		&>.setup-content {
+		& > .setup-content {
 			opacity: none !important;
 			transition: none !important;
 			transform: none !important;
@@ -179,6 +179,7 @@
 	line-height: 40px !important;
 	font-weight: var(--font-weight-head) !important;
 	font-family: var(--font-head);
+	letter-spacing: var(--font-head-spacing) !important;
 }
 
 .setup-top {
@@ -195,8 +196,13 @@
 	&:before {
 		content: '';
 		position: absolute;
-		inset: calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)) -90px calc(-1 * var(--card-padding));
-		background: radial-gradient(at center top, oklch(var(--k4)), transparent 75%);
+		inset: calc(-1 * var(--card-padding))
+			calc(-1 * var(--card-padding)) -90px calc(-1 * var(--card-padding));
+		background: radial-gradient(
+			at center top,
+			oklch(var(--k4)),
+			transparent 75%
+		);
 		animation: setup_bg 8s var(--trans-function-ani) infinite;
 
 		pointer-events: none;
@@ -219,7 +225,6 @@
 }
 
 @keyframes setup_bg {
-
 	from,
 	to {
 		opacity: 0.2;
@@ -234,7 +239,7 @@
 	margin: 20px 0 40px;
 	transform-origin: top;
 
-	&>p {
+	& > p {
 		width: 100%;
 		max-width: 430px;
 	}

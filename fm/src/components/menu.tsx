@@ -4,17 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
-import tippy from 'tippy.js';
-import { tl, trans } from '@/build/trans';
-import { ff } from '@/components/settings/sku';
 import { log } from '@/build/log';
 import { copy, paste, redo, undo } from '@/build/tools';
-import { settings } from '@/build/config';
-import { external_url_prompt } from '@/components/dialog/external_link.tsx';
-import { useSettings } from '@/page.tsx';
+import { tl, trans } from '@/build/trans';
 import { Button } from '@/components/button/button.tsx';
+import { external_url_prompt } from '@/components/dialog/external_link.tsx';
+import { ff } from '@/components/settings/sku';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { useSettings } from '@/page.tsx';
+import { html } from 'lighterhtml';
+import tippy from 'tippy.js';
 
 export function register_menu(element, menu) {
 	element.setAttribute('data-has-bleh-menu', true);
@@ -99,8 +98,8 @@ export function page_menu() {
 
 		const contents = html.node`
             ${
-			is_image
-				? html.node`
+				is_image
+					? html.node`
                 ${
 					unsafe_link
 						? html.node`
@@ -117,23 +116,22 @@ export function page_menu() {
 
 							let dangerous = false;
 
-							if (
-								!scheme || !scheme.startsWith('http')
-							) dangerous = true;
+							if (!scheme || !scheme.startsWith('http'))
+								dangerous = true;
 
 							const btn = html.node`
                                 <button class="dropdown-menu-clickable-item chibi" data-type="continue" onclick=${() => {
-								if (
-									useSettings.get('trusted_sites').includes(
-										hostname,
-									)
-								) {
-									open(unsafe_link, '_blank');
-									return;
-								}
+									if (
+										useSettings
+											.get('trusted_sites')
+											.includes(hostname)
+									) {
+										open(unsafe_link, '_blank');
+										return;
+									}
 
-								external_url_prompt(unsafe_link, dangerous);
-							}}>
+									external_url_prompt(unsafe_link, dangerous);
+								}}>
                                     ${tl(trans.view_image_unsafe)}
                                 </button>
                             `;
@@ -144,41 +142,41 @@ export function page_menu() {
                                     <span class="name">
                                         <span class="link">
                                             ${
-									scheme != 'https:'
-										? html.node`
+												scheme != 'https:'
+													? html.node`
                                             <span class="scheme">
                                                 ${scheme}//
                                             </span>
                                             `
-										: ''
-								}
+													: ''
+											}
                                             ${
-									hostname
-										? html.node`
+												hostname
+													? html.node`
                                             <span class="hostname">
                                                 ${hostname}
                                             </span>
                                             `
-										: html.node`
+													: html.node`
                                             <span class="hostname">
                                                 ${path}
                                             </span>
                                             `
-								}
+											}
                                             ${
-									path != '/' && hostname
-										? html.node`
+												path != '/' && hostname
+													? html.node`
                                             <span class="path">
                                                 ${path}
                                             </span>
                                             `
-										: ''
-								}
+													: ''
+											}
                                         </span>
                                     </span>
-                                    <span class="sister">${
-									tl(trans.external)
-								}</span>
+                                    <span class="sister">${tl(
+										trans.external,
+									)}</span>
                                 `,
 							});
 
@@ -201,20 +199,20 @@ export function page_menu() {
 					alt
 						? html.node`
                     <a class="dropdown-menu-clickable-item" data-type="copy" onclick=${() => {
-							copy(alt);
-						}}>
+						copy(alt);
+					}}>
                         ${tl(trans.copy_text)}
                     </a>
                 `
 						: ''
 				}
             `
-				: ''
-		}
+					: ''
+			}
             ${link ? generic_link_menu(link) : ''}
             ${
-			valid_for_text
-				? html.node`
+				valid_for_text
+					? html.node`
                 <a class="dropdown-menu-clickable-item" data-type="undo" onclick=${() => {
 					undo();
 				}}>
@@ -226,11 +224,11 @@ export function page_menu() {
                     ${tl(trans.redo)}
                 </a>
             `
-				: ''
-		}
+					: ''
+			}
             ${
-			valid_for_text
-				? html.node`
+				valid_for_text
+					? html.node`
                 <a class="dropdown-menu-clickable-item" data-type="cut" onclick=${() => {
 					document.execCommand('cut');
 				}}>
@@ -248,8 +246,8 @@ export function page_menu() {
                     ${tl(trans.paste)}
                 </a>
             `
-				: ''
-		}
+					: ''
+			}
         `;
 
 		if (
@@ -293,8 +291,8 @@ export function generic_link_menu(link: string, copy_link: string = link) {
             ${tl(trans.open_link)}
         </a>
         <a class="dropdown-menu-clickable-item" data-type="link" onclick=${() => {
-		copy(copy_link);
-	}}>
+			copy(copy_link);
+		}}>
             ${tl(trans.copy_link)}
         </a>
     `;

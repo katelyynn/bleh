@@ -4,21 +4,19 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { WithChildren } from '@/types/generic.tsx';
+import { keys } from '@/components/settings/storage.ts';
 import { is_sponsor } from '@/components/sponsor.ts';
+import { WithChildren } from '@/types/generic.tsx';
 import { profile_cache } from '@/types/profile.ts';
 import { ReactNode } from 'jsx-dom';
-import { keys } from '@/components/settings/storage.ts';
 
 /**
  * a simple @username element
  */
-export function GenericUsername({
-	children,
-}: WithChildren) {
+export function GenericUsername({ children }: WithChildren) {
 	return (
-		<span class='generic-username'>
-			<span class='at'>@</span>
+		<span className='generic-username'>
+			<span className='at'>@</span>
 			{children}
 		</span>
 	);
@@ -54,12 +52,10 @@ export function SponsorUsername({
 	}
 
 	return (
-		<span class={['username-combo', vertical && 'username-combo-vertical']}>
-			<span class='username-custom'>
-				{cache[name].username}
-			</span>
-			<span class='username-original'>
-				<span class='at'>@</span>
+		<span className={['username-combo', vertical && 'username-combo-vertical']}>
+			<span className='username-custom'>{cache[name].username}</span>
+			<span className='username-original'>
+				<span className='at'>@</span>
 				{name}
 			</span>
 		</span>

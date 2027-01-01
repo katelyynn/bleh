@@ -33,6 +33,7 @@ body,
 
 		--normal-shadow: 0 0 transparent;
 
+		--menu-bg: 0.16 calc(var(--sat) * 0.02 * var(--sat-bg, 1)) var(--hue);
 		--menu-border: oklch(var(--b3) / 0.5);
 
 		--shout-tree: oklch(var(--b2) / 30%);

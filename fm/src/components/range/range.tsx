@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { avoidPasswords } from '@/types/generic';
 import { createRef } from 'jsx-dom';
 
 interface RangeProps {
@@ -17,6 +18,7 @@ interface RangeProps {
 	step?: number;
 	onInput?: (val: number) => void;
 	onChange?: (val: number) => void;
+	menu?: boolean;
 }
 
 type RangeElement = HTMLDivElement & {
@@ -34,6 +36,7 @@ export function Range({
 	step = 0.1,
 	onInput,
 	onChange,
+	menu,
 }: RangeProps) {
 	const range = createRef();
 
@@ -44,12 +47,19 @@ export function Range({
 	const working_max = max - min;
 
 	const wrap = (
-		<div class={['range', className && className]} ref={ref}>
-			<div class={['track', 'colourful']} data-id={id} ref={track}>
-				<div class='fill' />
-				<div class='nub' />
+		<div
+			className={['range', className && className, menu && 'menu-range']}
+			ref={ref}
+		>
+			<div
+				className={['track', 'colourful', menu && 'menu-track']}
+				data-id={id}
+				ref={track}
+			>
+				<div className='fill' />
+				<div className='nub' />
 			</div>
-			<p class='value-marker' ref={marker} />
+			<p className='value-marker' ref={marker} />
 			<input
 				type='range'
 				min={min}
@@ -62,6 +72,7 @@ export function Range({
 				onChange={() => {
 					set(range.current.value, false);
 				}}
+				{...avoidPasswords}
 			/>
 		</div>
 	) as RangeElement;
@@ -80,7 +91,7 @@ export function Range({
 		marker.current.replaceChildren(
 			<>
 				{value}
-				{suffix && <span class='suffix'>{suffix}</span>}
+				{suffix && <span className='suffix'>{suffix}</span>}
 			</>,
 		);
 
@@ -101,12 +112,13 @@ export function Range({
 
 		if (input) {
 			const now = performance.now();
-			const remaining = 20 - (now - last);
+			const remaining = 100 - (now - last);
 
 			if (remaining <= 0) {
 				clearTimeout(timeout);
 				last = now;
-				if (onInput) onInput(val);
+
+				onInput?.(val);
 			} else {
 				clearTimeout(timeout);
 				timeout = setTimeout(() => {
@@ -117,10 +129,10 @@ export function Range({
 
 			if (now - last >= 500) {
 				last = now;
-				if (onInput) onInput(val);
+				onInput?.(val);
 			}
 		} else {
-			if (onChange) onChange(val);
+			onChange?.(val);
 		}
 	}
 

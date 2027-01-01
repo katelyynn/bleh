@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactNode } from 'jsx-dom';
 import { SettingLabel } from '@/components/settings/provider/main.tsx';
+import { ReactNode } from 'jsx-dom';
 
 interface SettingOptionsProps {
 	id?: string;
@@ -21,15 +21,13 @@ export function SettingOptions({
 	children,
 }: SettingOptionsProps) {
 	return (
-		<div class='setting' data-type='options' id={id}>
+		<div className='setting' data-type='options' id={id}>
 			<SettingLabel name={name} body={body} />
-			<div class='primary-selections'>
-				{children}
-			</div>
+			<div className='primary-selections'>{children}</div>
 		</div>
 	);
 }
 
 export function SettingOptionsSeparator() {
-	return <div class='primary-selection-sep' />;
+	return <div className='primary-selection-sep' />;
 }

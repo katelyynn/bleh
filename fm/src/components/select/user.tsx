@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Select, SelectOption } from '@/components/select/select.tsx';
-import { useSettings } from '@/page.tsx';
 import { auth, root } from '@/build/page.ts';
+import { tl, trans } from '@/build/trans';
+import { Select, SelectOption } from '@/components/select/select.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { useSettings } from '@/page.tsx';
 import { createRef } from 'jsx-dom';
 import { Alert, AlertElement } from '../text/alert';
-import { tl, trans } from '@/build/trans';
 
 interface UserSelectProps {
 	ref?: ReturnType<typeof createRef<UserSelectElement>>;
@@ -33,13 +33,13 @@ export function UserSelect({
 }: UserSelectProps) {
 	let values: SelectOption[] = [];
 
-	const elem = <div class='user-select' ref={ref} /> as UserSelectElement;
+	const elem = (<div className='user-select' ref={ref} />) as UserSelectElement;
 
 	function update() {
 		const starred = useSettings.get('starred_friend') as string;
-		const friends = (useSettings.get('friends') as string[]).filter((
-			friend,
-		) => friend != starred);
+		const friends = (useSettings.get('friends') as string[]).filter(
+			(friend) => friend != starred,
+		);
 
 		values = [];
 
@@ -55,7 +55,7 @@ export function UserSelect({
 				text: () => (
 					<>
 						{starred}
-						<span class={['star-icon', 'colourful']}>
+						<span className={['star-icon', 'colourful']}>
 							<Icon name={icons.starred_friend} />
 						</span>
 					</>
@@ -110,7 +110,13 @@ export function UserSelect({
 export function NoFriendsAlert() {
 	const elem = (
 		<Alert className='no-friends-alert' type='info'>
-			{tl(trans.better_with_friends, { add_friend: <a href={`${root}bleh/profile?setting=friends`}>{tl(trans.better_with_friends.add_friend)}</a> })}
+			{tl(trans.better_with_friends, {
+				add_friend: (
+					<a href={`${root}bleh/profile?setting=friends`}>
+						{tl(trans.better_with_friends.add_friend)}
+					</a>
+				),
+			})}
 		</Alert>
 	) as AlertElement;
 

@@ -1,0 +1,103 @@
+.chart-table {
+	margin-top: var(--card-gap);
+	table-layout: auto;
+
+	& > thead {
+		cursor: default;
+
+		& > tr {
+			& > th {
+				padding: 8px;
+
+				font-size: calc(var(--font-size) - 1px);
+				line-height: var(--line-height);
+				color: oklch(var(--c3));
+				font-weight: var(--font-weight);
+			}
+		}
+	}
+}
+
+.chart-row {
+	border-top: 1px solid var(--separator-base) !important;
+	border-bottom: unset !important;
+
+	&:hover {
+		background-color: oklch(var(--b4) / 40%) !important;
+	}
+
+	& > td {
+		padding: 8px;
+		vertical-align: middle;
+
+		&.rank {
+			color: oklch(var(--c3)) !important;
+			font-size: calc(var(--font-size) - 1px);
+		}
+	}
+}
+
+.chart-item__image {
+	--w: 48px;
+
+	background-color: var(--avatar-generic-background) !important;
+	width: var(--w) !important;
+	height: var(--w) !important;
+	border-radius: var(--album-radius, var(--radius-s)) !important;
+}
+
+.chart-item__content {
+	padding: 8px;
+}
+.chart-item__details {
+	margin-left: 8px !important;
+	text-decoration: none !important;
+}
+
+.chart-item__primary-name {
+	font-weight: var(--font-weight-medium) !important;
+}
+.chart-item__secondary-name {
+	color: oklch(var(--c2) / 80%) !important;
+	width: fit-content;
+}
+
+.chart-cover-link {
+	text-decoration: none !important;
+}
+
+.rank-icon {
+	width: 60px !important;
+}
+
+.rank-change {
+	display: flex !important;
+	align-items: center;
+	gap: 2px;
+	background: oklch(var(--k4) / 20%) !important;
+	border-radius: var(--radius-s) !important;
+	padding: 1px 5px !important;
+
+	color: oklch(var(--l3-c)) !important;
+	font-size: var(--font-size) !important;
+	line-height: var(--line-height) !important;
+	font-weight: var(--font-weight-medium) !important;
+
+	width: fit-content !important;
+	min-width: 40px !important;
+	margin: 0 auto !important;
+
+	height: unset !important;
+
+	--icon-size: 12px;
+}
+.rank-change--up {
+	--hue-over: var(--hue-pos);
+	--sat-over: var(--sat-pos);
+	--lit-over: var(--lit-pos);
+}
+.rank-change--down {
+	--hue-over: var(--hue-neg);
+	--sat-over: var(--sat-neg);
+	--lit-over: var(--lit-neg);
+}

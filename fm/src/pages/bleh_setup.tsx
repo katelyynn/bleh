@@ -6,9 +6,28 @@
 
 import { log } from '@/build/log';
 import { auth, discord, page, root } from '@/build/page';
+import { sponsor_list } from '@/build/sponsor';
 import { tl, trans } from '@/build/trans';
+import { Button } from '@/components/button/button.tsx';
+import { FooterFill } from '@/components/dialog/dialog';
 import { checkup_page_structure } from '@/components/page/structure';
-import { update_colour_swatches } from '../config';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
+import { SettingColour } from '@/components/settings/provider/colour.tsx';
+import { SettingInput } from '@/components/settings/provider/input.tsx';
+import {
+	SettingOptions,
+	SettingOptionsSeparator,
+} from '@/components/settings/provider/options.tsx';
+import { SettingRadio } from '@/components/settings/provider/radio.tsx';
+import { SettingRange } from '@/components/settings/provider/range.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
+import { SettingTheme } from '@/components/settings/provider/theme.tsx';
+import { colour_type } from '@/components/settings/swatch.ts';
+import { avatar } from '@/components/shared/avatar';
+import { Icon, icons, SaveIcon } from '@/components/shared/icon.tsx';
+import { sponsor } from '@/components/sponsor';
+import { SeeMore } from '@/components/text/see_more.tsx';
 import { version } from '@/main';
 import {
 	register_background,
@@ -16,34 +35,8 @@ import {
 	useSeasons,
 	useSettings,
 } from '@/page';
-import { theme_bubbles } from '@/pages/bleh_settings/bleh_settings';
-import { html, render } from 'lighterhtml';
-import { save_setting, setting } from '@/components/settings/settings';
-import { ff } from '@/components/settings/sku';
-import { sponsor } from '@/components/sponsor';
-import { settings } from '@/build/config';
-import { dialog, FooterFill } from '@/components/dialog/dialog';
-import { match } from '@/components/settings/dynamic_theming';
-import { avatar } from '@/components/shared/avatar';
-import { sponsor_list } from '@/build/sponsor';
-import { createRef, ReactNode } from 'jsx-dom';
-import { SeeMore } from '@/components/text/see_more.tsx';
-import { Icon, icons, SaveIcon } from '@/components/shared/icon.tsx';
-import { Button } from '@/components/button/button.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { SettingTheme } from '@/components/settings/provider/theme.tsx';
-import { SettingRange } from '@/components/settings/provider/range.tsx';
-import {
-	SettingOptions,
-	SettingOptionsSeparator,
-} from '@/components/settings/provider/options.tsx';
-import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
-import { SettingRadio } from '@/components/settings/provider/radio.tsx';
-import { SettingInput } from '@/components/settings/provider/input.tsx';
-import { SettingColour } from '@/components/settings/provider/colour.tsx';
-import { colour_type } from '@/components/settings/swatch.ts';
 import { TrackPreview } from '@/pages/bleh_settings/interface.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface SetupPage {
 	id: string;
@@ -112,36 +105,32 @@ export function bleh_setup() {
 		const show_artist_tag = useSettings.get('show_guest_features');
 
 		header_preview.current.replaceChildren(
-			<div class='page-header-info'>
-				<div class='title-container'>
+			<div className='page-header-info'>
+				<div className='title-container'>
 					<h1
-						class='header-new-title page-header-title'
+						className='header-new-title page-header-title'
 						data-kate-processed='true'
 					>
-						<div class='title'>
-							THE END{!format &&
-								' (feat. will.i.am & Jessica Pratt)'}
+						<div className='title'>
+							THE END
+							{!format && ' (feat. will.i.am & Jessica Pratt)'}
 						</div>
-						{(format && show_artist_tag) && (
-							<div class='feat' data-tag-group='guests'>
+						{format && show_artist_tag && (
+							<div className='feat' data-tag-group='guests'>
 								feat. will.i.am & Jessica Pratt
 							</div>
 						)}
 					</h1>
 				</div>
-				<h2 class='page-header-artist artist-for-track'>
+				<h2 className='page-header-artist artist-for-track'>
 					<span itemProp='byArtist' style={{ display: 'flex' }}>
-						<a class='header-new-crumb'>
-							A$AP Rocky
-						</a>
+						<a className='header-new-crumb'>A$AP Rocky</a>
 						{', '}
 						{format && (
 							<>
-								<a class='header-new-crumb'>
-									will.i.am
-								</a>
+								<a className='header-new-crumb'>will.i.am</a>
 								{', '}
-								<a class='header-new-crumb'>
+								<a className='header-new-crumb'>
 									Jessica Pratt
 								</a>
 							</>
@@ -171,7 +160,7 @@ export function bleh_setup() {
 
 		track_preview.current.replaceChildren(
 			<table
-				class='chartlist chartlist--with-image chartlist--with-loved chartlist--with-artist chartlist--with-more'
+				className='chartlist chartlist--with-image chartlist--with-loved chartlist--with-artist chartlist--with-more'
 				data-theme={useSettings.get('theme')}
 			>
 				<tbody>
@@ -294,7 +283,7 @@ export function bleh_setup() {
 				<>
 					<p>{tl(trans.music_explain)}</p>
 					<div
-						class='inner-preview pad flex'
+						className='inner-preview pad flex'
 						ref={header_preview}
 						style={{ display: 'none' }}
 					/>
@@ -315,7 +304,7 @@ export function bleh_setup() {
 				<>
 					<p>{tl(trans.music_explain)}</p>
 					<div
-						class='inner-preview pad'
+						className='inner-preview pad'
 						ref={track_preview}
 						style={{ display: 'none' }}
 					/>
@@ -331,8 +320,8 @@ export function bleh_setup() {
 			id: 'end',
 			content: () => {
 				// stalled til now so its downloaded
-				const katelyn = sponsor_list.related.special[0] ||
-					'dressupdarling';
+				const katelyn =
+					sponsor_list.related.special[0] || 'dressupdarling';
 
 				return (
 					<>
@@ -346,14 +335,14 @@ export function bleh_setup() {
 								),
 							})}
 						</p>
-						<div class={['campfire-cta', 'standalone']}>
+						<div className={['campfire-cta', 'standalone']}>
 							<a
-								class={['btn', 'campfire-cta-btn']}
+								className={['btn', 'campfire-cta-btn']}
 								href={`https://discord.gg/${discord}`}
 								target='_blank'
 							>
 								<div
-									class={[
+									className={[
 										'campfire-cta-icon',
 										'colourful',
 										'discord',
@@ -361,18 +350,18 @@ export function bleh_setup() {
 								>
 									<Icon name={icons.discord} />
 								</div>
-								<div class='campfire-cta-text'>
-									<strong class='campfire-cta-text-head'>
+								<div className='campfire-cta-text'>
+									<strong className='campfire-cta-text-head'>
 										{tl(trans.join_discord)}
 									</strong>
 								</div>
 							</a>
 							<a
-								class={['btn', 'campfire-cta-btn']}
+								className={['btn', 'campfire-cta-btn']}
 								onClick={() => sponsor()}
 							>
 								<div
-									class={[
+									className={[
 										'campfire-cta-icon',
 										'colourful',
 										'sponsor',
@@ -380,26 +369,33 @@ export function bleh_setup() {
 								>
 									<Icon name={icons.sponsor} />
 								</div>
-								<div class='campfire-cta-text'>
-									<strong class='campfire-cta-text-head'>
+								<div className='campfire-cta-text'>
+									<strong className='campfire-cta-text-head'>
 										{tl(trans.sponsor)}
 									</strong>
 								</div>
 							</a>
 							<a
-								class={['btn', 'campfire-cta-btn']}
+								className={['btn', 'campfire-cta-btn']}
 								href={`${root}user/${katelyn}`}
 								target='_blank'
 							>
-								<div class={['campfire-cta-icon', 'colourful']}>
+								<div
+									className={[
+										'campfire-cta-icon',
+										'colourful',
+									]}
+								>
 									<Icon name={icons.follow} />
 								</div>
-								<div class='campfire-cta-text'>
-									<strong class='campfire-cta-text-head'>
+								<div className='campfire-cta-text'>
+									<strong className='campfire-cta-text-head'>
 										{tl(trans.follow_user, {
 											u: (
-												<a class='mention'>
-													<span class='at'>@</span>
+												<a className='mention'>
+													<span className='at'>
+														@
+													</span>
 													{katelyn}
 												</a>
 											),
@@ -419,35 +415,35 @@ export function bleh_setup() {
 	const footer = createRef();
 
 	page.structure.main!.replaceChildren(
-		<section class={['setup', 'sour']} ref={setup}>
-			<div class='setup-top'>
-				<div class={['avatar', 'setup-avatar']}>
+		<section className={['setup', 'sour']} ref={setup}>
+			<div className='setup-top'>
+				<div className={['avatar', 'setup-avatar']}>
 					<img
 						src={avatar(auth.avatar, 'avatar170s')}
 						alt={auth.name}
 					/>
 				</div>
-				<div class='setup-info'>
-					<h1 class='setup-head'>
+				<div className='setup-info'>
+					<h1 className='setup-head'>
 						{tl(trans.welcome, {
 							u: (
 								<a
-									class='mention'
+									className='mention'
 									href={`${root}user/${auth.name}`}
 								>
-									<span class='at'>@</span>
+									<span className='at'>@</span>
 									{auth.name}
 								</a>
 							),
 						})}
 					</h1>
-					<h2 class='setup-head-sub'>
+					<h2 className='setup-head-sub'>
 						{tl(trans.bleh_setup_guide)}
 					</h2>
 				</div>
 			</div>
-			<div class='setup-content' ref={content} />
-			<div class='setup-footer' ref={footer} />
+			<div className='setup-content' ref={content} />
+			<div className='setup-footer' ref={footer} />
 		</section>,
 	);
 
@@ -468,43 +464,39 @@ export function bleh_setup() {
 
 			footer.current.replaceChildren(
 				<>
-					{current_page == 0
-						? (
-							<SeeMore
-								iconPlacement='left'
-								icon={icons.x}
-								href={`${root}user/${auth.name}`}
-							>
-								{tl(trans.skip)}
-							</SeeMore>
-						)
-						: (
-							<SeeMore
-								iconPlacement='left'
-								icon={icons.arrow_left}
-								onClick={go_back}
-							>
-								{tl(trans.back)}
-							</SeeMore>
-						)}
+					{current_page == 0 ? (
+						<SeeMore
+							iconPlacement='left'
+							icon={icons.x}
+							href={`${root}user/${auth.name}`}
+						>
+							{tl(trans.skip)}
+						</SeeMore>
+					) : (
+						<SeeMore
+							iconPlacement='left'
+							icon={icons.chevronLeft}
+							onClick={go_back}
+						>
+							{tl(trans.back)}
+						</SeeMore>
+					)}
 					<FooterFill />
-					{current_page == pages.length - 1
-						? (
-							<Button primary onClick={go_next}>
-								<SaveIcon />
-								{tl(trans.finish)}
-								<Icon name={icons.arrow_right} indicator />
-							</Button>
-						)
-						: (
-							<Button primary onClick={go_next}>
-								{tl(trans.next)}
-								<div class={['new-badge', 'count-badge']}>
-									{current_page}/{pages.length - 1}
-								</div>
-								<Icon name={icons.arrow_right} indicator />
-							</Button>
-						)}
+					{current_page == pages.length - 1 ? (
+						<Button primary onClick={go_next}>
+							<SaveIcon />
+							{tl(trans.finish)}
+							<Icon name={icons.chevronRight} indicator />
+						</Button>
+					) : (
+						<Button primary onClick={go_next}>
+							{tl(trans.next)}
+							<div className={['new-badge', 'count-badge']}>
+								{current_page}/{pages.length - 1}
+							</div>
+							<Icon name={icons.chevronRight} indicator />
+						</Button>
+					)}
 				</>,
 			);
 		}, transition_time);

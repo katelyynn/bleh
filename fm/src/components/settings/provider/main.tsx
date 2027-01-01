@@ -10,11 +10,12 @@ import {
 	settings_store,
 } from '@/build/config.ts';
 import { tl, trans } from '@/build/trans.ts';
-import { Icon, icons } from '@/components/shared/icon.tsx';
 import { SettingReset } from '@/components/settings/provider/reset.tsx';
-import { createRef, ReactNode } from 'jsx-dom';
-import { useSettings } from '@/page.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import { NewIndicator } from '@/components/shared/indicator.tsx';
+import { useSettings } from '@/page.tsx';
+import { exclude } from '@/types/generic';
+import { createRef, ReactNode } from 'jsx-dom';
 import { SettingIcon } from './icon';
 
 interface SettingLabelProps {
@@ -57,27 +58,28 @@ export function SettingLabel({
 
 	if (!name) {
 		return (
-			<div class={['heading', 'setting-inner']}>
-				<div class='alert alert-error no-margin'>
-					No name provided
-				</div>
+			<div className={['heading', 'setting-inner']} {...exclude}>
+				<div className='alert alert-error no-margin'>No name provided</div>
 			</div>
 		);
 	}
 
 	let label = (
-		<div class={['heading', 'setting-inner']} ref={ref}>
-			<h5 class='setting-name'>
+		<div className={['heading', 'setting-inner']} ref={ref} {...exclude}>
+			<h5 className='setting-name' {...exclude}>
 				{name}
 				{new_release && <NewIndicator />}
 				{sponsorOnly && (
-					<label class={['new-badge', 'colourful', 'sponsor-related']}>
+					<label
+						className={['new-badge', 'colourful', 'sponsor-related']}
+						{...exclude}
+					>
 						{tl(trans.sponsors_only)}
 					</label>
 				)}
-				{(value != undefined && setValue != undefined &&
-					defaultValue != undefined) &&
-					(
+				{value != undefined &&
+					setValue != undefined &&
+					defaultValue != undefined && (
 						<SettingReset
 							value={value}
 							setValue={setValue}
@@ -86,8 +88,16 @@ export function SettingLabel({
 						/>
 					)}
 			</h5>
-			{body && <p class='setting-body'>{body}</p>}
-			{sub && <p class='setting-sub'>{sub}</p>}
+			{body && (
+				<p className='setting-body' {...exclude}>
+					{body}
+				</p>
+			)}
+			{sub && (
+				<p className='setting-sub' {...exclude}>
+					{sub}
+				</p>
+			)}
 			{children}
 		</div>
 	);
@@ -100,8 +110,8 @@ export function SettingLabel({
 
 	if (menu) {
 		label = (
-			<span class='menu-item-body' ref={ref}>
-				<strong class='menu-item-head'>
+			<span className='menu-item-body' ref={ref} {...exclude}>
+				<strong className='menu-item-head' {...exclude}>
 					{icon && <SettingIcon name={icon} />}
 					{name}
 				</strong>
@@ -179,34 +189,39 @@ export function is_incompatible(store: setting_instance) {
 export function SettingIncompatibleWith({
 	list,
 	strings,
-}: { list: Record<string, boolean>; strings: string[] }) {
+}: {
+	list: Record<string, boolean>;
+	strings: string[];
+}) {
 	return (
-		<div class='setting-incompatible-with colourful'>
+		<div className='setting-incompatible-with colourful' {...exclude}>
 			<Icon name={icons.error} identifier='setting-incompatible-with' />
-			<strong class='setting-incompatible-with-text'>
+			<strong className='setting-incompatible-with-text' {...exclude}>
 				{tl(trans.incompatible)}
 			</strong>
-			<p class='setting-incompatible-with-list'>
-				{Object.entries(list).map(([key, val], index) => {
-					let title = key;
+			<p className='setting-incompatible-with-list' {...exclude}>
+				{Object.entries(list)
+					.map(([key, val], index) => {
+						let title = key;
 
-					if (strings[index] && strings[index] != '') {
-						return tl(strings[index]);
-					}
+						if (strings[index] && strings[index] != '') {
+							return tl(strings[index]);
+						}
 
-					if (settings_store[key]?.title) {
-						title = tl(settings_store[key].title) as string;
-					}
+						if (settings_store[key]?.title) {
+							title = tl(settings_store[key].title) as string;
+						}
 
-					if (val === true) {
-						return tl(trans.value_is_enabled, { v: title });
-					} else if (val === false) {
-						return tl(trans.value_is_disabled, { v: title });
-					}
+						if (val === true) {
+							return tl(trans.value_is_enabled, { v: title });
+						} else if (val === false) {
+							return tl(trans.value_is_disabled, { v: title });
+						}
 
-					//return tl(trans.value_is_value, { v: title, v2: settings_store[key]?.values?.[val].text || tl(settings_store[key]?.values?.[val].name) });
-					return tl(trans.value_is_value, { v: title, v2: val });
-				}).join(', ')}
+						//return tl(trans.value_is_value, { v: title, v2: settings_store[key]?.values?.[val].text || tl(settings_store[key]?.values?.[val].name) });
+						return tl(trans.value_is_value, { v: title, v2: val });
+					})
+					.join(', ')}
 			</p>
 		</div>
 	);

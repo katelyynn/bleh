@@ -29,7 +29,12 @@ export function Alert({
 }: AlertProps) {
 	const elem = (
 		<label
-			class={['alert', `alert-${type}`, !margin && 'no-margin', className]}
+			className={[
+				'alert',
+				`alert-${type}`,
+				!margin && 'no-margin',
+				className,
+			]}
 			ref={ref}
 		>
 			{children}

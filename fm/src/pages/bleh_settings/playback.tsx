@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { album_track_corrections, artist_corrections } from '@/build/music.ts';
 import {
 	oracle_albums,
 	oracle_artists,
@@ -12,23 +13,23 @@ import {
 	root,
 } from '@/build/page';
 import { tl, trans } from '@/build/trans';
+import { Div, Span } from '@/components/jsx/elements';
+import { lotus, lotus_modal } from '@/components/music/lotus.tsx';
+import { manage_oracle_data, oracle_data } from '@/components/music/oracle.tsx';
 import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingAction } from '@/components/settings/provider/action.tsx';
+import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
+import { SettingInfo } from '@/components/settings/provider/info.tsx';
+import { SettingOptions } from '@/components/settings/provider/options.tsx';
+import { SettingSelect } from '@/components/settings/provider/select.tsx';
 import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
 import { icons } from '@/components/shared/icon.tsx';
-import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { SettingOptions } from '@/components/settings/provider/options.tsx';
-import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
 import { BetaIndicator } from '@/components/shared/indicator.tsx';
-import { CardTip } from '@/components/text/tip.tsx';
-import { album_track_corrections, artist_corrections } from '@/build/music.ts';
-import { SettingInfo } from '@/components/settings/provider/info.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
 import { SeeMore } from '@/components/text/see_more.tsx';
-import { lotus, lotus_modal } from '@/components/music/lotus.tsx';
-import { SettingAction } from '@/components/settings/provider/action.tsx';
-import { createRef } from 'jsx-dom';
+import { CardTip } from '@/components/text/tip.tsx';
 import { useSettings } from '@/page.tsx';
-import { manage_oracle_data, oracle_data } from '@/components/music/oracle.tsx';
+import { createRef } from 'jsx-dom';
 
 export function playback() {
 	let total_artists = 0;
@@ -48,8 +49,7 @@ export function playback() {
 	if (artist_corrections.version == album_track_corrections.version) {
 		lotus_version_text = artist_corrections.version;
 	} else {
-		lotus_version_text =
-			`${artist_corrections.version}, ${album_track_corrections.version}`;
+		lotus_version_text = `${artist_corrections.version}, ${album_track_corrections.version}`;
 	}
 
 	const header_preview = createRef();
@@ -62,67 +62,64 @@ export function playback() {
 		const show_artist_tag = useSettings.get('show_guest_features');
 
 		header_preview.current.replaceChildren(
-			<div class={['page-header', 'no-margin']}>
-				<div class='page-header-info'>
-					<div class='title-container'>
+			<Div className={['page-header', 'no-margin', 'demo']}>
+				<Div className='page-header-info'>
+					<Div className='title-container'>
 						<h1
-							class='header-new-title page-header-title'
+							className='header-new-title page-header-title'
 							data-kate-processed='true'
 						>
-							<div class='title'>
-								THE END{!format &&
+							<Div className='title'>
+								THE END
+								{!format &&
 									' (feat. will.i.am & Jessica Pratt)'}
-							</div>
-							{(format && show_artist_tag) && (
-								<div class='feat' data-tag-group='guests'>
+							</Div>
+							{format && show_artist_tag && (
+								<Div className='feat' data-tag-group='guests'>
 									feat. will.i.am & Jessica Pratt
-								</div>
+								</Div>
 							)}
 						</h1>
-					</div>
-					<h2 class='page-header-artist artist-for-track'>
-						<span itemProp='byArtist' style={{ display: 'flex' }}>
-							<a class='header-new-crumb'>
-								A$AP Rocky
-							</a>
+					</Div>
+					<h2 className='page-header-artist artist-for-track'>
+						<Span itemProp='byArtist'>
+							<a className='header-new-crumb'>A$AP Rocky</a>
 							{', '}
 							{format && (
 								<>
-									<a class='header-new-crumb'>
-										will.i.am
-									</a>
+									<a className='header-new-crumb'>will.i.am</a>
 									{', '}
-									<a class='header-new-crumb'>
+									<a className='header-new-crumb'>
 										Jessica Pratt
 									</a>
 								</>
 							)}
-						</span>
+						</Span>
 					</h2>
-				</div>
-			</div>,
+				</Div>
+			</Div>,
 		);
 	}
 
 	page.structure.main!.replaceChildren(
 		<>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.lotus}>
 					{tl(trans.music_corrections)}
 				</PanelHead>
-				<div class='inner-preview pad'>
-					<div class='lotus-preview'>
-						<div class='lotus-preview-inner before icon-mask'>
-							<h1 class='lotus-preview-header'>
+				<div className='inner-preview pad'>
+					<div className='lotus-preview'>
+						<div className='lotus-preview-inner before icon-mask'>
+							<h1 className='lotus-preview-header'>
 								mY aNtI-aIrCrAfT fRiEnD
 							</h1>
-							<h2 class='lotus-preview-sub'>jUlIe</h2>
+							<h2 className='lotus-preview-sub'>jUlIe</h2>
 						</div>
-						<div class='lotus-preview-inner after'>
-							<h1 class='lotus-preview-header'>
+						<div className='lotus-preview-inner after'>
+							<h1 className='lotus-preview-header'>
 								my anti-aircraft friend
 							</h1>
-							<h2 class='lotus-preview-sub'>julie</h2>
+							<h2 className='lotus-preview-sub'>julie</h2>
 						</div>
 					</div>
 				</div>
@@ -145,9 +142,7 @@ export function playback() {
 								c2: total_album_tracks,
 							})}
 						</p>
-						<SeeMore
-							onClick={() => lotus_modal()}
-						>
+						<SeeMore onClick={() => lotus_modal()}>
 							{tl(trans.view_all)}
 						</SeeMore>
 					</SettingInfo>
@@ -162,7 +157,7 @@ export function playback() {
 				</SettingGroup>
 				<CardTip>{tl(trans.lotus_edit_notice)}</CardTip>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.redirect}>
 					{tl(trans.redirections)}
 				</PanelHead>
@@ -172,21 +167,18 @@ export function playback() {
 						name={tl(trans.legacy_redirects.name)}
 						body={tl(trans.legacy_redirects.body)}
 					>
-						<SeeMore
-							href={`${root}settings/website`}
-							external
-						>
+						<SeeMore href={`${root}settings/website`} external>
 							{tl(trans.change_now)}
 						</SeeMore>
 					</SettingAction>
 					<SettingSwitch bind='travis' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.track}>
 					{tl(trans.smart_music_titles)}
 				</PanelHead>
-				<div class='inner-preview pad flex' ref={header_preview} />
+				<div className='inner-preview pad flex' ref={header_preview} />
 				<SettingGroup>
 					<SettingSwitch bind='format_guest_features' />
 					<SettingSwitch bind='show_guest_features' />
@@ -200,7 +192,7 @@ export function playback() {
 					<SettingCheckbox bind='romanise_lyrics' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.oracle}>
 					oracle
 					<BetaIndicator />
@@ -213,8 +205,7 @@ export function playback() {
 					/>
 					<SettingInfo name={tl(trans.current_version)}>
 						<p>
-							{oracle_artists.version}, {oracle_albums.version},
-							{' '}
+							{oracle_artists.version}, {oracle_albums.version},{' '}
 							{oracle_tracks.version}
 						</p>
 						<SeeMore
@@ -226,15 +217,13 @@ export function playback() {
 						</SeeMore>
 					</SettingInfo>
 					<SettingAction name={tl(trans.manage_data)}>
-						<SeeMore
-							onClick={() => manage_oracle_data()}
-						>
+						<SeeMore onClick={() => manage_oracle_data()}>
 							{tl(trans.view_all)}
 						</SeeMore>
 					</SettingAction>
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
+			<section className='bleh--panel'>
 				<PanelHead icon={icons.more}>
 					{tl(trans.miscellaneous)}
 				</PanelHead>

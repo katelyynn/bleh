@@ -12,19 +12,21 @@ interface LinkTooltipProps {
 	path: string;
 }
 
-export function LinkTooltip({
-	scheme,
-	hostname,
-	path,
-}: LinkTooltipProps) {
+export function LinkTooltip({ scheme, hostname, path }: LinkTooltipProps) {
 	return (
 		<Tooltip>
-			<span class='link-tooltip'>
-				{scheme != 'https:' && <span class='scheme'>{scheme}\//</span>}
-				{hostname
-					? <span class='hostname'>{hostname}</span>
-					: <span class='hostname'>{path}</span>}
-				{(path != '/' && hostname) && <span class='path'>{path}</span>}
+			<span className='link-tooltip'>
+				{scheme != 'https:' && (
+					<span className='scheme'>{scheme}\//</span>
+				)}
+				{hostname ? (
+					<span className='hostname'>{hostname}</span>
+				) : (
+					<span className='hostname'>{path}</span>
+				)}
+				{path != '/' && hostname && (
+					<span className='path'>{path}</span>
+				)}
 			</span>
 		</Tooltip>
 	);

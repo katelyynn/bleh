@@ -4,15 +4,15 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { log } from '@/build/log.ts';
 import { page, root } from '@/build/page';
 import { tl, trans } from '@/build/trans';
-import { html, render } from 'lighterhtml';
-import { toggle } from '@/components/settings/toggle';
-import { log } from '@/build/log.ts';
 import {
 	correct_artist,
 	correct_item_by_artist,
 } from '@/components/music/lotus';
+import { toggle } from '@/components/settings/toggle';
+import { html, render } from 'lighterhtml';
 import { icon, icons } from '../shared/icon';
 
 export function dialog_extender() {
@@ -59,41 +59,42 @@ export function dialog_extender() {
 				contents,
 				html`
 					<div class="big-modal-alert">
-					    ${{
-						html: tl(trans.bookmark_save_msg).replace(
-							'{link}',
-							`<a class="see-more" href="${root}music/+bookmarks">${tl(trans.go_there_now_lower)
-							}</a>`,
-						),
-					}}
+						${{
+							html: tl(trans.bookmark_save_msg).replace(
+								'{link}',
+								`<a class="see-more" href="${root}music/+bookmarks">${tl(
+									trans.go_there_now_lower,
+								)}</a>`,
+							),
+						}}
 					</div>
 					<form
 						method="post"
 						ref=${(el) => (new_form = el)}
 						onsubmit=${async (e) => {
-						e.preventDefault();
+							e.preventDefault();
 
-						const url = `${root}music/+bookmarks/modal/added`;
-						const form_data = new FormData(new_form);
+							const url = `${root}music/+bookmarks/modal/added`;
+							const form_data = new FormData(new_form);
 
-						console.info(form_data);
+							console.info(form_data);
 
-						try {
-							await fetch(url, {
-								method: 'POST',
-								body: form_data,
-							}).then((res) => {
-								const data = res.json();
+							try {
+								await fetch(url, {
+									method: 'POST',
+									body: form_data,
+								}).then((res) => {
+									const data = res.json();
 
-								log('received response', 'form', 'info', {
-									data: data,
+									log('received response', 'form', 'info', {
+										data: data,
+									});
+									dismiss.click();
 								});
-								dismiss.click();
-							});
-						} catch (e) {
-							console.error(e);
-						}
-					}}
+							} catch (e) {
+								console.error(e);
+							}
+						}}
 					>
 						<input
 							type="hidden"
@@ -101,16 +102,16 @@ export function dialog_extender() {
 							value="${page.token}"
 						/>
 						<div class="modal-footer">
-					        ${toggle({
-						value: true,
-						type: 'checkbox',
-						name: 'always_show',
-						title: tl(trans.always_remind_me),
-					})}
-					        <button class="btn primary done" type="submit">
-					            ${tl(trans.done)}
-					        </button>
-					    </div>
+							${toggle({
+								value: true,
+								type: 'checkbox',
+								name: 'always_show',
+								title: tl(trans.always_remind_me),
+							})}
+							<button class="btn primary done" type="submit">
+								${tl(trans.done)}
+							</button>
+						</div>
 					</form>
 				`,
 			);
@@ -141,13 +142,13 @@ export function dialog_extender() {
 					checkbox.parentElement,
 					html`
 						${toggle({
-						value: value,
-						type: 'checkbox',
-						name: name,
-						title: text,
-						disabled: disabled,
-						data: input_el.value,
-					})}
+							value: value,
+							type: 'checkbox',
+							name: name,
+							title: text,
+							disabled: disabled,
+							data: input_el.value,
+						})}
 					`,
 				);
 			});
@@ -183,27 +184,35 @@ export function dialog_extender() {
 			render(
 				submit,
 				html`
-					<button class="see-more cancel left-icon" type="button" onclick=${() =>
-						dismiss.click()}>
-					    ${tl(trans.cancel)}
+					<button
+						class="see-more cancel left-icon"
+						type="button"
+						onclick=${() => dismiss.click()}
+					>
+						${tl(trans.cancel)}
 					</button>
-					<button class="js-close" type="button" style="display: none !important"
+					<button
+						class="js-close"
+						type="button"
+						style="display: none !important"
 						onclick=${() => {
-						dismiss.click();
-					}} />
+							dismiss.click();
+						}}
+					/>
 					<div class="fill" />
 					<div class="button-group">
-					    ${delete_form
-						? html.node`
+						${
+							delete_form
+								? html.node`
                         <button class="btn icon danger-subtle" data-type="delete" type="button" onclick=${() => {
-								delete_btn.click();
-							}}>
+							delete_btn.click();
+						}}>
                             ${tl(trans.delete)}
                         </button>
                         `
-						: ''}
-					    ${submit_input}
-					    ${submit_button}
+								: ''
+						}
+						${submit_input} ${submit_button}
 					</div>
 				`,
 			);
@@ -225,18 +234,18 @@ export function dialog_extender() {
 				disclaimer.after(html.node`
                     <div class="button-group">
                         <button class="btn flex-button" onclick=${() => {
-						checks.forEach((check) => {
-							check.check();
-						});
-					}} type="button">
+							checks.forEach((check) => {
+								check.check();
+							});
+						}} type="button">
                             ${icon({ name: icons.select_all })}
                             ${tl(trans.select_all)}
                         </button>
                         <button class="btn flex-button" onclick=${() => {
-						checks.forEach((check) => {
-							check.uncheck();
-						});
-					}} type="button">
+							checks.forEach((check) => {
+								check.uncheck();
+							});
+						}} type="button">
                             ${icon({ name: icons.deselect_all })}
                             ${tl(trans.deselect_all)}
                         </button>
@@ -270,15 +279,16 @@ export function dialog_extender() {
 					checkbox.parentElement,
 					html`
 						${toggle({
-						value: value,
-						type: 'checkbox',
-						name: name,
-						title: item_name +
-							tl(trans.by_artist).replace('{a}', item_artist),
-						body: item_scrobbles,
-						disabled: disabled,
-						data: data,
-					})}
+							value: value,
+							type: 'checkbox',
+							name: name,
+							title:
+								item_name +
+								tl(trans.by_artist).replace('{a}', item_artist),
+							body: item_scrobbles,
+							disabled: disabled,
+							data: data,
+						})}
 					`,
 				);
 			});
@@ -291,11 +301,11 @@ export function dialog_extender() {
 				footer,
 				html`
 					<button class="see-more cancel left-icon" type="reset">
-					    ${tl(trans.cancel)}
+						${tl(trans.cancel)}
 					</button>
 					<div class="fill" />
 					<button class="btn primary continue" type="submit">
-					    ${tl(trans.continue)}
+						${tl(trans.continue)}
 					</button>
 				`,
 			);

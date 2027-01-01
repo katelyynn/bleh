@@ -4,13 +4,15 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
 import { settings } from '@/build/config';
 import { log } from '@/build/log';
 import { auth, page } from '@/build/page';
 import { clean_number, romanise, sanitise_text } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
-import { ff } from '@/components/settings/sku';
+import { SideAction, SideActions } from '@/components/button/side.tsx';
+import { Cta } from '@/components/cta/cta.tsx';
+import { create_music_links } from '@/components/music/link_types.tsx';
+import { Listen, ListenBoard } from '@/components/music/listen.tsx';
 import {
 	correct_artist,
 	correct_generic_artist,
@@ -19,25 +21,21 @@ import {
 	name_includes,
 	smart_title,
 } from '@/components/music/lotus';
-import { submit_scrobble } from '@/components/music/scrobble';
 import { oracle_credits } from '@/components/music/oracle';
+import { submit_scrobble } from '@/components/music/scrobble';
 import { setting } from '@/components/settings/settings';
+import { ff } from '@/components/settings/sku';
+import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { patch_user_list_item } from '@/components/shared/users';
+import { SeeMore } from '@/components/text/see_more.tsx';
+import { useSettings } from '@/page.tsx';
+import { ReactNode } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
+import { showLyrics } from '../lyrics/display';
+import { icons } from '../shared/icon';
+import { BetaIndicator } from '../shared/indicator';
 import { join_the_conversation } from '../shared/shout';
 import { music_summary } from './summary';
-import { Icon, icons } from '../shared/icon';
-import { BetaIndicator } from '../shared/indicator';
-import { useSettings } from '@/page.tsx';
-import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
-import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
-import { ReactNode } from 'jsx-dom';
-import { Listen, ListenBoard } from '@/components/music/listen.tsx';
-import { SideAction, SideActions } from '@/components/button/side.tsx';
-import { Cta } from '@/components/cta/cta.tsx';
-import { create_music_links } from '@/components/music/link_types.tsx';
-import { PanelHead } from '../text/head';
-import { IconLabel } from '../text/text';
-import { showLyrics } from '../lyrics/display';
 import { trackVideo } from './video';
 
 export function show_your_scrobbles() {
@@ -51,6 +49,10 @@ export function show_your_scrobbles() {
 	// it has been switched off for now
 
 	//const page_is_blocked = !page.structure.main.querySelector('#shoutbox');
+	//
+	// NOTE: this check has been replaced with page.restricted
+
+	const page_is_blocked = page.restricted;
 
 	let col_main = page.structure.container!.querySelector(
 		'.top-overview-panel',
@@ -78,8 +80,6 @@ export function show_your_scrobbles() {
 		// now redirect later code
 		col_main = new_panel;
 	}
-
-	const page_is_blocked = page.restricted;
 
 	const summary = page.structure.main!.querySelector(
 		'.music-summary',
@@ -126,8 +126,9 @@ export function show_your_scrobbles() {
                             ${tl(trans.albums)}
                         </a>
                     </li>
-                    ${!page_is_blocked
-					? html.node`
+                    ${
+						!page_is_blocked
+							? html.node`
                     <li class="navlist-item secondary-nav-item secondary-nav-item--images">
                         <a class="secondary-nav-item-link" href="${window.location.pathname}/+images">
                             ${tl(trans.photos)}
@@ -164,8 +165,8 @@ export function show_your_scrobbles() {
                         </a>
                     </li>
                     `
-					: ''
-				}
+							: ''
+					}
                 </ul>
             `);
 		} else if (page.type == 'album') {
@@ -176,8 +177,9 @@ export function show_your_scrobbles() {
                             ${tl(trans.home)}
                         </a>
                     </li>
-                    ${!page_is_blocked
-					? html.node`
+                    ${
+						!page_is_blocked
+							? html.node`
                     <li class="navlist-item secondary-nav-item secondary-nav-item--wiki">
                         <a class="secondary-nav-item-link" href="${window.location.pathname}/+wiki">
                             ${tl(trans.wiki)}
@@ -199,8 +201,8 @@ export function show_your_scrobbles() {
                         </a>
                     </li>
                     `
-					: ''
-				}
+							: ''
+					}
                 </ul>
             `);
 		} else if (page.type == 'track') {
@@ -216,8 +218,9 @@ export function show_your_scrobbles() {
                             ${tl(trans.albums)}
                         </a>
                     </li>
-                    ${!page_is_blocked
-					? html.node`
+                    ${
+						!page_is_blocked
+							? html.node`
                     <li class="navlist-item secondary-nav-item secondary-nav-item--wiki">
                         <a class="secondary-nav-item-link" href="${window.location.pathname}/+wiki">
                             ${tl(trans.wiki)}
@@ -234,8 +237,8 @@ export function show_your_scrobbles() {
                         </a>
                     </li>
                     `
-					: ''
-				}
+							: ''
+					}
                 </ul>
             `);
 		}
@@ -248,9 +251,8 @@ export function show_your_scrobbles() {
 
 	// create container
 
-	const no_auth_callout = page.structure.main!.querySelector(
-		'.catalogue-callout',
-	);
+	const no_auth_callout =
+		page.structure.main!.querySelector('.catalogue-callout');
 	no_auth_callout?.remove();
 
 	// page url
@@ -261,11 +263,13 @@ export function show_your_scrobbles() {
 	// artist
 	let scrobble_page = page_url_split[page_url_length];
 	if (page.type == 'album') {
-		scrobble_page = page_url_split[page_url_length - 1] +
+		scrobble_page =
+			page_url_split[page_url_length - 1] +
 			'/' +
 			page_url_split[page_url_length];
 	} else if (page.type == 'track') {
-		scrobble_page = page_url_split[page_url_length - 2] +
+		scrobble_page =
+			page_url_split[page_url_length - 2] +
 			'/_/' +
 			page_url_split[page_url_length];
 	}
@@ -297,13 +301,13 @@ export function show_your_scrobbles() {
 	}
 
 	const starred = useSettings.get('starred_friend') as string;
-	const friends = (useSettings.get('friends') as string[]).filter((
-		friend,
-	) => friend != starred);
+	const friends = (useSettings.get('friends') as string[]).filter(
+		(friend) => friend != starred,
+	);
 
 	const is_artist = page.type == 'artist';
 
-	console.error(starred, friends);
+	//console.error(starred, friends);
 
 	main.insertBefore(
 		<ListenBoard
@@ -348,7 +352,7 @@ export function show_your_scrobbles() {
 	Array.from(header_actions.children).forEach((form) => {
 		let item = form;
 
-		if (form.nodeName != 'BUTTON') {
+		if (form.nodeName != 'BUTTON' && form.nodeName != 'A') {
 			item = form.querySelector('a, button')!;
 			if (!item) return;
 		}
@@ -391,12 +395,13 @@ export function show_your_scrobbles() {
 	if (play_btn) side_actions.appendChild(play_btn);
 
 	if (ff('submit_scrobble')) {
-		const can_api = localStorage.getItem('bleh_auth') &&
-			localStorage.getItem('bleh_auth_valid') === 'true' || false;
+		const can_api =
+			(localStorage.getItem('bleh_auth') &&
+				localStorage.getItem('bleh_auth_valid') === 'true') ||
+			false;
 
-		const source_album = page.structure.main!.querySelector(
-			'.source-album-name',
-		);
+		const source_album =
+			page.structure.main!.querySelector('.source-album-name');
 		const source_album_artist = page.structure.main!.querySelector(
 			'.source-album-artist',
 		);
@@ -431,10 +436,7 @@ export function show_your_scrobbles() {
 		}
 
 		const scrobble_btn = (
-			<SideAction
-				type='add'
-				onClick={() => submit_scrobble(props)}
-			>
+			<SideAction type='add' onClick={() => submit_scrobble(props)}>
 				{tl(trans.scrobble_value, {
 					v: tl(trans[`${page.type}_lower`]),
 				})}
@@ -520,10 +522,14 @@ export function show_your_scrobbles() {
 		metadata.replaceChildren(
 			<>
 				{groups.map((group) => {
-					if (group.value.querySelector('.lyrics-snippet') || group.value.querySelector('[href*="musixmatch.com"]')) return;
+					if (
+						group.value.querySelector('.lyrics-snippet') ||
+						group.value.querySelector('[href*="musixmatch.com"]')
+					)
+						return;
 
 					return (
-						<div class='metadata-group'>
+						<div className='metadata-group'>
 							{group.header as ReactNode}
 							{group.value as ReactNode}
 						</div>
@@ -557,18 +563,12 @@ export function show_your_scrobbles() {
 
 		const add = tags.querySelector('.tags-add') as HTMLAnchorElement;
 		if (add) {
-			hover_tooltip(
-				add,
-				<Tooltip>{tl(trans.add)}</Tooltip>,
-			);
+			hover_tooltip(add, <Tooltip>{tl(trans.add)}</Tooltip>);
 		}
 
 		const all = tags.querySelector('.tags-view-all') as HTMLAnchorElement;
 		if (all) {
-			hover_tooltip(
-				all,
-				<Tooltip>{tl(trans.view_all)}</Tooltip>,
-			);
+			hover_tooltip(all, <Tooltip>{tl(trans.view_all)}</Tooltip>);
 		}
 	}
 
@@ -584,11 +584,11 @@ export function show_your_scrobbles() {
 			no_info,
 			html`
 				<div class="loading-data-text info">
-				    ${tl(
-				page.type == 'album'
-					? trans.missing_album_info
-					: trans.missing_artist_info,
-			)}
+					${tl(
+						page.type == 'album'
+							? trans.missing_album_info
+							: trans.missing_artist_info,
+					)}
 				</div>
 			`,
 		);
@@ -609,35 +609,35 @@ export function show_your_scrobbles() {
 			label={tl(trans.lotus_cta[page.corrected])}
 			icon={icons.lotus}
 		>
-			{ff('refreshed_lotus')
-				? (
-					<SeeMore
-						onClick={() => {
-							create_correction(
-								page.type,
-								page.name,
-								page.sister,
-								page.corrected,
-							);
-						}}
-					>
-						{tl(trans.suggest_correction)}
-					</SeeMore>
-				)
-				: (
-					<SeeMore
-						href='https://github.com/katelyynn/lotus/issues/new/choose'
-						external
-					>
-						{tl(trans.suggest_correction)}
-					</SeeMore>
-				)}
+			{ff('refreshed_lotus') ? (
+				<SeeMore
+					onClick={() => {
+						create_correction(
+							page.type,
+							page.name,
+							page.sister,
+							page.corrected,
+						);
+					}}
+				>
+					{tl(trans.suggest_correction)}
+				</SeeMore>
+			) : (
+				<SeeMore
+					href='https://github.com/katelyynn/lotus/issues/new/choose'
+					external
+				>
+					{tl(trans.suggest_correction)}
+				</SeeMore>
+			)}
 		</Cta>,
 	);
 }
 
-function show_numbers_on_side(header_type) {
-	const metadata = document.body.querySelectorAll('.header-metadata-tnew-item');
+function show_numbers_on_side() {
+	const metadata = document.body.querySelectorAll(
+		'.header-metadata-tnew-item',
+	);
 
 	const listeners = {};
 	const scrobbles = {};
@@ -725,8 +725,7 @@ function show_numbers_on_side(header_type) {
 	}
 }
 
-export function bleh_music_page_charts() {
-}
+export function bleh_music_page_charts() {}
 
 export function bleh_top_listeners() {
 	if (!ff('unify_top_listeners')) return;
@@ -740,7 +739,7 @@ export function bleh_top_listeners() {
 			id: 'list_view',
 			func: (val) => {
 				user_list.setAttribute('data-list-view', val);
-				items.forEach(item => {
+				items.forEach((item) => {
 					item.setAttribute('data-list-view', val);
 				});
 			},
@@ -748,11 +747,10 @@ export function bleh_top_listeners() {
 		panel.firstElementChild,
 	);
 
-	const legacy_top_listeners_container = panel.querySelector(
-		'.top-listeners',
-	);
-	const legacy_top_listeners = legacy_top_listeners_container
-		.querySelectorAll('.top-listeners-item');
+	const legacy_top_listeners_container =
+		panel.querySelector('.top-listeners');
+	const legacy_top_listeners =
+		legacy_top_listeners_container.querySelectorAll('.top-listeners-item');
 
 	const user_list = html.node`
         <ul class="user-list top-listeners-list" data-list-view=${settings.list_view} />
@@ -765,8 +763,11 @@ export function bleh_top_listeners() {
 	legacy_top_listeners_container.replaceWith(user_list);
 
 	const items = user_list?.querySelectorAll('.user-list-item') || [];
-	items.forEach(item => {
-		item.setAttribute('data-list-view', useSettings.get('list_view') as string);
+	items.forEach((item) => {
+		item.setAttribute(
+			'data-list-view',
+			useSettings.get('list_view') as string,
+		);
 	});
 }
 
@@ -798,29 +799,30 @@ export function convert_top_listener(listener, index, key = 'top-listeners') {
                     ${position}
                 </span>
                 <h4 class="user-list-name">
-                    <a class="user-list-link link-block-target" href=${name_wrap.getAttribute('href')
-		} ref=${(el) => (name_link = el)}>
+                    <a class="user-list-link link-block-target" href=${name_wrap.getAttribute(
+						'href',
+					)} ref=${(el) => (name_link = el)}>
                         ${name}
                     </a>
                 </h4>
-                <span class="avatar user-list-avatar" ref=${(
-			el,
-		) => (user_list_avatar = el)}>
+                <span class="avatar user-list-avatar" ref=${(el) =>
+					(user_list_avatar = el)}>
                     ${{ html: avatar.innerHTML }}
                 </span>
                 ${follow}
-                ${track_wrap
-			? html.node`
+                ${
+					track_wrap
+						? html.node`
                 <div class="user-list-description">
                     <p class="user-list-about-me has-featured-track" ref=${(
-				el,
-			) => (about_me = el)}>
+						el,
+					) => (about_me = el)}>
                         ${{ html: track_wrap.innerHTML }}
                     </p>
                 </div>
                 `
-			: ''
-		}
+						: ''
+				}
             </div>
         </li>
     `;
@@ -976,6 +978,7 @@ export function prepare_music() {
 		crimson: 'Crimson Text',
 		rokkitt: 'Rokkitt',
 		inst: 'Instrument Serif',
+		reda: 'Redaction 10',
 		uni: 'UnifrakturCook',
 		zpix: 'Zpix',
 		mask: 'Expose',
@@ -997,14 +1000,17 @@ export function similar_items() {
 		controls.replaceWith(html.node`
             <div class="top-container">
                 <h2>${{
-				html: tl(trans.more_like_name, {
-					n: page.type == 'artist'
-						? `<i>${sanitise_text(romanise(correct_artist(page.name)))
-						}<i>`
-						: `<i>${sanitise_text(romanise(correct_artist(page.sister)))
-						}<i>`,
-				}),
-			}}</h2>
+					html: tl(trans.more_like_name, {
+						n:
+							page.type == 'artist'
+								? `<i>${sanitise_text(
+										romanise(correct_artist(page.name)),
+									)}<i>`
+								: `<i>${sanitise_text(
+										romanise(correct_artist(page.sister)),
+									)}<i>`,
+					}),
+				}}</h2>
                 <div class="view-buttons blend blend-v2">
                     ${station}
                 </div>
@@ -1014,8 +1020,8 @@ export function similar_items() {
 		correct_generic_artist('catalogue-overview-similar-artists-item');
 	}
 
-	const albums = page.structure.main.querySelector('.similar-albums')
-		?.parentElement;
+	const albums =
+		page.structure.main.querySelector('.similar-albums')?.parentElement;
 
 	if (albums) {
 		albums.classList = 'albums-like';
@@ -1027,16 +1033,16 @@ export function similar_items() {
 					html: tl(trans.more_like_name, {
 						n: `<i>${romanise(
 							correct_item_by_artist(page.name, page.sister),
-						)
-							}</i>`,
+						)}</i>`,
 					}),
 				}}
 			`,
 		);
 	}
 
-	const tracks = page.structure.main.querySelector('.track-similar-tracks')
-		?.parentElement;
+	const tracks = page.structure.main.querySelector(
+		'.track-similar-tracks',
+	)?.parentElement;
 
 	if (tracks) {
 		tracks.classList = 'tracks-like';
@@ -1048,8 +1054,7 @@ export function similar_items() {
 					html: tl(trans.more_like_name, {
 						n: `<i>${romanise(
 							correct_item_by_artist(page.name, page.sister),
-						)
-							}</i>`,
+						)}</i>`,
 					}),
 				}}
 			`,

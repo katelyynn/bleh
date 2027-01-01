@@ -7,7 +7,6 @@
 import { page } from '@/build/page.ts';
 import { tl, trans } from '@/build/trans';
 import {
-	attendance,
 	EventItem,
 	EventItemProps,
 	EventList,
@@ -23,10 +22,8 @@ export function bleh_event_artist() {
 	const link = upcoming_link?.querySelector('a');
 	if (link) {
 		upcoming_link!.replaceWith(
-			<div class='event-list-below'>
-				<SeeMore href={link.href}>
-					{link.textContent.trim()}
-				</SeeMore>
+			<div className='event-list-below'>
+				<SeeMore href={link.href}>{link.textContent.trim()}</SeeMore>
 			</div>,
 		);
 	}
@@ -48,12 +45,13 @@ export function bleh_event_artist() {
 			const badge = item.querySelector(
 				'.events-list-item-user-attendance',
 			);
-			const badge_type =
-				item.classList.contains('events-list-item--attending')
-					? 'going'
-					: item.classList.contains('events-list-item--interested')
-						? 'maybe'
-						: undefined;
+			const badge_type = item.classList.contains(
+				'events-list-item--attending',
+			)
+				? 'going'
+				: item.classList.contains('events-list-item--interested')
+					? 'maybe'
+					: undefined;
 
 			const count = item.querySelectorAll(
 				'.events-list-item-attendees-count',
@@ -72,7 +70,7 @@ export function bleh_event_artist() {
 				date: calendar?.getAttribute('datetime') || '',
 				title: title?.textContent.trim() || '',
 				artists: Array.from(artists).map((artist) =>
-					artist.textContent.trim()
+					artist.textContent.trim(),
 				),
 				venue: venue?.textContent.trim() || '',
 				city: city?.textContent.trim() || '',
@@ -111,14 +109,21 @@ export function bleh_event_artist() {
 }
 
 export function artist_event_sidebar() {
-	const menu = page.structure.side!.querySelector('#events-select') as HTMLElement;
+	const menu = page.structure.side!.querySelector(
+		'#events-select',
+	) as HTMLElement;
 	if (!menu) return;
 
 	const panel = menu.parentElement!;
 	panel.classList.add('artist-events-sidebar');
 
-	const select_btn = panel.querySelector('.dropdown-menu-clickable-button') as HTMLButtonElement;
-	select_btn.classList.remove('dropdown-menu-clickable-button', 'section-control');
+	const select_btn = panel.querySelector(
+		'.dropdown-menu-clickable-button',
+	) as HTMLButtonElement;
+	select_btn.classList.remove(
+		'dropdown-menu-clickable-button',
+		'section-control',
+	);
 	select_btn.classList.add('select-button', 'link-select', 'blend-v2-btn');
 
 	const head = panel.querySelector('h2')!;
@@ -134,9 +139,11 @@ export function artist_event_sidebar() {
 					{menu}
 				</ViewButtons>
 			)}
-		</PanelTop>
+		</PanelTop>,
 	);
 
-	const list = panel.querySelector(':scope > .buffer-standard') as HTMLElement;
+	const list = panel.querySelector(
+		':scope > .buffer-standard',
+	) as HTMLElement;
 	list.classList.add('artist-events-list');
 }

@@ -4,13 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { get_token } from '@/components/form/token.tsx';
 import { page } from '@/build/page.ts';
-import { PanelHead } from '@/components/text/head.tsx';
 import { icons } from '@/components/shared/icon.tsx';
+import { PanelHead } from '@/components/text/head.tsx';
 
 export function bleh_name_change() {
-	const token = get_token(page.structure.row!);
+	//const token = get_token(page.structure.row!);
 
 	const head = page.structure.row!.querySelector('.content-top-header');
 	if (!head) return;
@@ -22,7 +21,7 @@ export function bleh_name_change() {
 	page.structure.row!.firstElementChild!.remove();
 
 	page.structure.main!.replaceChildren(
-		<section class='name-change'>
+		<section className='name-change'>
 			<PanelHead icon={icons.username}>
 				{head.textContent.trim()}
 			</PanelHead>

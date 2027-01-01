@@ -4,19 +4,19 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
 import { log } from '@/build/log';
 import { auth, page, root } from '@/build/page';
 import { sponsor_list } from '@/build/sponsor';
+import { parse_object, set_storage } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
 import { dialog } from '@/components/dialog/dialog';
-import { ff } from '@/components/settings/sku';
-import { status } from '@/components/dialog/status';
-import { parse_object, set_storage } from '@/build/tools';
-import { create_badge, process_badge } from '@/components/shared/badge';
 import { notify } from '@/components/dialog/notify';
-import { avatar } from './shared/avatar';
+import { status } from '@/components/dialog/status';
+import { ff } from '@/components/settings/sku';
+import { create_badge, process_badge } from '@/components/shared/badge';
 import JSON5 from 'json5';
+import { html } from 'lighterhtml';
+import { avatar } from './shared/avatar';
 
 export function sponsors(force = false, func?: () => void) {
 	if (!ff('sponsor')) return;
@@ -46,14 +46,15 @@ export function sponsors(force = false, func?: () => void) {
 			auth.sponsor = is_sponsor(auth.name);
 
 			if (sponsor_list.users[auth.name]?.badges) {
-				const old_badges = parse_object(
-					'sponsor_data',
-					localStorage.getItem('kat_sponsor_cache'),
-				) || {};
+				const old_badges =
+					parse_object(
+						'sponsor_data',
+						localStorage.getItem('kat_sponsor_cache'),
+					) || {};
 
 				if (
 					JSON5.stringify(old_badges) !=
-						JSON5.stringify(sponsor_list.users[auth.name].badges)
+					JSON5.stringify(sponsor_list.users[auth.name].badges)
 				) {
 					console.info(
 						'sponsor initial',
@@ -89,8 +90,7 @@ function sponsor_request(should_notify = false, func = null) {
 	if (button) button.setAttribute('disabled', '');
 
 	const xhr = new XMLHttpRequest();
-	const url =
-		`https://katelyynn.github.io/bleh/fm/public/sponsors.json5?${Math.random()}`;
+	const url = `https://katelyynn.github.io/bleh/fm/public/sponsors.json5?${Math.random()}`;
 	xhr.open('GET', url, true);
 
 	xhr.onload = function () {
@@ -118,16 +118,17 @@ function sponsor_request(should_notify = false, func = null) {
 					auth.sponsor = is_sponsor(auth.name);
 
 					if (sponsor_list.users[auth.name]?.badges) {
-						const old_badges = parse_object(
-							'sponsor_data',
-							localStorage.getItem('kat_sponsor_cache'),
-						) || {};
+						const old_badges =
+							parse_object(
+								'sponsor_data',
+								localStorage.getItem('kat_sponsor_cache'),
+							) || {};
 
 						if (
 							JSON5.stringify(old_badges) !=
-								JSON5.stringify(
-									sponsor_list.users[auth.name].badges,
-								)
+							JSON5.stringify(
+								sponsor_list.users[auth.name].badges,
+							)
 						) {
 							console.info(
 								'sponsor request',
@@ -184,14 +185,6 @@ function sponsor_request(should_notify = false, func = null) {
 
 	xhr.send();
 }
-
-unsafeWindow._sponsor_check = function () {
-	sponsors(true);
-};
-
-unsafeWindow._sponsor = function (replace = false) {
-	sponsor(replace);
-};
 export function sponsor(replace = false) {
 	if (sponsor_list.version) {
 		open(sponsor_list.related.link);
@@ -200,15 +193,10 @@ export function sponsor(replace = false) {
 
 	open('https://katelyn.moe/sponsor');
 }
-
-unsafeWindow._sponsor_manage = function () {
-	sponsor_manage();
-};
 export function sponsor_manage() {
 	if (!auth.name) return;
 
-	window.location.href =
-		`${root}inbox/compose?to=${sponsor_list.related.account_name}`;
+	window.location.href = `${root}inbox/compose?to=${sponsor_list.related.account_name}`;
 }
 
 export function bleh_sponsor_page() {
@@ -240,19 +228,21 @@ export function new_badges(badges) {
 		body: html.node`
             <div class="modal-vertical-inner support-inner">
                 <div class="avatar">
-                    <img src="${avatar(auth.avatar, 'avatar170s')}" alt="${
-			tl(trans.your_avatar)
-		}">
+                    <img src="${avatar(auth.avatar, 'avatar170s')}" alt="${tl(
+						trans.your_avatar,
+					)}">
                 </div>
                 <h1>${tl(trans.you_have_new_badges)}</h1>
                 <div class="badges">
                     ${
-			Array.isArray(badges)
-				? badges.map((badge) =>
-					create_badge(process_badge(badge, auth.name))
-				)
-				: create_badge(process_badge(badges, auth.name))
-		}
+						Array.isArray(badges)
+							? badges.map((badge) =>
+									create_badge(
+										process_badge(badge, auth.name),
+									),
+								)
+							: create_badge(process_badge(badges, auth.name))
+					}
                 </div>
             </div>
         `,

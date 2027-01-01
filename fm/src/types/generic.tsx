@@ -5,15 +5,25 @@
  */
 
 import { ScreenSize } from '@/components/responsive/responsive';
-import { createRef, ReactElement, ReactNode } from 'jsx-dom';
+import { ClassNames, createRef, ReactElement, ReactNode } from 'jsx-dom';
 
 export type BlehElement = HTMLElement | ReactElement;
 
 export type WithChildren<T extends keyof JSX.IntrinsicElements = 'div'> = {
-	className?: string;
+	className?: ClassNames;
 	ref?: ReturnType<typeof createRef<HTMLElement>>;
 	children?: ReactNode;
 	hideBelow?: ScreenSize;
 	shrinkBelow?: ScreenSize;
 	showAbove?: ScreenSize;
 } & Omit<JSX.IntrinsicElements[T], 'ref'>;
+
+export const exclude = { 'data-florence-exclude': '' };
+
+export const avoidPasswords = {
+	'data-protonpass-ignore': '',
+	autocomplete: 'off',
+	'data-1p-ignore': '',
+	'data-bwignore': '',
+	'data-form-type': 'other',
+};

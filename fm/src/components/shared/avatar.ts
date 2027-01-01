@@ -4,19 +4,19 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
+import { log } from '@/build/log';
 import { auth, root } from '@/build/page';
+import { control_gif_pause } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
+import { dialog } from '@/components/dialog/dialog';
+import { register_menu } from '@/components/menu';
 import {
 	create_badge,
 	load_badges,
 	process_badge,
 } from '@/components/shared/badge';
-import { dialog } from '@/components/dialog/dialog';
+import { html } from 'lighterhtml';
 import tippy from 'tippy.js';
-import { control_gif_pause } from '@/build/tools';
-import { register_menu } from '@/components/menu';
-import { log } from '@/build/log';
 
 export function patch_avatar(
 	avatar,
@@ -62,10 +62,13 @@ export function patch_avatar(
 	}
 
 	if (pre_existing_badge) {
-		const new_pre_existing = process_badge({
-			type: pre_existing_badge_type,
-			inbuilt: true,
-		}, name);
+		const new_pre_existing = process_badge(
+			{
+				type: pre_existing_badge_type,
+				inbuilt: true,
+			},
+			name,
+		);
 
 		if (pre_existing_badge_type == 'user-status-subscriber') {
 			badges = [new_pre_existing, ...badges];
@@ -94,34 +97,38 @@ export function patch_avatar(
             <div class="track-preview user-preview">
                 <div class="track-preview-image">
                     <div class="inner-image">
-                        <img src=${
-			avatar_img.getAttribute('src').replace(
-				'/avatar42s/',
-				'/avatar170s/',
-			)
-		} alt=${name}>
+                        <img src=${avatar_img
+							.getAttribute('src')
+							.replace(
+								'/avatar42s/',
+								'/avatar170s/',
+							)} alt=${name}>
                     </div>
                 </div>
                 <div class="track-preview-info">
                     <h5 class="track-preview-text track-preview-title"><span class="at">@</span>${name}</h5>
                     ${
-			badges.length > 0
-				? html.node`
+						badges.length > 0
+							? html.node`
                         <div class="badges track-preview-badges">
+                            ${create_badge(
+								badges[badges.length - 1],
+								false,
+								true,
+								true,
+							)}
                             ${
-					create_badge(badges[badges.length - 1], false, true, true)
-				}
-                            ${
-					badges.length > 1
-						? html.node`<div class="extra-badges-text">${
-							tl(trans.and_count_more, { c: badges.length - 1 })
-						}</div>`
-						: ''
-				}
+								badges.length > 1
+									? html.node`<div class="extra-badges-text">${tl(
+											trans.and_count_more,
+											{ c: badges.length - 1 },
+										)}</div>`
+									: ''
+							}
                         </div>
                     `
-				: ''
-		}
+							: ''
+					}
                 </div>
             </div>
             <a class="dropdown-menu-clickable-item" data-type="profile" href="${root}user/${name}">
@@ -163,10 +170,6 @@ export function return_name_from_avatar(avatar) {
 
 	return avatar.getAttribute('alt').replace(tl(trans.avatar_for_user), '');
 }
-
-unsafeWindow._expand_avatar = function (src) {
-	expand_avatar(src);
-};
 export function expand_avatar(src, alt = '') {
 	dialog({
 		id: 'avatar',
@@ -175,22 +178,22 @@ export function expand_avatar(src, alt = '') {
                 <div class="full-avatar">
                     <img src=${src} alt=${alt}>
                     ${
-			alt != ''
-				? () => {
-					const elem = html.node`
+						alt != ''
+							? () => {
+									const elem = html.node`
                             <div class="alt-text">
                                 ALT
                             </div>
                         `;
 
-					tippy(elem, {
-						content: alt,
-					});
+									tippy(elem, {
+										content: alt,
+									});
 
-					return elem;
-				}
-				: ''
-		}
+									return elem;
+								}
+							: ''
+					}
                 </div>
                 <div class="modal-footer">
                     <div class="fill"></div>
@@ -238,7 +241,9 @@ export type avatar_dimensions =
 	| '300x300'
 	| '370x208'
 	| '500x500'
+	| '770x0'
 	| '1170x658'
+	| 'arXL'
 	| 'arG'
 	| 'ar0';
 
@@ -268,8 +273,7 @@ export function avatar(url: string | null, requested: avatar_dimensions) {
 		image = split[split.length - 1];
 	}
 
-	const final =
-		`https://lastfm-img.freetls.fastly.net/i/u/${requested}/${image}`;
+	const final = `https://lastfm-img.freetls.fastly.net/i/u/${requested}/${image}`;
 	log(`created ${requested} image`, 'avatar', 'info', { final, url });
 
 	return final;

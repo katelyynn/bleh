@@ -4,13 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
-import { SeeMore } from '@/components/text/see_more.tsx';
 import { tl, trans } from '@/build/trans.ts';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { SeeMore } from '@/components/text/see_more.tsx';
 import { WithChildren } from '@/types/generic.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 import { Button } from '../button/button';
-import { Tooltip } from '../shared/tooltips';
 
 export type InputType =
 	| 'text'
@@ -66,106 +65,112 @@ export function Input({
 	readOnly,
 	required,
 	submit,
-	search
+	search,
 }: InputProps) {
 	const input = createRef();
 	const colour_block = createRef();
 
 	const wrap = (
 		<div
-			class={[
+			className={[
 				'content-form',
 				'input-container',
 				type == 'textarea' && 'textarea',
 				className && className,
 				saveManually && 'save-manually',
-				search && 'is-search'
+				search && 'is-search',
 			]}
 			data-type={type}
 			ref={ref}
 		>
 			{type == 'colour' && (
-				<span class='colour-block' ref={colour_block} />
+				<span className='colour-block' ref={colour_block} />
 			)}
-			{type != 'textarea'
-				? (
-					<input
-						class='modern-input'
-						type={type}
-						value={value}
-						placeholder={placeholder}
-						ref={input}
-						min={min}
-						max={length}
-						name={name}
-						readOnly={readOnly}
-						onInput={() => {
-							if (
-								type == 'colour' &&
-								!input.current.value.startsWith('#')
-							) {
-								input.current.value = `#${input.current.value}`;
-							}
+			{type != 'textarea' ? (
+				<input
+					className='modern-input'
+					type={type}
+					value={value}
+					placeholder={placeholder}
+					ref={input}
+					min={min}
+					max={length}
+					name={name}
+					readOnly={readOnly}
+					onInput={() => {
+						if (
+							type == 'colour' &&
+							!input.current.value.startsWith('#')
+						) {
+							input.current.value = `#${input.current.value}`;
+						}
 
-							value = input.current.value;
-							update(true);
-						}}
-						onKeyDown={(e: KeyboardEvent) => {
-							if (e.key == 'Enter') {
-								if (onSubmit) onSubmit(input.current.value);
-								return;
-							}
+						value = input.current.value;
+						update(true);
+					}}
+					onKeyDown={(e: KeyboardEvent) => {
+						if (e.key == 'Enter') {
+							if (onSubmit) onSubmit(input.current.value);
+							return;
+						}
 
-							if (
-								type == 'colour' &&
-								!input.current.value.startsWith('#')
-							) {
-								input.current.value = `#${input.current.value}`;
-							}
+						if (
+							type == 'colour' &&
+							!input.current.value.startsWith('#')
+						) {
+							input.current.value = `#${input.current.value}`;
+						}
 
-							value = input.current.value;
-							update(true);
-						}}
-						required={required}
-					/>
-				)
-				: (
-					<textarea
-						class='modern-input'
-						value={value}
-						ref={input}
-						name={name}
-						minLength={min}
-						maxLength={length}
-						readOnly={readOnly}
-						onChange={() => {
-							value = input.current.value;
-							update(true);
-						}}
-						onKeyDown={(e: KeyboardEvent) => {
-							if (e.key == 'Enter') {
-								if (onSubmit) onSubmit(input.current.value);
-								return;
-							}
+						value = input.current.value;
+						update(true);
+					}}
+					required={required}
+				/>
+			) : (
+				<textarea
+					className='modern-input'
+					value={value}
+					ref={input}
+					name={name}
+					minLength={min}
+					maxLength={length}
+					readOnly={readOnly}
+					onChange={() => {
+						value = input.current.value;
+						update(true);
+					}}
+					onKeyDown={(e: KeyboardEvent) => {
+						if (e.key == 'Enter') {
+							if (onSubmit) onSubmit(input.current.value);
+							return;
+						}
 
-							value = input.current.value;
-							update(true);
-						}}
-					/>
-				)}
+						value = input.current.value;
+						update(true);
+					}}
+				/>
+			)}
 			{search && (
-				<div class='input-actions'>
-					<Button className='input-action' tooltip={tl(trans.clear)} onClick={() => {
-						input.current.value = '';
+				<div className='input-actions'>
+					<Button
+						className='input-action'
+						tooltip={tl(trans.clear)}
+						onClick={() => {
+							input.current.value = '';
 
-						if (onSubmit) onSubmit(input.current.value);
-					}}>
+							if (onSubmit) onSubmit(input.current.value);
+						}}
+					>
 						<Icon name={icons.x} />
 						{tl(trans.clear)}
 					</Button>
-					<Button className='input-action confirm-search' tooltip={tl(trans.search)} onClick={() => {
-						if (onSubmit) onSubmit(input.current.value);
-					}}>
+					<Button
+						className='input-action confirm-search'
+						tooltip={tl(trans.search)}
+						onClick={() => {
+							if (onSubmit) onSubmit(input.current.value);
+						}}
+					>
 						<Icon name={icons.search} />
 						{tl(trans.search)}
 					</Button>
@@ -234,12 +239,6 @@ export function Input({
 	return wrap;
 }
 
-export function InputGroup({
-	children,
-}: WithChildren) {
-	return (
-		<div class='input-group'>
-			{children}
-		</div>
-	);
+export function InputGroup({ children }: WithChildren) {
+	return <div className='input-group'>{children}</div>;
 }

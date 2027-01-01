@@ -4,22 +4,21 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { useSettings } from '@/page.tsx';
+import { page, root } from '@/build/page.ts';
+import { sanitise } from '@/build/tools.ts';
+import { tl, trans } from '@/build/trans.ts';
+import { MenuContents } from '@/components/menu/menu.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { context_menu_tooltip } from '@/components/shared/tooltips.tsx';
+import { SeeMore } from '@/components/text/see_more.tsx';
 import {
 	music_links_edit,
 	SocialLink,
 } from '@/components/text/social_link.tsx';
-import { sanitise } from '@/build/tools.ts';
-import { page, root } from '@/build/page.ts';
-import { context_menu_tooltip } from '@/components/shared/tooltips.tsx';
-import { MenuContents } from '@/components/menu/menu.tsx';
 import { SubText } from '@/components/text/sub.tsx';
-import { tl, trans } from '@/build/trans.ts';
-import { SeeMore } from '@/components/text/see_more.tsx';
+import { useSettings } from '@/page.tsx';
 import { createRef } from 'jsx-dom';
 import { link_strings } from '../markdown/links';
-import { colourful } from '../shared/theme';
 
 export function create_music_links(col_main: HTMLElement) {
 	let play_on;
@@ -27,9 +26,9 @@ export function create_music_links(col_main: HTMLElement) {
 
 	const link_container = createRef();
 	const link_group = (
-		<div class='metadata-row'>
-			<div class='metadata-group'>
-				<SubText className='music-small-header'>
+		<div className='metadata-row'>
+			<div className='metadata-group'>
+				<SubText smallHeader spaceBetween>
 					{tl(trans.find_on)}
 					<SeeMore
 						className='wiki-lower'
@@ -39,7 +38,7 @@ export function create_music_links(col_main: HTMLElement) {
 						{(tl(trans.edit_links) as string).toLowerCase()}
 					</SeeMore>
 				</SubText>
-				<div class='music-links' ref={link_container} />
+				<div className='music-links' ref={link_container} />
 			</div>
 		</div>
 	);
@@ -99,48 +98,56 @@ export function create_music_links(col_main: HTMLElement) {
 
 				context_menu_tooltip(
 					link,
-					<MenuContents>
-						{replace}
-					</MenuContents>,
+					<MenuContents>{replace}</MenuContents>,
 				);
 			}
 		});
 
 		link_types.genius = (
 			<SocialLink
-				href={`https://genius.com/search?q=${sanitise(page.sister)}+${sanitise(page.name)
-					}`}
+				href={`https://genius.com/search?q=${sanitise(page.sister)}+${sanitise(
+					page.name,
+				)}`}
 			/>
 		);
 		link_types.tidal = (
 			<SocialLink
-				href={`https://listen.tidal.com/search?q=${sanitise(page.sister, ' ')
-					}%20${sanitise(page.name, ' ')}`}
+				href={`https://listen.tidal.com/search?q=${sanitise(
+					page.sister,
+					' ',
+				)}%20${sanitise(page.name, ' ')}`}
 			/>
 		);
 		link_types.qobuz = (
 			<SocialLink
-				href={`https://www.qobuz.com/gb-en/search/albums/${sanitise(page.name, ' ')
-					}?ssf[s]=main_catalog&ssf[f][an]=${sanitise(page.sister, ' ')}`}
+				href={`https://www.qobuz.com/gb-en/search/albums/${sanitise(
+					page.name,
+					' ',
+				)}?ssf[s]=main_catalog&ssf[f][an]=${sanitise(page.sister, ' ')}`}
 			/>
 		);
 		link_types.deezer = (
 			<SocialLink
-				href={`https://www.deezer.com/search/${sanitise(page.sister, ' ')
-					}%20${sanitise(page.name, ' ')}`}
+				href={`https://www.deezer.com/search/${sanitise(
+					page.sister,
+					' ',
+				)}%20${sanitise(page.name, ' ')}`}
 			/>
 		);
 		link_types.record_club = (
 			<SocialLink
-				href={`https://record.club/search?query=${sanitise(page.sister, ' ')
-					}%20${sanitise(page.name, ' ')}&facet=releases`}
+				href={`https://record.club/search?query=${sanitise(
+					page.sister,
+					' ',
+				)}%20${sanitise(page.name, ' ')}&facet=releases`}
 			/>
 		);
 		link_types.search = (
 			<SocialLink
 				className='search-similar'
-				href={`${root}search/${page.type}s?q=${sanitise(page.sister)}+${sanitise(page.name)
-					}`}
+				href={`${root}search/${page.type}s?q=${sanitise(page.sister)}+${sanitise(
+					page.name,
+				)}`}
 			>
 				{tl(trans.search)}
 			</SocialLink>
@@ -149,77 +156,99 @@ export function create_music_links(col_main: HTMLElement) {
 		if (page.type == 'album') {
 			link_types.genius = (
 				<SocialLink
-					href={`https://genius.com/search?q=${sanitise(page.sister)
-						}+${sanitise(page.name)}`}
+					href={`https://genius.com/search?q=${sanitise(
+						page.sister,
+					)}+${sanitise(page.name)}`}
 				/>
 			);
 			link_types.tidal = (
 				<SocialLink
-					href={`https://listen.tidal.com/search?q=${sanitise(page.sister, ' ')
-						}%20${sanitise(page.name, ' ')}`}
+					href={`https://listen.tidal.com/search?q=${sanitise(
+						page.sister,
+						' ',
+					)}%20${sanitise(page.name, ' ')}`}
 				/>
 			);
 			link_types.qobuz = (
 				<SocialLink
-					href={`https://www.qobuz.com/gb-en/search/tracks/${sanitise(page.name, ' ')
-						}?ssf[s]=main_catalog&ssf[f][an]=${sanitise(page.sister, ' ')
-						}`}
+					href={`https://www.qobuz.com/gb-en/search/tracks/${sanitise(
+						page.name,
+						' ',
+					)}?ssf[s]=main_catalog&ssf[f][an]=${sanitise(
+						page.sister,
+						' ',
+					)}`}
 				/>
 			);
 			link_types.deezer = (
 				<SocialLink
-					href={`https://www.deezer.com/search/${sanitise(page.sister, ' ')
-						}%20${sanitise(page.name, ' ')}`}
+					href={`https://www.deezer.com/search/${sanitise(
+						page.sister,
+						' ',
+					)}%20${sanitise(page.name, ' ')}`}
 				/>
 			);
 
 			link_types.spotify = (
 				<SocialLink
-					href={`https://open.spotify.com/search/${sanitise(page.sister, ' ')
-						}%20${sanitise(page.name, ' ')}`}
+					href={`https://open.spotify.com/search/${sanitise(
+						page.sister,
+						' ',
+					)}%20${sanitise(page.name, ' ')}`}
 				/>
 			);
 			link_types.itunes = (
 				<SocialLink
-					href={`https://music.apple.com/gb/search?term=${sanitise(page.sister, ' ')
-						}%20${sanitise(page.name, ' ')}`}
+					href={`https://music.apple.com/gb/search?term=${sanitise(
+						page.sister,
+						' ',
+					)}%20${sanitise(page.name, ' ')}`}
 				/>
 			);
 			link_types.youtube = (
 				<SocialLink
-					href={`https://music.youtube.com/search?q=${sanitise(page.sister, ' ')
-						}%20${sanitise(page.name, ' ')}`}
+					href={`https://music.youtube.com/search?q=${sanitise(
+						page.sister,
+						' ',
+					)}%20${sanitise(page.name, ' ')}`}
 				/>
 			);
 			link_types.discogs = (
 				<SocialLink
-					href={`https://www.discogs.com/search?q=${sanitise(page.sister)
-						}+${sanitise(page.name)}`}
+					href={`https://www.discogs.com/search?q=${sanitise(
+						page.sister,
+					)}+${sanitise(page.name)}`}
 				/>
 			);
 			link_types.aoty = (
 				<SocialLink
-					href={`https://www.albumoftheyear.org/search/?q=${sanitise(page.sister)
-						}+${sanitise(page.name)}`}
+					href={`https://www.albumoftheyear.org/search/?q=${sanitise(
+						page.sister,
+					)}+${sanitise(page.name)}`}
 				/>
 			);
 			link_types.rym = (
 				<SocialLink
-					href={`https://rateyourmusic.com/search?searchterm=${sanitise(page.sister, ' ')
-						}%20${sanitise(page.name, ' ')}`}
+					href={`https://rateyourmusic.com/search?searchterm=${sanitise(
+						page.sister,
+						' ',
+					)}%20${sanitise(page.name, ' ')}`}
 				/>
 			);
 			link_types.record_club = (
 				<SocialLink
-					href={`https://record.club/search?query=${sanitise(page.sister, ' ')
-						}%20${sanitise(page.name, ' ')}&facet=releases`}
+					href={`https://record.club/search?query=${sanitise(
+						page.sister,
+						' ',
+					)}%20${sanitise(page.name, ' ')}&facet=releases`}
 				/>
 			);
 			link_types.search = (
 				<SocialLink
 					className='search-similar'
-					href={`${root}search/${page.type}s?q=${sanitise(page.sister)
-						}+${sanitise(page.name)}`}
+					href={`${root}search/${page.type}s?q=${sanitise(
+						page.sister,
+					)}+${sanitise(page.name)}`}
 				>
 					{tl(trans.search)}
 				</SocialLink>
@@ -232,70 +261,89 @@ export function create_music_links(col_main: HTMLElement) {
 			);
 			link_types.tidal = (
 				<SocialLink
-					href={`https://listen.tidal.com/search?q=${sanitise(page.name, ' ')
-						}`}
+					href={`https://listen.tidal.com/search?q=${sanitise(
+						page.name,
+						' ',
+					)}`}
 				/>
 			);
 			link_types.qobuz = (
 				<SocialLink
-					href={`https://www.qobuz.com/gb-en/search/artists/${sanitise(page.name, ' ')
-						}`}
+					href={`https://www.qobuz.com/gb-en/search/artists/${sanitise(
+						page.name,
+						' ',
+					)}`}
 				/>
 			);
 			link_types.deezer = (
 				<SocialLink
-					href={`https://www.deezer.com/search/${sanitise(page.name, ' ')
-						}`}
+					href={`https://www.deezer.com/search/${sanitise(
+						page.name,
+						' ',
+					)}`}
 				/>
 			);
 
 			link_types.spotify = (
 				<SocialLink
-					href={`https://open.spotify.com/search/${sanitise(page.name, ' ')
-						}`}
+					href={`https://open.spotify.com/search/${sanitise(
+						page.name,
+						' ',
+					)}`}
 				/>
 			);
 			link_types.itunes = (
 				<SocialLink
-					href={`https://music.apple.com/gb/search?term=${sanitise(page.name, ' ')
-						}`}
+					href={`https://music.apple.com/gb/search?term=${sanitise(
+						page.name,
+						' ',
+					)}`}
 				/>
 			);
 			link_types.youtube = (
 				<SocialLink
-					href={`https://music.youtube.com/search?q=${sanitise(page.name, ' ')
-						}`}
+					href={`https://music.youtube.com/search?q=${sanitise(
+						page.name,
+						' ',
+					)}`}
 				/>
 			);
 			link_types.discogs = (
 				<SocialLink
-					href={`https://www.discogs.com/search?q=${sanitise(page.name)
-						}`}
+					href={`https://www.discogs.com/search?q=${sanitise(
+						page.name,
+					)}`}
 				/>
 			);
 			link_types.aoty = (
 				<SocialLink
-					href={`https://www.albumoftheyear.org/search/?q=${sanitise(page.name)
-						}`}
+					href={`https://www.albumoftheyear.org/search/?q=${sanitise(
+						page.name,
+					)}`}
 				/>
 			);
 			link_types.rym = (
 				<SocialLink
-					href={`https://rateyourmusic.com/search?searchterm=${sanitise(page.name, ' ')
-						}`}
+					href={`https://rateyourmusic.com/search?searchterm=${sanitise(
+						page.name,
+						' ',
+					)}`}
 				/>
 			);
 			link_types.record_club = (
 				<SocialLink
-					href={`https://record.club/search?query=${sanitise(page.sister, ' ')
-						}%20${sanitise(page.name, ' ')}&facet=artists&entities=`}
+					href={`https://record.club/search?query=${sanitise(
+						page.sister,
+						' ',
+					)}%20${sanitise(page.name, ' ')}&facet=artists&entities=`}
 				/>
 			);
 			link_types.search = (
 				<SocialLink
 					className='search-similar'
-					href={`${root}search/${page.type}s?q=${sanitise(page.name)
-						}`}
+					href={`${root}search/${page.type}s?q=${sanitise(
+						page.name,
+					)}`}
 				>
 					{tl(trans.search)}
 				</SocialLink>
@@ -350,7 +398,7 @@ export function create_music_links(col_main: HTMLElement) {
 	}
 
 	function update_links() {
-		const music_links = useSettings.get('music_links') as string[] || [];
+		const music_links = (useSettings.get('music_links') as string[]) || [];
 
 		link_container.current.replaceChildren(
 			<>

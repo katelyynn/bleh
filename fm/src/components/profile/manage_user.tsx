@@ -4,23 +4,21 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import tippy from 'tippy.js';
 import { auth, page } from '@/build/page';
-import { html } from 'lighterhtml';
-import { tl, trans } from '@/build/trans';
 import { copy } from '@/build/tools';
-import { share } from '@/components/dialog/share';
-import { ff } from '@/components/settings/sku';
-import { menu_tooltip } from '@/components/shared/tooltips.tsx';
-import { MenuContents } from '@/components/menu/menu.tsx';
+import { tl, trans } from '@/build/trans';
 import { Button } from '@/components/button/button.tsx';
+import { share } from '@/components/dialog/share';
+import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
+import { ff } from '@/components/settings/sku';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { menu_tooltip } from '@/components/shared/tooltips.tsx';
 
 export function manage_user(button) {
 	const can_block = ff('can_block_in_menu');
 	const can_report = ff('can_report_in_menu');
-	const can_block_or_report = (can_block || can_report) &&
-		page.name != auth.name;
+	const can_block_or_report =
+		(can_block || can_report) && page.name != auth.name;
 
 	const menu = menu_tooltip(
 		button,
@@ -46,7 +44,7 @@ export function manage_user(button) {
 			</Button>
 			{can_block_or_report && (
 				<>
-					<div class='sep' />
+					<MenuSeparator />
 					{can_block && (
 						<Button
 							menu
@@ -71,12 +69,12 @@ export function manage_user(button) {
 								report_user(page.name);
 							}}
 						>
-							<div class='auth-dropdown-item-row'>
-								<span class='auth-dropdown-item-left'>
+							<div className='auth-dropdown-item-row'>
+								<span className='auth-dropdown-item-left'>
 									<Icon name={icons.report} />
 									{tl(trans.report)}
 								</span>
-								<span class='auth-dropdown-item-right'>
+								<span className='auth-dropdown-item-right'>
 									<Icon name={icons.external} />
 								</span>
 							</div>

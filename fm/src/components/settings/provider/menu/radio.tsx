@@ -4,23 +4,25 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
+import { tl, translation } from '@/build/trans.ts';
+import { Button } from '@/components/button/button';
+import { MenuContents, MenuLabel } from '@/components/menu/menu';
+import { Radio } from '@/components/settings/clickables/radio.tsx';
 import {
 	get_from_store,
 	is_incompatible,
 	SettingLabel,
 } from '@/components/settings/provider/main.tsx';
-import { tl, translation } from '@/build/trans.ts';
-import { useSettings } from '@/page.tsx';
-import { Radio } from '@/components/settings/clickables/radio.tsx';
-import { MenuContents } from '@/components/menu/menu';
-import { Button } from '@/components/button/button';
-import { menu_tooltip } from '@/components/shared/tooltips';
 import { Icon, icons } from '@/components/shared/icon';
+import { menu_tooltip } from '@/components/shared/tooltips';
+import { useSettings } from '@/page.tsx';
+import { exclude } from '@/types/generic';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface MenuRadioProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
 	bind?: string;
+	id?: string;
 	standalone?: boolean;
 	icon?: string;
 	name?: ReactNode;
@@ -47,6 +49,7 @@ export interface RadioOption {
 export function MenuRadio({
 	ref,
 	bind,
+	id,
 	standalone = false,
 	icon,
 	name,
@@ -61,6 +64,7 @@ export function MenuRadio({
 	if (bind) value = useSettings.get(bind) as string;
 
 	let buttons: RadioItemElement[] = [];
+	const select = createRef();
 
 	const uuid = crypto.randomUUID();
 
@@ -104,9 +108,7 @@ export function MenuRadio({
 				incompatible,
 				list: incompatible_list,
 				list_strings: incompatible_strings,
-			} = is_incompatible(
-				store,
-			));
+			} = is_incompatible(store));
 		}
 
 		if (incompatible) {
@@ -123,8 +125,8 @@ export function MenuRadio({
 
 		elem.replaceChildren(
 			<>
-				<div class='auth-dropdown-item-row'>
-					<span class='auth-dropdown-item-left'>
+				<div className='auth-dropdown-item-row'>
+					<span className='auth-dropdown-item-left'>
 						<SettingLabel
 							name={name}
 							body={body}
@@ -140,16 +142,22 @@ export function MenuRadio({
 							ref={reset}
 						/>
 					</span>
-					<span class='auth-dropdown-item-right'>
-						<p ref={value_name}>{tl(values![value].name)}</p>
+					<span className='auth-dropdown-item-right'>
+						<p className='radio-menu-value' ref={value_name}>
+							{tl(values![value].name)}
+						</p>
 					</span>
 				</div>
-				<Icon name={icons.arrow_right} />
+				<Icon name={icons.chevronRight} />
+				<select className='hide' name={bind || id} ref={select} />
 			</>,
 		);
 
 		menu.replaceChildren(
 			<>
+				<MenuLabel>
+					{store && store.title ? tl(store.title) : name}
+				</MenuLabel>
 				{Object.entries(values).map(
 					(
 						[key, val]: [key: string, val: RadioOption],
@@ -171,14 +179,31 @@ export function MenuRadio({
 					},
 				)}
 				{body && (
-					<p class='menu-item-description'>{body}</p>
+					<p className='menu-item-description' {...exclude}>
+						{body}
+					</p>
 				)}
-			</>
+			</>,
 		);
 
 		buttons.forEach((elem) => {
 			elem.checked = elem.value == value;
 		});
+
+		select.current.replaceChildren(
+			<>
+				{Object.entries(values).map(
+					(
+						[key, val]: [key: string, val: RadioOption],
+						i: number,
+					) => (
+						<option value={key} selected={value == key}>
+							{tl(val.name)}
+						</option>
+					),
+				)}
+			</>,
+		);
 	}
 
 	const elem = (
@@ -188,24 +213,20 @@ export function MenuRadio({
 			onMouseEnter={onMouseEnter}
 			onMouseLeave={onMouseLeave}
 			ref={ref}
+			{...exclude}
 		/>
 	) as MenuRadioElement;
 
-	const menu = (
-		<MenuContents />
-	);
+	const menu = <MenuContents />;
 
-	const popout = menu_tooltip(
-		elem,
-		menu,
-		{
-			placement: 'right'
-		}
-	);
+	const popout = menu_tooltip(elem, menu, {
+		placement: 'right',
+	});
 
 	document.body.addEventListener('click', () => {
 		setTimeout(() => {
-			if (popout.element.matches(':hover') || elem.matches(':hover')) return;
+			if (popout.element.matches(':hover') || elem.matches(':hover'))
+				return;
 
 			popout.hide();
 		}, 1);
@@ -229,6 +250,21 @@ export function MenuRadio({
 		buttons.forEach((elem) => {
 			elem.checked = elem.value == val;
 		});
+
+		select.current.replaceChildren(
+			<>
+				{Object.entries(values).map(
+					(
+						[key, val]: [key: string, val: RadioOption],
+						i: number,
+					) => (
+						<option value={key} selected={value == key}>
+							{tl(val.name)}
+						</option>
+					),
+				)}
+			</>,
+		);
 
 		if (onMouseEnter) onMouseEnter();
 
@@ -262,13 +298,7 @@ interface RadioItemProps {
 	onChange: (val: string) => void;
 }
 
-function RadioItem({
-	id,
-	value,
-	name,
-	checked,
-	onChange,
-}: RadioItemProps) {
+function RadioItem({ id, value, name, checked, onChange }: RadioItemProps) {
 	const radio = createRef();
 
 	function update() {

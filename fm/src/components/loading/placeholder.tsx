@@ -11,14 +11,11 @@ interface PlaceholderProps {
 	children: ReactNode;
 }
 
-export function Placeholder({
-	face,
-	children,
-}: PlaceholderProps) {
+export function Placeholder({ face, children }: PlaceholderProps) {
 	return (
-		<div class='placeholder-block'>
-			<div class='placeholder-head'>{face}</div>
-			<div class='placeholder-summary'>{children}</div>
+		<div className='placeholder-block'>
+			<div className='placeholder-head'>{face}</div>
+			<div className='placeholder-summary'>{children}</div>
 		</div>
 	);
 }

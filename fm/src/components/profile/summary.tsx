@@ -4,26 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { log } from '@/build/log';
 import { auth, page, root } from '@/build/page';
 import { lang, tl, trans } from '@/build/trans';
-import { html, render } from 'lighterhtml';
-import { icon, icons } from '../shared/icon';
-import tippy from 'tippy.js';
-import { prep_chart_colours } from '../music/chart';
-import { Chart } from 'chart.js';
-import { log } from '@/build/log';
-import { DateTime } from 'luxon';
-import { CountUp } from 'countup.js';
-import { hover_tooltip } from '@/components/shared/tooltips.tsx';
 import { HeatmapTooltip } from '@/components/date/heatmap.tsx';
-import {
-	ProfileSummary,
-	ProfileSummaryMain,
-	ProfileSummarySeparator,
-	ProfileSummaryTitle,
-} from '@/components/summary/summary.tsx';
-import { PanelTop } from '@/components/text/see_more.tsx';
-import { createRef } from 'jsx-dom';
+import { LoadingData, LoadingState } from '@/components/loading/loading.tsx';
+import { collect_last_60 } from '@/components/profile/graph.tsx';
+import { hover_tooltip } from '@/components/shared/tooltips.tsx';
 import {
 	ProfileSummaryBlock,
 	ProfileSummaryBlocks,
@@ -33,9 +20,20 @@ import {
 	GraphBlockElement,
 	GraphBlocks,
 } from '@/components/summary/graph.tsx';
-import { LoadingData } from '@/components/loading/loading.tsx';
+import {
+	ProfileSummary,
+	ProfileSummaryMain,
+	ProfileSummarySeparator,
+	ProfileSummaryTitle,
+} from '@/components/summary/summary.tsx';
 import { PanelHead } from '@/components/text/head.tsx';
-import { collect_last_60 } from '@/components/profile/graph.tsx';
+import { PanelTop } from '@/components/text/see_more.tsx';
+import { Chart } from 'chart.js';
+import { createRef } from 'jsx-dom';
+import { DateTime } from 'luxon';
+import { Div } from '../jsx/elements';
+import { prep_chart_colours } from '../music/chart';
+import { icons } from '../shared/icon';
 
 export function profile_summary(
 	recent_tracks: Element | undefined,
@@ -91,28 +89,27 @@ export function profile_summary(
 					})}
 				</GraphBlocks>
 				<ProfileSummarySeparator />
-				<div class='summary-line-graph'>
-					<div class='summary-line-axes' ref={axes} />
-					<div class='month-graph' ref={graph_container}>
-						{page.state.scrobbles > 0
-							? (
-								<div
-									class={[
-										'scrobble-canvas-container',
-										'mini',
-										'icon-mask',
-									]}
-								>
-									<LoadingData>
-										{tl(trans.loading_count_days, {
-											c: 60,
-										})}
-									</LoadingData>
-								</div>
-							)
-							: auth.name && (
-								<div
-									class={[
+				<Div className='summary-line-graph'>
+					<Div className='summary-line-axes' ref={axes} />
+					<Div className='month-graph' ref={graph_container}>
+						{page.state.scrobbles > 0 ? (
+							<Div
+								className={[
+									'scrobble-canvas-container',
+									'mini',
+									'icon-mask',
+								]}
+							>
+								<LoadingState>
+									{tl(trans.loading_count_days, {
+										c: 60,
+									})}
+								</LoadingState>
+							</Div>
+						) : (
+							auth.name && (
+								<Div
+									className={[
 										'scrobble-canvas-container',
 										'mini',
 										'icon-mask',
@@ -120,14 +117,14 @@ export function profile_summary(
 								>
 									<LoadingData type='failed'>
 										{tl(
-											trans
-												.profile_does_not_have_enough_scrobbles,
+											trans.profile_does_not_have_enough_scrobbles,
 										)}
 									</LoadingData>
-								</div>
-							)}
-					</div>
-				</div>
+								</Div>
+							)
+						)}
+					</Div>
+				</Div>
 			</ProfileSummaryMain>
 		</ProfileSummary>
 	);
@@ -182,15 +179,17 @@ export function profile_summary(
 					entries.forEach((entry, i) => {
 						const period = entry.querySelector('.js-period a');
 						const value = Number(
-							entry.querySelector('.js-scrobbles')?.textContent
-								.trim(),
+							entry
+								.querySelector('.js-scrobbles')
+								?.textContent.trim(),
 						);
 
 						const elem = graph_blocks[i - 1];
 						if (!elem) return;
 
-						const link = `${root}user/${page.name}/library${period?.getAttribute('href')
-							}`;
+						const link = `${root}user/${page.name}/library${period?.getAttribute(
+							'href',
+						)}`;
 						elem.href = link;
 
 						const url = new URL(`https://www.last.fm${link}`);
@@ -213,7 +212,8 @@ export function profile_summary(
 
 					let sum = 0;
 					const max = Math.max(...values);
-					const avg = values.reduce((sum, val) => sum + val, 0) /
+					const avg =
+						values.reduce((sum, val) => sum + val, 0) /
 						values.length;
 
 					values.forEach((value, i) => {
@@ -264,7 +264,7 @@ function bleh_profile_chart(panel: HTMLElement) {
 	fetch(
 		`${root}user/${page.name}/library/artists/chart?date_preset=LAST_90_DAYS&page=1&ajax=1`,
 	)
-		.then(function(response) {
+		.then(function (response) {
 			console.log(
 				'glacier library returned',
 				response,
@@ -276,11 +276,8 @@ function bleh_profile_chart(panel: HTMLElement) {
 
 			return response.text();
 		})
-		.then(function(html) {
-			const doc = new DOMParser().parseFromString(
-				html,
-				'text/html',
-			);
+		.then(function (html) {
+			const doc = new DOMParser().parseFromString(html, 'text/html');
 			console.log(
 				'glacier library DOC',
 				doc,
@@ -350,12 +347,15 @@ export function bleh_profile_chart_render(
 					v: this_month.toLocaleString(lang),
 				})}
 				{!Number.isNaN(diff) && (
-					<span class='diff'>
-						({tl(diff > 0 ? trans.value_more : trans.value_less, {
-							v: diff > 0
-								? diff.toLocaleString(lang)
-								: Math.abs(diff).toLocaleString(lang),
-						})})
+					<span className='diff'>
+						(
+						{tl(diff > 0 ? trans.value_more : trans.value_less, {
+							v:
+								diff > 0
+									? diff.toLocaleString(lang)
+									: Math.abs(diff).toLocaleString(lang),
+						})}
+						)
 					</span>
 				)}
 			</>,
@@ -372,12 +372,9 @@ export function bleh_profile_chart_render(
 	const scrobble_canvas = document.createElement('canvas');
 	scrobble_canvas.classList.add('scrobble-canvas', 'monthly-canvas');
 
-	let gradient = scrobble_canvas.getContext('2d')!.createLinearGradient(
-		0,
-		0,
-		0,
-		160,
-	);
+	let gradient = scrobble_canvas
+		.getContext('2d')!
+		.createLinearGradient(0, 0, 0, 160);
 	try {
 		gradient.addColorStop(0, page.state.chart_colours.link_bg_col);
 		gradient.addColorStop(1, page.state.chart_colours.link_bg_col_2);
@@ -408,9 +405,7 @@ export function bleh_profile_chart_render(
 	});
 
 	scrobble_canvas_container.appendChild(
-		<div class='monthly-chart-line'>
-			{scrobble_canvas}
-		</div>,
+		<Div className='monthly-chart-line'>{scrobble_canvas}</Div>,
 	);
 
 	//
@@ -443,8 +438,6 @@ export function bleh_profile_chart_render(
 	});
 
 	scrobble_canvas_container.appendChild(
-		<div class='monthly-chart-pie'>
-			{scrobble_canvas_2}
-		</div>,
+		<Div className='monthly-chart-pie'>{scrobble_canvas_2}</Div>,
 	);
 }

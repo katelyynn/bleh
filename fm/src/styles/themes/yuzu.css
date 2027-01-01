@@ -198,6 +198,15 @@ body,
 		--button-click: none;
 
 		--noise-opacity: 0 !important;
+
+		--shout-avatar-size: 64px;
+		--shout-avatar-action: 14px;
+		--shout-avatar-top: 4px;
+		--shout-inset: var(--shout-avatar-size);
+		--shout-padding: 2px;
+		--shout-outer-padding: 6px;
+		--shout-tree-size: 2px;
+		--shout-margin-left: var(--shout-avatar-size) + 4px;
 	}
 }
 

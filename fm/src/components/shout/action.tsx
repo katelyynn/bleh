@@ -4,16 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactElement, ReactNode } from 'jsx-dom';
-import { Button } from '@/components/button/button.tsx';
+import { root } from '@/build/page.ts';
 import { tl, trans } from '@/build/trans.ts';
+import { Button } from '@/components/button/button.tsx';
+import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import {
 	menu_tooltip,
 	TooltipInstance,
 } from '@/components/shared/tooltips.tsx';
-import { MenuContents } from '@/components/menu/menu.tsx';
-import { root } from '@/build/page.ts';
-import { Icon, icons } from '@/components/shared/icon.tsx';
+import { ReactElement, ReactNode } from 'jsx-dom';
 
 interface ShoutActionProps {
 	name: string;
@@ -32,7 +32,7 @@ export function ShoutAction({
 
 	const elem = (
 		<div
-			class='shout-avatar-action-opener'
+			className='shout-avatar-action-opener'
 			onMouseEnter={() => {
 				wrap.classList.add('hovering-avatar');
 			}}
@@ -58,7 +58,7 @@ export function ShoutAction({
 					<Icon name={icons.profile} />
 					{tl(trans.profile)}
 				</Button>
-				<div class='sep' />
+				<MenuSeparator />
 				<Button menu href={`${root}user/${name}/listening-report`}>
 					<Icon name={icons.listening_report} />
 					{tl(trans.reports)}

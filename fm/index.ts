@@ -54,6 +54,9 @@ const JS_BANNER = `// ==UserScript==
 // @connect      musicbrainz.org
 // @connect      raw.githubusercontent.com
 // @connect      github.com
+// @connect      yuzu.pet
+// @connect      bleh.yuzu.pet
+// @connect      katelyynn.github.io
 // ==/UserScript==`;
 
 const CSS_BANNER = `/* ==UserStyle==
@@ -84,8 +87,9 @@ const bundle_css: esbuild.Plugin = {
 			});
 
 			return {
-				contents: `export default ${JSON.stringify(result.outputFiles[0].text)
-					}`,
+				contents: `export default ${JSON.stringify(
+					result.outputFiles[0].text,
+				)}`,
 				loader: 'js',
 			};
 		});
@@ -155,12 +159,11 @@ if (process.argv[2] == 'serve') {
 	);
 
 	await bundle(userscript);
-	const manifest = JSON.parse(
-		fs.readFileSync('./ext/manifest.json', 'utf8'),
-	);
+	const manifest = JSON.parse(fs.readFileSync('./ext/manifest.json', 'utf8'));
 	manifest.name = build.brand;
-	manifest.version = build.build.split('.')
-		.map(part => parseInt(part, 10))
+	manifest.version = build.build
+		.split('.')
+		.map((part) => parseInt(part, 10))
 		.join('.');
 	manifest.description = build.bio;
 	fs.writeFileSync(

@@ -4,13 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import tippy from 'tippy.js';
 import { page } from '@/build/page.ts';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import tippy from 'tippy.js';
 
 export function flag(code: string, classname?: string) {
-	const url =
-		`https://purecatamphetamine.github.io/country-flag-icons/3x2/${code}.svg`;
+	const url = `https://purecatamphetamine.github.io/country-flag-icons/3x2/${code}.svg`;
 
 	const elem = (
 		<div
@@ -34,35 +33,27 @@ interface FlagProps {
 	className?: string;
 }
 
-export function Flag({
-	code,
-	className,
-}: FlagProps) {
-	let url =
-		`https://purecatamphetamine.github.io/country-flag-icons/3x2/${code}.svg`;
+export function Flag({ code, className }: FlagProps) {
+	let url = `https://purecatamphetamine.github.io/country-flag-icons/3x2/${code}.svg`;
 
 	if (code == 'FAE' || page.state.hazelfae) {
-		url = `https://images.weserv.nl/?url=${
-			encodeURIComponent('https://katelyn.s-ul.eu/ENShSZsz')
-		}&output=webp`;
+		url = `https://images.weserv.nl/?url=${encodeURIComponent(
+			'https://katelyn.s-ul.eu/ENShSZsz',
+		)}&output=webp`;
 	}
 
 	const elem = (
 		<div
-			class={['country-flag', className && className]}
+			className={['country-flag', className && className]}
 			style={{ backgroundImage: `url(${url})` }}
 		>
 			{code} (flag)
 		</div>
 	);
 
-	hover_tooltip(
-		elem,
-		<Tooltip>{code}</Tooltip>,
-		{
-			delay: [1000, 0],
-		},
-	);
+	hover_tooltip(elem, <Tooltip>{code}</Tooltip>, {
+		delay: [1000, 0],
+	});
 
 	return elem;
 }
@@ -79,9 +70,9 @@ export function flag_url(code: string) {
 	if (convert_lang_to_country[code]) code = convert_lang_to_country[code];
 
 	if (code == 'fae' || page.state.hazelfae) {
-		return `https://images.weserv.nl/?url=${
-			encodeURIComponent('https://katelyn.s-ul.eu/ENShSZsz')
-		}&output=webp`;
+		return `https://images.weserv.nl/?url=${encodeURIComponent(
+			'https://katelyn.s-ul.eu/ENShSZsz',
+		)}&output=webp`;
 	}
 
 	return `https://purecatamphetamine.github.io/country-flag-icons/3x2/${code.toUpperCase()}.svg`;

@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { lazy } from '@/build/tools';
 import { lang, tl, trans } from '@/build/trans.ts';
-import { createRef, ReactNode } from 'jsx-dom';
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { CountUp } from 'countup.js';
-import { lazy } from '@/build/tools';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface ProfileSummaryBlocksProps {
 	large?: boolean;
@@ -21,9 +21,7 @@ export function ProfileSummaryBlocks({
 	children,
 }: ProfileSummaryBlocksProps) {
 	return (
-		<div class={['summary-blocks', large && 'size-lg']}>
-			{children}
-		</div>
+		<div className={['summary-blocks', large && 'size-lg']}>{children}</div>
 	);
 }
 
@@ -68,13 +66,19 @@ export function ProfileSummaryBlock({
 	const value_elem = createRef();
 
 	const elem = (
-		<div class={['summary-block', counter && 'summary-block-hidden', large && 'size-lg']}>
-			<div class={['summary-icon', large && 'size-lg']}>
+		<div
+			className={[
+				'summary-block',
+				counter && 'summary-block-hidden',
+				large && 'size-lg',
+			]}
+		>
+			<div className={['summary-icon', large && 'size-lg']}>
 				<Icon name={icon_name} identifier='summary' />
 			</div>
-			<div class={['summary-info', large && 'size-lg']}>
-				<h3 class='summary-label'>{text}</h3>
-				<p class='summary-value' ref={value_elem}>
+			<div className={['summary-info', large && 'size-lg']}>
+				<h3 className='summary-label'>{text}</h3>
+				<p className='summary-value' ref={value_elem}>
 					{value.toLocaleString(lang)}
 				</p>
 			</div>
@@ -82,10 +86,7 @@ export function ProfileSummaryBlock({
 	);
 
 	if (tooltip) {
-		hover_tooltip(
-			elem,
-			<Tooltip>{tooltip}</Tooltip>,
-		);
+		hover_tooltip(elem, <Tooltip>{tooltip}</Tooltip>);
 	}
 
 	if (counter) {

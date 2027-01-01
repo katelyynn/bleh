@@ -4,8 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactNode } from 'jsx-dom';
 import { SettingLabel } from '@/components/settings/provider/main.tsx';
+import { exclude } from '@/types/generic';
+import { ReactNode } from 'jsx-dom';
 
 interface SettingStubProps {
 	name: ReactNode;
@@ -14,14 +15,9 @@ interface SettingStubProps {
 	children: ReactNode;
 }
 
-export function SettingStub({
-	name,
-	body,
-	type,
-	children,
-}: SettingStubProps) {
+export function SettingStub({ name, body, type, children }: SettingStubProps) {
 	return (
-		<div class='setting' data-type={type}>
+		<div className='setting' data-type={type} {...exclude}>
 			<SettingLabel name={name} body={body} />
 			{children}
 		</div>

@@ -4,15 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Hole, html, render } from 'lighterhtml';
-import { tl, trans } from '@/build/trans';
-import tippy from 'tippy.js';
 import { setting_value } from '@/build/config';
+import { tl, trans } from '@/build/trans';
 import { SelectOption } from '@/components/select/select.tsx';
+import { Hole, html, render } from 'lighterhtml';
+import tippy from 'tippy.js';
+import { RadioOption } from './provider/menu/radio';
 
-unsafeWindow._update_inbuilt_select = function(id: string, value: string) {
-	update_inbuilt_select(id, value);
-};
 export function update_inbuilt_select(id: string, value: string) {
 	document.body.setAttribute(`data-bleh--inbuilt-${id}`, value);
 }
@@ -39,6 +37,10 @@ interface select_element extends HTMLElement {
 	value?: string;
 }
 
+/**
+ *
+ * @deprecated
+ */
 export function select({
 	values,
 	initial = '',
@@ -67,26 +69,24 @@ export function select({
 
 	const container = html.node`
         <div class="select-wrap custom-selector">
-            <select ref=${(
-		el: HTMLSelectElement,
-	) => (select = el)} name=${name}>
+            <select ref=${(el: HTMLSelectElement) =>
+				(select = el)} name=${name}>
                 ${values.map((value) => {
-		if (value.value == null) return html.node``;
+					if (value.value == null) return html.node``;
 
-		return html.node`
-                        <option value=${value.value} selected=${value.value == initial
-			}>${value.text}</option>
+					return html.node`
+                        <option value=${value.value} selected=${
+							value.value == initial
+						}>${value.text}</option>
                     `;
-	})
-		}
+				})}
             </select>
-            <button class="btn select-button ${blend ? 'link-select blend-v2-btn' : ''
-		} ${in_settings
-			? 'select-in-settings'
-			: ''
-		}" data-hide=${hide} type="button" ref=${(
-			el: HTMLButtonElement,
-		) => (button = el)} />
+            <button class="btn select-button ${
+				blend ? 'link-select blend-v2-btn' : ''
+			} ${
+				in_settings ? 'select-in-settings' : ''
+			}" data-hide=${hide} type="button" ref=${(el: HTMLButtonElement) =>
+				(button = el)} />
         </div>
     `;
 
@@ -169,42 +169,54 @@ export function select({
 		setTimeout(() => {
 			menu.setContent(html.node`
                 ${values.map((value) => {
-				if (value.value == null) {
-					if (value.action) {
-						return html.node`
+					if (value.value == null) {
+						if (value.action) {
+							return html.node`
                                 <button class="btn dropdown-menu-clickable-item icon-mask" data-type=${value.type} onclick=${() => {
-								menu.hide();
-								value.action!();
-							}}>
+									menu.hide();
+									value.action!();
+								}}>
                                     ${value.text}
                                 </button>
                             `;
-					}
+						}
 
-					if (value.text == 'sep') {
-						return html.node`
+						if (value.text == 'sep') {
+							return html.node`
                                 <div class="sep" />
                             `;
-					}
+						}
 
-					return html.node`
+						return html.node`
                             <div class="select-header">
                                 ${value.text}
                             </div>
                         `;
-				}
+					}
 
-				return html.node`
-                        <button class="btn dropdown-menu-clickable-item select-item" aria-checked=${selected == value.value
-					} onclick=${() => set_select(value.value)}>
+					return html.node`
+                        <button class="btn dropdown-menu-clickable-item select-item" aria-checked=${
+							selected == value.value
+						} onclick=${() => set_select(value.value)}>
                             ${value.text}
                         </button>
                     `;
-			})
-				}
+				})}
             `);
 		}, 300);
 	}
+}
+
+export function prepareForRadio(element: HTMLSelectElement) {
+	const values: Record<string, RadioOption> = {};
+
+	element.querySelectorAll('option').forEach((option: HTMLOptionElement) => {
+		values[option.value] = {
+			name: option.textContent,
+		};
+	});
+
+	return values;
 }
 
 export function select_prepare(element: HTMLSelectElement) {
@@ -234,112 +246,3 @@ export function select_prepare_convert_from_setting(list) {
 		text: val.name,
 	}));
 }
-
-export function custom_select(select, element_to_append) {
-	console.info(select);
-	const id = select.getAttribute('id');
-	const value = select.value;
-	const value_objects = select.querySelectorAll('option');
-
-	const menu_list = document.createElement('div');
-	value_objects.forEach((object) => {
-		const object_value = object.getAttribute('value');
-		const object_text = object.textContent;
-
-		const item = document.createElement('button');
-		item.classList.add(
-			'btn',
-			'dropdown-menu-clickable-item',
-			'select-item',
-		);
-		item.setAttribute(
-			'onclick',
-			`_set_custom_select_value('${id}', '${object_value}')`,
-		);
-		item.setAttribute('data-value', object_value);
-		item.setAttribute('type', 'button');
-		item.textContent = object_text;
-
-		menu_list.appendChild(item);
-	});
-
-	const button = document.createElement('button');
-	button.classList.add('select-button');
-	button.setAttribute('id', `select-${id}`);
-	button.setAttribute('type', 'button');
-	button.textContent = menu_list.querySelector(
-		`[data-value="${value}"]`,
-	).textContent;
-
-	tippy(button, {
-		theme: 'select-menu',
-		content: html.node([menu_list.innerHTML]),
-		placement: 'bottom',
-		interactive: true,
-		interactiveBorder: 10,
-		trigger: 'click',
-
-		onShow(instance) {
-			update_custom_select(instance.popper, select.value);
-		},
-	});
-
-	element_to_append.appendChild(button);
-}
-
-unsafeWindow._set_custom_select_value = function(
-	select_id: string,
-	value: string,
-) {
-	const select = document.getElementById(select_id)! as HTMLSelectElement;
-
-	select.value = value;
-
-	console.info(select, `#select-${select_id}`);
-
-	update_custom_select(
-		document.getElementById(`select-${select_id}`)!._tippy.popper,
-		value,
-		select_id,
-	);
-	document.body.setAttribute(
-		`data-bleh--inbuilt-${select_id}`,
-		value,
-	);
-};
-function update_custom_select(
-	element = document.body,
-	value = '',
-	select_id = '',
-) {
-	const btns = element.querySelectorAll('.dropdown-menu-clickable-item');
-	btns.forEach((btn) => {
-		if (btn.getAttribute('data-value') != value) {
-			btn.classList.remove('active');
-		} else {
-			btn.classList.add('active');
-			//btn.scrollIntoView(true);
-
-			/*let y = btn.getBoundingClientRect().top + element.scrollY;
-			element.scroll({
-				top: y,
-				behavior: 'smooth'
-			});*/
-
-			const sel_button = document.body.querySelector(
-				`#select-${select_id}`,
-			);
-
-			console.log(sel_button);
-
-			if (!sel_button) return;
-			sel_button.textContent = btn.textContent;
-		}
-	});
-}
-
-unsafeWindow._update_inbuilt_selection = function(id: string, index: number) {
-	const select = document.getElementById(id)! as HTMLSelectElement;
-	select.selectedIndex = index;
-	update_inbuilt_select(id, select.value);
-};

@@ -4,31 +4,33 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactNode } from 'jsx-dom';
 import { page, root } from '@/build/page.ts';
+import { tl, trans } from '@/build/trans.ts';
+import { dialog } from '@/components/dialog/dialog.tsx';
+import { external_url_prompt } from '@/components/dialog/external_link.tsx';
 import {
 	icons_not_supported,
 	link_strings,
 } from '@/components/markdown/links.tsx';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { external_url_prompt } from '@/components/dialog/external_link.tsx';
-import { can_trust_link } from '@/pages/music/wiki.tsx';
-import { dialog } from '@/components/dialog/dialog.tsx';
 import { SettingGroup } from '@/components/settings/group.tsx';
 import { SettingList } from '@/components/settings/provider/list.tsx';
-import { tl, trans } from '@/build/trans.ts';
-import { useSettings } from '@/page';
-import { colourful } from '../shared/theme';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { can_trust_link } from '@/pages/music/wiki.tsx';
+import { exclude } from '@/types/generic';
+import { ReactNode } from 'jsx-dom';
+import { Span } from '../jsx/elements';
 
 interface SocialLinkProps {
 	className?: string;
 	href: string;
+	side?: boolean;
 	children?: ReactNode;
 }
 
 export function SocialLink({
 	className,
 	href,
+	side,
 	children,
 }: SocialLinkProps) {
 	const link = new URL(href, `https://www.last.fm${root}`);
@@ -43,20 +45,20 @@ export function SocialLink({
 		label = link_strings[host];
 	}
 
-	const host_unknown = (!Object.hasOwn(
-		link_strings,
-		link.host,
-	) || icons_not_supported.includes(link.host)) &&
+	const host_unknown =
+		(!Object.hasOwn(link_strings, link.host) ||
+			icons_not_supported.includes(link.host)) &&
 		className != 'search-similar';
 
 	return (
 		<a
-			class={[
+			className={[
 				'music-link',
 				'social-link',
 				'colourful',
 				'icon',
 				className,
+				side && 'on-side',
 			]}
 			href={href}
 			target='_blank'
@@ -72,9 +74,22 @@ export function SocialLink({
 			}}
 			data-path={path}
 			style={`--favi: url(https://icons.duckduckgo.com/ip3/${link.host}.ico)`}
+			{...exclude}
 		>
-			{label}
-			<Icon name={icons.external} />
+			{!side ? (
+				<>
+					{label}
+					<Icon name={icons.external} />
+				</>
+			) : (
+				<>
+					<Span className='social-link-name'>{label}</Span>
+					{children && (
+						<Span className='social-link-href'>{link.host}</Span>
+					)}
+					<Icon className='social-link-icon' name={icons.external} />
+				</>
+			)}
 		</a>
 	);
 }

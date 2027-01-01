@@ -4,33 +4,32 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
 import {
 	other_setting_types,
 	setting_value,
 	settings,
 	settings_store,
 } from '@/build/config';
-import { tl, trans } from '@/build/trans';
-import { notify } from '@/components/dialog/notify';
-import { auth, page } from '@/build/page';
-import { request_reload } from '@/config';
 import { log } from '@/build/log.ts';
-import { change_settings_page } from '@/pages/bleh_settings/bleh_settings.tsx';
+import { auth, page } from '@/build/page';
+import { getThemes } from '@/build/theme.ts';
+import { set_storage } from '@/build/tools';
+import { tl, trans } from '@/build/trans';
 import { dialog_rm } from '@/components/dialog/dialog';
+import { notify } from '@/components/dialog/notify';
 import { keybind } from '@/components/dialog/rabbit';
-import tippy from 'tippy.js';
-import { version } from '@/main';
-import { select } from '@/components/settings/select';
-import { input } from '@/components/settings/input';
 import { status } from '@/components/dialog/status';
 import { chart_reflow } from '@/components/music/chart';
-import { set_storage } from '@/build/tools';
-import { ff } from './sku';
-import { new_indicator } from '../shared/indicator';
-import { getThemes } from '@/build/theme.ts';
+import { input } from '@/components/settings/input';
+import { select } from '@/components/settings/select';
 import { icons } from '@/components/shared/icon.tsx';
+import { request_reload } from '@/config';
+import { version } from '@/main';
 import { useSettings } from '@/page';
+import { change_settings_page } from '@/pages/bleh_settings/bleh_settings.tsx';
+import { html, render } from 'lighterhtml';
+import tippy from 'tippy.js';
+import { new_indicator } from '../shared/indicator';
 
 interface setting {
 	id: string;
@@ -78,7 +77,7 @@ export function setting({
 
 		const type = settings_store[id].type || 'toggle';
 		const title =
-			(settings_store[id].title && !settings.developer_setting_names)
+			settings_store[id].title && !settings.developer_setting_names
 				? tl(settings_store[id].title)
 				: id;
 		let body = settings_store[id].body ? tl(settings_store[id].body) : null;
@@ -103,8 +102,8 @@ export function setting({
 
 		const incompatible_with = settings_store[id].incompatible;
 		const requires = settings_store[id].requires;
-		const hide_if_incompatible = settings_store[id].hide_if_incompatible ||
-			false;
+		const hide_if_incompatible =
+			settings_store[id].hide_if_incompatible || false;
 
 		if (!body && settings_store[id].keybind) {
 			body = keybind(settings_store[id].keybind);
@@ -143,8 +142,9 @@ export function setting({
 
 		if (settings_store[id].beta) {
 			html_title.appendChild(
-				html.node`<span class="new-badge beta">${tl(trans.beta)
-					}</span>`,
+				html.node`<span class="new-badge beta">${tl(
+					trans.beta,
+				)}</span>`,
 			);
 		}
 		if (settings_store[id].new_release) {
@@ -158,57 +158,61 @@ export function setting({
 
 			if (!in_menu) {
 				elem = html.node`
-                    <div class="setting v2 ${standalone ? 'standalone' : ''
+                    <div class="setting v2 ${
+						standalone ? 'standalone' : ''
 					}" data-type="toggle" data-hide=${hide_if_incompatible} id="setting_${id}" onclick=${() =>
 						update_toggle()}>
-                        ${icon
-						? html.node`
+                        ${
+							icon
+								? html.node`
                         <div class="icon">
                             <div class="bleh-icon" style="--icon: var(--${icon})" />
                         </div>
                         `
-						: ''
-					}
-                        ${text
-						? html.node`
+								: ''
+						}
+                        ${
+							text
+								? html.node`
                         <div class="heading">
                             <h5>${html_title}</h5>
                             ${body ? html.node`<p>${body}</p>` : ''}
                         </div>
                         `
-						: ''
-					}
-                        ${settings_store[id].extensions
-						? html.node`
+								: ''
+						}
+                        ${
+							settings_store[id].extensions
+								? html.node`
                         <div class="extensions">
                             ${settings_store[id].extensions.map(
-							(extension) => () => {
-								const container = html.node`
+								(extension) => () => {
+									const container = html.node`
                                     <div class="extension">
                                         <div class="bleh-icon" />
                                     </div>
                                 `;
 
-								tippy(container, {
-									content: tl(
-										trans.requires_extension_value,
-									).replace('{v}', tl(extension)),
-								});
+									tippy(container, {
+										content: tl(
+											trans.requires_extension_value,
+										).replace('{v}', tl(extension)),
+									});
 
-								return container;
-							},
-						)
-							}
+									return container;
+								},
+							)}
                         </div>
                         `
-						: ''
-					}
-                        ${setting_incompatible_block(settings_store[id].incompatible)
-					}
+								: ''
+						}
+                        ${setting_incompatible_block(
+							settings_store[id].incompatible,
+						)}
                         <div class="toggle-wrap">
-                            <button class="btn toggle colourful" ref=${(
-						el,
-					) => (toggle = el)} aria-checked=${value} type="button">
+                            <button class="btn toggle colourful" ref=${(el) =>
+								(toggle =
+									el)} aria-checked=${value} type="button">
                                 <div class="dot"></div>
                             </button>
                         </div>
@@ -218,24 +222,27 @@ export function setting({
 				elem = html.node`
                     <button class="dropdown-menu-clickable-item" data-hide=${hide_if_incompatible} aria-checked=${value} onclick=${() =>
 						update_toggle()} ref=${(el) => (toggle = el)}>
-                        ${icon
-						? html.node`
+                        ${
+							icon
+								? html.node`
                         <div class="icon">
                             <div class="bleh-icon" style="--icon: var(--${icon})" />
                         </div>
                         `
-						: ''
-					}
-                        ${text
-						? html.node`
+								: ''
+						}
+                        ${
+							text
+								? html.node`
                         <span class="menu-item-body">
                             <strong class="menu-item-head">${html_title}</strong>
                         </span>
                         `
-						: ''
-					}
-                        ${setting_incompatible_block(settings_store[id].incompatible)
-					}
+								: ''
+						}
+                        ${setting_incompatible_block(
+							settings_store[id].incompatible,
+						)}
                     </button>
                 ` as setting_element;
 			}
@@ -307,60 +314,69 @@ export function setting({
 			const working_max = settings_store[id].max - settings_store[id].min;
 
 			const elem = html.node`
-                <div class="setting v2 ${standalone ? 'standalone' : ''} ${settings_store[id].vertical ? 'v' : ''
+                <div class="setting v2 ${standalone ? 'standalone' : ''} ${
+					settings_store[id].vertical ? 'v' : ''
 				}" data-type="range" disabled=${disabled} id="setting_${id}" data-hide=${hide_if_incompatible} ref=${(
 					el,
-				) => (option = el)} data-modified=${value != settings_store[id].default
+				) => (option = el)} data-modified=${
+					value != settings_store[id].default
 				}>
-                    ${text
-					? html.node`
+                    ${
+						text
+							? html.node`
                     <div class="heading">
-                        <h5>${html_title}<button class="btn reset" ref=${(
-						el,
-					) => (reset_btn = el)} onclick=${() => reset_range()}>${tl(trans.reset)
-						}</button></h5>
+                        <h5>${html_title}<button class="btn reset" ref=${(el) =>
+							(reset_btn =
+								el)} onclick=${() => reset_range()}>${tl(
+							trans.reset,
+						)}</button></h5>
                         ${body ? html.node`<p>${body}</p>` : ''}
                     </div>
                     `
-					: ''
-				}
-                    ${settings_store[id].extensions
-					? html.node`
+							: ''
+					}
+                    ${
+						settings_store[id].extensions
+							? html.node`
                     <div class="extensions">
                         ${settings_store[id].extensions.map(
-						(extension) => () => {
-							const container = html.node`
+							(extension) => () => {
+								const container = html.node`
                                 <div class="extension">
                                     <div class="bleh-icon" />
                                 </div>
                             `;
-							tippy(container, {
-								content: tl(
-									trans.requires_extension_value,
-								).replace('{v}', tl(extension)),
-							});
-							return container;
-						},
-					)
-						}
+								tippy(container, {
+									content: tl(
+										trans.requires_extension_value,
+									).replace('{v}', tl(extension)),
+								});
+								return container;
+							},
+						)}
                     </div>
                     `
-					: ''
-				}
-                    ${setting_incompatible_block(settings_store[id].incompatible)
-				}
+							: ''
+					}
+                    ${setting_incompatible_block(
+						settings_store[id].incompatible,
+					)}
                     <div class="range">
-                        <div class="track colourful" style="--percent: ${((value - settings_store[id].min) / working_max) * 100
-				}%" data-id=${id} ref=${(el) => (track = el)}>
+                        <div class="track colourful" style="--percent: ${
+							((value - settings_store[id].min) / working_max) *
+							100
+						}%" data-id=${id} ref=${(el) => (track = el)}>
                             <div class="fill" />
                             <div class="nub" />
                         </div>
                         <input type="range" min=${min} max=${max} step=${step} value=${value} ref=${(
-					el,
-				) => (input = el)} oninput=${() => update_range(input.value)} />
-                        <p class="value-marker" ref=${(
-					el,
-				) => (marker = el)}>${value}${settings_store[id].suffix || ''}</p>
+							el,
+						) =>
+							(input =
+								el)} oninput=${() => update_range(input.value)} />
+                        <p class="value-marker" ref=${(el) =>
+							(marker =
+								el)}>${value}${settings_store[id].suffix || ''}</p>
                     </div>
                 </div>
             ` as setting_element;
@@ -453,92 +469,98 @@ export function setting({
 			}
 
 			const container = html.node`
-                <div class="setting v2 ${standalone ? 'standalone' : ''
+                <div class="setting v2 ${
+					standalone ? 'standalone' : ''
 				}" data-type="text" disabled=${disabled} data-hide=${hide_if_incompatible} id="setting_${id}" ref=${(
 					el,
-				) => (option = el)} data-modified=${value != settings_store[id].default
+				) => (option = el)} data-modified=${
+					value != settings_store[id].default
 				}>
-                    ${icon
-					? html.node`
+                    ${
+						icon
+							? html.node`
                     <div class="icon">
                         <div class="bleh-icon" style="--icon: var(--${icon})" />
                     </div>
                     `
-					: ''
-				}
-                    ${text
-					? html.node`
+							: ''
+					}
+                    ${
+						text
+							? html.node`
                     <div class="heading">
-                        <h5>${html_title}<button class="btn reset" ref=${(
-						el,
-					) => (reset_btn = el)} onclick=${() =>
-						reset_text(
-							id,
-							input,
-							submit,
-							option,
-							reset_btn,
-							avatar,
-						)}>${tl(trans.reset)}</button></h5>
+                        <h5>${html_title}<button class="btn reset" ref=${(el) =>
+							(reset_btn = el)} onclick=${() =>
+							reset_text(
+								id,
+								input,
+								submit,
+								option,
+								reset_btn,
+								avatar,
+							)}>${tl(trans.reset)}</button></h5>
                         ${body ? html.node`<p>${body}</p>` : ''}
                     </div>
                     `
-					: ''
-				}
-                    ${settings_store[id].extensions
-					? html.node`
+							: ''
+					}
+                    ${
+						settings_store[id].extensions
+							? html.node`
                     <div class="extensions">
                         ${settings_store[id].extensions.map(
-						(extension) => () => {
-							const container = html.node`
+							(extension) => () => {
+								const container = html.node`
                                 <div class="extension">
                                     <div class="bleh-icon" />
                                 </div>
                             `;
-							tippy(container, {
-								content: tl(
-									trans.requires_extension_value,
-								).replace('{v}', tl(extension)),
-							});
-							return container;
-						},
-					)
-						}
+								tippy(container, {
+									content: tl(
+										trans.requires_extension_value,
+									).replace('{v}', tl(extension)),
+								});
+								return container;
+							},
+						)}
                     </div>
                     `
-					: ''
-				}
-                    ${setting_incompatible_block(settings_store[id].incompatible)
-				}
-                    ${settings_store[id].avatar
-					? html.node`
+							: ''
+					}
+                    ${setting_incompatible_block(
+						settings_store[id].incompatible,
+					)}
+                    ${
+						settings_store[id].avatar
+							? html.node`
                     <div class="avatar-container">
                         <div class="avatar-inner" ref=${(el) => (avatar = el)}>
-                            <img src=${localStorage.getItem(`bleh_${id}_avi`) || ''
-						} alt=${value} />
+                            <img src=${
+								localStorage.getItem(`bleh_${id}_avi`) || ''
+							} alt=${value} />
                         </div>
                     </div>
                     `
-					: ''
-				}
+							: ''
+					}
                     <div class="input-container content-form in-settings can-submit" data-has-error="false" ref=${(
-					el,
-				) => (input_container = el)}>
+						el,
+					) => (input_container = el)}>
                         <input type="text" maxlength=${max} value=${value} style="--max: ${max}px; --min: ${min}px" ref=${(
-					el,
-				) => (input = el)} placeholder=${placeholder} />
+							el,
+						) => (input = el)} placeholder=${placeholder} />
                         <button class="btn primary icon" data-type="save" ref=${(
-					el,
-				) => (submit = el)} onclick=${() =>
-					update_text(
-						id,
-						input,
-						submit,
-						option,
-						input.value,
-						reset_btn,
-						avatar,
-					)}>${tl(trans.save)}</button>
+							el,
+						) => (submit = el)} onclick=${() =>
+							update_text(
+								id,
+								input,
+								submit,
+								option,
+								input.value,
+								reset_btn,
+								avatar,
+							)}>${tl(trans.save)}</button>
                     </div>
                 </div>
             ` as setting_element;
@@ -574,8 +596,10 @@ export function setting({
 							if (Array.isArray(val)) {
 								return val.includes(settings[key]);
 							} else {
-								return JSON.stringify(val) ==
-									JSON.stringify(settings[key]);
+								return (
+									JSON.stringify(val) ==
+									JSON.stringify(settings[key])
+								);
 							}
 						},
 					);
@@ -666,58 +690,60 @@ export function setting({
 
 			if (!in_menu) {
 				elem = html.node`
-                    <div class="setting v2 ${settings_store[id].horizontal ? 'horizontal' : ''
-					} ${standalone
-						? 'standalone'
-						: ''
+                    <div class="setting v2 ${
+						settings_store[id].horizontal ? 'horizontal' : ''
+					} ${
+						standalone ? 'standalone' : ''
 					}" data-type="checkbox" id="setting_${id}" data-hide=${hide_if_incompatible} onclick=${() =>
 						update_toggle()}>
-                        ${icon
-						? html.node`
+                        ${
+							icon
+								? html.node`
                         <div class="icon">
                             <div class="bleh-icon" style="--icon: var(--${icon})" />
                         </div>
                         `
-						: ''
-					}
-                        ${text
-						? html.node`
+								: ''
+						}
+                        ${
+							text
+								? html.node`
                         <div class="heading">
                             <h5>${html_title}</h5>
                             ${body ? html.node`<p>${body}</p>` : ''}
                         </div>
                         `
-						: ''
-					}
-                        ${settings_store[id].extensions
-						? html.node`
+								: ''
+						}
+                        ${
+							settings_store[id].extensions
+								? html.node`
                         <div class="extensions">
                             ${settings_store[id].extensions.map(
-							(extension) => () => {
-								const container = html.node`
+								(extension) => () => {
+									const container = html.node`
                                     <div class="extension">
                                         <div class="bleh-icon" />
                                     </div>
                                 `;
-								tippy(container, {
-									content: tl(
-										trans.requires_extension_value,
-									).replace('{v}', tl(extension)),
-								});
-								return container;
-							},
-						)
-							}
+									tippy(container, {
+										content: tl(
+											trans.requires_extension_value,
+										).replace('{v}', tl(extension)),
+									});
+									return container;
+								},
+							)}
                         </div>
                         `
-						: ''
-					}
-                        ${setting_incompatible_block(settings_store[id].incompatible)
-					}
+								: ''
+						}
+                        ${setting_incompatible_block(
+							settings_store[id].incompatible,
+						)}
                         <div class="check">
-                            <div class="box" ref=${(
-						el,
-					) => (toggle = el)} aria-checked=${value}>
+                            <div class="box" ref=${(el) =>
+								(toggle = el)} aria-checked=${value}>
                                 <div class="bleh-icon" />
                             </div>
                         </div>
@@ -727,24 +753,27 @@ export function setting({
 				elem = html.node`
                     <button class="dropdown-menu-clickable-item" data-hide=${hide_if_incompatible} aria-checked=${value} onclick=${() =>
 						update_toggle()} ref=${(el) => (toggle = el)}>
-                        ${icon
-						? html.node`
+                        ${
+							icon
+								? html.node`
                         <div class="icon">
                             <div class="bleh-icon" style="--icon: var(--${icon})" />
                         </div>
                         `
-						: ''
-					}
-                        ${text
-						? html.node`
+								: ''
+						}
+                        ${
+							text
+								? html.node`
                         <span class="menu-item-body">
                             <strong class="menu-item-head">${html_title}</strong>
                         </span>
                         `
-						: ''
-					}
-                        ${setting_incompatible_block(settings_store[id].incompatible)
-					}
+								: ''
+						}
+                        ${setting_incompatible_block(
+							settings_store[id].incompatible,
+						)}
                     </button>
                 ` as setting_element;
 			}
@@ -807,36 +836,39 @@ export function setting({
 
 			const inner = html.node`
                 ${Object.entries(values).map(([key, val]) => {
-				const icon = val.icon || key;
+					const icon = val.icon || key;
 
-				const button = html.node`
+					const button = html.node`
                         <button class="btn view-item icon" data-type=${icon} data-value=${key} onclick=${() => {
-						save_setting(id, key);
+							save_setting(id, key);
 
-						buttons.forEach((btn) => {
-							btn.setAttribute(
-								'aria-checked',
-								btn.getAttribute('data-value') == key,
-							);
-						});
+							buttons.forEach((btn) => {
+								btn.setAttribute(
+									'aria-checked',
+									btn.getAttribute('data-value') == key,
+								);
+							});
 
-						if (func) func(key);
-					}} aria-checked=${value == key}>
-                            ${typeof val.name == 'object' ? tl(val.name) : val.name
-					}
+							if (func) func(key);
+						}} aria-checked=${value == key}>
+                            ${
+								typeof val.name == 'object'
+									? tl(val.name)
+									: val.name
+							}
                         </button>
                     `;
 
-				buttons.push(button);
-				return button;
-			})
-				}
+					buttons.push(button);
+					return button;
+				})}
             `;
 
 			if (standalone) return inner;
 
 			return html.node`
-                <div class="view-buttons ${center ? 'view-buttons-middle' : ''
+                <div class="view-buttons ${
+					center ? 'view-buttons-middle' : ''
 				}">
                     ${inner}
                 </div>
@@ -851,120 +883,134 @@ export function setting({
 
 			if (!in_menu) {
 				elem = html.node`
-                    <div class="setting v2" data-type="options" disabled=${disabled} data-hide=${hide_if_incompatible} id="setting_${id}" data-modified=${value != settings_store[id].default
+                    <div class="setting v2" data-type="options" disabled=${disabled} data-hide=${hide_if_incompatible} id="setting_${id}" data-modified=${
+						value != settings_store[id].default
 					}>
-                        ${icon
-						? html.node`
+                        ${
+							icon
+								? html.node`
                         <div class="icon">
                             <div class="bleh-icon" style="--icon: var(--${icon})" />
                         </div>
                         `
-						: ''
-					}
-                        ${text
-						? html.node`
+								: ''
+						}
+                        ${
+							text
+								? html.node`
                         <div class="heading">
                             <h5>${html_title}<button class="btn reset" ref=${(
-							el,
-						) => (reset_btn = el)} onclick=${() => reset_radio()}>${tl(trans.reset)
-							}</button></h5>
+								el,
+							) =>
+								(reset_btn =
+									el)} onclick=${() => reset_radio()}>${tl(
+								trans.reset,
+							)}</button></h5>
                             ${body ? html.node`<p>${body}</p>` : ''}
                         </div>
                         `
-						: ''
-					}
-                        ${settings_store[id].extensions
-						? html.node`
+								: ''
+						}
+                        ${
+							settings_store[id].extensions
+								? html.node`
                         <div class="extensions">
                             ${settings_store[id].extensions.map(
-							(extension) => () => {
-								const container = html.node`
+								(extension) => () => {
+									const container = html.node`
                                     <div class="extension">
                                         <div class="bleh-icon" />
                                     </div>
                                 `;
-								tippy(container, {
-									content: tl(
-										trans.requires_extension_value,
-									).replace('{v}', tl(extension)),
-								});
-								return container;
-							},
-						)
-							}
+									tippy(container, {
+										content: tl(
+											trans.requires_extension_value,
+										).replace('{v}', tl(extension)),
+									});
+									return container;
+								},
+							)}
                         </div>
                         `
-						: ''
-					}
-                        ${setting_incompatible_block(settings_store[id].incompatible)
-					}
+								: ''
+						}
+                        ${setting_incompatible_block(
+							settings_store[id].incompatible,
+						)}
                         <div class="primary-selections">
                             ${Object.entries(settings_store[id].values).map(
-						([key, val]) => {
-							const icon = val.icon;
+								([key, val]) => {
+									const icon = val.icon;
 
-							const button = html.node`
+									const button = html.node`
                                         <div class="setting v2 standalone" data-type="radio" data-value=${key} onclick=${() => {
-									update_radio(key);
-								}}>
+											update_radio(key);
+										}}>
                                             <div class="radio-cont">
-                                                <div class="radio" aria-checked=${value == key
-								} />
+                                                <div class="radio" aria-checked=${
+													value == key
+												} />
                                             </div>
-                                            ${icon
-									? html.node`
+                                            ${
+												icon
+													? html.node`
                                                         <div class="icon">
                                                             <div class="bleh-icon" style="--icon: var(--${icon})" />
                                                         </div>
                                                     `
-									: ''
-								}
+													: ''
+											}
                                             <div class="heading">
-                                                <h5>${typeof val.name == 'object'
-									? tl(val.name)
-									: val.name
-								}</h5>
+                                                <h5>${
+													typeof val.name == 'object'
+														? tl(val.name)
+														: val.name
+												}</h5>
                                             </div>
                                         </div>
                                     `;
 
-							buttons.push(button);
-							return button;
-						},
-					)
-					}
+									buttons.push(button);
+									return button;
+								},
+							)}
                         </div>
                     </div>
                 ` as setting_element;
 			} else {
 				elem = html.node`
                     <button class="dropdown-menu-clickable-item v2 icon-r opens-further" data-hide=${hide_if_incompatible}>
-                        ${icon
-						? html.node`
+                        ${
+							icon
+								? html.node`
                         <div class="icon">
                             <div class="bleh-icon" style="--icon: var(--${icon})" />
                         </div>
                         `
-						: ''
-					}
+								: ''
+						}
                         <div class="auth-dropdown-item-row">
                             <span class="auth-dropdown-item-left">
-                                ${text
-						? html.node`
+                                ${
+									text
+										? html.node`
                                 <span class="menu-item-body">
                                     <strong class="menu-item-head">${html_title}</strong>
                                 </span>
                                 `
-						: ''
-					}
+										: ''
+								}
                             </span>
                             <span class="auth-dropdown-item-right">
-                                <p ref=${(el) => value_holder = el}>${tl(settings_store[id].values[value as string].name)
-					}</p>
+                                <p ref=${(el) => (value_holder = el)}>${tl(
+									settings_store[id].values[value as string]
+										.name,
+								)}</p>
                             </span>
                         </div>
-                        ${setting_incompatible_block(settings_store[id].incompatible)
-					}
+                        ${setting_incompatible_block(
+							settings_store[id].incompatible,
+						)}
                     </button>
                 ` as setting_element;
 
@@ -972,35 +1018,36 @@ export function setting({
 					theme: 'context-menu',
 					content: html.node`
                         ${Object.entries(settings_store[id].values).map(
-						([key, val]) => {
-							const icon = val.icon;
+							([key, val]) => {
+								const icon = val.icon;
 
-							const button = html.node`
-                                    <button class="dropdown-menu-clickable-item radio-menu-item" aria-checked=${value == key
-								} data-value=${key} onclick=${() => {
-									update_radio(key);
-								}}>
-                                        ${icon
-									? html.node`
+								const button = html.node`
+                                    <button class="dropdown-menu-clickable-item radio-menu-item" aria-checked=${
+										value == key
+									} data-value=${key} onclick=${() => {
+										update_radio(key);
+									}}>
+                                        ${
+											icon
+												? html.node`
                                                     <div class="icon">
                                                         <div class="bleh-icon" style="--icon: var(--${icon})" />
                                                     </div>
                                                 `
-									: ''
-								}
+												: ''
+										}
                                         ${tl(val.name)}
                                     </button>
                                 `;
 
-							buttons.push(button);
-							return button;
-						},
-					)
-						}
-                        ${body
-							? html
-								.node`<p class="menu-item-description">${body}</p>`
-							: ''
+								buttons.push(button);
+								return button;
+							},
+						)}
+                        ${
+							body
+								? html.node`<p class="menu-item-description">${body}</p>`
+								: ''
 						}
                     `,
 					placement: 'right',
@@ -1050,8 +1097,10 @@ export function setting({
 							if (Array.isArray(val)) {
 								return val.includes(settings[key]);
 							} else {
-								return JSON.stringify(val) ==
-									JSON.stringify(settings[key]);
+								return (
+									JSON.stringify(val) ==
+									JSON.stringify(settings[key])
+								);
 							}
 						},
 					);
@@ -1115,23 +1164,25 @@ export function setting({
 
 			const elem = html.node`
                 <div class="setting v2" data-type="list" id="setting_${id}">
-                    ${icon
-					? html.node`
+                    ${
+						icon
+							? html.node`
                     <div class="icon">
                         <div class="bleh-icon" style="--icon: var(--${icon})" />
                     </div>
                     `
-					: ''
-				}
-                    ${text
-					? html.node`
+							: ''
+					}
+                    ${
+						text
+							? html.node`
                     <div class="heading">
                         <h5>${html_title}</h5>
                         ${body ? html.node`<p>${body}</p>` : ''}
                     </div>
                     `
-					: ''
-				}
+							: ''
+					}
                     <div class="setting-lists" ref=${(el) => (lists = el)} />
                 </div>
             ` as setting_element;
@@ -1174,88 +1225,97 @@ export function setting({
 					lists,
 					html`
 						${current.map((val, i) => {
-						const elem = html.node`
-                            <div class="setting-list-item current" data-host=${list[val]?.host
+							const elem = html.node`
+                            <div class="setting-list-item current" data-host=${
+								list[val]?.host
 							}>
-                                ${list[val]?.icon != null
-								? html.node`
-                                <div class="bleh-icon" data-type=${list[val].icon
-									} />
+                                ${
+									list[val]?.icon != null
+										? html.node`
+                                <div class="bleh-icon" data-type=${
+									list[val].icon
+								} />
                                 `
-								: ''
-							}
+										: ''
+								}
                                 <div class="info">
                                     ${list[val]?.name || val}
-                                    ${list[val]?.new_release ? new_indicator() : ''
-							}
+                                    ${
+										list[val]?.new_release
+											? new_indicator()
+											: ''
+									}
                                 </div>
                                 <button class="btn chibi icon setting-list-item-btn" data-type="minus" onclick=${() => {
-								const new_list = current.filter(
-									(item) => item != val,
-								);
+									const new_list = current.filter(
+										(item) => item != val,
+									);
 
-								save_setting(id, new_list);
-								render_list_items(new_list);
+									save_setting(id, new_list);
+									render_list_items(new_list);
 
-								if (func) func(new_list);
-							}}>
+									if (func) func(new_list);
+								}}>
                                     ${tl(trans.remove)}
                                 </button>
                             </div>
                         `;
 
-						const tip = tippy(elem, {
-							content: html.node`
+							const tip = tippy(elem, {
+								content: html.node`
                                 <div class="setting-list-buttons">
-                                    <button class="btn chibi icon setting-list-item-btn big" data-type="prev" disabled=${i == 0
-								} onclick=${() => {
-									if (i == 0) return;
+                                    <button class="btn chibi icon setting-list-item-btn big" data-type="prev" disabled=${
+										i == 0
+									} onclick=${() => {
+										if (i == 0) return;
 
-									const new_list = [...current];
-									[new_list[i - 1], new_list[i]] = [
-										new_list[i],
-										new_list[i - 1],
-									];
+										const new_list = [...current];
+										[new_list[i - 1], new_list[i]] = [
+											new_list[i],
+											new_list[i - 1],
+										];
 
-									save_setting(id, new_list);
-									render_list_items(new_list);
+										save_setting(id, new_list);
+										render_list_items(new_list);
 
-									if (func) func(new_list);
+										if (func) func(new_list);
 
-									tip.hide();
-								}}>
+										tip.hide();
+									}}>
                                         ${tl(trans.move_up)}
                                     </button>
-                                    <button class="btn chibi icon setting-list-item-btn big" data-type="next" disabled=${i == current.length - 1
-								} onclick=${() => {
-									if (i == current.length - 1) return;
+                                    <button class="btn chibi icon setting-list-item-btn big" data-type="next" disabled=${
+										i == current.length - 1
+									} onclick=${() => {
+										if (i == current.length - 1) return;
 
-									const new_list = [...current];
-									[new_list[i + 1], new_list[i]] = [
-										new_list[i],
-										new_list[i + 1],
-									];
+										const new_list = [...current];
+										[new_list[i + 1], new_list[i]] = [
+											new_list[i],
+											new_list[i + 1],
+										];
 
-									save_setting(id, new_list);
-									render_list_items(new_list);
+										save_setting(id, new_list);
+										render_list_items(new_list);
 
-									if (func) func(new_list);
+										if (func) func(new_list);
 
-									tip.hide();
-								}}>
+										tip.hide();
+									}}>
                                         ${tl(trans.move_down)}
                                     </button>
                                 </div>
                             `,
-							interactive: true,
-							appendTo: document.body,
-						});
+								interactive: true,
+								appendTo: document.body,
+							});
 
-						return elem;
-					})}
-						${!settings_store[id].predefined
-							? () => {
-								const button = html.node`
+							return elem;
+						})}
+						${
+							!settings_store[id].predefined
+								? () => {
+										const button = html.node`
                             <div class="setting-list-item current">
                                 <div class="info">
                                     ${tl(trans.add)}
@@ -1266,83 +1326,88 @@ export function setting({
                             </div>
                         `;
 
-								let input_box;
+										let input_box;
 
-								const tooltip = tippy(button, {
-									theme: 'window',
-									content: html.node`
-                                ${input_box = input({
-										focus: true,
-										func: complete_add,
-										warn_if_matches_auth: settings_store[id]
-											.warn_if_matches_auth,
-										warn_if_empty: true,
-									})}
+										const tooltip = tippy(button, {
+											theme: 'window',
+											content: html.node`
+                                ${(input_box = input({
+									focus: true,
+									func: complete_add,
+									warn_if_matches_auth:
+										settings_store[id].warn_if_matches_auth,
+									warn_if_empty: true,
+								}))}
                             `,
-									placement: 'bottom',
-									interactive: true,
-									interactiveBorder: 10,
-									trigger: 'click',
-									appendTo: document.body,
+											placement: 'bottom',
+											interactive: true,
+											interactiveBorder: 10,
+											trigger: 'click',
+											appendTo: document.body,
 
-									onShow() {
-										input_box.focus();
-									},
-								});
+											onShow() {
+												input_box.focus();
+											},
+										});
 
-								function complete_add(val) {
-									if (val == auth.name || val.length < 1) {
-										return;
-									}
+										function complete_add(val) {
+											if (
+												val == auth.name ||
+												val.length < 1
+											) {
+												return;
+											}
 
-									tooltip.destroy();
+											tooltip.destroy();
 
-									const new_list = [...current, val];
-									save_setting(id, new_list);
-									render_list_items(new_list);
-
-									if (func) func(new_list);
-								}
-
-								return button;
-							}
-							: ''}
-						${settings_store[id].predefined
-							? html.node`
-                        ${Object.entries(available).map(
-								([val, formal]) => {
-									return html.node`
-                                <div class="setting-list-item" data-host=${formal.host}>
-                                    ${formal.icon
-											? html.node`
-                                        <div class="bleh-icon" data-type=${formal.icon} />
-                                    `
-											: ''
-										}
-                                    <div class="info">
-                                        ${formal.name}
-                                        ${formal.new_release
-											? new_indicator()
-											: ''
-										}
-                                    </div>
-                                    <button class="btn chibi icon setting-list-item-btn" data-type="plus" onclick=${() => {
 											const new_list = [...current, val];
-
 											save_setting(id, new_list);
 											render_list_items(new_list);
 
 											if (func) func(new_list);
-										}}>
+										}
+
+										return button;
+									}
+								: ''
+						}
+						${
+							settings_store[id].predefined
+								? html.node`
+                        ${Object.entries(available).map(([val, formal]) => {
+							return html.node`
+                                <div class="setting-list-item" data-host=${formal.host}>
+                                    ${
+										formal.icon
+											? html.node`
+                                        <div class="bleh-icon" data-type=${formal.icon} />
+                                    `
+											: ''
+									}
+                                    <div class="info">
+                                        ${formal.name}
+                                        ${
+											formal.new_release
+												? new_indicator()
+												: ''
+										}
+                                    </div>
+                                    <button class="btn chibi icon setting-list-item-btn" data-type="plus" onclick=${() => {
+										const new_list = [...current, val];
+
+										save_setting(id, new_list);
+										render_list_items(new_list);
+
+										if (func) func(new_list);
+									}}>
                                         ${tl(trans.add)}
                                     </button>
                                 </div>
                             `;
-								},
-							)
-								}
+						})}
                     `
-							: ''}
+								: ''
+						}
 					`,
 				);
 			}
@@ -1367,54 +1432,59 @@ export function setting({
 			let select_hook;
 
 			const elem = html.node`
-                <div class="setting v2" data-type="select" disabled=${disabled} data-hide=${hide_if_incompatible} id="setting_${id}" data-modified=${value != settings_store[id].default
+                <div class="setting v2" data-type="select" disabled=${disabled} data-hide=${hide_if_incompatible} id="setting_${id}" data-modified=${
+					value != settings_store[id].default
 				}>
-                    ${icon
-					? html.node`
+                    ${
+						icon
+							? html.node`
                     <div class="icon">
                         <div class="bleh-icon" style="--icon: var(--${icon})" />
                     </div>
                     `
-					: ''
-				}
-                    ${text
-					? html.node`
+							: ''
+					}
+                    ${
+						text
+							? html.node`
                     <div class="heading">
-                        <h5>${html_title}<button class="btn reset" ref=${(
-						el,
-					) => (reset_btn = el)} onclick=${() => reset_select()}>${tl(trans.reset)
-						}</button></h5>
+                        <h5>${html_title}<button class="btn reset" ref=${(el) =>
+							(reset_btn =
+								el)} onclick=${() => reset_select()}>${tl(
+							trans.reset,
+						)}</button></h5>
                         ${body ? html.node`<p>${body}</p>` : ''}
                     </div>
                     `
-					: ''
-				}
-                    ${settings_store[id].extensions
-					? html.node`
+							: ''
+					}
+                    ${
+						settings_store[id].extensions
+							? html.node`
                     <div class="extensions">
                         ${settings_store[id].extensions.map(
-						(extension) => () => {
-							const container = html.node`
+							(extension) => () => {
+								const container = html.node`
                                 <div class="extension">
                                     <div class="bleh-icon" />
                                 </div>
                             `;
-							tippy(container, {
-								content: tl(
-									trans.requires_extension_value,
-								).replace('{v}', tl(extension)),
-							});
-							return container;
-						},
-					)
-						}
+								tippy(container, {
+									content: tl(
+										trans.requires_extension_value,
+									).replace('{v}', tl(extension)),
+								});
+								return container;
+							},
+						)}
                     </div>
                     `
-					: ''
-				}
-                    ${setting_incompatible_block(settings_store[id].incompatible)
-				}
-                    <div class="select-hook" ref=${(el) => select_hook = el} />
+							: ''
+					}
+                    ${setting_incompatible_block(
+						settings_store[id].incompatible,
+					)}
+                    <div class="select-hook" ref=${(el) => (select_hook = el)} />
                 </div>
             ` as setting_element;
 
@@ -1424,14 +1494,14 @@ export function setting({
 				render(
 					select_hook,
 					html`
-						${menu = select({
-						values: use_list,
-						initial: use_value,
-						func: (val: string) => {
-							update_select(val);
-						},
-						in_settings: true,
-					})}
+						${(menu = select({
+							values: use_list,
+							initial: use_value,
+							func: (val: string) => {
+								update_select(val);
+							},
+							in_settings: true,
+						}))}
 					`,
 				);
 			}
@@ -1516,20 +1586,19 @@ function setting_incompatible_block(entries) {
 	return html.node`
         <div class="incompatible">
             ${entries.map((incompatible) => () => {
-		const container = html.node`
+				const container = html.node`
                     <div class="extension">
                         <div class="bleh-icon" />
                     </div>
                 `;
-		tippy(container, {
-			content: tl(trans.incompatible_with_value).replace(
-				'{v}',
-				tl(settings_store[incompatible.setting].title),
-			),
-		});
-		return container;
-	})
-		}
+				tippy(container, {
+					content: tl(trans.incompatible_with_value).replace(
+						'{v}',
+						tl(settings_store[incompatible.setting].title),
+					),
+				});
+				return container;
+			})}
         </div>
     `;
 }
@@ -1642,9 +1711,15 @@ export function save_setting(id: string, value: setting_value) {
 				useSettings.get('sat') == settings_store.sat.default &&
 				useSettings.get('lit') == settings_store.lit.default
 			) {
-				document.body.style.removeProperty(`--${settings_store.hue.css}`);
-				document.body.style.removeProperty(`--${settings_store.sat.css}`);
-				document.body.style.removeProperty(`--${settings_store.lit.css}`);
+				document.body.style.removeProperty(
+					`--${settings_store.hue.css}`,
+				);
+				document.body.style.removeProperty(
+					`--${settings_store.sat.css}`,
+				);
+				document.body.style.removeProperty(
+					`--${settings_store.lit.css}`,
+				);
 				document.body.classList.remove('increase-btn-contrast');
 			} else {
 				document.body.style.setProperty(
@@ -1674,8 +1749,7 @@ export function save_setting(id: string, value: setting_value) {
 
 	if (
 		store.require_reload == true ||
-		(store.require_reload == 'partial' &&
-			page.type != 'bleh_settings')
+		(store.require_reload == 'partial' && page.type != 'bleh_settings')
 	) {
 		request_reload();
 	}
@@ -1693,9 +1767,9 @@ export function seasonal_colour_switch() {
 	document.body.setAttribute(
 		'data-seasonal-accent',
 		useSettings.get('hue') == 255 &&
-		useSettings.get('sat') == 1 &&
-		useSettings.get('lit') == 1 &&
-		!has_user_accent,
+			useSettings.get('sat') == 1 &&
+			useSettings.get('lit') == 1 &&
+			!has_user_accent,
 	);
 }
 
@@ -1710,7 +1784,7 @@ export function compile_settings() {
 		if (
 			settings_store[setting] &&
 			JSON.stringify(clone[setting]) ===
-			JSON.stringify(settings_store[setting].default) &&
+				JSON.stringify(settings_store[setting].default) &&
 			setting != 'version'
 		) {
 			/*log(

@@ -1,26 +1,22 @@
-import { createRef } from 'jsx-dom';
+/**
+ * bleh, an extension for the music site Last.fm
+ * Copyright (c) 2024-2026 katelyn and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 import { useSeasons } from '@/page.tsx';
+import { createRef } from 'jsx-dom';
 
 interface BrandProps {
 	className?: string;
 }
 
-export function Brand({
-	className,
-}: BrandProps) {
+export function Brand({ className }: BrandProps) {
 	const inner = createRef();
 
 	const elem = (
-		<div
-			class={[
-				'bleh-logo',
-				className,
-			]}
-		>
-			<div
-				class={['brand-inner']}
-				ref={inner}
-			/>
+		<div className={['bleh-logo', className]}>
+			<div className={['brand-inner']} ref={inner} />
 		</div>
 	);
 
@@ -28,10 +24,7 @@ export function Brand({
 		const season = useSeasons.get().current?.id || '';
 
 		elem.setAttribute('data-season', season);
-		inner.current.setAttribute(
-			'data-season',
-			season,
-		);
+		inner.current.setAttribute('data-season', season);
 	}
 
 	update();

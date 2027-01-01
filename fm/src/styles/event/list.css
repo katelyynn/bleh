@@ -191,7 +191,8 @@
 	}
 }
 
-:is(.events-list, .events-list-anhv1) {
+.events-list,
+.events-list-anhv1 {
 	margin: unset;
 }
 
@@ -219,18 +220,8 @@
 	height: 100% !important;
 }
 
-.events-list-item:not(.events-list-sidebar .events-list-item) {
-	position: relative !important;
-	display: flex !important;
-	flex-direction: row !important;
-	margin: unset !important;
-	justify-content: unset !important;
-	gap: var(--card-gap);
-}
-
-.events-list-sidebar .events-list-item--with-followed-attendees,
-:is(.events-list, .events-list-anhv1) .events-list-item--with-followed-attendees {
-	padding-right: unset;
+.events-list-item--with-followed-attendees {
+	padding-right: unset !important;
 }
 
 .events-list-item-event--title,
@@ -343,10 +334,9 @@
 	color: oklch(var(--c3));
 }
 
-.events-list-sidebar .events-list-item-venue--title,
-:is(.events-list, .events-list-anhv1) .events-list-item-venue--title {
-	font-weight: var(--font-weight);
-	color: oklch(var(--c2));
+.events-list-item-venue--title {
+	font-weight: var(--font-weight) !important;
+	color: oklch(var(--c2)) !important;
 }
 
 /* hides the lil separator dot */

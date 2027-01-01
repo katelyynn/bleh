@@ -4,16 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef, ReactNode } from 'jsx-dom';
+import { Select, SelectOption } from '@/components/select/select.tsx';
 import {
 	get_from_store,
 	is_incompatible,
 	SettingIncompatibleWith,
 	SettingLabel,
 } from '@/components/settings/provider/main.tsx';
-import { SettingIcon } from '@/components/settings/provider/icon.tsx';
-import { Select, SelectOption } from '@/components/select/select.tsx';
 import { useSettings } from '@/page.tsx';
+import { exclude } from '@/types/generic';
+import { createRef, ReactNode } from 'jsx-dom';
 
 interface SettingSelectProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
@@ -96,9 +96,7 @@ export function SettingSelect({
 				incompatible,
 				list: incompatible_list,
 				list_strings: incompatible_strings,
-			} = is_incompatible(
-				store,
-			));
+			} = is_incompatible(store));
 		}
 
 		if (incompatible) {
@@ -150,7 +148,7 @@ export function SettingSelect({
 
 	const elem = (
 		<div
-			class='setting'
+			className='setting'
 			data-type='select'
 			id={`setting_${bind}`}
 			onClick={() => {
@@ -159,6 +157,7 @@ export function SettingSelect({
 			onMouseEnter={onMouseEnter}
 			onMouseLeave={onMouseLeave}
 			ref={ref}
+			{...exclude}
 		/>
 	) as SettingSelectElement;
 

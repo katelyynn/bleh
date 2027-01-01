@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { useSettings } from '@/page.tsx';
+import { tl, trans } from '@/build/trans.ts';
 import { SettingSelect } from '@/components/settings/provider/select.tsx';
 import { select_prepare_list } from '@/components/settings/select.ts';
-import { tl, trans } from '@/build/trans.ts';
 import { icons } from '@/components/shared/icon.tsx';
+import { useSettings } from '@/page.tsx';
 
 export function StarredFriend() {
 	const elem = (
@@ -40,10 +40,13 @@ export function StarredFriend() {
 			useSettings.set('starred_friend', '');
 		}
 
-		return select_prepare_list([{
-			value: '',
-			text: tl(trans.none.starred_friend),
-		}, ...friends]);
+		return select_prepare_list([
+			{
+				value: '',
+				text: tl(trans.none.starred_friend),
+			},
+			...friends,
+		]);
 	}
 
 	return elem;

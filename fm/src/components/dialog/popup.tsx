@@ -4,32 +4,42 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
-import tippy from 'tippy.js';
-import { tl, trans, translation_fallback } from '@/build/trans';
-import { notify } from './notify';
 import { log } from '@/build/log';
-import { useSettings } from '@/page.tsx';
+import { page } from '@/build/page';
+import { tl, trans, translation_fallback } from '@/build/trans';
 import { Tooltip, TooltipInstance } from '@/components/shared/tooltips.tsx';
 import { SeeMore } from '@/components/text/see_more.tsx';
-import {
-	flip,
-	inline,
-	offset as offsetMiddleware,
-	shift as shiftMiddleware,
-} from '@floating-ui/dom';
+import { useSettings } from '@/page.tsx';
+import { Placement } from '@floating-ui/dom';
+import { ReactNode } from 'jsx-dom';
+import { Div } from '../jsx/elements';
+import { onIdle } from '../page/idle';
+import { notify } from './notify';
 
-type popup_queue = {
+interface PopupDetails {
+	name: ReactNode;
+	body: ReactNode;
+}
+
+interface Popup {
 	key: string;
 	host: HTMLElement;
-	prefer?: string;
+	prefer?: Placement;
 	visible?: boolean;
-}[];
+	details?: PopupDetails;
+}
 
-export let popup_queue: popup_queue = [];
+type PopupQueue = Popup[];
 
-export function queue_popup(key: string, host: HTMLElement, prefer = 'top') {
-	if (!host || !host.offsetParent) {
+export let popup_queue: PopupQueue = [];
+
+export function queue_popup(
+	key: string,
+	host: HTMLElement,
+	prefer: Placement = 'top',
+	details?: PopupDetails,
+) {
+	if (!host || !host.isConnected || page.type == 'bleh_setup') {
 		log(
 			`skipped adding ${key} as the host is not accessible (probably intentional)`,
 			'popup',
@@ -49,9 +59,11 @@ export function queue_popup(key: string, host: HTMLElement, prefer = 'top') {
 		return;
 	}
 
-	popup_queue.push({ key, host, prefer });
+	popup_queue.push({ key, host, prefer, details });
 
-	check_queue();
+	onIdle(() => {
+		check_queue();
+	});
 }
 
 export function clear_popup_queue() {
@@ -67,13 +79,14 @@ function check_queue() {
 	popup(first);
 }
 
-function popup(instance) {
+function popup(instance: Popup) {
 	const key = instance.key;
 	const host = instance.host;
 	const prefer = instance.prefer;
+	const details = instance.details;
 
-	const title = tl(trans[`popup_${key}`]?.title);
-	const body = tl(trans[`popup_${key}`]?.body);
+	const title = details?.name ?? tl(trans[`popup_${key}`]?.title);
+	const body = details?.body ?? tl(trans[`popup_${key}`]?.body);
 
 	if ([title, body].includes(translation_fallback)) {
 		log(`popup_${key} not found in translations`, 'popup', 'error', {
@@ -101,12 +114,12 @@ function popup(instance) {
 
 	const elem = (
 		<Tooltip theme='popup'>
-			<div class='popup-content'>
-				<small class='popup-sub'>{tl(trans.tip)}</small>
-				<strong class='popup-title'>{title}</strong>
-				<p class='popup-body'>{body}</p>
-			</div>
-			<div class='popup-action'>
+			<Div className='popup-content'>
+				<small className='popup-sub'>{tl(trans.tip)}</small>
+				<strong className='popup-title'>{title}</strong>
+				<p className='popup-body'>{body}</p>
+			</Div>
+			<Div className='popup-action'>
 				<SeeMore
 					onClick={() => {
 						popup_queue = popup_queue.filter((i) => i.key != key);
@@ -118,21 +131,12 @@ function popup(instance) {
 				>
 					{tl(trans.got_it)}
 				</SeeMore>
-			</div>
+			</Div>
 		</Tooltip>
 	);
 
 	const tooltip = new TooltipInstance(host, elem, {
 		placement: prefer,
-		middleware: [
-			flip(),
-			inline(),
-			shiftMiddleware({
-				crossAxis: true,
-				padding: 6,
-			}),
-			offsetMiddleware(10),
-		],
 	});
 
 	tooltip.show();

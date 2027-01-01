@@ -6,9 +6,17 @@
 
 import { settings } from '@/build/config';
 import { log } from '@/build/log';
+import { clean_streaming_titles } from '@/build/music.ts';
 import { auth, page, root } from '@/build/page';
 import { romanise, sanitise, sanitise_text } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
+import { TopAlbum } from '@/components/album/top_album.tsx';
+import { Div } from '@/components/jsx/elements';
+import {
+	FloatingWindow,
+	FloatingWindowContents,
+} from '@/components/menu/floating_window.tsx';
+import { artist_title, PageHeaderAvatar } from '@/components/music/header';
 import {
 	correct_artist,
 	correct_generic_combo_no_artist,
@@ -21,52 +29,47 @@ import {
 	show_your_scrobbles,
 	similar_items,
 } from '@/components/music/music';
-import { checkup_page_structure } from '@/components/page/structure';
-import { register_background, update_page } from '@/page';
-import { ff } from '@/components/settings/sku';
-import { bleh_gallery_list, bleh_gallery_upload } from '@/pages/music/gallery';
-import { bleh_tags_mini } from '@/pages/tag';
+import { decideOracleLoad } from '@/components/music/oracle';
+import { TrackStar } from '@/components/music/track.tsx';
+import { Wordmark } from '@/components/music/wordmark';
 import {
-	bleh_wiki,
-	bleh_wiki_editor,
-	bleh_wiki_history,
-} from '@/pages/music/wiki';
-import { html, render } from 'lighterhtml';
+	append_header,
+	PageHeader,
+	PageHeaderTitle,
+} from '@/components/page/header.tsx';
+import { checkup_page_structure } from '@/components/page/structure';
 import { other_listener } from '@/components/profile/profile_shortcut';
+import { convert_to_select } from '@/components/select/select.tsx';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { SettingRadio } from '@/components/settings/provider/radio.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
 import { setting } from '@/components/settings/settings';
-import { open_starred_friend_window } from '@/pages/profile/profile';
-import { artist_title, PageHeaderAvatar } from '@/components/music/header';
-import { oracle_process } from '@/components/music/oracle';
+import { ff } from '@/components/settings/sku';
+import { avatar } from '@/components/shared/avatar.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import {
 	hover_tooltip,
 	menu_tooltip,
 	Tooltip,
 } from '@/components/shared/tooltips.tsx';
-import { useSettings } from '@/page.tsx';
-import { artist_event_sidebar, bleh_event_artist } from '@/pages/artist/event.tsx';
-import {
-	append_header,
-	PageHeader,
-	PageHeaderPosition,
-	PageHeaderTitle,
-} from '@/components/page/header.tsx';
-import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
-import { createRef } from 'jsx-dom';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { TopAlbum } from '@/components/album/top_album.tsx';
-import { avatar } from '@/components/shared/avatar.tsx';
-import { clean_streaming_titles } from '@/build/music.ts';
-import { TrackStar } from '@/components/music/track.tsx';
 import { PanelHead } from '@/components/text/head.tsx';
+import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
+import { register_background, update_page } from '@/page';
+import { useSettings } from '@/page.tsx';
 import {
-	FloatingWindow,
-	FloatingWindowContents,
-} from '@/components/menu/floating_window.tsx';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { SettingRadio } from '@/components/settings/provider/radio.tsx';
-import { convert_to_select } from '@/components/select/select.tsx';
-import { Wordmark } from '@/components/music/wordmark';
+	artist_event_sidebar,
+	bleh_event_artist,
+} from '@/pages/artist/event.tsx';
+import { bleh_gallery_list, bleh_gallery_upload } from '@/pages/music/gallery';
+import {
+	bleh_wiki,
+	bleh_wiki_editor,
+	bleh_wiki_history,
+} from '@/pages/music/wiki';
+import { open_starred_friend_window } from '@/pages/profile/profile';
+import { bleh_tags_mini } from '@/pages/tag';
+import { createRef } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
 import { artist_photos_sidebar } from './artist/photos';
 
 export function bleh_artists() {
@@ -96,6 +99,7 @@ export function bleh_artists() {
 			page.structure.container = document.body.querySelector(
 				'.full-bleed-ad-container + .page-content:not(.visible-xs)',
 			)!;
+
 			// newer ads - 2026
 			if (!page.structure.container) {
 				page.structure.container = document.body.querySelector(
@@ -105,9 +109,8 @@ export function bleh_artists() {
 
 			// death grips for some reason
 			if (!page.structure.container) {
-				page.structure.container = document.body.querySelector(
-					'.page-content',
-				)!;
+				page.structure.container =
+					document.body.querySelector('.page-content')!;
 			}
 		} else {
 			page.structure.container = document.body.querySelector(
@@ -123,9 +126,8 @@ export function bleh_artists() {
 				'.col-main.buffer-standard',
 			)!;
 		} else {
-			page.structure.main = page.structure.row!.querySelector(
-				'.col-main',
-			)!;
+			page.structure.main =
+				page.structure.row!.querySelector('.col-main')!;
 		}
 
 		if (auth.pro) {
@@ -137,18 +139,14 @@ export function bleh_artists() {
 				'.col-sidebar:not(.section-with-separator--col)',
 			)!;
 		}
-	} catch (e) {
+	} catch {
 		log('unable to find elements', 'page structure');
 	}
 
 	checkup_page_structure(is_subpage, artist_header);
 
-	const featured_items = artist_header.querySelector(
-		'.artist-header-featured-items',
-	);
-
 	if (ff('refreshed_music_nav')) {
-		const avatar = artist_header.querySelector(
+		const image = artist_header.querySelector(
 			'.header-new-background-image',
 		) as HTMLElement;
 		const title = artist_header.querySelector(
@@ -163,27 +161,24 @@ export function bleh_artists() {
 
 		//const same_page = is_same_page();
 
-		const redesigned_artist_header = (
+		const pageHeader = (
 			<PageHeader
 				type='artist'
 				avatar={
 					<PageHeaderAvatar
-						url={avatar?.getAttribute('content') || ''}
+						url={image?.getAttribute('content') || ''}
 						paint={useSettings.get('hue_from_artist') as boolean}
+						type='artist'
 					/>
 				}
 				combined={page.multi}
 				position={position?.textContent}
 			>
-				<PageHeaderTitle>
-					{title}
-				</PageHeaderTitle>
+				<PageHeaderTitle>{title}</PageHeaderTitle>
 			</PageHeader>
 		);
 
-		title.replaceChildren(
-			<Wordmark name={page.name} />
-		);
+		title.replaceChildren(<Wordmark name={page.name} />);
 
 		log('settings hue accent', 'dfbdfb', 'info', {
 			settings: JSON.stringify(settings),
@@ -196,10 +191,10 @@ export function bleh_artists() {
 			);
 		}
 
-		if (avatar) register_background(avatar.getAttribute('content'));
+		if (image) register_background(image.getAttribute('content'));
 		else register_background(null);
 
-		append_header(redesigned_artist_header);
+		append_header(pageHeader);
 		artist_header.classList.add('legacy-header');
 	}
 
@@ -237,10 +232,7 @@ export function bleh_artists() {
 					'section-playlink',
 					'hover-section-control',
 				);
-				play.insertBefore(
-					<Icon name={icons.play} />,
-					play.firstChild,
-				);
+				play.insertBefore(<Icon name={icons.play} />, play.firstChild);
 			}
 
 			top.replaceWith(
@@ -284,8 +276,6 @@ export function bleh_artists() {
 		}
 
 		const top_albums = page.structure.main!.querySelector('#top-albums');
-		// TODO: move some of this code to main loop as
-		// this isnt detecting when sort order changes
 		if (top_albums) {
 			const top = top_albums.querySelector('.section-controls')!;
 
@@ -312,98 +302,14 @@ export function bleh_artists() {
 					)}
 				</PanelTop>,
 			);
-
-			const albums = top_albums.querySelector(
-				'.buffer-standard',
-			) as HTMLDivElement;
-			albums.classList.remove('buffer-standard');
-			albums.classList.add('top-albums-buffer');
-
-			const ol = albums.firstElementChild;
-			ol!.classList.add('in-carousel');
-
-			const carousel = (
-				<div class='top-albums-carousel'>
-					{albums}
-				</div>
-			);
-			top_albums.appendChild(carousel);
-
-			const link = albums.querySelector('.more-link-fullwidth-right');
-			if (link) carousel.after(link);
-
-			const list = featured_items?.querySelectorAll('li');
-			const new_album = list?.[0];
-
-			if (new_album) {
-				const name = new_album.querySelector(
-					'.artist-header-featured-items-item-name',
-				)?.textContent.trim() || '';
-				const aux = new_album.querySelector(
-					'.artist-header-featured-items-item-aux-text',
-				)?.textContent.trim();
-				const href = new_album.querySelector('.link-block-cover-link')
-					?.getAttribute('href') || '';
-				const image = new_album.querySelector('img')!.src;
-
-				carousel.insertBefore(
-					<TopAlbum
-						name={clean_streaming_titles(name)}
-						artist={page.name}
-						listeners={tl(trans.latest_album)}
-						date={aux}
-						href={`${root}music/${sanitise(page.name)}/${sanitise(clean_streaming_titles(name))
-							}`}
-						image={avatar(image, '300x300')}
-					/>,
-					carousel.firstElementChild,
-				);
-
-				const existing_albums = albums.querySelectorAll(
-					'.artist-top-albums-item-wrap',
-				);
-				// TODO: this will wipe listeners and tracks
-				// even though that data is accessible
-				existing_albums.forEach((existing) => {
-					const existing_name =
-						existing.querySelector('.artist-top-albums-item-name')
-							?.textContent.trim() || '';
-					if (existing_name == name) {
-						existing.remove();
-					}
-				});
-			}
-
-			if (useSettings.get('simulate_scroll')) {
-				carousel.addEventListener('wheel', (e) => {
-					e.preventDefault();
-
-					if (e.deltaY > 0) {
-						carousel.scrollBy({
-							top: 0,
-							left: +200,
-							behavior: 'smooth',
-						});
-					} else {
-						carousel.scrollBy({
-							top: 0,
-							left: -200,
-							behavior: 'smooth',
-						});
-					}
-				});
-			} else {
-				carousel.classList.add('scroll-manually');
-			}
 		}
 
 		if (top_tracks && top_albums) top_albums.after(top_tracks);
 
 		const tracks_seen = new Set();
 
-		const listeners_section = page.structure.main!.querySelector(
-			'.listeners-section',
-		);
+		const listeners_section =
+			page.structure.main!.querySelector('.listeners-section');
 		if (listeners_section) {
 			const listeners = listeners_section.querySelectorAll(
 				'.listeners-section-item',
@@ -422,7 +328,11 @@ export function bleh_artists() {
 					tracks_seen.add(link.textContent.trim().toLowerCase());
 				}
 
-				const elem = convert_top_listener(listener, index, 'listeners-section');
+				const elem = convert_top_listener(
+					listener,
+					index,
+					'listeners-section',
+				);
 				elem.setAttribute('data-list-view', 'grid');
 
 				listeners_section.appendChild(elem);
@@ -432,7 +342,8 @@ export function bleh_artists() {
 		if (top_tracks) {
 			const tracks = top_tracks.querySelectorAll('.chartlist-row');
 			tracks.forEach((track) => {
-				const name = track.querySelector('.chartlist-name a')
+				const name = track
+					.querySelector('.chartlist-name a')
 					?.getAttribute('title');
 				if (!name) return;
 
@@ -499,10 +410,111 @@ export function bleh_artists() {
 		else if (page.subpage == 'similar') bleh_artist_similar();
 	}
 
-	if (ff('oracle') && settings.oracle_beta) oracle_process();
+	decideOracleLoad();
 
 	log('status is', 'page', 'info', page);
 	update_page();
+}
+
+export function artistOverview() {
+	const topAlbums = page.structure.main!.querySelector('#top-albums');
+	const featuredItems = document.body.querySelector(
+		'.artist-header-featured-items',
+	);
+
+	const ol = topAlbums.querySelector(
+		'.artist-top-albums:not([data-artist-overview])',
+	);
+
+	if (!ol) return;
+	ol.setAttribute('data-artist-overview', '');
+
+	const oldItems = topAlbums.querySelectorAll(
+		':scope > .top-albums-carousel, :scope > .more-link-fullwidth-right',
+	);
+	oldItems.forEach((item) => item.remove());
+
+	ol!.classList.add('in-carousel');
+
+	const albums = ol.parentElement as HTMLDivElement;
+	albums.classList.remove('buffer-standard');
+	albums.classList.add('top-albums-buffer');
+
+	const carousel = <Div className='top-albums-carousel'>{albums}</Div>;
+	topAlbums.appendChild(carousel);
+
+	const link = albums.querySelector('.more-link-fullwidth-right');
+	if (link) carousel.after(link);
+
+	const list = featuredItems?.querySelectorAll('li');
+	const new_album = list?.[0];
+
+	if (new_album) {
+		const name =
+			new_album
+				.querySelector('.artist-header-featured-items-item-name')
+				?.textContent.trim() || '';
+		const aux = new_album
+			.querySelector('.artist-header-featured-items-item-aux-text')
+			?.textContent.trim();
+		const href =
+			new_album
+				.querySelector('.link-block-cover-link')
+				?.getAttribute('href') || '';
+		const image = new_album.querySelector('img')!.src;
+
+		carousel.insertBefore(
+			<TopAlbum
+				name={clean_streaming_titles(name)}
+				artist={page.name}
+				listeners={tl(trans.latest_album)}
+				date={aux}
+				href={`${root}music/${sanitise(page.name)}/${sanitise(
+					clean_streaming_titles(name),
+				)}`}
+				image={avatar(image, '300x300')}
+			/>,
+			carousel.firstElementChild,
+		);
+
+		const existing_albums = albums.querySelectorAll(
+			'.artist-top-albums-item-wrap',
+		);
+		// TODO: this will wipe listeners and tracks
+		// even though that data is accessible
+		existing_albums.forEach((existing) => {
+			const existing_name =
+				existing
+					.querySelector('.artist-top-albums-item-name')
+					?.textContent.trim() || '';
+
+			if (existing_name == name) {
+				existing.remove();
+			}
+		});
+	}
+
+	if (useSettings.get('simulate_scroll')) {
+		carousel.addEventListener('wheel', (e) => {
+			e.preventDefault();
+
+			if (e.deltaY > 0) {
+				carousel.scrollBy({
+					top: 0,
+					left: +200,
+					behavior: 'smooth',
+				});
+			} else {
+				carousel.scrollBy({
+					top: 0,
+					left: -200,
+					behavior: 'smooth',
+				});
+			}
+		});
+	} else {
+		carousel.classList.add('scroll-manually');
+	}
 }
 
 function bleh_artist_tracks() {
@@ -529,8 +541,8 @@ function bleh_artist_tracks() {
                 </div>
                 <div class="view-buttons blend blend-v2">
                     <button class="btn left-icon blend-v2-btn" data-type="settings" ref=${(
-			el,
-		) => (settings_btn = el)}>
+						el,
+					) => (settings_btn = el)}>
                         ${tl(trans.settings)}
                     </button>
                 </div>
@@ -539,8 +551,8 @@ function bleh_artist_tracks() {
 		menu_tooltip(
 			settings_btn,
 			<Tooltip theme='window'>
-				<div class='dialog-settings'>
-					<div class='setting-group blend'>
+				<div className='dialog-settings'>
+					<div className='setting-group blend'>
 						{setting({ id: 'format_guest_features' })}
 						{setting({ id: 'show_guest_features' })}
 					</div>
@@ -592,16 +604,16 @@ function bleh_artist_similar() {
 		page.structure.main!,
 		html`
 			<section class="similar-panel">
-			    <h2 class="text-18">
-			        ${{
-				html: tl(trans.artists_similar_to_name, {
-					n: `<i>${sanitise_text(romanise(correct_artist(page.name)))
-						}</i>`,
-				}),
-			}}
-			    </h2>
-			    ${similar}
-			    ${pagination}
+				<h2 class="text-18">
+					${{
+						html: tl(trans.artists_similar_to_name, {
+							n: `<i>${sanitise_text(
+								romanise(correct_artist(page.name)),
+							)}</i>`,
+						}),
+					}}
+				</h2>
+				${similar} ${pagination}
 			</section>
 		`,
 	);
@@ -635,8 +647,7 @@ function bleh_listeners() {
             <h2>${tl(trans.count_mutual_listeners).replace(
 				'{c}',
 				count.toString(),
-			)
-				}</h2>
+			)}</h2>
         `,
 			buffer.firstElementChild,
 		);
@@ -648,8 +659,8 @@ function bleh_listeners() {
 				<h2>${tl(trans.no_mutual_listeners)}</h2>
 				<div class="loading-data-container">
 					<div class="loading-data-text info">
-				        ${tl(trans.no_mutual_listeners_explain)}
-				    </div>
+						${tl(trans.no_mutual_listeners_explain)}
+					</div>
 				</div>
 			`,
 		);
@@ -671,47 +682,61 @@ function bleh_listeners() {
 	useSettings.on('starred_friend', render_friends);
 
 	function render_friends() {
-		const friends = settings.friends.filter((friend) =>
-			friend != useSettings.get('starred_friend')
+		const friends = settings.friends.filter(
+			(friend) => friend != useSettings.get('starred_friend'),
 		);
 
 		render(
 			friends_panel,
 			html`
-				<a class="btn side-action icon-mask" data-type="profile"
-					href="${root}user/${auth
-					.name}/library/music/${redirect()}${sanitise(
-						page.name,
-					)}">
+				<a
+					class="btn side-action icon-mask"
+					data-type="profile"
+					href="${root}user/${
+						auth.name
+					}/library/music/${redirect()}${sanitise(page.name)}"
+				>
 					<span><span class="at">@</span>${auth.name}</span>
 				</a>
-				${useSettings.get('starred_friend') != ''
-					? html.node`
-            <a class="btn side-action icon-mask" data-type="profile" href="${root}user/${useSettings.get('starred_friend')
-						}/library/music/${redirect()}${sanitise(page.name)}">
-                <span><span class="at">@</span>${useSettings.get('starred_friend')
-						}</span>
+				${
+					useSettings.get('starred_friend') != ''
+						? html.node`
+            <a class="btn side-action icon-mask" data-type="profile" href="${root}user/${useSettings.get(
+				'starred_friend',
+			)}/library/music/${redirect()}${sanitise(page.name)}">
+                <span><span class="at">@</span>${useSettings.get(
+					'starred_friend',
+				)}</span>
                 <span class="star-icon colourful">
                     <span class="bleh-icon" />
                 </span>
             </a>
             `
-					: ''}
-				${friends.map((friend) =>
+						: ''
+				}
+				${friends.map(
+					(friend) =>
 						html.node`
-            <a class="btn side-action icon-mask" data-type="profile" href="${root}user/${friend}/library/music/${redirect()}${sanitise(page.name)
-							}">
+            <a class="btn side-action icon-mask" data-type="profile" href="${root}user/${friend}/library/music/${redirect()}${sanitise(
+				page.name,
+			)}">
                 <span><span class="at">@</span>${friend}</span>
             </a>
-            `
-					)}
-				<button class="btn side-action icon-mask" data-type="edit" onclick=${() =>
-					open_starred_friend_window()}>
-				    ${tl(trans.edit_close_friends)}
+            `,
+				)}
+				<button
+					class="btn side-action icon-mask"
+					data-type="edit"
+					onclick=${() => open_starred_friend_window()}
+				>
+					${tl(trans.edit_close_friends)}
 				</button>
-				<button class="btn side-action icon-mask" data-type="add" onclick=${() =>
-					other_listener(sanitise(page.name))}>
-				    ${tl(trans.custom)}
+				<button
+					class="btn side-action icon-mask"
+					data-type="add"
+					onclick=${() => other_listener(sanitise(page.name))}
+				>
+					${tl(trans.custom)}
 				</button>
 			`,
 		);

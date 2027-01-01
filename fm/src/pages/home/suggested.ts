@@ -14,7 +14,7 @@ export function bleh_suggested() {
 		page.structure.main!,
 		html`
 			<section class="suggested-panel">
-			    ${Array.from(items).map((item) => item)}
+				${Array.from(items).map((item) => item)}
 			</section>
 		`,
 	);

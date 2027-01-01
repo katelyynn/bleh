@@ -4,31 +4,28 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { Button } from '@/components/button/button.tsx';
 import { tl, trans } from '@/build/trans.ts';
-import tippy from 'tippy.js';
+import { Button } from '@/components/button/button.tsx';
 import { Input } from '@/components/input/input.tsx';
+import { Icon, icons } from '@/components/shared/icon.tsx';
 import { createRef, ReactNode } from 'jsx-dom';
+import tippy from 'tippy.js';
 
 interface ListProps {
 	ref?: ReturnType<typeof createRef<HTMLDivElement>>;
 	children: ReactNode;
 }
 
-export function List({
-	ref,
-	children,
-}: ListProps) {
+export function List({ ref, children }: ListProps) {
 	return (
-		<div class={['setting-lists']} ref={ref}>
+		<div className={['setting-lists']} ref={ref}>
 			{children}
 		</div>
 	);
 }
 
 export function EmptyListText() {
-	return <p class='empty-list-text'>{tl(trans.empty_list)}</p>;
+	return <p className='empty-list-text'>{tl(trans.empty_list)}</p>;
 }
 
 interface ListItemProps {
@@ -44,15 +41,14 @@ export function ListItem({
 	icon,
 	host,
 	name,
-	onMove,
 	onRemove,
 	canRemove = true,
 }: ListItemProps) {
 	const elem = (
-		<div class={['setting-list-item', 'current']}>
-			<div class='setting-list-item-info'>
+		<div className={['setting-list-item', 'current']}>
+			<div className='setting-list-item-info'>
 				{(icon || host) && (
-					<div class='setting-list-icon' data-host={host}>
+					<div className='setting-list-icon' data-host={host}>
 						<Icon name={icon} />
 					</div>
 				)}
@@ -82,17 +78,12 @@ interface ListCandidateProps {
 	onAdd?: () => void;
 }
 
-export function ListCandidate({
-	icon,
-	host,
-	name,
-	onAdd,
-}: ListCandidateProps) {
+export function ListCandidate({ icon, host, name, onAdd }: ListCandidateProps) {
 	const elem = (
-		<div class={['setting-list-item']}>
-			<div class='setting-list-item-info'>
+		<div className={['setting-list-item']}>
+			<div className='setting-list-item-info'>
 				{(icon || host) && (
-					<div class='setting-list-icon' data-host={host}>
+					<div className='setting-list-icon' data-host={host}>
 						<Icon name={icon} />
 					</div>
 				)}
@@ -117,12 +108,13 @@ interface ListAddProps {
 	onAdd?: (value: string) => void;
 }
 
-export function ListAdd({
-	onAdd,
-}: ListAddProps) {
+export function ListAdd({ onAdd }: ListAddProps) {
 	const elem = (
-		<button type='button' class={['btn', 'setting-list-item', 'current']}>
-			<div class='setting-list-item-info'>
+		<button
+			type='button'
+			className={['btn', 'setting-list-item', 'current']}
+		>
+			<div className='setting-list-item-info'>
 				<Icon name={icons.plus} />
 				{tl(trans.add)}
 			</div>

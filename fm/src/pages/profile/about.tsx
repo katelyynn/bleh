@@ -5,26 +5,25 @@
  */
 
 import { page, root } from '@/build/page.ts';
-import { createRef } from 'jsx-dom';
-import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
-import { lang, tl, trans } from '@/build/trans.ts';
-import { Icon, icons } from '@/components/shared/icon.tsx';
-import { create_profile_note_panel } from '@/pages/profile/profile.tsx';
-import { menu_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
-import { MenuContents } from '@/components/menu/menu.tsx';
-import { Button } from '@/components/button/button.tsx';
 import { copy, get_language_name, translate } from '@/build/tools.ts';
-import { useSettings } from '@/page.tsx';
+import { lang, tl, trans } from '@/build/trans.ts';
+import { Button } from '@/components/button/button.tsx';
 import { markdown } from '@/components/markdown/markdown.tsx';
-import { TranslatedHeader } from '@/components/shared/translate.tsx';
-import { profile_cache } from '@/types/profile.ts';
 import {
 	MarkdownUsage,
 	MarkdownUsageItem,
 } from '@/components/markdown/usage.tsx';
-import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox.tsx';
+import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
+import { MenuSwitch } from '@/components/settings/provider/menu/switch';
+import { Icon, icons } from '@/components/shared/icon.tsx';
+import { Tooltip } from '@/components/shared/tooltips.tsx';
+import { TranslatedHeader } from '@/components/shared/translate.tsx';
 import { PanelHead } from '@/components/text/head.tsx';
-import { Separator } from '@/components/divider/separator.tsx';
+import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
+import { useSettings } from '@/page.tsx';
+import { create_profile_note_panel } from '@/pages/profile/profile.tsx';
+import { profile_cache } from '@/types/profile.ts';
+import { createRef } from 'jsx-dom';
 
 export type AboutElement = HTMLDivElement & {
 	translated: boolean;
@@ -62,56 +61,64 @@ export function profile_about(
 	const add_note = createRef();
 	const translator = createRef();
 
-	const uses_md = cache.banner || cache.hue || cache.sat || cache.lit ||
-		cache.font || cache.username;
+	const uses_md =
+		cache.banner ||
+		cache.hue ||
+		cache.sat ||
+		cache.lit ||
+		cache.font ||
+		cache.username;
 
 	panel.insertBefore(
 		<PanelTop>
 			<PanelHead
 				top
 				icon={icons.about}
-				hover={uses_md
-					? (
+				hover={
+					uses_md ? (
 						<Tooltip>
 							<MarkdownUsage>
-								{cache.banner && (
-									<MarkdownUsageItem
-										type='banner'
-										value=''
-									/>
-								)}
-								{(cache.hue && cache.sat && cache.lit) && (
-									<MarkdownUsageItem
-										type='accent'
-										value={`${cache.hue}, ${cache.sat}, ${cache.lit}`}
-									/>
-								)}
-								{(cache.username || cache.font) && (
-									<MarkdownUsageItem
-										type='font'
-										value={`${cache.username} ${cache.font} ${cache.font_style}`}
-									/>
-								)}
+								<>
+									{cache.banner && (
+										<MarkdownUsageItem
+											type='banner'
+											value=''
+										/>
+									)}
+									{cache.hue != undefined &&
+										cache.sat != undefined &&
+										cache.lit != undefined && (
+											<MarkdownUsageItem
+												type='accent'
+												value={`${cache.hue}, ${cache.sat}, ${cache.lit}`}
+											/>
+										)}
+									{(cache.username || cache.font) && (
+										<MarkdownUsageItem
+											type='font'
+											value={`${cache.username} ${cache.font} ${cache.font_style}`}
+										/>
+									)}
+								</>
 							</MarkdownUsage>
 						</Tooltip>
-					)
-					: undefined}
+					) : undefined
+				}
 			>
 				{tl(trans.about)}
 			</PanelHead>
 			<ViewButtons blend blendV2>
-				{own_profile
-					? (
-						<SeeMore
-							blend
-							iconPlacement='left'
-							icon={icons.edit}
-							href={`${root}settings#id_about_me`}
-						>
-							{tl(trans.edit)}
-						</SeeMore>
-					)
-					: !profile_note && (
+				{own_profile ? (
+					<SeeMore
+						blend
+						iconPlacement='left'
+						icon={icons.edit}
+						href={`${root}settings#id_about_me`}
+					>
+						{tl(trans.edit)}
+					</SeeMore>
+				) : (
+					!profile_note && (
 						<SeeMore
 							blend
 							iconPlacement='left'
@@ -124,7 +131,8 @@ export function profile_about(
 						>
 							{tl(trans.add_note)}
 						</SeeMore>
-					)}
+					)
+				)}
 				<SeeMore
 					blend
 					chibi
@@ -132,13 +140,16 @@ export function profile_about(
 					icon={icons.more}
 					opens={
 						<MenuContents>
-							<MenuCheckbox bind='bio_markdown' />
-							<Separator />
+							<MenuSwitch bind='bio_markdown' />
+							<MenuSeparator />
 							<Button
 								menu
 								ref={translator}
 								onClick={() => {
-									translator.current.setAttribute('disabled', '');
+									translator.current.setAttribute(
+										'disabled',
+										'',
+									);
 
 									if (panel.translated) return;
 
@@ -150,15 +161,21 @@ export function profile_about(
 												res.translated,
 												profile_bio_markdown_settings,
 											);
-											res.translated.classList.add('about-me-content');
+											res.translated.classList.add(
+												'about-me-content',
+											);
 										}
 
-										const detected = get_language_name(res.detected);
+										const detected = get_language_name(
+											res.detected,
+										);
 
 										panel.appendChild(
 											<>
-												<TranslatedHeader from={detected} />
-												<div class='translated-body'>
+												<TranslatedHeader
+													from={detected}
+												/>
+												<div className='translated-body'>
 													{res.translated}
 												</div>
 											</>,

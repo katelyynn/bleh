@@ -25,31 +25,31 @@ export function render_track_preview(
 		return html.node`
             <div class="track ${realtime ? 'realtime' : ''}">
                 ${
-			art
-				? html.node`
+					art
+						? html.node`
                     <div class="cover" />
                 `
-				: ''
-		}
+						: ''
+				}
                 <div class="title" />
                 <div class="artist" />
                 ${
-			!bar
-				? html.node`
+					!bar
+						? html.node`
                     <div class="time" />
                 `
-				: () => {
-					const elem = html.node`
+						: () => {
+								const elem = html.node`
                         <div class="bar">
                             <div class="fill" style="width: ${bar_width}%" />
                         </div>
                     `;
 
-					bar_width *= 0.75;
+								bar_width *= 0.75;
 
-					return elem;
+								return elem;
+							}
 				}
-		}
             </div>
         `;
 	}
@@ -97,16 +97,16 @@ export function render_chart_preview(
                         ${Array.from({ length: 2 }).map(() => grid_preview())}
                     </div>
                     ${
-			second_row
-				? html.node`
+						second_row
+							? html.node`
                         <div class="grid-main">
-                            ${
-					Array.from({ length: 2 }).map(() => grid_preview())
-				}
+                            ${Array.from({ length: 2 }).map(() =>
+								grid_preview(),
+							)}
                         </div>
                     `
-				: ''
-		}
+							: ''
+					}
                 </div>
             </div>
         `;
@@ -119,14 +119,14 @@ export function render_chart_preview(
                     ${Array.from({ length: 4 }).map(() => grid_preview())}
                 </div>
                 ${
-		second_row
-			? html.node`
+					second_row
+						? html.node`
                     <div class="grid-main">
                         ${Array.from({ length: 4 }).map(() => grid_preview())}
                     </div>
                 `
-			: ''
-	}
+						: ''
+				}
             </div>
         </div>
     `;

@@ -4,40 +4,35 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { settings_store } from '@/build/config';
+import { log } from '@/build/log.ts';
 import { auth, page, root } from '@/build/page';
-import { html, render } from 'lighterhtml';
-import { patch_wiki_contents } from '@/pages/music/wiki';
-import { redirect } from '@/components/music/music';
-import showdown from 'showdown';
-import DOMPurify from 'dompurify';
-import { expand_avatar } from '@/components/shared/avatar';
 import { tl, trans } from '@/build/trans';
 import { dialog, dialog_rm, modal } from '@/components/dialog/dialog';
-import { settings, settings_store } from '@/build/config';
-import { log } from '@/build/log.ts';
-import { save_profile_cache } from '@/pages/profile/profile';
-import { toggle } from '@/components/settings/toggle';
-import { save_setting } from '@/components/settings/settings';
-import { load_chart_colours } from '@/components/music/chart';
-import { sponsor_list } from '@/build/sponsor';
-import { fetch_status } from '@/components/profile/statuscafe';
-import tippy from 'tippy.js';
-import { DateTime } from 'luxon';
-import { input } from '@/components/settings/input';
 import { queue_popup } from '@/components/dialog/popup';
-import { markdown_options, social_link } from '@/types/markdown';
-import { profile_cache_list } from '@/types/profile';
-import { keys } from '../settings/storage';
-import { is_sponsor } from '@/components/sponsor';
-import { proxy_image, proxy_images } from '@/components/markdown/proxy.tsx';
-import { status_cafe } from '@/components/markdown/statuscafe.tsx';
-import { time } from '@/components/markdown/time.tsx';
 import {
 	social_links,
 	social_links_extension,
 } from '@/components/markdown/links.tsx';
-import { useSettings } from '@/page.tsx';
+import { proxy_image, proxy_images } from '@/components/markdown/proxy.tsx';
+import { status_cafe } from '@/components/markdown/statuscafe.tsx';
+import { time } from '@/components/markdown/time.tsx';
+import { load_chart_colours } from '@/components/music/chart';
+import { redirect } from '@/components/music/music';
+import { input } from '@/components/settings/input';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import { is_sponsor } from '@/components/sponsor';
+import { useSettings } from '@/page.tsx';
+import { patch_wiki_contents } from '@/pages/music/wiki';
+import { save_profile_cache } from '@/pages/profile/profile';
+import { exclude } from '@/types/generic';
+import { markdown_options, social_link } from '@/types/markdown';
+import { profile_cache_list } from '@/types/profile';
+import DOMPurify from 'dompurify';
+import { html, render } from 'lighterhtml';
+import showdown from 'showdown';
+import tippy from 'tippy.js';
+import { keys } from '../settings/storage';
 
 export function markdown(
 	text: string,
@@ -194,8 +189,7 @@ export function markdown(
 	const accent = () => [
 		{
 			type: 'lang',
-			regex:
-				/\[accent=([0-9]{1,3}),([0-9]*\.?[0-9]+),([0-9]*\.?[0-9]+)\]/,
+			regex: /\[accent=([0-9]{1,3}),([0-9]*\.?[0-9]+),([0-9]*\.?[0-9]+)\]/,
 			replace: (_: string, h: string, s: string, l: string) => {
 				hue = Math.min(
 					settings_store.hue.max!,
@@ -340,8 +334,8 @@ export function markdown(
 	);
 
 	if (available && will_cache) {
-		profile_cache = JSON.parse(localStorage.getItem(keys.profile_cache)) ||
-			{};
+		profile_cache =
+			JSON.parse(localStorage.getItem(keys.profile_cache)) || {};
 		cache = profile_cache[name] || {};
 	}
 
@@ -367,8 +361,9 @@ export function markdown(
 		.replace(
 			/\[artist\]([^[\]]+)\[\/artist\]/g,
 			(_match, artist: string) =>
-				`[${artist}](${root}music/${redirect()}${encodeURIComponent(artist)
-				})`,
+				`[${artist}](${root}music/${redirect()}${encodeURIComponent(
+					artist,
+				)})`,
 		)
 		.replace(
 			/\[album artist=([^[\]]+)\]([^[\]]+)\[\/album\]/g,
@@ -401,13 +396,13 @@ export function markdown(
 
 	const body = (
 		<div
-			class={['parsed-markdown', 'markdown-body']}
+			className={['parsed-markdown', 'markdown-body']}
 			dangerouslySetInnerHTML={{ __html: parsed }}
+			{...exclude}
 		/>
 	) as HTMLDivElement;
 
 	log('rendered', 'markdown', 'info', { body });
-
 	patch_wiki_contents(body);
 
 	// funny local restriction message
@@ -452,7 +447,9 @@ export function markdown(
 
 				page.state.replaced_accent = true;
 
-				load_chart_colours();
+				requestAnimationFrame(() => {
+					load_chart_colours();
+				});
 			}
 
 			cache.hue = hue;
@@ -480,6 +477,13 @@ export function markdown(
 		save_profile_cache(cache, profile_cache, name);
 	}
 
+	body.querySelectorAll('*').forEach((node) => {
+		if (node.hasAttribute('data-florence-exclude')) return;
+
+		node.toggleAttribute('data-florence-exclude', true);
+		node.classList.add('in-markdown');
+	});
+
 	return body;
 }
 
@@ -504,7 +508,7 @@ export function markdown_preview(
 		id: 'markdown',
 		title: tl(trans.preview),
 		body: (
-			<div class={['shout-body', 'no-side-margin']}>
+			<div className={['shout-body', 'no-side-margin']}>
 				{markdown(text, {
 					allow_headers,
 					starting_header,
@@ -519,7 +523,7 @@ export function markdown_preview(
 					in_dialog: true,
 				})}
 			</div>
-		)
+		),
 	});
 }
 
@@ -624,7 +628,8 @@ export function markdown_field(
 
 			if (item.end == null && item.start != null) item.end = item.start;
 
-			let is_selected = selected.startsWith(item.start) &&
+			let is_selected =
+				selected.startsWith(item.start) &&
 				selected.endsWith(item.end) &&
 				selected.length >= item.start.length + item.end.length;
 			if (item.type == 'bold') is_bold_selected = is_selected;
@@ -681,26 +686,28 @@ export function markdown_field(
 							title: tl(trans.create_link),
 							body: html.node`
                                 <div class="new-scrobble-form">
-                                    <p class="generic-label">${tl(trans.link)
-								}</p>
-                                    ${link = input({
-									type: 'text',
-									placeholder: tl(trans.example, {
-										v: 'https://katelyn.moe',
-									}),
-									func: () => {
-										submit_link();
-									},
-									focus: true,
-								})}
-                                    <p class="generic-label">${tl(trans.text)
-								}</p>
-                                    ${alt = input({
-									type: 'text',
-									func: () => {
-										submit_link();
-									},
-								})}
+                                    <p class="generic-label">${tl(
+										trans.link,
+									)}</p>
+                                    ${(link = input({
+										type: 'text',
+										placeholder: tl(trans.example, {
+											v: 'https://katelyn.moe',
+										}),
+										func: () => {
+											submit_link();
+										},
+										focus: true,
+									}))}
+                                    <p class="generic-label">${tl(
+										trans.text,
+									)}</p>
+                                    ${(alt = input({
+										type: 'text',
+										func: () => {
+											submit_link();
+										},
+									}))}
                                 </div>
                                 <div class="modal-footer">
                                 <button class="see-more cancel left-icon" onclick=${() => {
@@ -774,26 +781,28 @@ export function markdown_field(
 							title: tl(trans.attach_image),
 							body: html.node`
                                 <div class="new-scrobble-form">
-                                    <p class="generic-label">${tl(trans.link)
-								}</p>
-                                    ${link = input({
-									type: 'text',
-									placeholder: tl(trans.example, {
-										v: 'https://link.to/an_image_here',
-									}),
-									func: () => {
-										submit_link();
-									},
-									focus: true,
-								})}
-                                    <p class="generic-label">${tl(trans.text)
-								}</p>
-                                    ${alt = input({
-									type: 'text',
-									func: () => {
-										submit_link();
-									},
-								})}
+                                    <p class="generic-label">${tl(
+										trans.link,
+									)}</p>
+                                    ${(link = input({
+										type: 'text',
+										placeholder: tl(trans.example, {
+											v: 'https://link.to/an_image_here',
+										}),
+										func: () => {
+											submit_link();
+										},
+										focus: true,
+									}))}
+                                    <p class="generic-label">${tl(
+										trans.text,
+									)}</p>
+                                    ${(alt = input({
+										type: 'text',
+										func: () => {
+											submit_link();
+										},
+									}))}
                                 </div>
                                 <div class="modal-footer">
                                 <button class="see-more cancel left-icon" onclick=${() => {
@@ -879,132 +888,144 @@ export function markdown_field(
 	const actions = html.node`
         <div class="markdown-actions">
             ${action_list.map((group, index) => {
-		const elem = html.node`
+				const elem = html.node`
                     <div class="group">
                         ${group.map((item) => {
-			if (item.hide) return html.node``;
+							if (item.hide) return html.node``;
 
-			const button = html.node`
+							const button = html.node`
                                 <button class="btn markdown-action chibi icon" data-type=${item.type} aria-checked="false" type="button" onclick=${() => {
-					const sel_start = md_editor.selectionStart;
-					const sel_end = md_editor.selectionEnd;
+									const sel_start = md_editor.selectionStart;
+									const sel_end = md_editor.selectionEnd;
 
-					const val = textarea.value;
+									const val = textarea.value;
 
-					if (item.func) {
-						item.func().then((replacement) => {
-							if (!replacement) return;
+									if (item.func) {
+										item.func().then((replacement) => {
+											if (!replacement) return;
 
-							textarea.value = val.slice(0, sel_start) +
-								replacement + val.slice(sel_end);
+											textarea.value =
+												val.slice(0, sel_start) +
+												replacement +
+												val.slice(sel_end);
 
-							textarea.focus();
-							textarea.range = [
-								sel_start,
-								sel_start + replacement.length,
-							];
+											textarea.focus();
+											textarea.range = [
+												sel_start,
+												sel_start + replacement.length,
+											];
 
-							if (func) func(textarea.value);
+											if (func) func(textarea.value);
 
-							render_overlay();
-						});
+											render_overlay();
+										});
 
-						return;
-					}
+										return;
+									}
 
-					if (item.end == null && item.start != null) {
-						item.end = item.start;
-					}
+									if (
+										item.end == null &&
+										item.start != null
+									) {
+										item.end = item.start;
+									}
 
-					if (item.start != null && item.end != null) {
-						const selected = val.slice(sel_start, sel_end);
-						let replacement;
+									if (
+										item.start != null &&
+										item.end != null
+									) {
+										const selected = val.slice(
+											sel_start,
+											sel_end,
+										);
+										let replacement;
 
-						if (
-							selected.startsWith(item.start) &&
-							selected.endsWith(item.end)
-						) {
-							const replace_end = -1 * item.end.length;
+										if (
+											selected.startsWith(item.start) &&
+											selected.endsWith(item.end)
+										) {
+											const replace_end =
+												-1 * item.end.length;
 
-							if (replace_end != 0) {
-								replacement = selected.slice(
-									item.start.length,
-									replace_end,
-								);
-							} else {
-								replacement = selected.slice(
-									item.start.length,
-								);
-							}
-						} else {
-							replacement =
-								`${item.start}${selected}${item.end}`;
-						}
+											if (replace_end != 0) {
+												replacement = selected.slice(
+													item.start.length,
+													replace_end,
+												);
+											} else {
+												replacement = selected.slice(
+													item.start.length,
+												);
+											}
+										} else {
+											replacement = `${item.start}${selected}${item.end}`;
+										}
 
-						textarea.value = val.slice(0, sel_start) +
-							replacement + val.slice(sel_end);
+										textarea.value =
+											val.slice(0, sel_start) +
+											replacement +
+											val.slice(sel_end);
 
-						textarea.focus();
-						textarea.range = [
-							sel_start,
-							sel_start + replacement.length,
-						];
+										textarea.focus();
+										textarea.range = [
+											sel_start,
+											sel_start + replacement.length,
+										];
 
-						if (func) func(textarea.value);
+										if (func) func(textarea.value);
 
-						render_overlay();
+										render_overlay();
 
-						log('action', 'markdown', 'info', {
-							sel_start,
-							sel_end,
-							selected,
-							val,
-							item,
-							replacement,
-						});
-					}
-				}}>
+										log('action', 'markdown', 'info', {
+											sel_start,
+											sel_end,
+											selected,
+											val,
+											item,
+											replacement,
+										});
+									}
+								}}>
                                     ${item.name}
                                 </button>
                             `;
 
-			action_lookup[item.type] = {
-				type: item.type,
-				button,
-				start: item.start,
-				end: item.end,
-			};
-			console.info(
-				'markdown added to lookup',
-				action_lookup,
-				action_lookup[item.type],
-			);
+							action_lookup[item.type] = {
+								type: item.type,
+								button,
+								start: item.start,
+								end: item.end,
+							};
+							console.info(
+								'markdown added to lookup',
+								action_lookup,
+								action_lookup[item.type],
+							);
 
-			tippy(button, {
-				content: item.name,
-			});
+							tippy(button, {
+								content: item.name,
+							});
 
-			return button;
-		})
-			}
+							return button;
+						})}
                     </div>
                 `;
 
-		if (elem.childElementCount == 0) {
-			return html.node``;
-		}
+				if (elem.childElementCount == 0) {
+					return html.node``;
+				}
 
-		return html.node`
+				return html.node`
                     ${elem}
-                    ${index < action_list.length - 1
-				? html.node`
+                    ${
+						index < action_list.length - 1
+							? html.node`
                         <div class="group-sep" />
                     `
-				: ''
-			}
+							: ''
+					}
                 `;
-	})
-		}
+			})}
         </div>
     `;
 
@@ -1013,7 +1034,7 @@ export function markdown_field(
             ${use_md ? actions : ''}
             <div class="markdown-field-text">
                 <div class="markdown-field-overlay" ref=${(el) =>
-			overlay = el} />
+					(overlay = el)} />
                 ${textarea}
             </div>
         </div>
@@ -1062,11 +1083,15 @@ export function markdown_field(
 				/\[([a-z]+)=([^\]]+)\]/gi,
 				(match: string, tag: string, val: string) => {
 					if (
-						!['status', 'name', 'font', 'accent', 'banner']
-							.includes(
-								tag,
-							)
-					) return match;
+						![
+							'status',
+							'name',
+							'font',
+							'accent',
+							'banner',
+						].includes(tag)
+					)
+						return match;
 
 					if (!options.allow_hue && tag == 'accent') return match;
 
@@ -1075,14 +1100,18 @@ export function markdown_field(
 					if (tag == 'accent') {
 						const split = val.split(',');
 						if (
-							split.length == 3 && parseFloat(split[0]) >= 0 &&
+							split.length == 3 &&
+							parseFloat(split[0]) >= 0 &&
 							parseFloat(split[1]) >= 0 &&
 							parseFloat(split[2]) >= 0
 						) {
-							return `<span class="md-tag">[${tag}=<span class="md-val md-accent colourful" style="--hue-over: ${parseFloat(split[0])
-								}; --sat-over: ${parseFloat(split[1])
-								}; --lit-over: ${parseFloat(split[2])
-								}">${val}</span>]</span>`;
+							return `<span class="md-tag">[${tag}=<span class="md-val md-accent colourful" style="--hue-over: ${parseFloat(
+								split[0],
+							)}; --sat-over: ${parseFloat(
+								split[1],
+							)}; --lit-over: ${parseFloat(
+								split[2],
+							)}">${val}</span>]</span>`;
 						} else {
 							return match;
 						}
@@ -1111,12 +1140,7 @@ export function markdown_field(
 			);
 		}
 
-		render(
-			overlay,
-			html`
-				${{ html: val }}
-			`,
-		);
+		render(overlay, html` ${{ html: val }} `);
 	}
 
 	setTimeout(() => {

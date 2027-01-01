@@ -4,8 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html, render } from 'lighterhtml';
+import { settings } from '@/build/config';
 import { log } from '@/build/log';
+import { clean_title, fix_title } from '@/build/music';
 import {
 	auth,
 	oracle_albums,
@@ -20,10 +21,14 @@ import {
 	parse_object,
 	romanise,
 	sanitise,
-	sanitise_text,
 	set_storage,
 } from '@/build/tools';
-import { ff } from '@/components/settings/sku';
+import { lang, tl, trans } from '@/build/trans';
+import { dialog, dialog_rm, modal } from '@/components/dialog/dialog';
+import {
+	load_hoshino_artwork,
+	save_hoshino_artwork,
+} from '@/components/music/hoshino';
 import {
 	correct_artist,
 	correct_item_by_artist,
@@ -31,34 +36,36 @@ import {
 	smart_artists,
 	smart_title,
 } from '@/components/music/lotus';
-import { lang, tl, trans } from '@/build/trans';
-import { clean_title, fix_title } from '@/build/music';
-import { version } from '../../main';
-import { settings } from '@/build/config';
-import { dialog, dialog_rm, modal } from '@/components/dialog/dialog';
-import tippy from 'tippy.js';
-import {
-	load_hoshino_artwork,
-	save_hoshino_artwork,
-} from '@/components/music/hoshino';
-import { create_avatar } from '@/pages/track';
-import { DateTime } from 'luxon';
+import { OracleNotice } from '@/components/oracle/notice.tsx';
+import { input } from '@/components/settings/input';
 import { select } from '@/components/settings/select';
 import { save_setting, setting } from '@/components/settings/settings';
-import { input } from '@/components/settings/input';
-import { icon, icons } from '../shared/icon';
-import { redirect } from './music';
-import { flag, flag_candidates } from '../shared/flag';
-import { age } from '../shared/age';
+import { ff } from '@/components/settings/sku';
+import { useSettings } from '@/page.tsx';
+import { create_avatar } from '@/pages/track';
+import { html, render } from 'lighterhtml';
+import { DateTime } from 'luxon';
+import tippy from 'tippy.js';
+import { version } from '../../main';
 import { notify } from '../dialog/notify';
 import { status } from '../dialog/status';
-import { useSettings } from '@/page.tsx';
-import { OracleNotice } from '@/components/oracle/notice.tsx';
-import { FormattedOracleCredits, OracleCredits } from '../oracle/credits';
-import { BlendText, PanelTop, SeeMore, ViewButtons } from '../text/see_more';
-import { PanelHead } from '../text/head';
-import { BetaIndicator } from '../shared/indicator';
 import { LoadingData } from '../loading/loading';
+import { FormattedOracleCredits, OracleCredits } from '../oracle/credits';
+import { age } from '../shared/age';
+import { flag, flag_candidates } from '../shared/flag';
+import { icon, icons } from '../shared/icon';
+import { BetaIndicator } from '../shared/indicator';
+import { PanelHead } from '../text/head';
+import { BlendText, PanelTop, SeeMore, ViewButtons } from '../text/see_more';
+import { redirect } from './music';
+
+export function decideOracleLoad() {
+	requestAnimationFrame(() => {
+		if (ff('oracle') && useSettings.get('oracle_beta')) {
+			oracle_process();
+		}
+	});
+}
 
 export function oracle_process() {
 	log('beginning', 'oracle');
@@ -66,7 +73,8 @@ export function oracle_process() {
 	page.state.oracle_debug = {};
 
 	if (
-		!page.state.oracle_temp || !page.state.oracle_temp.id ||
+		!page.state.oracle_temp ||
+		!page.state.oracle_temp.id ||
 		!page.state.oracle_temp.page
 	) {
 		page.state.oracle_temp = {};
@@ -110,8 +118,8 @@ export function oracle_process() {
 
 	const split = window.location.pathname.split('/');
 
-	const oracle_cache = JSON.parse(localStorage.getItem('bleh_oracle_cache')) ||
-		{};
+	const oracle_cache =
+		JSON.parse(localStorage.getItem('bleh_oracle_cache')) || {};
 
 	const now = Date.now();
 
@@ -167,9 +175,7 @@ export function oracle_process() {
 		set_storage('bleh_oracle_cache', JSON.stringify(oracle_cache));
 	}
 
-	page.structure.side!.appendChild(
-		<OracleNotice />,
-	);
+	page.structure.side!.appendChild(<OracleNotice />);
 
 	const header = page.structure.container.querySelector('.page-header');
 	let releases_panel;
@@ -185,36 +191,54 @@ export function oracle_process() {
 	if (page.type == 'track' && page.subpage == 'overview') {
 		// TODO: can u tell the rest of this is copied lighterhtml?
 		releases_panel = (
-			<section class='oracle-releases'>
+			<section className='oracle-releases'>
 				<PanelTop>
 					<PanelHead icon={icons.albums} top>
 						{tl(trans.albums)}
 						<BetaIndicator />
 					</PanelHead>
 				</PanelTop>
-				<div class="source-albums">
-					<div class="source-album oracle-loading">
-						<div class="source-album-art">
-							<span class="cover-art oracle-loading">
-								<img class="empty" />
+				<div className='source-albums'>
+					<div className='source-album oracle-loading'>
+						<div className='source-album-art'>
+							<span className='cover-art oracle-loading'>
+								<img className='empty' />
 							</span>
 						</div>
-						<div class="source-album-details" data-kate-processed="true">
-							<h4 class="source-album-name placeholder-text">Album name</h4>
-							<p class="source-album-artist placeholder-text">Artist name</p>
-							<p class="source-album-stats oracle-stats placeholder-text">5 listens</p>
+						<div
+							className='source-album-details'
+							data-kate-processed='true'
+						>
+							<h4 className='source-album-name placeholder-text'>
+								Album name
+							</h4>
+							<p className='source-album-artist placeholder-text'>
+								Artist name
+							</p>
+							<p className='source-album-stats oracle-stats placeholder-text'>
+								5 listens
+							</p>
 						</div>
 					</div>
-					<div class="source-album oracle-loading">
-						<div class="source-album-art">
-							<span class="cover-art oracle-loading">
-								<img class="empty" />
+					<div className='source-album oracle-loading'>
+						<div className='source-album-art'>
+							<span className='cover-art oracle-loading'>
+								<img className='empty' />
 							</span>
 						</div>
-						<div class="source-album-details" data-kate-processed="true">
-							<h4 class="source-album-name placeholder-text">Album name</h4>
-							<p class="source-album-artist placeholder-text">Artist name</p>
-							<p class="source-album-stats oracle-stats placeholder-text">5 listens</p>
+						<div
+							className='source-album-details'
+							data-kate-processed='true'
+						>
+							<h4 className='source-album-name placeholder-text'>
+								Album name
+							</h4>
+							<p className='source-album-artist placeholder-text'>
+								Artist name
+							</p>
+							<p className='source-album-stats oracle-stats placeholder-text'>
+								5 listens
+							</p>
 						</div>
 					</div>
 				</div>
@@ -256,13 +280,15 @@ export function oracle_process() {
 		metadata = html.node`
             <div class="metadata-column">
                 <div class="metadata-group">
-                    <dt class="catalogue-metadata-heading">${tl(trans.length)
-			}</dt>
+                    <dt class="catalogue-metadata-heading">${tl(
+						trans.length,
+					)}</dt>
                     <dd class="catalogue-metadata-description placeholder-text">?? ????, ??:??</dd>
                 </div>
                 <div class="metadata-group">
-                    <dt class="catalogue-metadata-heading">${tl(trans.released)
-			}</dt>
+                    <dt class="catalogue-metadata-heading">${tl(
+						trans.released,
+					)}</dt>
                     <dd class="catalogue-metadata-description placeholder-text">? ??? ????</dd>
                 </div>
             </div>
@@ -272,67 +298,75 @@ export function oracle_process() {
 		let tracklist_view_panel;
 		tracklist_panel = html.node`
             <section class="oracle-tracks">
-                <div class="top-container" data-theme=${useSettings.get('theme')
-			}>
-                    <h2>${tl(trans.tracklist)}<span class="new-badge beta">${tl(trans.beta)
-			}</span></h2>
+                <div class="top-container" data-theme=${useSettings.get(
+					'theme',
+				)}>
+                    <h2>${tl(trans.tracklist)}<span class="new-badge beta">${tl(
+						trans.beta,
+					)}</span></h2>
                     <div class="accompany view-buttons blend blend-v2">
                         ${select({
-				values: page.state.tracklist_sources,
-				initial: settings.tracklist_source,
-				func: (val: string) => {
-					save_setting('tracklist_source', val);
-					tracklist_view_panel.setAttribute('data-view', val);
+							values: page.state.tracklist_sources,
+							initial: settings.tracklist_source,
+							func: (val: string) => {
+								save_setting('tracklist_source', val);
+								tracklist_view_panel.setAttribute(
+									'data-view',
+									val,
+								);
 
-					if (!tracklist_own_loaded) source_own_tracklist();
-				},
-				blend: true,
-			})
-			}
+								if (!tracklist_own_loaded)
+									source_own_tracklist();
+							},
+							blend: true,
+						})}
                     </div>
                     <div class="view-buttons blend blend-v2">
-                        <p class="blend-text">${tl(trans.are_these_results_accurate)
-			}</p>
+                        <p class="blend-text">${tl(
+							trans.are_these_results_accurate,
+						)}</p>
                         <button class="btn left-icon blend-v2-btn mark-incorrect" data-type="dislike" onclick=${() => {
-				report_incorrect();
-			}}>
+							report_incorrect();
+						}}>
                             ${tl(trans.report_incorrect)}
                         </button>
                         ${() => {
-				const btn = html.node`
+							const btn = html.node`
                                 <button class="btn left-icon blend-v2-btn" data-type="settings">
                                     ${tl(trans.settings)}
                                 </button>
                             `;
 
-				tippy(btn, {
-					theme: 'window',
-					content: html.node`
+							tippy(btn, {
+								theme: 'window',
+								content: html.node`
                                     <div class="dialog-settings">
                                         <div class="setting-group blend">
-                                            ${setting({ id: 'format_guest_features' })
-						}
-                                            ${setting({ id: 'show_guest_features' })
-						}
+                                            ${setting({
+												id: 'format_guest_features',
+											})}
+                                            ${setting({
+												id: 'show_guest_features',
+											})}
                                             ${setting({ id: 'count_bar_axis' })}
                                         </div>
                                     </div>
                                 `,
-					placement: 'bottom',
-					interactive: true,
-					interactiveBorder: 10,
-					trigger: 'click',
-				});
+								placement: 'bottom',
+								interactive: true,
+								interactiveBorder: 10,
+								trigger: 'click',
+							});
 
-				return btn;
-			}}
+							return btn;
+						}}
                     </div>
                 </div>
                 <div class="oracle-tracklist-view" data-view=${settings.tracklist_source} ref=${(
-				el,
-			) => tracklist_view_panel = el}>
+					el,
+				) => (tracklist_view_panel = el)}>
                     <div class="oracle-tracklist" ref=${(el) =>
-				tracklist_oracle = el} data-type="oracle">
+						(tracklist_oracle = el)} data-type="oracle">
                         <table class="chartlist chartlist--with-index chartlist--with-index--length-1 chartlist--with-artist chartlist--with-more chartlist--with-duration chartlist--with-bar">
                             <tbody>
                                 ${Array.from({ length: 14 }, track_placeholder)}
@@ -340,7 +374,7 @@ export function oracle_process() {
                         </table>
                     </div>
                     <div class="oracle-tracklist" ref=${(el) =>
-				tracklist_own = el} data-type="own">
+						(tracklist_own = el)} data-type="own">
                         <table class="chartlist chartlist--with-index chartlist--with-index--length-1 chartlist--with-artist chartlist--with-more chartlist--with-duration chartlist--with-bar">
                             <tbody>
                                 ${Array.from({ length: 14 }, track_placeholder)}
@@ -348,7 +382,7 @@ export function oracle_process() {
                         </table>
                     </div>
                     <div class="oracle-tracklist" ref=${(el) =>
-				tracklist_lfm = el} data-type="lfm" />
+						(tracklist_lfm = el)} data-type="lfm" />
                 </div>
             </section>
         `;
@@ -393,12 +427,7 @@ export function oracle_process() {
 
 					tracklist.classList.remove('chartlist--with-image');
 
-					render(
-						tracklist_own,
-						html`
-							${tracklist}
-						`,
-					);
+					render(tracklist_own, html` ${tracklist} `);
 
 					tracklist_own_loaded = true;
 				});
@@ -409,13 +438,15 @@ export function oracle_process() {
 		metadata = html.node`
             <div class="metadata-column">
                 <div class="metadata-group">
-                    <dt class="catalogue-metadata-heading">${tl(trans.origin)
-			}</dt>
+                    <dt class="catalogue-metadata-heading">${tl(
+						trans.origin,
+					)}</dt>
                     <dd class="catalogue-metadata-description placeholder-text">????</dd>
                 </div>
                 <div class="metadata-group">
-                    <dt class="catalogue-metadata-heading">${tl(trans.born)
-			}</dt>
+                    <dt class="catalogue-metadata-heading">${tl(
+						trans.born,
+					)}</dt>
                     <dd class="catalogue-metadata-description placeholder-text">? ??? ????</dd>
                 </div>
             </div>
@@ -478,7 +509,7 @@ export function oracle_process() {
 			artist.name.toLowerCase() == desired.toLowerCase() ||
 			(artist_data.type == 'id' &&
 				artist.artist.id == artist_data.name) ||
-			(artist.id == desired_id)
+			artist.id == desired_id
 		) {
 			return desired;
 		}
@@ -553,20 +584,21 @@ export function oracle_process() {
 
 		if (top_track) {
 			url = `https://musicbrainz.org/ws/2/recording?query=${encodeURIComponent(
-				`recording:"${clean_title(top_track)
-				}" AND artist:"${page.name}" AND status:Official`,
-			)
-				}`;
+				`recording:"${clean_title(
+					top_track,
+				)}" AND artist:"${page.name}" AND status:Official`,
+			)}`;
 			type = 'recording';
 		} else {
-			url = `https://musicbrainz.org/ws/2/artist?query=${encodeURIComponent(page.name)
-				}`;
+			url = `https://musicbrainz.org/ws/2/artist?query=${encodeURIComponent(
+				page.name,
+			)}`;
 		}
 
 		if (
 			page.state.oracle_temp.page &&
-			(page.name == page.state.oracle_temp.page.name &&
-				page.type == page.state.oracle_temp.page.type)
+			page.name == page.state.oracle_temp.page.name &&
+			page.type == page.state.oracle_temp.page.type
 		) {
 			log('using temporary storage', 'oracle', 'info', {
 				temp: page.state.oracle_temp,
@@ -661,26 +693,23 @@ export function oracle_process() {
 		log('using artist data', 'oracle', 'info', { artist_data });
 
 		if (page.type == 'track') {
-			url =
-				`https://musicbrainz.org/ws/2/recording?inc=release-events&query=${encodeURIComponent(
-					`recording:"${clean_title(page.name)
-					}" AND ${artist_template} AND status:Official`,
-				)
-				}`;
+			url = `https://musicbrainz.org/ws/2/recording?inc=release-events&query=${encodeURIComponent(
+				`recording:"${clean_title(
+					page.name,
+				)}" AND ${artist_template} AND status:Official`,
+			)}`;
 		} else if (page.type == 'album') {
 			url = `https://musicbrainz.org/ws/2/release?query=${encodeURIComponent(
-				`release:"${clean_title(page.name)
-				}" AND ${artist_template}`,
-			)
-				}`;
+				`release:"${clean_title(page.name)}" AND ${artist_template}`,
+			)}`;
 		}
 
 		if (page.type == 'album') {
 			if (
 				page.state.oracle_temp.page &&
-				(page.name == page.state.oracle_temp.page.name &&
-					page.sister == page.state.oracle_temp.page.sister &&
-					page.type == page.state.oracle_temp.page.type)
+				page.name == page.state.oracle_temp.page.name &&
+				page.sister == page.state.oracle_temp.page.sister &&
+				page.type == page.state.oracle_temp.page.type
 			) {
 				log('using temporary storage', 'oracle', 'info', {
 					temp: page.state.oracle_temp,
@@ -724,9 +753,9 @@ export function oracle_process() {
 		} else if (page.type == 'track') {
 			if (
 				page.state.oracle_temp.page &&
-				(page.name == page.state.oracle_temp.page.name &&
-					page.sister == page.state.oracle_temp.page.sister &&
-					page.type == page.state.oracle_temp.page.type)
+				page.name == page.state.oracle_temp.page.name &&
+				page.sister == page.state.oracle_temp.page.sister &&
+				page.type == page.state.oracle_temp.page.type
 			) {
 				log('using temporary storage', 'oracle', 'info', {
 					temp: page.state.oracle_temp,
@@ -852,8 +881,7 @@ export function oracle_process() {
 		if (tries < 1) return;
 		tries--;
 
-		const url =
-			`https://musicbrainz.org/ws/2/recording/${data.id}?inc=artist-credits+url-rels+annotation+work-level-rels+artist-rels+work-rels+releases+release-groups`;
+		const url = `https://musicbrainz.org/ws/2/recording/${data.id}?inc=artist-credits+url-rels+annotation+work-level-rels+artist-rels+work-rels+releases+release-groups`;
 
 		log(
 			`using url ${encodeURI(url)} with ${tries} tries available`,
@@ -933,17 +961,19 @@ export function oracle_process() {
 	}
 
 	function pick_best(candidates) {
-		return candidates
-			.map((recording) => ({
-				recording,
-				date: get_earliest_date(recording),
-			}))
-			.sort((a, b) => {
-				if (!a.date && !b.date) return 0;
-				if (!a.date) return 1;
-				if (!b.date) return -1;
-				return a.date - b.date;
-			})[0]?.recording || null;
+		return (
+			candidates
+				.map((recording) => ({
+					recording,
+					date: get_earliest_date(recording),
+				}))
+				.sort((a, b) => {
+					if (!a.date && !b.date) return 0;
+					if (!a.date) return 1;
+					if (!b.date) return -1;
+					return a.date - b.date;
+				})[0]?.recording || null
+		);
 	}
 
 	function oracle_pick_recording(data) {
@@ -962,8 +992,10 @@ export function oracle_process() {
 					(artist) => artist.name == 'Various Artists',
 				);
 				const official = release.status == 'Official';
-				const compilation = release['release-group']['secondary-types']
-					?.includes('Compilation');
+				const compilation =
+					release['release-group']['secondary-types']?.includes(
+						'Compilation',
+					);
 
 				return !various && official && !compilation;
 			});
@@ -981,23 +1013,28 @@ export function oracle_process() {
 		};
 
 		return (
-			try_pick((recording) =>
-				recording.disambiguation?.toLowerCase() == 'explicit'
+			try_pick(
+				(recording) =>
+					recording.disambiguation?.toLowerCase() == 'explicit',
 			) ||
 			try_pick((recording) => !recording.disambiguation) ||
 			try_pick((recording) =>
-				recording.disambiguation?.toLowerCase().includes('explicit')
+				recording.disambiguation?.toLowerCase().includes('explicit'),
 			) ||
-			try_pick((recording) =>
-				recording.disambiguation?.toLowerCase() == 'clean'
+			try_pick(
+				(recording) =>
+					recording.disambiguation?.toLowerCase() == 'clean',
 			) ||
 			try_pick((recording) => {
 				const disambig = recording.disambiguation?.toLowerCase() || '';
-				return !disambig.includes('english') &&
-					!disambig.endsWith('mv') && !recording.video;
+				return (
+					!disambig.includes('english') &&
+					!disambig.endsWith('mv') &&
+					!recording.video
+				);
 			}) ||
 			try_pick((recording) =>
-				recording.disambiguation?.toLowerCase().endsWith('mv')
+				recording.disambiguation?.toLowerCase().endsWith('mv'),
 			) ||
 			pick_best(filtered)
 		);
@@ -1025,17 +1062,16 @@ export function oracle_process() {
 			const longer = title.length > name.length ? title : name;
 			const shorter = title.length > name.length ? name : title;
 
-			const same =
-				[...shorter].filter((character, index) =>
-					longer[index] == character
-				).length;
+			const same = [...shorter].filter(
+				(character, index) => longer[index] == character,
+			).length;
 			return same / longer.length;
 		};
 
 		filtered.sort((a, b) => {
 			const rank = (release) => {
-				const type = release['release-group']?.['primary-type']
-					?.toLowerCase();
+				const type =
+					release['release-group']?.['primary-type']?.toLowerCase();
 				const digital = release.media?.[0]?.format == 'Digital Media';
 				const similar = similarity(release.title.toLowerCase());
 
@@ -1102,11 +1138,10 @@ export function oracle_process() {
 		if (best) return best;
 
 		// then streaming/bandcamp
-		best = filtered.find(
-			(release) =>
-				['streaming', 'bandcamp'].some((term) =>
-					release.disambiguation?.toLowerCase().includes(term)
-				),
+		best = filtered.find((release) =>
+			['streaming', 'bandcamp'].some((term) =>
+				release.disambiguation?.toLowerCase().includes(term),
+			),
 		);
 		if (best) return best;
 
@@ -1137,13 +1172,13 @@ export function oracle_process() {
 
 		// try anything explicit
 		best = filtered.find((release) =>
-			release.disambiguation?.toLowerCase().includes('explicit')
+			release.disambiguation?.toLowerCase().includes('explicit'),
 		);
 		if (best) return best;
 
 		// try anything clean
 		best = filtered.find((release) =>
-			release.disambiguation?.toLowerCase().includes('clean')
+			release.disambiguation?.toLowerCase().includes('clean'),
 		);
 		if (best) return best;
 
@@ -1168,8 +1203,7 @@ export function oracle_process() {
 		if (tries < 1) return;
 		tries--;
 
-		const url =
-			`https://musicbrainz.org/ws/2/release/${data.id}?inc=recordings+labels+artist-credits+url-rels+annotation+release-groups`;
+		const url = `https://musicbrainz.org/ws/2/release/${data.id}?inc=recordings+labels+artist-credits+url-rels+annotation+release-groups`;
 
 		log(
 			`using url ${encodeURI(url)} with ${tries} tries available`,
@@ -1246,8 +1280,8 @@ export function oracle_process() {
 				html`
 					<div class="loading-data-container">
 						<div class="loading-data-text failed">
-					        ${tl(trans.nothing_matches_your_search)}
-					    </div>
+							${tl(trans.nothing_matches_your_search)}
+						</div>
 					</div>
 				`,
 			);
@@ -1307,22 +1341,22 @@ export function oracle_process() {
 				html`
 					©
 					${labels.map((label, index) => {
-					let label_elem;
-					const elem = html.node`
-                        <span class="music-label" ref=${(
-						el,
-					) => (label_elem = el)}>${label.label.name}</span>${index < labels.length - 1 ? ', ' : ''
+						let label_elem;
+						const elem = html.node`
+                        <span class="music-label" ref=${(el) =>
+							(label_elem = el)}>${label.label.name}</span>${
+							index < labels.length - 1 ? ', ' : ''
 						}
                     `;
 
-					if (label.label.disambiguation != '') {
-						tippy(label_elem, {
-							content: label.label.disambiguation,
-						});
-					}
+						if (label.label.disambiguation != '') {
+							tippy(label_elem, {
+								content: label.label.disambiguation,
+							});
+						}
 
-					return elem;
-				})}
+						return elem;
+					})}
 				`,
 			);
 		}
@@ -1332,17 +1366,20 @@ export function oracle_process() {
 		const media = data.media;
 		const discs = media.filter((item) => item.tracks != null);
 
-		const result = discs.reduce((acc, disc) => {
-			acc.count += disc['track-count'];
+		const result = discs.reduce(
+			(acc, disc) => {
+				acc.count += disc['track-count'];
 
-			const length = disc.tracks.reduce((sum, track) => {
-				return sum + track.length;
-			}, 0);
+				const length = disc.tracks.reduce((sum, track) => {
+					return sum + track.length;
+				}, 0);
 
-			acc.length += length;
+				acc.length += length;
 
-			return acc;
-		}, { count: 0, length: 0 });
+				return acc;
+			},
+			{ count: 0, length: 0 },
+		);
 
 		const total_s = Math.floor(result.length / 1000);
 		const h = Math.floor(total_s / 3600);
@@ -1355,22 +1392,25 @@ export function oracle_process() {
 			metadata,
 			html`
 				<div class="metadata-group">
-					<dt class="catalogue-metadata-heading">${tl(
-				trans.length,
-			)}</dt>
-					<dd class="catalogue-metadata-description">${tl(
-				trans.value_tracks_time,
-				{ count: result.count, length },
-			)}</dd>
+					<dt class="catalogue-metadata-heading">
+						${tl(trans.length)}
+					</dt>
+					<dd class="catalogue-metadata-description">
+						${tl(trans.value_tracks_time, {
+							count: result.count,
+							length,
+						})}
+					</dd>
 				</div>
 				<div class="metadata-group">
-					<dt class="catalogue-metadata-heading">${tl(
-				trans.released,
-			)}</dt>
-					<dd class="catalogue-metadata-description">${DateTime
-					.fromISO(data.date).toLocaleString(
-						DateTime.DATE_MED,
-					)}</dd>
+					<dt class="catalogue-metadata-heading">
+						${tl(trans.released)}
+					</dt>
+					<dd class="catalogue-metadata-description">
+						${DateTime.fromISO(data.date).toLocaleString(
+							DateTime.DATE_MED,
+						)}
+					</dd>
 				</div>
 			`,
 		);
@@ -1385,10 +1425,8 @@ export function oracle_process() {
 
 		const oracle_entry = {
 			...defaults,
-			...((
-				oracle_albums.hasOwnProperty(artist) &&
-				oracle_albums[artist].hasOwnProperty(album)
-			)
+			...(oracle_albums.hasOwnProperty(artist) &&
+			oracle_albums[artist].hasOwnProperty(album)
 				? oracle_albums[artist][album]
 				: {}),
 		};
@@ -1399,9 +1437,9 @@ export function oracle_process() {
 				tracklist_oracle,
 				html`
 					<div class="loading-data-container">
-						<div class="loading-data-text failed">${tl(
-					trans.no_tracks_found_mb,
-				)}</div>
+						<div class="loading-data-text failed">
+							${tl(trans.no_tracks_found_mb)}
+						</div>
 					</div>
 				`,
 			);
@@ -1413,147 +1451,158 @@ export function oracle_process() {
 			tracklist_oracle,
 			html`
 				${discs.map((disc) =>
-				render_tracklist(disc, discs.length, artist)
-			)}
+					render_tracklist(disc, discs.length, artist),
+				)}
 			`,
 		);
 
 		function render_tracklist(disc, length, retrieved_artist) {
 			return html.node`
-                ${length > 1
-					? html.node`
+                ${
+					length > 1
+						? html.node`
                 <div class="sub-text normal disc-header">
                     <span class="bleh-icon" style="--icon: var(--mask)" />
                     ${tl(trans.disc_number, { n: disc.position })}
                 </div>
                 `
-					: ''
+						: ''
 				}
                 <table class="chartlist chartlist--with-index chartlist--with-index--length-1 chartlist--with-artist chartlist--with-more chartlist--with-duration chartlist--with-bar">
                     <tbody>
                         ${disc.tracks.map((track) => {
-					let title = fix_title(track.title);
+							let title = fix_title(track.title);
 
-					const artist_lower = fix_title(
-						track['artist-credit'][0].name,
-					).toLowerCase();
-					const title_lower = title.toLowerCase();
+							const artist_lower = fix_title(
+								track['artist-credit'][0].name,
+							).toLowerCase();
+							const title_lower = title.toLowerCase();
 
-					const track_entry = (
-						oracle_tracks.hasOwnProperty(artist_lower) &&
-						oracle_tracks[artist_lower].hasOwnProperty(
-							title_lower,
-						)
-					)
-						? oracle_tracks[artist_lower][title_lower]
-						: null;
-
-					const total_s = Math.floor(track.length / 1000);
-					const m = Math.floor(total_s / 60);
-					const s = total_s % 60;
-
-					const disambig = track.recording.disambiguation;
-					const video = track.recording.video;
-
-					if (video) return html.node``;
-
-					const artists = track['artist-credit'];
-					const inherit_guests = [];
-					const guests = [];
-					let found_feature = false;
-					let first_joinphrase;
-
-					for (let i = 1; i < artists.length; i++) {
-						const artist = artists[i];
-						const joinphrase = (artists[i - 1].joinphrase || '')
-							.trim()
-							.toLowerCase();
-
-						if (!found_feature) {
-							if (
-								['feat', 'with'].some((phrase) =>
-									joinphrase.includes(phrase)
+							const track_entry =
+								oracle_tracks.hasOwnProperty(artist_lower) &&
+								oracle_tracks[artist_lower].hasOwnProperty(
+									title_lower,
 								)
-							) {
-								found_feature = true;
-								first_joinphrase = joinphrase;
+									? oracle_tracks[artist_lower][title_lower]
+									: null;
 
-								guests.push(artist);
-							} else {
-								inherit_guests.push(artist);
+							const total_s = Math.floor(track.length / 1000);
+							const m = Math.floor(total_s / 60);
+							const s = total_s % 60;
+
+							const disambig = track.recording.disambiguation;
+							const video = track.recording.video;
+
+							if (video) return html.node``;
+
+							const artists = track['artist-credit'];
+							const inherit_guests = [];
+							const guests = [];
+							let found_feature = false;
+							let first_joinphrase;
+
+							for (let i = 1; i < artists.length; i++) {
+								const artist = artists[i];
+								const joinphrase = (
+									artists[i - 1].joinphrase || ''
+								)
+									.trim()
+									.toLowerCase();
+
+								if (!found_feature) {
+									if (
+										['feat', 'with'].some((phrase) =>
+											joinphrase.includes(phrase),
+										)
+									) {
+										found_feature = true;
+										first_joinphrase = joinphrase;
+
+										guests.push(artist);
+									} else {
+										inherit_guests.push(artist);
+									}
+								} else {
+									guests.push(artist);
+								}
 							}
-						} else {
-							guests.push(artist);
-						}
-					}
 
-					log(`${track.position}: artists`, 'oracle', 'log', {
-						artists,
-						guests,
-						inherit_guests,
-					});
-
-					if (track_entry) {
-						title = track_entry;
-					} else if (
-						oracle_entry.guests_in_title &&
-						guests.length > 0
-					) {
-						title += ` ${oracle_entry.guest_brackets != 'none' ? '(' : ''
-							}${first_joinphrase} `;
-
-						guests.forEach((artist, index) => {
-							log(`guest ${index}`, 'oracle', 'info', {
-								artist,
-							});
-							let joinphrase = artist.joinphrase || '';
-
-							if (
-								index == guests.length - 2 &&
-								oracle_entry.final_guest_separator
-							) {
-								joinphrase = oracle_entry.final_guest_separator;
-							}
-
-							title += `${fix_title(artist.name)}${joinphrase}`;
-						});
-
-						if (oracle_entry.guest_brackets != 'none') title += ')';
-					} else if (!oracle_entry.guests_in_title) {
-						inherit_guests.push(...guests);
-
-						log(
-							`${track.position}: artists, changed due to disabled title injection`,
-							'oracle',
-							'log',
-							{
+							log(`${track.position}: artists`, 'oracle', 'log', {
+								artists,
+								guests,
 								inherit_guests,
-							},
-						);
-					}
+							});
 
-					log(`${track.position}: title`, 'oracle', 'log', {
-						title,
-					});
+							if (track_entry) {
+								title = track_entry;
+							} else if (
+								oracle_entry.guests_in_title &&
+								guests.length > 0
+							) {
+								title += ` ${
+									oracle_entry.guest_brackets != 'none'
+										? '('
+										: ''
+								}${first_joinphrase} `;
 
-					const elem = html.node`
+								guests.forEach((artist, index) => {
+									log(`guest ${index}`, 'oracle', 'info', {
+										artist,
+									});
+									let joinphrase = artist.joinphrase || '';
+
+									if (
+										index == guests.length - 2 &&
+										oracle_entry.final_guest_separator
+									) {
+										joinphrase =
+											oracle_entry.final_guest_separator;
+									}
+
+									title += `${fix_title(artist.name)}${joinphrase}`;
+								});
+
+								if (oracle_entry.guest_brackets != 'none')
+									title += ')';
+							} else if (!oracle_entry.guests_in_title) {
+								inherit_guests.push(...guests);
+
+								log(
+									`${track.position}: artists, changed due to disabled title injection`,
+									'oracle',
+									'log',
+									{
+										inherit_guests,
+									},
+								);
+							}
+
+							log(`${track.position}: title`, 'oracle', 'log', {
+								title,
+							});
+
+							const elem = html.node`
                                 <tr class="chartlist-row" data-disambig=${disambig}>
                                     <td class="chartlist-index">${track.position}</td>
                                     <td class="chartlist-name">
                                         <a href="${root}music/${sanitise(
-						fix_title(
-							oracle_aliases(
-								track['artist-credit'][0],
-								page.sister,
-								artist_id,
-							),
-						),
-					)
-						}/_/${sanitise(title)
-						}" data-name=${title} data-inherit-artists=${inherit_guests.map((artist) =>
-							sanitise(fix_title(artist.name), ' ')
-						).join(';')
-						}>
+											fix_title(
+												oracle_aliases(
+													track['artist-credit'][0],
+													page.sister,
+													artist_id,
+												),
+											),
+										)}/_/${sanitise(
+											title,
+										)}" data-name=${title} data-inherit-artists=${inherit_guests
+											.map((artist) =>
+												sanitise(
+													fix_title(artist.name),
+													' ',
+												),
+											)
+											.join(';')}>
                                             ${title}
                                         </a>
                                     </td>
@@ -1568,9 +1617,8 @@ export function oracle_process() {
                                 </tr>
                             `;
 
-					return elem;
-				})
-				}
+							return elem;
+						})}
                     </tbody>
                 </table>
             `;
@@ -1616,7 +1664,13 @@ export function oracle_process() {
 								<BlendText>
 									{tl(trans.are_these_results_accurate)}
 								</BlendText>
-								<SeeMore blend iconPlacement='left' icon={icons.dislike} className='mark-incorrect' onClick={report_incorrect}>
+								<SeeMore
+									blend
+									iconPlacement='left'
+									icon={icons.dislike}
+									className='mark-incorrect'
+									onClick={report_incorrect}
+								>
 									{tl(trans.report_incorrect)}
 								</SeeMore>
 							</ViewButtons>
@@ -1624,7 +1678,7 @@ export function oracle_process() {
 						<LoadingData type='failed'>
 							{tl(trans.no_releases_found)}
 						</LoadingData>
-					</>
+					</>,
 				);
 			}
 			return;
@@ -1633,9 +1687,8 @@ export function oracle_process() {
 		// let's look thru the last.fm provided ones
 		// to possibly get listener and cover data
 		const lastfm_releases = [];
-		const lastfm_source_albums = albums_and_lyrics_row?.querySelectorAll(
-			'.source-album',
-		);
+		const lastfm_source_albums =
+			albums_and_lyrics_row?.querySelectorAll('.source-album');
 		// you may ask why im not cleaning the title here
 		// its to avoid misleading the listener count incase it tries to show
 		// the listener count for GNX (Spotify) under GNX
@@ -1711,7 +1764,7 @@ export function oracle_process() {
 				const artist = fix_title(
 					oracle_aliases(
 						release['artist-credit']?.[0] ||
-						recording['artist-credit'][0],
+							recording['artist-credit'][0],
 						page.sister,
 						'',
 					),
@@ -1727,12 +1780,8 @@ export function oracle_process() {
 
 				const oracle_entry = {
 					...defaults,
-					...((
-						oracle_albums.hasOwnProperty(artist_lower) &&
-						oracle_albums[artist_lower].hasOwnProperty(
-							title_lower,
-						)
-					)
+					...(oracle_albums.hasOwnProperty(artist_lower) &&
+					oracle_albums[artist_lower].hasOwnProperty(title_lower)
 						? oracle_albums[artist_lower][title_lower]
 						: {}),
 				};
@@ -1761,7 +1810,7 @@ export function oracle_process() {
 					(r) =>
 						r.title.toLowerCase() == title.toLowerCase() &&
 						r['artist-credit']?.[0]?.name?.toLowerCase() ==
-						artist?.toLowerCase(),
+							artist?.toLowerCase(),
 				);
 
 				// if multiple, prefer digital media pressing
@@ -1787,15 +1836,17 @@ export function oracle_process() {
 						(r) =>
 							r.title.toLowerCase() == title.toLowerCase() &&
 							r['artist-credit']?.[0]?.name.toLowerCase() ==
-							artist.toLowerCase(),
+								artist.toLowerCase(),
 					)
 				);
 			});
 
 			releases.sort((a, b) => {
 				const rank = (release) => {
-					const type = release['release-group']?.['primary-type']
-						?.toLowerCase();
+					const type =
+						release['release-group']?.[
+							'primary-type'
+						]?.toLowerCase();
 					const digital =
 						release.media?.[0]?.format == 'Digital Media';
 
@@ -1852,15 +1903,13 @@ export function oracle_process() {
 				const artist = fix_title(
 					oracle_aliases(
 						release['artist-credit']?.[0] ||
-						recording['artist-credit'][0],
+							recording['artist-credit'][0],
 						page.sister,
 					),
 				);
 
 				const match = lastfm_releases.find(
-					(r) =>
-						r.title == title &&
-						r.artist == artist,
+					(r) => r.title == title && r.artist == artist,
 				);
 
 				let plays = 0;
@@ -1877,12 +1926,7 @@ export function oracle_process() {
 						page.state.avatar_side_override,
 					);
 
-					save_hoshino_artwork(
-						artwork,
-						title,
-						artist,
-						plays,
-					);
+					save_hoshino_artwork(artwork, title, artist, plays);
 				} else {
 					const entry = load_hoshino_artwork(title, artist);
 
@@ -1900,8 +1944,9 @@ export function oracle_process() {
 						);
 
 						fetch(
-							`${root}music/${sanitise(artist)}/${sanitise(title)
-							}/`,
+							`${root}music/${sanitise(artist)}/${sanitise(
+								title,
+							)}/`,
 						)
 							.then((res) => {
 								if (!res.ok) {
@@ -1978,17 +2023,31 @@ export function oracle_process() {
 								<BlendText>
 									{tl(trans.are_these_results_accurate)}
 								</BlendText>
-								<SeeMore blend iconPlacement='left' icon={icons.dislike} className='mark-incorrect' onClick={report_incorrect}>
+								<SeeMore
+									blend
+									iconPlacement='left'
+									icon={icons.dislike}
+									className='mark-incorrect'
+									onClick={report_incorrect}
+								>
 									{tl(trans.report_incorrect)}
 								</SeeMore>
 							</ViewButtons>
 						</PanelTop>
-						<div class={page.subpage == 'overview'
-							? 'source-albums-container'
-							: 'resource-list-container'}>
-							<div class={page.subpage == 'overview'
-								? 'source-albums'
-								: 'resource-list--release-list'}>
+						<div
+							class={
+								page.subpage == 'overview'
+									? 'source-albums-container'
+									: 'resource-list-container'
+							}
+						>
+							<div
+								class={
+									page.subpage == 'overview'
+										? 'source-albums'
+										: 'resource-list--release-list'
+								}
+							>
 								{releases.map((release, index) => {
 									log('release', 'oracle', 'log', {
 										release,
@@ -1997,7 +2056,7 @@ export function oracle_process() {
 									const artist = fix_title(
 										oracle_aliases(
 											release['artist-credit']?.[0] ||
-											recording['artist-credit'][0],
+												recording['artist-credit'][0],
 											page.sister,
 										),
 									);
@@ -2009,7 +2068,10 @@ export function oracle_process() {
 										other: tl(trans.other),
 									};
 
-									let type = release['release-group']['primary-type'];
+									let type =
+										release['release-group'][
+											'primary-type'
+										];
 									if (type && type.toLowerCase() in types) {
 										type = types[type.toLowerCase()];
 									}
@@ -2033,7 +2095,9 @@ export function oracle_process() {
 
 									let title_elem;
 									let artist_elem;
-									if (useSettings.get('format_guest_features')) {
+									if (
+										useSettings.get('format_guest_features')
+									) {
 										const formatted = name_includes(
 											title,
 											artist,
@@ -2042,13 +2106,11 @@ export function oracle_process() {
 										title_elem = html.node`<a class="smart-title">${smart_title(
 											formatted.song_title,
 											formatted.song_tags,
-										)
-											}</a>`;
+										)}</a>`;
 										artist_elem = html.node`${smart_artists(
 											formatted.song_artist,
 											formatted.song_guests,
-										)
-											}`;
+										)}`;
 									} else {
 										title_elem = romanise(
 											correct_item_by_artist(
@@ -2067,42 +2129,47 @@ export function oracle_process() {
 										elem = html.node`
                                         <div class="source-album js-link-block link-block-cover-link">
                                             <div class="source-album-art" ref=${(
-											el,
-										) => artwork_container = el}>
-                                                ${artwork
-												? html.node`
+												el,
+											) => (artwork_container = el)}>
+                                                ${
+													artwork
+														? html.node`
                                                     <span class="cover-art">
                                                         <img src=${artwork} alt=${title} loading="lazy">
                                                     </span>
                                                 `
-												: html.node`
+														: html.node`
                                                     <span class="cover-art">
                                                         <img class="missing-album" />
                                                     </span>
                                                 `
-											}
+												}
                                             </div>
                                             <div class="source-album-details" data-kate-processed="true">
                                                 <h4 class="source-album-name">${title_elem}</h4>
                                                 <p class="source-album-artist">${artist_elem}</p>
                                                 <p class="source-album-stats oracle-stats" ref=${(
-												el,
-											) => (stats = el)}>
+													el,
+												) => (stats = el)}>
                                                     <span class="oracle-stat type">${type}</span>
-                                                    ${match
-												? html.node`
+                                                    ${
+														match
+															? html.node`
                                                         <span class="oracle-stat plays">
                                                             <span class="bleh-icon" />
-                                                            ${plays.toLocaleString(lang)
-													}
+                                                            ${plays.toLocaleString(
+																lang,
+															)}
                                                         </span>
                                                     `
-												: ''
-											}
+															: ''
+													}
                                                 </p>
-                                                <a class="js-link-block-cover-link link-block-cover-link" href="${root}music/${sanitise(artist)
-											}/${sanitise(title)
-											}" tabindex="-1" aria-hidden="true" />
+                                                <a class="js-link-block-cover-link link-block-cover-link" href="${root}music/${sanitise(
+													artist,
+												)}/${sanitise(
+													title,
+												)}" tabindex="-1" aria-hidden="true" />
                                             </div>
                                         </div>
                                     `;
@@ -2113,45 +2180,51 @@ export function oracle_process() {
                                                 <h3 class="resource-list--release-list-item-name">${title_elem}</h3>
                                                 <p class="resource-list--release-list-item-artist">${artist_elem}</p>
                                                 <p class="resource-list--release-list-item-aux-text resource-list--release-list-item-listeners oracle-stats" ref=${(
-											el,
-										) => stats = el}>
+													el,
+												) => (stats = el)}>
                                                     <span class="oracle-stat type">${type}</span>
-                                                    ${match
-												? html.node`
+                                                    ${
+														match
+															? html.node`
                                                         <span class="oracle-stat plays">
                                                             <span class="bleh-icon" />
-                                                            ${plays.toLocaleString(lang)
-													}
+                                                            ${plays.toLocaleString(
+																lang,
+															)}
                                                         </span>
                                                     `
-												: ''
-											}
+															: ''
+													}
                                                 </p>
                                                 <p class="resource-list--release-list-item-aux-text">
                                                     ${tl(trans.count_tracks, {
-												c: release['track-count'],
-											})
-											}
+														c: release[
+															'track-count'
+														],
+													})}
                                                 </p>
                                                 <div class="media-item" ref=${(
-												el,
-											) => artwork_container = el}>
-                                                    ${artwork
-												? html.node`
+													el,
+												) => (artwork_container = el)}>
+                                                    ${
+														artwork
+															? html.node`
                                                         <span class="resource-list--release-list-item-image cover-art">
                                                             <img src=${artwork} alt=${title}>
                                                         </span>
                                                     `
-												: html.node`
+															: html.node`
                                                         <span class="resource-list--release-list-item-image cover-art">
                                                             <img class="missing-album" />
                                                         </span>
                                                     `
-											}
+													}
                                                 </div>
-                                                <a class="js-link-block-cover-link link-block-cover-link" href="${root}music/${sanitise(artist)
-											}/${sanitise(title)
-											}" tabindex="-1" aria-hidden="true" />
+                                                <a class="js-link-block-cover-link link-block-cover-link" href="${root}music/${sanitise(
+													artist,
+												)}/${sanitise(
+													title,
+												)}" tabindex="-1" aria-hidden="true" />
                                             </div>
                                         </div>
                                     `;
@@ -2172,7 +2245,7 @@ export function oracle_process() {
 								})}
 							</div>
 						</div>
-					</>
+					</>,
 				);
 			}
 
@@ -2180,8 +2253,9 @@ export function oracle_process() {
 			if (recording.disambiguation == 'explicit') {
 				artist_elem.insertBefore(
 					html.node`
-                    <span class="track-explicit icon">${tl(trans.explicit)
-						}</span>
+                    <span class="track-explicit icon">${tl(
+						trans.explicit,
+					)}</span>
                 `,
 					artist_elem.firstChild,
 				);
@@ -2196,7 +2270,7 @@ export function oracle_process() {
 						<LoadingData type='failed'>
 							{tl(trans.no_releases_found)}
 						</LoadingData>
-					</>
+					</>,
 				);
 			}
 		}
@@ -2235,8 +2309,8 @@ export function oracle_process() {
 				html`
 					${type}
 					<span class="oracle-stat plays">
-					    <span class="bleh-icon" />
-					    ${entry.listeners.toLocaleString(lang)}
+						<span class="bleh-icon" />
+						${entry.listeners.toLocaleString(lang)}
 					</span>
 				`,
 			);
@@ -2321,8 +2395,8 @@ export function oracle_process() {
 					html`
 						${type}
 						<span class="oracle-stat plays">
-						    <span class="bleh-icon" />
-						    ${listeners?.title.toLocaleString(lang)}
+							<span class="bleh-icon" />
+							${listeners?.title.toLocaleString(lang)}
 						</span>
 					`,
 				);
@@ -2353,8 +2427,9 @@ export function oracle_process() {
 			info_panel?.after(html.node`
                 <section class="oracle-error">
                     <div class="alert alert-error">
-                        oracle: ${response.message ? response.message : response
-				}
+                        oracle: ${
+							response.message ? response.message : response
+						}
                     </div>
                 </section>
             `);
@@ -2364,7 +2439,7 @@ export function oracle_process() {
 		let text = response.responseText;
 		try {
 			text = JSON.parse(response.responseText)?.error;
-		} catch { }
+		} catch {}
 
 		info_panel?.after(html.node`
             <section class="oracle-error">
@@ -2379,8 +2454,7 @@ export function oracle_process() {
 		if (tries < 1) return;
 		tries--;
 
-		const url =
-			`https://musicbrainz.org/ws/2/artist/${data.id}?inc=artist-credits+url-rels+annotation+artist-rels+work-rels+label-rels+release-groups`;
+		const url = `https://musicbrainz.org/ws/2/artist/${data.id}?inc=artist-credits+url-rels+annotation+artist-rels+work-rels+label-rels+release-groups`;
 
 		log(
 			`using url ${encodeURI(url)} with ${tries} tries available`,
@@ -2456,12 +2530,14 @@ export function oracle_process() {
 		const begin = data['begin-area'];
 		const end = data['end-area'];
 
-		const begin_code = begin && begin['iso-3166-2-codes']
-			? begin['iso-3166-2-codes'][0]?.split('-')[0]
-			: null;
-		const end_code = end && end['iso-3166-2-codes']
-			? end['iso-3166-2-codes'][0]?.split('-')[0]
-			: null;
+		const begin_code =
+			begin && begin['iso-3166-2-codes']
+				? begin['iso-3166-2-codes'][0]?.split('-')[0]
+				: null;
+		const end_code =
+			end && end['iso-3166-2-codes']
+				? end['iso-3166-2-codes'][0]?.split('-')[0]
+				: null;
 
 		const artists_seen = new Set();
 		const artists = data.relations
@@ -2490,8 +2566,8 @@ export function oracle_process() {
 		console.info(
 			'labels',
 			labels,
-			data.relations.filter((relation) =>
-				relation['target-type'] == 'label'
+			data.relations.filter(
+				(relation) => relation['target-type'] == 'label',
 			),
 		);
 
@@ -2499,184 +2575,206 @@ export function oracle_process() {
 			metadata!,
 			html`
 				<div class="metadata-column">
-				    ${area
-					? html.node`
+					${
+						area
+							? html.node`
                 <div class="metadata-group">
-                    <dt class="catalogue-metadata-heading">${tl(trans.origin)
-						}</dt>
+                    <dt class="catalogue-metadata-heading">${tl(
+						trans.origin,
+					)}</dt>
                     <dd class="catalogue-metadata-description has-flag">
                         ${flag(area_code)}
                         ${area_name}
                     </dd>
                 </div>
                 `
-					: ''}
-				    ${data.type == 'Person'
-					? html.node`
-                    ${lifespan.begin
+							: ''
+					}
+					${
+						data.type == 'Person'
 							? html.node`
-                    <div class="metadata-group ${begin_code || begin ? 'has-secondary-info' : ''
-								}">
-                        <dt class="catalogue-metadata-heading">${tl(trans.born)
-								}</dt>
+                    ${
+						lifespan.begin
+							? html.node`
+                    <div class="metadata-group ${
+						begin_code || begin ? 'has-secondary-info' : ''
+					}">
+                        <dt class="catalogue-metadata-heading">${tl(
+							trans.born,
+						)}</dt>
                         <dd class="catalogue-metadata-description has-age">
                             ${DateTime.fromISO(lifespan.begin).toLocaleString(
-									DateTime.DATE_MED,
-								)
-								}
-                            ${!lifespan.end
-									? html.node`<span class="artist-age">(${age(lifespan.begin)
-										})</span>`
+								DateTime.DATE_MED,
+							)}
+                            ${
+								!lifespan.end
+									? html.node`<span class="artist-age">(${age(
+											lifespan.begin,
+										)})</span>`
 									: ''
-								}
+							}
                         </dd>
-                        ${begin_code
-									? html.node`
+                        ${
+							begin_code
+								? html.node`
                         <dd class="catalogue-metadata-description has-flag secondary-info">
                             ${flag(begin_code)}
                             ${begin.name}
                         </dd>
                         `
-									: begin
-										? html.node`
+								: begin
+									? html.node`
                         <dd class="catalogue-metadata-description has-flag secondary-info">
                             ${flag(area_code)}
                             ${begin.name}
                         </dd>
                         `
-										: ''
-								}
+									: ''
+						}
                     </div>
                     `
 							: ''
-						}
-                    ${lifespan.end
+					}
+                    ${
+						lifespan.end
 							? html.node`
-                    <div class="metadata-group ${end_code || end ? 'has-secondary-info' : ''
-								}">
-                        <dt class="catalogue-metadata-heading">${tl(trans.died)
-								}</dt>
+                    <div class="metadata-group ${
+						end_code || end ? 'has-secondary-info' : ''
+					}">
+                        <dt class="catalogue-metadata-heading">${tl(
+							trans.died,
+						)}</dt>
                         <dd class="catalogue-metadata-description has-age">
                             ${DateTime.fromISO(lifespan.end).toLocaleString(
-									DateTime.DATE_MED,
-								)
-								}
-                            <span class="artist-age">(${age(lifespan.begin, lifespan.end)
-								})</span>
+								DateTime.DATE_MED,
+							)}
+                            <span class="artist-age">(${age(
+								lifespan.begin,
+								lifespan.end,
+							)})</span>
                         </dd>
-                        ${end_code
-									? html.node`
+                        ${
+							end_code
+								? html.node`
                         <dd class="catalogue-metadata-description has-flag secondary-info">
                             ${flag(end_code)}
                             ${end.name}
                         </dd>
                         `
-									: end
-										? html.node`
+								: end
+									? html.node`
                         <dd class="catalogue-metadata-description has-flag secondary-info">
                             ${flag(area_code)}
                             ${end.name}
                         </dd>
                         `
-										: ''
-								}
+									: ''
+						}
                     </div>
                     `
 							: ''
-						}
+					}
                 `
-					: html.node`
-                    ${lifespan.begin
+							: html.node`
+                    ${
+						lifespan.begin
 							? html.node`
-                    <div class="metadata-group ${begin_code || begin ? 'has-secondary-info' : ''
-								}">
-                        <dt class="catalogue-metadata-heading">${tl(trans.formed)
-								}</dt>
+                    <div class="metadata-group ${
+						begin_code || begin ? 'has-secondary-info' : ''
+					}">
+                        <dt class="catalogue-metadata-heading">${tl(
+							trans.formed,
+						)}</dt>
                         <dd class="catalogue-metadata-description has-age">
                             ${DateTime.fromISO(lifespan.begin).toLocaleString(
-									DateTime.DATE_MED,
-								)
-								}
+								DateTime.DATE_MED,
+							)}
                         </dd>
-                        ${begin_code
-									? html.node`
+                        ${
+							begin_code
+								? html.node`
                         <dd class="catalogue-metadata-description has-flag secondary-info">
                             ${flag(begin_code)}
                             ${begin.name}
                         </dd>
                         `
-									: begin
-										? html.node`
+								: begin
+									? html.node`
                         <dd class="catalogue-metadata-description has-flag secondary-info">
                             ${flag(area_code)}
                             ${begin.name}
                         </dd>
                         `
-										: ''
-								}
+									: ''
+						}
                     </div>
                     `
 							: ''
-						}
-                    ${lifespan.end
+					}
+                    ${
+						lifespan.end
 							? html.node`
-                    <div class="metadata-group ${end_code || end ? 'has-secondary-info' : ''
-								}">
-                        <dt class="catalogue-metadata-heading">${tl(trans.ended)
-								}</dt>
+                    <div class="metadata-group ${
+						end_code || end ? 'has-secondary-info' : ''
+					}">
+                        <dt class="catalogue-metadata-heading">${tl(
+							trans.ended,
+						)}</dt>
                         <dd class="catalogue-metadata-description has-age">
                             ${DateTime.fromISO(lifespan.end).toLocaleString(
-									DateTime.DATE_MED,
-								)
-								}
+								DateTime.DATE_MED,
+							)}
                         </dd>
-                        ${end_code
-									? html.node`
+                        ${
+							end_code
+								? html.node`
                         <dd class="catalogue-metadata-description has-flag secondary-info">
                             ${flag(end_code)}
                             ${end.name}
                         </dd>
                         `
-									: end
-										? html.node`
+								: end
+									? html.node`
                         <dd class="catalogue-metadata-description has-flag secondary-info">
                             ${flag(area_code)}
                             ${end.name}
                         </dd>
                         `
-										: ''
-								}
+									: ''
+						}
                     </div>
                     `
 							: ''
-						}
-                    ${artists.length > 0
+					}
+                    ${
+						artists.length > 0
 							? html.node`
                     <div class="metadata-group">
-                        <dt class="catalogue-metadata-heading">${tl(trans.artists)
-								}</dt>
+                        <dt class="catalogue-metadata-heading">${tl(
+							trans.artists,
+						)}</dt>
                         <dd class="catalogue-metadata-description group-artist-list">
                             ${artists.map((artist, i) => {
-									const last = i == artists.length - 1;
-									console.info('group artist', artist);
+								const last = i == artists.length - 1;
+								console.info('group artist', artist);
 
-									return html.node`
+								return html.node`
                                     <span class="group-artist">
-                                        <a class="group-artist-link" href="${root}music/${redirect()}${sanitise(artist.artist.name)
-										}">${romanise(
+                                        <a class="group-artist-link" href="${root}music/${redirect()}${sanitise(
+											artist.artist.name,
+										)}">${romanise(
 											correct_artist(artist.artist.name),
-										)
-										}</a>${!last ? ',' : ''}
+										)}</a>${!last ? ',' : ''}
                                     </span>
                                 `;
-								})
-								}
+							})}
                         </dd>
                     </div>
                     `
 							: ''
-						}
-                `}
+					}
+                `
+					}
 				</div>
 			`,
 		);
@@ -2687,22 +2785,22 @@ export function oracle_process() {
 				html`
 					©
 					${labels.map((label, index) => {
-					let label_elem;
-					const elem = html.node`
-                        <span class="music-label" ref=${(
-						el,
-					) => (label_elem = el)}>${label.label.name}</span>${index < labels.length - 1 ? ', ' : ''
+						let label_elem;
+						const elem = html.node`
+                        <span class="music-label" ref=${(el) =>
+							(label_elem = el)}>${label.label.name}</span>${
+							index < labels.length - 1 ? ', ' : ''
 						}
                     `;
 
-					if (label.label.disambiguation != '') {
-						tippy(label_elem, {
-							content: label.label.disambiguation,
-						});
-					}
+						if (label.label.disambiguation != '') {
+							tippy(label_elem, {
+								content: label.label.disambiguation,
+							});
+						}
 
-					return elem;
-				})}
+						return elem;
+					})}
 				`,
 			);
 		}
@@ -2790,8 +2888,7 @@ function parse(value: {}, key: string, type: string) {
 
 function oracle_request(type = 'albums', send_notify = false) {
 	const xhr = new XMLHttpRequest();
-	const url =
-		`https://katelyynn.github.io/oracle/${type}.json?${Math.random()}`;
+	const url = `https://katelyynn.github.io/oracle/${type}.json?${Math.random()}`;
 	xhr.open('GET', url, true);
 
 	xhr.onload = function () {
@@ -2901,10 +2998,19 @@ export function oracle_credits() {
 
 	modal({
 		id: 'oracle_credits',
-		title: tl(trans.credits_for_value, { v: <i>{romanise(correct_item_by_artist(page.name, page.sister))}</i> }),
+		title: tl(trans.credits_for_value, {
+			v: (
+				<i>
+					{romanise(correct_item_by_artist(page.name, page.sister))}
+				</i>
+			),
+		}),
 		body: (
-			<OracleCredits name={page.name} credits={list(flatten(relations))} />
-		)
+			<OracleCredits
+				name={page.name}
+				credits={list(flatten(relations))}
+			/>
+		),
 	});
 }
 
@@ -2918,8 +3024,8 @@ export function oracle_debug() {
 		body: html.node`
             <div class="setting-group">
                 ${Object.entries(debug).map(([item, val]) => {
-			let va;
-			const entry = html.node`
+					let va;
+					const entry = html.node`
                         <div class="setting" data-type="info">
                             <div class="heading">
                                 <h5>${item}</h5>
@@ -2930,14 +3036,15 @@ export function oracle_debug() {
                         </tr>
                     `;
 
-			if (item == 'artist') {
-				render(
-					va,
-					html`
-							<p>type: ${val.type}</p>
-							<p>name: ${val.name}</p>
-							${val.type == 'id'
-							? html.node`
+					if (item == 'artist') {
+						render(
+							va,
+							html`
+								<p>type: ${val.type}</p>
+								<p>name: ${val.name}</p>
+								${
+									val.type == 'id'
+										? html.node`
                                 <a
                                     class="see-more"
                                     href="https://musicbrainz.org/artist/${val.name}"
@@ -2945,57 +3052,61 @@ export function oracle_debug() {
                                     >view</a
                                 >
                                 `
-							: ''}
-						`,
-				);
-			} else if (item == 'release_id') {
-				render(
-					va,
-					html`
-							<p>${val}</p>
-							<a
-								class="see-more"
-								href="https://musicbrainz.org/release/${val}"
-								target="_blank"
-							>view</a>
-						`,
-				);
-			} else if (item == 'recording_id') {
-				render(
-					va,
-					html`
-							<p>${val}</p>
-							<a
-								class="see-more"
-								href="https://musicbrainz.org/recording/${val}"
-								target="_blank"
-							>view</a>
-						`,
-				);
-			} else if (item == 'artist_id') {
-				render(
-					va,
-					html`
-							<p>${val}</p>
-							<a
-								class="see-more"
-								href="https://musicbrainz.org/artist/${val}"
-								target="_blank"
-							>view</a>
-						`,
-				);
-			}
+										: ''
+								}
+							`,
+						);
+					} else if (item == 'release_id') {
+						render(
+							va,
+							html`
+								<p>${val}</p>
+								<a
+									class="see-more"
+									href="https://musicbrainz.org/release/${val}"
+									target="_blank"
+									>view</a
+								>
+							`,
+						);
+					} else if (item == 'recording_id') {
+						render(
+							va,
+							html`
+								<p>${val}</p>
+								<a
+									class="see-more"
+									href="https://musicbrainz.org/recording/${val}"
+									target="_blank"
+									>view</a
+								>
+							`,
+						);
+					} else if (item == 'artist_id') {
+						render(
+							va,
+							html`
+								<p>${val}</p>
+								<a
+									class="see-more"
+									href="https://musicbrainz.org/artist/${val}"
+									target="_blank"
+									>view</a
+								>
+							`,
+						);
+					}
 
-			return entry;
-		})
-			}
+					return entry;
+				})}
                 <div
                     class="setting"
                     data-type="info"
-                    disabled=${!oracle_artists.version ||
-			!oracle_albums.version ||
-			!oracle_tracks.version
-			}
+                    disabled=${
+						!oracle_artists.version ||
+						!oracle_albums.version ||
+						!oracle_tracks.version
+					}
                 >
                     <div class="heading">
                         <h5>${tl(trans.current_version)}</h5>
@@ -3015,10 +3126,11 @@ export function oracle_debug() {
                 <div
                     class="setting"
                     data-type="info"
-                    disabled=${!oracle_artists.version ||
-			!oracle_albums.version ||
-			!oracle_tracks.version
-			}
+                    disabled=${
+						!oracle_artists.version ||
+						!oracle_albums.version ||
+						!oracle_tracks.version
+					}
                 >
                     <div class="heading">
                         <h5>${tl(trans.manage_data)}</h5>
@@ -3048,9 +3160,8 @@ export function manage_oracle_data() {
 		body: html.node`
             <div class="data-table">
                 ${Object.entries(oracle).map(([artist, data]) =>
-			load_artist(artist, data)
-		)
-			}
+					load_artist(artist, data),
+				)}
             </div>
         `,
 		allow_scroll: true,
@@ -3063,14 +3174,13 @@ export function manage_oracle_data() {
                     <strong class="entry-header-text">${artist}</strong>
                     <div class="entry-actions">
                         <button class="btn icon danger-subtle chibi" data-type="delete" onclick=${() =>
-				delete_artist()}>${tl(trans.delete)}</button>
+							delete_artist()}>${tl(trans.delete)}</button>
                     </div>
                 </div>
                 <div class="entry-data">
                     ${Object.entries(data).map(([item, data]) =>
-					load_item(item, data, artist)
-				)
-			}
+						load_item(item, data, artist),
+					)}
                 </div>
             </div>
         `;
@@ -3092,18 +3202,20 @@ export function manage_oracle_data() {
                     <strong class="entry-header-text">${item}</strong>
                     <div class="entry-actions">
                         <button class="btn icon danger-subtle chibi" data-type="delete" onclick=${() =>
-				delete_item()}>${tl(trans.delete)}</button>
+							delete_item()}>${tl(trans.delete)}</button>
                     </div>
                 </div>
                 <div class="entry-data">
-                    ${data.album && Object.keys(data.album).length > 0
-				? load_item_data('album', data.album, item, artist)
-				: ''
-			}
-                    ${data.track && Object.keys(data.track).length > 0
-				? load_item_data('track', data.track, item, artist)
-				: ''
-			}
+                    ${
+						data.album && Object.keys(data.album).length > 0
+							? load_item_data('album', data.album, item, artist)
+							: ''
+					}
+                    ${
+						data.track && Object.keys(data.track).length > 0
+							? load_item_data('track', data.track, item, artist)
+							: ''
+					}
                 </div>
             </div>
         `;
@@ -3127,49 +3239,55 @@ export function manage_oracle_data() {
                         ${type}
                     </strong>
                     <div class="entry-subdata">
-                        ${data.date
-				? html.node`
+                        ${
+							data.date
+								? html.node`
                             <div class="entry-data-row">
                                 <strong class="entry-data-head">fetched:</strong>
-                                <p class="entry-data-text">${DateTime.fromMillis(data.date).toRelative()
-					}</p>
+                                <p class="entry-data-text">${DateTime.fromMillis(
+									data.date,
+								).toRelative()}</p>
                             </div>
                         `
-				: ''
-			}
-                        ${data.expire
-				? html.node`
+								: ''
+						}
+                        ${
+							data.expire
+								? html.node`
                             <div class="entry-data-row">
                                 <strong class="entry-data-head">expires:</strong>
-                                <p class="entry-data-text">${DateTime.fromMillis(data.expire).toRelative()
-					}</p>
+                                <p class="entry-data-text">${DateTime.fromMillis(
+									data.expire,
+								).toRelative()}</p>
                             </div>
                         `
-				: ''
-			}
+								: ''
+						}
                     </div>
                     <div class="entry-actions">
                         <button class="btn icon danger-subtle chibi" data-type="delete" onclick=${() =>
-				delete_item()}>${tl(trans.delete)}</button>
+							delete_item()}>${tl(trans.delete)}</button>
                     </div>
                 </div>
                 <div class="entry-subdata">
-                    ${data.id
-				? html.node`
+                    ${
+						data.id
+							? html.node`
                         <div class="entry-data-row">
                             <p>id: ${data.id}</p>
                         </div>
                     `
-				: ''
-			}
-                    ${data.artwork
-				? html.node`
+							: ''
+					}
+                    ${
+						data.artwork
+							? html.node`
                         <div class="entry-data-row">
                             <p>artwork</p>
                         </div>
                     `
-				: ''
-			}
+							: ''
+					}
                 </div>
             </div>
         `;
@@ -3200,8 +3318,10 @@ function report_incorrect() {
 		return;
 	}
 
-	const title = `${correct_artist(page.sister)} - ${correct_item_by_artist(page.name, page.sister)
-		}`;
+	const title = `${correct_artist(page.sister)} - ${correct_item_by_artist(
+		page.name,
+		page.sister,
+	)}`;
 	const link = window.location.href;
 
 	let sources;
@@ -3220,25 +3340,30 @@ function report_incorrect() {
 		body: html.node`
             <div class="new-scrobble-form">
                 <p class="generic-label">${tl(trans.what_did_you_expect)}</p>
-                ${sources = input({
-			type: 'textarea',
-		})}
-                <p class="form-tip">${tl(trans[`oracle_sources_tip_${page.type}`])
-			}</p>
+                ${(sources = input({
+					type: 'textarea',
+				}))}
+                <p class="form-tip">${tl(
+					trans[`oracle_sources_tip_${page.type}`],
+				)}</p>
             </div>
             <div class="modal-footer">
                 <button class="see-more cancel left-icon" onclick=${() =>
-				dialog_rm({ id: 'oracle_correction' })}>
+					dialog_rm({ id: 'oracle_correction' })}>
                     ${tl(trans.cancel)}
                 </button>
                 <div class="fill" />
                 <button class="btn primary continue" onclick=${() => {
-				open(
-					`https://github.com/katelyynn/oracle/issues/new?template=${template}&title=${sanitise(title, ' ')
-					}&link=${encodeURIComponent(link)}&sources=${sanitise(sources.value, ' ')
-					}`,
-				);
-			}}>
+					open(
+						`https://github.com/katelyynn/oracle/issues/new?template=${template}&title=${sanitise(
+							title,
+							' ',
+						)}&link=${encodeURIComponent(link)}&sources=${sanitise(
+							sources.value,
+							' ',
+						)}`,
+					);
+				}}>
                     ${tl(trans.suggest)}
                 </button>
             </div>

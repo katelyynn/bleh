@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { createRef } from 'jsx-dom';
 import { useSettings } from '@/page.tsx';
+import { createRef } from 'jsx-dom';
 
 type RadioElement = HTMLDivElement & {
 	checked: boolean;
@@ -28,7 +28,7 @@ export function Radio({
 	className,
 	interact = true,
 	checked = false,
-	menu
+	menu,
 }: RadioProps) {
 	const radio = createRef();
 	const elem = createRef();
@@ -43,11 +43,16 @@ export function Radio({
 	}
 
 	const wrap = (
-		<div class={['radio-cont', className && className]} ref={ref}>
+		<div className={['radio-cont', className && className]} ref={ref}>
 			<input type='radio' name={name} value={value} ref={radio} />
 			<button
 				type='button'
-				class={['btn', 'radio', !interact && 'no-interact', menu && 'menu-radio']}
+				className={[
+					'btn',
+					'radio',
+					!interact && 'no-interact',
+					menu && 'menu-radio',
+				]}
 				ref={elem}
 				onClick={() => {
 					if (!interact) {

@@ -7,34 +7,16 @@
 import { WithChildren } from '@/types/generic.tsx';
 import { ReactNode } from 'jsx-dom';
 
-export function ScrobbleForm({
-	children,
-}: WithChildren) {
-	return (
-		<div class='new-scrobble-form'>
-			{children}
-		</div>
-	);
+export function ScrobbleForm({ children }: WithChildren) {
+	return <div className='new-scrobble-form'>{children}</div>;
 }
 
-export function FormCombo({
-	children,
-}: WithChildren) {
-	return (
-		<div class='form-combo'>
-			{children}
-		</div>
-	);
+export function FormCombo({ children }: WithChildren) {
+	return <div className='form-combo'>{children}</div>;
 }
 
-export function FormActions({
-	children,
-}: WithChildren) {
-	return (
-		<div class='form-actions'>
-			{children}
-		</div>
-	);
+export function FormActions({ children }: WithChildren) {
+	return <div className='form-actions'>{children}</div>;
 }
 
 interface FormInnerProps {
@@ -42,23 +24,10 @@ interface FormInnerProps {
 	children: ReactNode;
 }
 
-export function FormInner({
-	span,
-	children,
-}: FormInnerProps) {
-	return (
-		<div class={['form-inner', span && 'span']}>
-			{children}
-		</div>
-	);
+export function FormInner({ span, children }: FormInnerProps) {
+	return <div className={['form-inner', span && 'span']}>{children}</div>;
 }
 
-export function GenericLabel({
-	children,
-}: WithChildren) {
-	return (
-		<p class='generic-label'>
-			{children}
-		</p>
-	);
+export function GenericLabel({ children }: WithChildren) {
+	return <p className='generic-label'>{children}</p>;
 }

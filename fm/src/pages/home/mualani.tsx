@@ -4,63 +4,106 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import {
-	handle_error,
-	register_background,
-	update_page,
-	useSettings,
-} from '@/page';
-import { auth, page } from '@/build/page';
 import { log } from '@/build/log.ts';
-import { checkup_page_structure } from '@/components/page/structure.tsx';
-import { html, render } from 'lighterhtml';
-import { notify } from '@/components/dialog/notify';
-import { download_with_progress, sanitise } from '@/build/tools';
-import { status } from '@/components/dialog/status.js';
-import { dialog, Modal, modal } from '@/components/dialog/dialog';
-import { setting } from '@/components/settings/settings';
-import { markdown, markdown_field } from '@/components/markdown/markdown';
+import { auth, page } from '@/build/page';
 import { sponsor_list } from '@/build/sponsor';
-import { create_badge, load_badges } from '@/components/shared/badge';
-import { clamp_lit, clamp_sat, rgb_to_oklch } from '@/build/tools';
-import { avatar } from '@/components/shared/avatar';
-import { click_indicator } from '@/components/shared/indicator';
-import { createRef, ReactNode } from 'jsx-dom';
-import { SettingGroup } from '@/components/settings/group.tsx';
-import { SettingAction } from '@/components/settings/provider/action.tsx';
-import { SettingInfo } from '@/components/settings/provider/info.tsx';
-import { Switch } from '@/components/settings/clickables/switch.tsx';
-import { Checkbox } from '@/components/settings/clickables/checkbox.tsx';
-import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
-import { Button } from '@/components/button/button.tsx';
-import { SeeMore } from '@/components/text/see_more.tsx';
-import { Keybind } from '@/components/settings/clickables/keybind.tsx';
-import { Input } from '@/components/input/input.tsx';
-import { SettingInput } from '@/components/settings/provider/input.tsx';
-import { SettingKeybind } from '@/components/settings/provider/keybind.tsx';
-import { SettingTheme } from '@/components/settings/provider/theme.tsx';
-import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
-import { Select, SelectOption } from '@/components/select/select.tsx';
-import { SettingSelect } from '@/components/settings/provider/select.tsx';
-import { select_prepare_list } from '@/components/settings/select.ts';
-import { tl, trans } from '@/build/trans.ts';
-import { Range } from '@/components/range/range.tsx';
-import { SettingRange } from '@/components/settings/provider/range.tsx';
 import {
-	ColourSwatch,
-	SettingColour,
-} from '@/components/settings/provider/colour.tsx';
-import { colour_type } from '@/components/settings/swatch.ts';
-import { DateTime } from 'luxon';
-import { SettingRadio } from '@/components/settings/provider/radio.tsx';
+	clamp_lit,
+	clamp_sat,
+	download_with_progress,
+	rgb_to_oklch,
+	sanitise,
+} from '@/build/tools';
+import { tl, trans } from '@/build/trans.ts';
+import { TopAlbum } from '@/components/album/top_album.tsx';
+import {
+	AvatarDecoration,
+	decorations,
+} from '@/components/avatar/decoration.tsx';
+import { Button } from '@/components/button/button.tsx';
+import { InboxButton } from '@/components/button/inbox';
+import { HeatmapDates } from '@/components/date/heatmap';
+import { HybridTimeframePicker } from '@/components/date/timeframe.tsx';
+import { dialog, Modal, modal } from '@/components/dialog/dialog';
+import { notify } from '@/components/dialog/notify';
+import { status } from '@/components/dialog/status.js';
+import { EventSmallCalendar } from '@/components/event/icon';
+import { EventItem } from '@/components/event/item.tsx';
+import { Input } from '@/components/input/input.tsx';
+import { LoadingState } from '@/components/loading/loading';
+import {
+	LyricsSnippet,
+	LyricsSnippetPlaceholder,
+} from '@/components/lyrics/lyrics';
+import { MarkdownField } from '@/components/markdown/field.tsx';
+import { markdown, markdown_field } from '@/components/markdown/markdown';
+import {
+	MarkdownUsage,
+	MarkdownUsageItem,
+} from '@/components/markdown/usage.tsx';
+import {
+	MenuContents,
+	MenuLabel,
+	MenuSeparator,
+} from '@/components/menu/menu.tsx';
+import { ComparisonBars } from '@/components/minis/compare.tsx';
+import { Listen, ListenBoard } from '@/components/music/listen.tsx';
+import { validWordmarks, Wordmark } from '@/components/music/wordmark';
+import { NewsTitle } from '@/components/news/news.tsx';
+import { OracleCredits } from '@/components/oracle/credits';
+import { PageHeaderPosition, PositionNumber } from '@/components/page/header';
+import { checkup_page_structure } from '@/components/page/structure.tsx';
+import { ProfileStreak } from '@/components/profile/streak.tsx';
+import { ProfileTaste } from '@/components/profile/taste';
+import { Range } from '@/components/range/range.tsx';
+import { Carousel } from '@/components/select/carousel.tsx';
+import { Select, SelectOption } from '@/components/select/select.tsx';
+import { UserSelect } from '@/components/select/user.tsx';
+import { Checkbox } from '@/components/settings/clickables/checkbox.tsx';
+import { Keybind } from '@/components/settings/clickables/keybind.tsx';
 import {
 	List,
 	ListAdd,
 	ListCandidate,
 	ListItem,
 } from '@/components/settings/clickables/list.tsx';
+import { Switch } from '@/components/settings/clickables/switch.tsx';
+import { SettingGroup } from '@/components/settings/group.tsx';
+import { ProfileSidebar } from '@/components/settings/previews/profile_sidebar.tsx';
+import { SettingAction } from '@/components/settings/provider/action.tsx';
+import { SettingCheckbox } from '@/components/settings/provider/checkbox.tsx';
+import {
+	ColourSwatch,
+	SettingColour,
+} from '@/components/settings/provider/colour.tsx';
+import { SettingInfo } from '@/components/settings/provider/info.tsx';
+import { SettingInput } from '@/components/settings/provider/input.tsx';
+import { SettingKeybind } from '@/components/settings/provider/keybind.tsx';
 import { SettingList } from '@/components/settings/provider/list.tsx';
-import { EventItem } from '@/components/event/item.tsx';
+import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox.tsx';
+import { MenuRadio } from '@/components/settings/provider/menu/radio';
+import { MenuRange } from '@/components/settings/provider/menu/range';
+import { MenuSwitch } from '@/components/settings/provider/menu/switch';
+import { ProfileAccent } from '@/components/settings/provider/profile_accent.tsx';
+import { ProfileBanner } from '@/components/settings/provider/profile_banner.tsx';
+import {
+	convert_name_fonts,
+	convert_name_styles,
+	NameStyles,
+	ProfileName,
+} from '@/components/settings/provider/profile_name.tsx';
+import { SettingRadio } from '@/components/settings/provider/radio.tsx';
+import { SettingRange } from '@/components/settings/provider/range.tsx';
+import { SettingSelect } from '@/components/settings/provider/select.tsx';
+import { SettingSwitch } from '@/components/settings/provider/switch.tsx';
+import { SettingTheme } from '@/components/settings/provider/theme.tsx';
+import { select_prepare_list } from '@/components/settings/select.ts';
+import { setting } from '@/components/settings/settings';
+import { keys } from '@/components/settings/storage.ts';
+import { colour_type } from '@/components/settings/swatch.ts';
+import { avatar } from '@/components/shared/avatar';
+import { create_badge, load_badges } from '@/components/shared/badge';
+import { Flag } from '@/components/shared/flag.tsx';
 import {
 	CancelIcon,
 	Icon,
@@ -69,54 +112,28 @@ import {
 	PlusIcon,
 	SaveIcon,
 } from '@/components/shared/icon.tsx';
-import { Flag } from '@/components/shared/flag.tsx';
-import { TopAlbum } from '@/components/album/top_album.tsx';
-import { Tabbed } from '@/components/tab/tabbed.tsx';
-import { ProfileStreak } from '@/components/profile/streak.tsx';
-import { Alert } from '@/components/text/alert.tsx';
-import { MarkdownField } from '@/components/markdown/field.tsx';
-import { profile_bio_markdown_settings } from '@/pages/profile/about.tsx';
-import { ProfileBanner } from '@/components/settings/provider/profile_banner.tsx';
-import { ProfileAccent } from '@/components/settings/provider/profile_accent.tsx';
-import { Carousel } from '@/components/select/carousel.tsx';
-import {
-	convert_name_fonts,
-	convert_name_styles,
-	NameStyles,
-	ProfileName,
-} from '@/components/settings/provider/profile_name.tsx';
-import { NewsTitle } from '@/components/news/news.tsx';
-import { HybridTimeframePicker } from '@/components/date/timeframe.tsx';
+import { click_indicator } from '@/components/shared/indicator';
 import { Tooltip } from '@/components/shared/tooltips.tsx';
 import {
-	MarkdownUsage,
-	MarkdownUsageItem,
-} from '@/components/markdown/usage.tsx';
-import { MenuContents } from '@/components/menu/menu.tsx';
-import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox.tsx';
-import { ProfileSidebar } from '@/components/settings/previews/profile_sidebar.tsx';
-import { UserSelect } from '@/components/select/user.tsx';
-import { Listen, ListenBoard } from '@/components/music/listen.tsx';
-import { ComparisonBars } from '@/components/minis/compare.tsx';
-import { keys } from '@/components/settings/storage.ts';
-import { useSeasons } from '@/page.tsx';
-import {
-	AvatarDecoration,
-	decorations,
-} from '@/components/avatar/decoration.tsx';
-import { HeatmapDates } from '@/components/date/heatmap';
-import { OracleCredits } from '@/components/oracle/credits';
-import { ProfileSummaryBlock, ProfileSummaryBlocks } from '@/components/summary/block';
-import { MenuRadio } from '@/components/settings/provider/menu/radio';
-import { validWordmarks, Wordmark } from '@/components/music/wordmark';
-import { PageHeaderPosition, PositionNumber } from '@/components/page/header';
-import { ProfileTaste } from '@/components/profile/taste';
-import { EventSmallCalendar } from '@/components/event/icon';
+	ProfileSummaryBlock,
+	ProfileSummaryBlocks,
+} from '@/components/summary/block';
+import { Tabbed } from '@/components/tab/tabbed.tsx';
+import { Alert } from '@/components/text/alert.tsx';
+import { SeeMore } from '@/components/text/see_more.tsx';
 import { TextFlip } from '@/components/text/text_flip';
-import { InboxButton } from '@/components/button/inbox';
 import { Track, Tracklist } from '@/components/track/track';
-import { LyricsSnippet, LyricsSnippetPlaceholder } from '@/components/lyrics/lyrics';
-import { PanelHead } from '@/components/text/head';
+import {
+	handle_error,
+	register_background,
+	update_page,
+	useSettings,
+} from '@/page';
+import { useSeasons } from '@/page.tsx';
+import { profile_bio_markdown_settings } from '@/pages/profile/about.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
+import { DateTime } from 'luxon';
 
 export function mualani() {
 	page.structure.container = document.body.querySelector('.page-content');
@@ -124,7 +141,7 @@ export function mualani() {
 		page.structure.row = page.structure.container.querySelector('.row');
 		page.structure.main = page.structure.row.querySelector('.col-main');
 		page.structure.side = page.structure.row.querySelector('.col-sidebar');
-	} catch (e) {
+	} catch {
 		log('unable to find elements', 'page structure');
 	}
 
@@ -158,8 +175,6 @@ export function mualani() {
 		allow_alignment: true,
 		allow_lists: true,
 	};
-
-	let md_body_links;
 
 	const colours = [
 		[0, 0, 0],
@@ -239,8 +254,8 @@ export function mualani() {
 	const lyricSamples = [
 		`Dayglow\nShe doesn't notice much\nTalk slow\nBreak the bottom out love\nIt's so cold\nI want to follow you home\n\nDayglow\nShe doesn't notice much\nBread molds\nPass the spoons around love\nIt's so cold\nI want to follow you home\n\nDown and again\nTake him off me\nRead and pretend\nPretty soon I'll be there soon\nI'll be there soon\n\nDayglow\nShe doesn't notice much\nWind blows\nShe takes time to come find\nIt's so cold\nI want to follow you home\n\nDayglow\nShe doesn't notice much\nTalk slow\nPass the spoons around\nBread molds\nDolls and pine needles\nWind blows\nShe takes time to come find\nIt's so cold\nI want to follow you home\nI want to follow you home`,
 		`Look at ya, look at ya, look at ya, look at ya\nLook at ya, look at ya, look at ya, look at ya\nLook at ya, look at ya, look at ya, look at ya\nLook at ya, look at ya, look at ya, look at ya\nLadies and gentlemen, ladies-ladies and gentlemen\n\nAnd I always find, yeah, I always find somethin' wrong`,
-		`Yeah\nRollin', rollin', rollin', got me stargazin' (Yeah)\nSippin' on purp, feelin' like the Barre Baby (It's lit)\nWhatever I downed, it got me goin' crazy (Yah)\nPsychedelics got me goin' crazy (Alright)\nI was always high up on the lean (yeah, yeah)\nThen this girl came here to save my life\nGirl, look to the sky, down on my knees (Straight up)\nOut of nowhere, you came here to stay the night, in the night-time (Woo, yeah)\n\nRollin', rollin', rollin', got me stargazin' (Roll)\nPsychedelics got me goin' crazy (Oh no)\nNiggas femalin', they excellin' (Yeah)\nAre they intellin'? (What you tellin'?)\nWe propellin', up top with Ellen, uh (With the choppers)\nKill the jealous with propane repellent\nGot me goin' crazy (It's lit)\nOn tour, we'll tell 'em, we brought the section (Gang)\nThey keep on callin' up, it's getting hectic (Brrt)\nLike we projected\nSo we cut the plug, he's interjected (Got me goin' crazy)\nRollin', rollin', rollin', got me stargazin' (Yeah)\nSippin' on purp, feelin' like the Barre Baby (It's lit)\nWhatever I downed, it got me goin' crazy (Yah)\nPsychedelics got me goin' crazy (Alright)\nI was always high up on the lean (yeah, yeah)\nThen this girl came here to save my life\nGirl, look to the sky, down on my knees (Straight up)\nOut of nowhere, you came here to stay the night, in the night-time (Woo, yeah)\n\nGot me goin' crazy\n\nOkay, I been up for some days, I ain't got time to lay\nJust to drown out all these thoughts, I tried all kind of things\nIf I take you to my past you will be traumatized\nGot a thousand kids outside that's tryna come alive\n'99, took AstroWorld, it had to relocate\nTold the dawgs I'd bring it back, it was a seal of faith\nBefore no car notes, baby girl, she played the tourist guide\nGot the keys into my city, now she know the rides\nGot new money, got new problems, got new enemies\nWhen you make it to the top, that's the amenities\nPackin' out Toyota like I'm in the league\nAnd it ain't a mosh pit if ain't no injuries\nI got 'em stage divin' out the nosebleeds (Alright, alright, alright)\nAnd she hit that booger sugar 'til her nose bleed (Alright, alright, alright)\nBounce that shit forever, she on both knees\nShe was talkin' 'bout forever, got a whole week (Alright, alright, alright)\nPlus she know my baby mama is a trophy\nShe be throwing up them B's, feel like we both bleed\nShe keep my dick jumpin' up, I feel like I'm Moby\nI'm way too gold for this beef, feel like I'm Kobe, yeah\nThis right here is astronomical\nI see you picked up all my ways, I feel responsible\nThey tryna say that all my problems is improbable\nThey keep itching at my spirit, I'm diabolical\nYa feel me?`
-	]
+		`Yeah\nRollin', rollin', rollin', got me stargazin' (Yeah)\nSippin' on purp, feelin' like the Barre Baby (It's lit)\nWhatever I downed, it got me goin' crazy (Yah)\nPsychedelics got me goin' crazy (Alright)\nI was always high up on the lean (yeah, yeah)\nThen this girl came here to save my life\nGirl, look to the sky, down on my knees (Straight up)\nOut of nowhere, you came here to stay the night, in the night-time (Woo, yeah)\n\nRollin', rollin', rollin', got me stargazin' (Roll)\nPsychedelics got me goin' crazy (Oh no)\nNiggas femalin', they excellin' (Yeah)\nAre they intellin'? (What you tellin'?)\nWe propellin', up top with Ellen, uh (With the choppers)\nKill the jealous with propane repellent\nGot me goin' crazy (It's lit)\nOn tour, we'll tell 'em, we brought the section (Gang)\nThey keep on callin' up, it's getting hectic (Brrt)\nLike we projected\nSo we cut the plug, he's interjected (Got me goin' crazy)\nRollin', rollin', rollin', got me stargazin' (Yeah)\nSippin' on purp, feelin' like the Barre Baby (It's lit)\nWhatever I downed, it got me goin' crazy (Yah)\nPsychedelics got me goin' crazy (Alright)\nI was always high up on the lean (yeah, yeah)\nThen this girl came here to save my life\nGirl, look to the sky, down on my knees (Straight up)\nOut of nowhere, you came here to stay the night, in the night-time (Woo, yeah)\n\nGot me goin' crazy\n\nOkay, I been up for some days, I ain't got time to lay\nJust to drown out all these thoughts, I tried all kind of things\nIf I take you to my past you will be traumatized\nGot a thousand kids outside that's tryna come alive\n'99, took AstroWorld, it had to relocate\nTold the dawgs I'd bring it back, it was a seal of faith\nBefore no car notes, baby girl, she played the tourist guide\nGot the keys into my city, now she know the rides\nGot new money, got new problems, got new enemies\nWhen you make it to the top, that's the amenities\nPackin' out Toyota like I'm in the league\nAnd it ain't a mosh pit if ain't no injuries\nI got 'em stage divin' out the nosebleeds (Alright, alright, alright)\nAnd she hit that booger sugar 'til her nose bleed (Alright, alright, alright)\nBounce that shit forever, she on both knees\nShe was talkin' 'bout forever, got a whole week (Alright, alright, alright)\nPlus she know my baby mama is a trophy\nShe be throwing up them B's, feel like we both bleed\nShe keep my dick jumpin' up, I feel like I'm Moby\nI'm way too gold for this beef, feel like I'm Kobe, yeah\nThis right here is astronomical\nI see you picked up all my ways, I feel responsible\nThey tryna say that all my problems is improbable\nThey keep itching at my spirit, I'm diabolical\nYa feel me?`,
+	];
 
 	page.structure.main!.replaceChildren(
 		<>
@@ -250,9 +265,13 @@ export function mualani() {
 						<Button>Button</Button>
 						<Button primary>Button</Button>
 						<Button disabled>Button</Button>
-						<Button primary disabled>Button</Button>
+						<Button primary disabled>
+							Button
+						</Button>
 						<Button loading>Button</Button>
-						<Button primary loading>Button</Button>
+						<Button primary loading>
+							Button
+						</Button>
 						<Button>
 							<SaveIcon />
 							Button
@@ -539,7 +558,7 @@ export function mualani() {
 								bind='starred_friend'
 								values={select_prepare_list([
 									{ value: '', text: tl(trans.none) },
-									...useSettings.get('friends') as string[],
+									...(useSettings.get('friends') as string[]),
 								])}
 							/>
 						</SettingGroup>
@@ -812,7 +831,7 @@ export function mualani() {
 			<section>
 				<DemoGrid>
 					<DemoItem label='Markdown (music links)'>
-						<div class='markdown-body'>
+						<div className='markdown-body'>
 							{markdown(link_text, { allow_socials: true })}
 						</div>
 					</DemoItem>
@@ -901,13 +920,13 @@ export function mualani() {
 							country='United Kingdom'
 							avatars={[
 								<span
-									class='avatar attendee-you-know-avatar'
+									className='avatar attendee-you-know-avatar'
 									key={0}
 								>
 									<img src={auth.avatar} />
 								</span>,
 								<span
-									class='avatar attendee-you-know-avatar'
+									className='avatar attendee-you-know-avatar'
 									key={1}
 								>
 									<img src={auth.avatar} />
@@ -988,9 +1007,15 @@ export function mualani() {
 				<DemoGrid>
 					<DemoItem label='Alert'>
 						<Alert margin={false}>test alert</Alert>
-						<Alert type='danger' margin={false}>test alert</Alert>
-						<Alert type='error' margin={false}>test alert</Alert>
-						<Alert type='success' margin={false}>test alert</Alert>
+						<Alert type='danger' margin={false}>
+							test alert
+						</Alert>
+						<Alert type='error' margin={false}>
+							test alert
+						</Alert>
+						<Alert type='success' margin={false}>
+							test alert
+						</Alert>
 					</DemoItem>
 				</DemoGrid>
 			</section>
@@ -998,10 +1023,10 @@ export function mualani() {
 				<DemoGrid>
 					<DemoItem label='MarkdownField'>
 						<MarkdownField
-							elem={<textarea /> as HTMLTextAreaElement}
+							elem={(<textarea />) as HTMLTextAreaElement}
 						/>
 						<MarkdownField
-							elem={<textarea /> as HTMLTextAreaElement}
+							elem={(<textarea />) as HTMLTextAreaElement}
 							onChange={(v) => {
 								console.info('value', v);
 								banner.current.markdown = v;
@@ -1020,7 +1045,7 @@ export function mualani() {
 						<SettingGroup>
 							<ProfileBanner
 								markdown=''
-								onChange={(v: string) => md.current.value = v}
+								onChange={(v: string) => (md.current.value = v)}
 								ref={banner}
 							/>
 						</SettingGroup>
@@ -1029,7 +1054,7 @@ export function mualani() {
 						<SettingGroup>
 							<ProfileAccent
 								markdown=''
-								onChange={(v: string) => md.current.value = v}
+								onChange={(v: string) => (md.current.value = v)}
 								ref={accent}
 							/>
 						</SettingGroup>
@@ -1038,7 +1063,7 @@ export function mualani() {
 						<SettingGroup>
 							<ProfileName
 								markdown=''
-								onChange={(v: string) => md.current.value = v}
+								onChange={(v: string) => (md.current.value = v)}
 								ref={name}
 							/>
 						</SettingGroup>
@@ -1074,10 +1099,7 @@ export function mualani() {
 							value=''
 							values={convert_name_fonts(page.state.fonts)}
 						/>
-						<NameStyles
-							value=''
-							values={convert_name_styles()}
-						/>
+						<NameStyles value='' values={convert_name_styles()} />
 					</DemoItem>
 				</DemoGrid>
 			</section>
@@ -1136,7 +1158,10 @@ export function mualani() {
 						<MenuContents>
 							<MenuCheckbox name='Setting name' />
 							<MenuCheckbox bind='solarium' />
-							<MenuRadio name='Setting name' value='hello'
+							<MenuSeparator />
+							<MenuRadio
+								name='Setting name'
+								value='hello'
 								values={{
 									hello: {
 										name: 'Hello',
@@ -1144,8 +1169,41 @@ export function mualani() {
 									world: {
 										name: 'World',
 									},
-								}} />
+								}}
+							/>
 							<MenuRadio bind='branding_type' />
+							<MenuSwitch name='Setting name' />
+							<MenuSeparator />
+							<MenuLabel>Cool stuff</MenuLabel>
+							<MenuCheckbox name='Setting name' />
+							<MenuSwitch name='Setting name' />
+							<MenuSeparator />
+							<MenuRange name='Setting name' max={100} step={1} />
+							<MenuRange bind='gloss' />
+						</MenuContents>
+					</DemoItem>
+					<DemoItem label='Menu settings'>
+						<MenuContents>
+							<MenuLabel>Cool stuff</MenuLabel>
+							<MenuCheckbox name='Setting name' />
+							<MenuCheckbox bind='solarium' />
+							<MenuRadio
+								name='Setting name'
+								value='hello'
+								values={{
+									hello: {
+										name: 'Hello',
+									},
+									world: {
+										name: 'World',
+									},
+								}}
+							/>
+							<MenuRadio bind='branding_type' />
+							<MenuSeparator />
+							<MenuLabel>Cool stuff</MenuLabel>
+							<MenuSwitch name='Setting name' />
+							<MenuCheckbox name='Setting name' />
 						</MenuContents>
 					</DemoItem>
 				</DemoGrid>
@@ -1226,6 +1284,7 @@ export function mualani() {
 								name='evangelicgirl'
 								artist
 								url={sanitise('Sabrina Carpenter')}
+								waitForHover
 							/>
 							<Listen name='satisfeita' plays={10} artist />
 							<Listen name='LAST.HQ' plays={50} artist />
@@ -1271,13 +1330,13 @@ export function mualani() {
 			<section>
 				<DemoGrid>
 					<DemoItem label='Brand'>
-						<div class='brand-container-demo'>
+						<div className='brand-container-demo'>
 							<BrandDemo />
 						</div>
-						<div class='brand-container-demo'>
+						<div className='brand-container-demo'>
 							<BrandDemo mask />
 						</div>
-						<div class='brand-container-demo empty'>
+						<div className='brand-container-demo empty'>
 							<BrandDemo />
 							<BrandDemo small />
 						</div>
@@ -1292,7 +1351,8 @@ export function mualani() {
 								notify({
 									title: 'hello world',
 									body: 'this is a body',
-								})}
+								})
+							}
 						>
 							Open notification
 						</Button>
@@ -1304,7 +1364,8 @@ export function mualani() {
 									title: 'hello world',
 									body: 'this is a body',
 									persist: true,
-								})}
+								})
+							}
 						>
 							Open notification
 						</Button>
@@ -1315,7 +1376,8 @@ export function mualani() {
 									body: 'this is a body',
 									persist: true,
 									type: 'error',
-								})}
+								})
+							}
 						>
 							Open notification
 						</Button>
@@ -1326,7 +1388,8 @@ export function mualani() {
 									body: 'this is a body',
 									persist: true,
 									type: 'warning',
-								})}
+								})
+							}
 						>
 							Open notification
 						</Button>
@@ -1337,7 +1400,8 @@ export function mualani() {
 									body: 'this is a body',
 									persist: true,
 									type: 'success',
-								})}
+								})
+							}
 						>
 							Open notification
 						</Button>
@@ -1536,7 +1600,8 @@ export function mualani() {
 					<DemoItem label='Error'>
 						<Button
 							onClick={() =>
-								handle_error(new SyntaxError('random message'))}
+								handle_error(new SyntaxError('random message'))
+							}
 						>
 							Force error
 						</Button>
@@ -1548,7 +1613,7 @@ export function mualani() {
 					<DemoItem label='AvatarDecoration'>
 						{Object.keys(decorations).map((deco) => (
 							<AvatarDecoration type={deco}>
-								<div class={['avatar', 'demo-avatar']}>
+								<div className={['avatar', 'demo-avatar']}>
 									<img
 										src={avatar(auth.avatar, 'avatar300s')}
 									/>
@@ -1559,7 +1624,7 @@ export function mualani() {
 					<DemoItem label='AvatarDecoration'>
 						{Object.keys(decorations).map((deco) => (
 							<AvatarDecoration type={deco}>
-								<div class={['avatar', 'demo-avatar', 'small']}>
+								<div className={['avatar', 'demo-avatar', 'small']}>
 									<img
 										src={avatar(auth.avatar, 'avatar300s')}
 									/>
@@ -1571,7 +1636,7 @@ export function mualani() {
 						{Object.keys(decorations).map((deco) => (
 							<AvatarDecoration type={deco}>
 								<div
-									class={[
+									className={[
 										'avatar',
 										'demo-avatar',
 										'smallest',
@@ -1596,18 +1661,21 @@ export function mualani() {
 			<section id='credits'>
 				<DemoGrid>
 					<DemoItem label='OracleCredits'>
-						<OracleCredits name='futaba' credits={{
-							vocal: [
-								{
-									name: 'glaive',
-									attributes: []
-								},
-								{
-									name: 'glaive',
-									attributes: ['banjo']
-								}
-							]
-						}} />
+						<OracleCredits
+							name='futaba'
+							credits={{
+								vocal: [
+									{
+										name: 'glaive',
+										attributes: [],
+									},
+									{
+										name: 'glaive',
+										attributes: ['banjo'],
+									},
+								],
+							}}
+						/>
 					</DemoItem>
 					<DemoItem label='OracleCredits'>
 						<OracleCredits name='futaba' credits={{}} />
@@ -1618,19 +1686,63 @@ export function mualani() {
 				<DemoGrid>
 					<DemoItem label='SummaryBlock'>
 						<ProfileSummaryBlocks>
-							<ProfileSummaryBlock counter type='scrobbles' value={191468} tooltip='That is an average of something' />
-							<ProfileSummaryBlock counter type='artists' value={2025} />
-							<ProfileSummaryBlock counter type='loved' value={1446} />
+							<ProfileSummaryBlock
+								counter
+								type='scrobbles'
+								value={191468}
+								tooltip='That is an average of something'
+							/>
+							<ProfileSummaryBlock
+								counter
+								type='artists'
+								value={2025}
+							/>
+							<ProfileSummaryBlock
+								counter
+								type='loved'
+								value={1446}
+							/>
 						</ProfileSummaryBlocks>
 					</DemoItem>
 					<DemoItem label='SummaryBlock (large)'>
 						<ProfileSummaryBlocks large>
-							<ProfileSummaryBlock counter large type='scrobbles' value={191468} tooltip='That is an average of something' />
-							<ProfileSummaryBlock counter large type='average' value={120} />
-							<ProfileSummaryBlock counter large type='artists' value={2025} />
-							<ProfileSummaryBlock counter large type='albums' value={4781} />
-							<ProfileSummaryBlock counter large type='tracks' value={13490} />
-							<ProfileSummaryBlock counter large type='loved' value={1446} />
+							<ProfileSummaryBlock
+								counter
+								large
+								type='scrobbles'
+								value={191468}
+								tooltip='That is an average of something'
+							/>
+							<ProfileSummaryBlock
+								counter
+								large
+								type='average'
+								value={120}
+							/>
+							<ProfileSummaryBlock
+								counter
+								large
+								type='artists'
+								value={2025}
+							/>
+							<ProfileSummaryBlock
+								counter
+								large
+								type='albums'
+								value={4781}
+							/>
+							<ProfileSummaryBlock
+								counter
+								large
+								type='tracks'
+								value={13490}
+							/>
+							<ProfileSummaryBlock
+								counter
+								large
+								type='loved'
+								value={1446}
+							/>
 						</ProfileSummaryBlocks>
 					</DemoItem>
 				</DemoGrid>
@@ -1638,12 +1750,15 @@ export function mualani() {
 			<section id='wordmark'>
 				<DemoGrid>
 					<DemoItem label='Wordmark'>
-						<div class='wordmarks-here' ref={wordmarks} />
-						<Select values={getWordmarks()} onChange={(val) => {
-							wordmarks.current.replaceChildren(
-								<Wordmark name={val} />
-							);
-						}} />
+						<div className='wordmarks-here' ref={wordmarks} />
+						<Select
+							values={getWordmarks()}
+							onChange={(val) => {
+								wordmarks.current.replaceChildren(
+									<Wordmark name={val} />,
+								);
+							}}
+						/>
 					</DemoItem>
 				</DemoGrid>
 			</section>
@@ -1676,20 +1791,86 @@ export function mualani() {
 			<section id='taste'>
 				<DemoGrid>
 					<DemoItem label='ProfileTaste'>
-						<ProfileTaste tier='super' percentage='100%' artists={['glaive', 'Tiffany Day', 'brakence']} formal='Super' />
-						<ProfileTaste tier='very_high' percentage='80%' artists={['glaive', 'Tiffany Day', 'brakence']} formal='Very High' />
-						<ProfileTaste tier='high' percentage='65%' artists={['glaive', 'Tiffany Day', 'brakence']} formal='High' />
-						<ProfileTaste tier='medium' percentage='45%' artists={['glaive', 'Tiffany Day', 'brakence']} formal='Medium' />
-						<ProfileTaste tier='low' percentage='25%' artists={['glaive', 'Tiffany Day', 'brakence']} formal='Low' />
-						<ProfileTaste tier='very_low' percentage='5%' artists={['glaive', 'Tiffany Day', 'brakence']} formal='Very Low' />
+						<ProfileTaste
+							tier='super'
+							percentage='100%'
+							artists={['glaive', 'Tiffany Day', 'brakence']}
+							formal='Super'
+						/>
+						<ProfileTaste
+							tier='very_high'
+							percentage='80%'
+							artists={['glaive', 'Tiffany Day', 'brakence']}
+							formal='Very High'
+						/>
+						<ProfileTaste
+							tier='high'
+							percentage='65%'
+							artists={['glaive', 'Tiffany Day', 'brakence']}
+							formal='High'
+						/>
+						<ProfileTaste
+							tier='medium'
+							percentage='45%'
+							artists={['glaive', 'Tiffany Day', 'brakence']}
+							formal='Medium'
+						/>
+						<ProfileTaste
+							tier='low'
+							percentage='25%'
+							artists={['glaive', 'Tiffany Day', 'brakence']}
+							formal='Low'
+						/>
+						<ProfileTaste
+							tier='very_low'
+							percentage='5%'
+							artists={['glaive', 'Tiffany Day', 'brakence']}
+							formal='Very Low'
+						/>
 					</DemoItem>
 					<DemoItem label='ProfileTaste (valentine)'>
-						<ProfileTaste tier='super' percentage='100%' artists={['glaive', 'Tiffany Day', 'brakence']} formal='Super' valentine />
-						<ProfileTaste tier='very_high' percentage='80%' artists={['glaive', 'Tiffany Day', 'brakence']} formal='Very High' valentine />
-						<ProfileTaste tier='high' percentage='65%' artists={['glaive', 'Tiffany Day', 'brakence']} formal='High' valentine />
-						<ProfileTaste tier='medium' percentage='45%' artists={['glaive', 'Tiffany Day', 'brakence']} formal='Medium' valentine />
-						<ProfileTaste tier='low' percentage='25%' artists={['glaive', 'Tiffany Day', 'brakence']} formal='Low' valentine />
-						<ProfileTaste tier='very_low' percentage='5%' artists={['glaive', 'Tiffany Day', 'brakence']} formal='Very Low' valentine />
+						<ProfileTaste
+							tier='super'
+							percentage='100%'
+							artists={['glaive', 'Tiffany Day', 'brakence']}
+							formal='Super'
+							valentine
+						/>
+						<ProfileTaste
+							tier='very_high'
+							percentage='80%'
+							artists={['glaive', 'Tiffany Day', 'brakence']}
+							formal='Very High'
+							valentine
+						/>
+						<ProfileTaste
+							tier='high'
+							percentage='65%'
+							artists={['glaive', 'Tiffany Day', 'brakence']}
+							formal='High'
+							valentine
+						/>
+						<ProfileTaste
+							tier='medium'
+							percentage='45%'
+							artists={['glaive', 'Tiffany Day', 'brakence']}
+							formal='Medium'
+							valentine
+						/>
+						<ProfileTaste
+							tier='low'
+							percentage='25%'
+							artists={['glaive', 'Tiffany Day', 'brakence']}
+							formal='Low'
+							valentine
+						/>
+						<ProfileTaste
+							tier='very_low'
+							percentage='5%'
+							artists={['glaive', 'Tiffany Day', 'brakence']}
+							formal='Very Low'
+							valentine
+						/>
 					</DemoItem>
 				</DemoGrid>
 			</section>
@@ -1714,18 +1895,17 @@ export function mualani() {
 			<section id='flip'>
 				<DemoGrid>
 					<DemoItem label='TextFlip'>
-						<TextFlip items={[
-							<p>hello</p>,
-							<p>world</p>
-						]} />
+						<TextFlip items={[<p>hello</p>, <p>world</p>]} />
 					</DemoItem>
 					<DemoItem label='TextFlip'>
-						<TextFlip items={[
-							<p>hello</p>,
-							<p>world</p>,
-							<p>2</p>,
-							<p>this is some really long text</p>
-						]} />
+						<TextFlip
+							items={[
+								<p>hello</p>,
+								<p>world</p>,
+								<p>2</p>,
+								<p>this is some really long text</p>,
+							]}
+						/>
 					</DemoItem>
 				</DemoGrid>
 			</section>
@@ -1794,10 +1974,19 @@ export function mualani() {
 						<LyricsSnippet lyrics={lyricSamples[0]} />
 						<LyricsSnippet lyrics={lyricSamples[1]} />
 						<LyricsSnippet lyrics={lyricSamples[2]} />
-						<LyricsSnippet lyrics={`\n\n\n\n\nAsheville flight to Austin, bluebirds fly in flocks\nAnd I'm one call away if you need to talk\nAnd I understand in whatever way I can\nDon't let things you've lost define the things you have\nIt sounds strange, but you've had a hell of a time, are you feeling alright?\nAs things change, you'll start to realize it gets better with time\nI will say that she ain't the love of your life if it's only sometimes\nEither way, you've had one hell of a night, are you feeling alright?\nWarsaw to London, Warsaw from Prague\nI understand, man, I've felt it all\nThe person that you love ain't the person that they are\nThe person that you love ain't the person that they are\nWhat else can I say except some played-out cliché\nAbout how right now it's hard, but it gets better every day?\nAnd what else can I say except some played-out cliché\nAbout how right now it's hard, but it gets better if you wait? So just wait\nIt sounds strange, but you've had a hell of a time, are you feeling alright?\nAs things change, you'll start to realize it gets better with time\nI will say that she ain't the love of your life if it's only sometimes\nEither way, you've had one hell of a night, are you feeling alright?\n`} />
+						<LyricsSnippet
+							lyrics={`\n\n\n\n\nAsheville flight to Austin, bluebirds fly in flocks\nAnd I'm one call away if you need to talk\nAnd I understand in whatever way I can\nDon't let things you've lost define the things you have\nIt sounds strange, but you've had a hell of a time, are you feeling alright?\nAs things change, you'll start to realize it gets better with time\nI will say that she ain't the love of your life if it's only sometimes\nEither way, you've had one hell of a night, are you feeling alright?\nWarsaw to London, Warsaw from Prague\nI understand, man, I've felt it all\nThe person that you love ain't the person that they are\nThe person that you love ain't the person that they are\nWhat else can I say except some played-out cliché\nAbout how right now it's hard, but it gets better every day?\nAnd what else can I say except some played-out cliché\nAbout how right now it's hard, but it gets better if you wait? So just wait\nIt sounds strange, but you've had a hell of a time, are you feeling alright?\nAs things change, you'll start to realize it gets better with time\nI will say that she ain't the love of your life if it's only sometimes\nEither way, you've had one hell of a night, are you feeling alright?\n`}
+						/>
 					</DemoItem>
 					<DemoItem label='LyricsSnippet (loading)'>
 						<LyricsSnippetPlaceholder />
+					</DemoItem>
+				</DemoGrid>
+			</section>
+			<section id='loading'>
+				<DemoGrid>
+					<DemoItem label='LoadingState'>
+						<LoadingState />
 					</DemoItem>
 				</DemoGrid>
 			</section>
@@ -1811,10 +2000,9 @@ export function mualani() {
 
 	textcontent.current.after(html.node`
 		${tl(trans.page_templates.type, {
-		page: 0,
-		brand: 1,
-	})
-		}
+			page: 0,
+			brand: 1,
+		})}
 	`);
 
 	return;
@@ -1836,27 +2024,29 @@ export function mualani() {
 					<button class="btn danger-subtle" disabled>Button</button>
 					<button class="btn primary danger" disabled>Button</button>
 				</div>
-				<div class="flexy h">
-			        ${click_indicator()}
-			    </div>
+				<div class="flexy h">${click_indicator()}</div>
 			</section>
 			<section class="flexy">
 				<h2>Settings</h2>
 				<div class="setting-group">
-			        ${setting({ id: 'solarium' })} ${setting({ id: 'gloss' })}
-			        ${setting({ id: 'expand_tracks' })}
-			        ${setting({ id: 'romanise_jp' })}
-			        ${setting({
-			id: 'navigation_items',
-			list: page.state.quick_access_items,
-		})}
-			    </div>
-				<div class="tippy-box" data-theme="context-menu" data-state="visible">
+					${setting({ id: 'solarium' })} ${setting({ id: 'gloss' })}
+					${setting({ id: 'expand_tracks' })}
+					${setting({ id: 'romanise_jp' })}
+					${setting({
+						id: 'navigation_items',
+						list: page.state.quick_access_items,
+					})}
+				</div>
+				<div
+					class="tippy-box"
+					data-theme="context-menu"
+					data-state="visible"
+				>
 					<div class="tippy-content">
-			            ${setting({ id: 'solarium', in_menu: true })}
-			            ${setting({ id: 'romanise_jp', in_menu: true })}
-			            ${setting({ id: 'expand_tracks', in_menu: true })}
-			        </div>
+						${setting({ id: 'solarium', in_menu: true })}
+						${setting({ id: 'romanise_jp', in_menu: true })}
+						${setting({ id: 'expand_tracks', in_menu: true })}
+					</div>
 				</div>
 			</section>
 			<section class="flexy">
@@ -1865,56 +2055,56 @@ export function mualani() {
 					<button
 						class="btn continue"
 						onclick=${() =>
-				notify({
-					id: 'test',
-					title: 'testing!',
-					body: 'haaaiaiii test bodyyy.......',
-				})}
+							notify({
+								id: 'test',
+								title: 'testing!',
+								body: 'haaaiaiii test bodyyy.......',
+							})}
 					>
-			            Deliver notification
-			        </button>
+						Deliver notification
+					</button>
 					<button
 						class="btn continue"
 						onclick=${() =>
-				notify({
-					id: 'test',
-					title: 'testing!',
-					body: 'haaaiaiii test bodyyy.......',
-					persist: true,
-				})}
+							notify({
+								id: 'test',
+								title: 'testing!',
+								body: 'haaaiaiii test bodyyy.......',
+								persist: true,
+							})}
 					>
-			            Deliver persistent notification
-			        </button>
+						Deliver persistent notification
+					</button>
 					<button
 						class="btn continue"
 						onclick=${() => {
-				const notification = notify({
-					id: 'async',
-					title: 'progress',
-					body: 'downloading...',
-					progress: true,
-				});
+							const notification = notify({
+								id: 'async',
+								title: 'progress',
+								body: 'downloading...',
+								progress: true,
+							});
 
-				download_with_progress(
-					`https://lastfm.freetls.fastly.net/i/u/ar0/6644c67eaa3669676252d3190f9b019f.jpg?a=${Math.random()}`,
-					(percent) => {
-						notification.set_body(
-							`downloading... ${percent}%`,
-						);
-						notification.set(percent);
-					},
-				).then(async (blob) => {
-					const text = await blob.text();
+							download_with_progress(
+								`https://lastfm.freetls.fastly.net/i/u/ar0/6644c67eaa3669676252d3190f9b019f.jpg?a=${Math.random()}`,
+								(percent) => {
+									notification.set_body(
+										`downloading... ${percent}%`,
+									);
+									notification.set(percent);
+								},
+							).then(async (blob) => {
+								const text = await blob.text();
 
-					notification.set_body('download complete');
-					notification.set(100);
+								notification.set_body('download complete');
+								notification.set(100);
 
-					console.info(text);
-				});
-			}}
+								console.info(text);
+							});
+						}}
 					>
-			            Deliver async progress notification
-			        </button>
+						Deliver async progress notification
+					</button>
 				</div>
 			</section>
 			<section class="flexy">
@@ -1922,133 +2112,141 @@ export function mualani() {
 				<button
 					class="btn continue"
 					onclick=${() =>
-				status({
-					title: 'test alert',
-					body: 'haiaiai nothing to worry about >_<',
-				})}
+						status({
+							title: 'test alert',
+							body: 'haiaiai nothing to worry about >_<',
+						})}
 				>
-			        Deliver status alert
-			    </button>
+					Deliver status alert
+				</button>
 			</section>
 			<section class="flexy">
 				<h2>Modals</h2>
 				<button class="btn continue" onclick=${() => dialog_loop()}>
-			        Open dialog loop
-			    </button>
+					Open dialog loop
+				</button>
 			</section>
 			<section class="flexy">
-			    <h2>Markdown (with bio settings)</h2>
-			    ${markdown_field((val) => {
+				<h2>Markdown (with bio settings)</h2>
+				${markdown_field((val) => {
 					render(md_body, markdown(val, md_options));
 				}, md_options)}
-			    <div class="sep" />
-			    <div class="markdown-body" ref=${(el) => md_body = el} />
+				<div class="sep" />
+				<div class="markdown-body" ref=${(el) => (md_body = el)} />
 			</section>
 			<section class="flexy">
-			    <h2>Markdown (with defaults)</h2>
-			    ${markdown_field((val) => {
+				<h2>Markdown (with defaults)</h2>
+				${markdown_field((val) => {
 					render(md_body_default, markdown(val));
 				})}
-			    <div class="sep" />
-			    <div class="markdown-body" ref=${(el) =>
-				md_body_default = el} />
+				<div class="sep" />
+				<div
+					class="markdown-body"
+					ref=${(el) => (md_body_default = el)}
+				/>
 			</section>
 			<section class="flexy">
 				<h2>Graph colours</h2>
 				<div style="display: flex; flex-wrap: wrap; gap: 8px">
-			        ${Array.from({ length: 13 }, (_, i) => {
-					return html.node`
+					${Array.from({ length: 13 }, (_, i) => {
+						return html.node`
                             <div style="display: flex; flex-direction: column; gap: 10px">
                                 <div style="width: 40px; height: 40px; background-color: var(--graph-colour-${i})" />
                                 <div style="width: 40px; height: 3px; background-color: var(--graph-colour-${i})" />
                             </div>
                         `;
-				})}
-			    </div>
+					})}
+				</div>
 			</section>
 			<section class="flexy">
 				<div class="inner-preview pad">
 					<div class="bars" ref=${(el) => (bars = el)}>
-			            ${() => {
-				const max = 100_000;
+						${() => {
+							const max = 100_000;
 
-				for (
-					let value = 0;
-					value <= max;
-					value += 200
-				) {
-					bars.appendChild(chartlist_bar(value, max));
-				}
-			}}
-			        </div>
+							for (let value = 0; value <= max; value += 200) {
+								bars.appendChild(chartlist_bar(value, max));
+							}
+						}}
+					</div>
 				</div>
 			</section>
 			<section class="flexy">
 				<h2>Colour conversions</h2>
 				<div class="colour-list">
-			            ${colours.map((colour) => {
-				const hsl = rgb_to_oklch(colour[0], colour[1], colour[2]);
+					${colours.map((colour) => {
+						const hsl = rgb_to_oklch(
+							colour[0],
+							colour[1],
+							colour[2],
+						);
 
-				hsl.s = clamp_sat((hsl.s / 100) * 3);
+						hsl.s = clamp_sat((hsl.s / 100) * 3);
 
-				const hue = {
-					h: hsl.h,
-					s: hsl.s,
-					l: clamp_lit(hsl.s, hsl.l / 100 + 0.35),
-				};
+						const hue = {
+							h: hsl.h,
+							s: hsl.s,
+							l: clamp_lit(hsl.s, hsl.l / 100 + 0.35),
+						};
 
-				return html.node`
+						return html.node`
                                 <div class="colour-list-item">
-                                    <div class="colour-tile colourful" style="background: rgb(${colour[0]
-					}, ${colour[1]}, ${colour[2]})" />
-                                    <div class="colour-text">rgb(${colour[0]
-					}, ${colour[1]}, ${colour[2]})</div>
+                                    <div class="colour-tile colourful" style="background: rgb(${
+										colour[0]
+									}, ${colour[1]}, ${colour[2]})" />
+                                    <div class="colour-text">rgb(${
+										colour[0]
+									}, ${colour[1]}, ${colour[2]})</div>
                                     <div class="bleh-icon" data-type="arrow-right" style="--icon: var(--mask)" />
                                     <div class="colour-tile colourful" style="--hue-over: ${hue.h}; --sat-over: ${hue.s}; --lit-over: ${hue.l}" />
                                     <div class="colour-text">hue ${hue.h}, sat ${hue.s}, lit ${hue.l}</div>
                                 </div>
                             `;
-			})}
-			    </div>
+					})}
+				</div>
 			</section>
 			<section class="flexy">
 				<h2>Badges</h2>
 				<div class="button-group">
-			        ${sponsor_list.version
-				? Object.entries(sponsor_list.users).map(([user, contents]) => {
-					const badges = load_badges(user);
+					${
+						sponsor_list.version
+							? Object.entries(sponsor_list.users).map(
+									([user, contents]) => {
+										const badges = load_badges(user);
 
-					return html.node`
+										return html.node`
                             ${badges.map((badge) => {
-						if (
-							badge.type == 'sponsor' && !badge.icon
-						) return html.node``;
+								if (badge.type == 'sponsor' && !badge.icon)
+									return html.node``;
 
-						return create_badge(badge, false, true);
-					})
-						}
+								return create_badge(badge, false, true);
+							})}
                         `;
-				})
-				: ''}
-			    </div>
+									},
+								)
+							: ''
+					}
+				</div>
 				<div class="button-group">
-			        ${sponsor_list.version
-				? Object.entries(sponsor_list.users).map(([user, contents]) => {
-					const badges = load_badges(user);
+					${
+						sponsor_list.version
+							? Object.entries(sponsor_list.users).map(
+									([user, contents]) => {
+										const badges = load_badges(user);
 
-					return html.node`
+										return html.node`
                             ${badges.map((badge) => {
-						if (
-							badge.type == 'sponsor' && !badge.icon
-						) return html.node``;
+								if (badge.type == 'sponsor' && !badge.icon)
+									return html.node``;
 
-						return create_badge(badge, false, true, true);
-					})
-						}
+								return create_badge(badge, false, true, true);
+							})}
                         `;
-				})
-				: ''}
-			    </div>
+									},
+								)
+							: ''
+					}
+				</div>
 			</section>
 			<section class="flexy">
 				<h2>Brand</h2>
@@ -2065,7 +2263,10 @@ export function mualani() {
 			</section>
 			<section class="flexy">
 				<h2>Links</h2>
-				<div class="markdown-body" ref=${(el) => md_body_links = el} />
+				<div
+					class="markdown-body"
+					ref=${(el) => (md_body_links = el)}
+				/>
 			</section>
 		`,
 	);
@@ -2076,21 +2277,13 @@ interface BrandDemoProps {
 	mask?: boolean;
 }
 
-function BrandDemo({
-	small,
-	mask,
-}: BrandDemoProps) {
+function BrandDemo({ small, mask }: BrandDemoProps) {
 	const inner = createRef();
 
 	const elem = (
-		<div
-			class={[
-				'brand-demo',
-				small && 'brand-demo-small',
-			]}
-		>
+		<div className={['brand-demo', small && 'brand-demo-small']}>
 			<div
-				class={['brand-inner', mask && 'brand-demo-mask']}
+				className={['brand-inner', mask && 'brand-demo-mask']}
 				ref={inner}
 			/>
 		</div>
@@ -2123,20 +2316,14 @@ function dialog_loop() {
 }
 
 function DemoGrid({ children }: { children: ReactNode }) {
-	return (
-		<div class='demo-grid'>
-			{children}
-		</div>
-	);
+	return <div className='demo-grid'>{children}</div>;
 }
 
 function DemoItem({ children, label }: { children: ReactNode; label: string }) {
 	return (
-		<div class='demo-item-wrap'>
-			<h4 class='demo-label'>{label}</h4>
-			<div class='demo-item'>
-				{children}
-			</div>
+		<div className='demo-item-wrap'>
+			<h4 className='demo-label'>{label}</h4>
+			<div className='demo-item'>{children}</div>
 		</div>
 	);
 }
@@ -2148,7 +2335,7 @@ function getWordmarks() {
 	Object.keys(list).forEach((val) => {
 		new_list.push({
 			value: val,
-			text: val
+			text: val,
 		});
 	});
 

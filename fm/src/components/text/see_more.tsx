@@ -4,12 +4,19 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactNode } from 'jsx-dom';
-import type { ClassNames, createRef, ReactElement } from 'jsx-dom';
-import { WithChildren } from '@/types/generic.tsx';
-import { useSettings } from '@/page.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
-import { hover_tooltip, menu_tooltip, Tooltip, TooltipInstance } from '@/components/shared/tooltips.tsx';
+import {
+	hover_tooltip,
+	menu_tooltip,
+	Tooltip,
+	TOOLTIP_DELAY,
+	TooltipInstance,
+} from '@/components/shared/tooltips.tsx';
+import { useSettings } from '@/page.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
+import type { ClassNames, createRef, ReactElement } from 'jsx-dom';
+import { ReactNode } from 'jsx-dom';
+import { cl } from '../jsx/class';
 
 interface SeeMoreRowProps {
 	spaceBetween?: boolean;
@@ -20,13 +27,20 @@ interface SeeMoreRowProps {
 export function SeeMoreRow({
 	spaceBetween,
 	spaceAbove,
-	children
+	children,
 }: SeeMoreRowProps) {
 	return (
-		<div class={['see-more-row', spaceBetween && 'space-between', spaceAbove && 'space-above']}>
+		<div
+			className={[
+				'see-more-row',
+				spaceBetween && 'space-between',
+				spaceAbove && 'space-above',
+			]}
+			{...exclude}
+		>
 			{children}
 		</div>
-	)
+	);
 }
 
 interface SeeMoreProps {
@@ -39,7 +53,7 @@ interface SeeMoreProps {
 	iconPlacement?: 'left' | 'right';
 	colourful?: boolean;
 	blend?: boolean;
-	className?: string;
+	className?: ClassNames;
 	children: ReactNode;
 	opens?: ReactElement;
 	type?: 'submit' | 'button';
@@ -47,7 +61,7 @@ interface SeeMoreProps {
 
 type SeeMoreElement = HTMLElement & {
 	menu?: TooltipInstance<ReactElement, ReactElement>;
-}
+};
 
 export function SeeMore({
 	ref,
@@ -70,8 +84,8 @@ export function SeeMore({
 		blend && 'blend-v2-btn',
 		colourful && 'colourful',
 		chibi && 'btn chibi-see-more',
-		(opens && !icon) && 'select-button link-select',
-		className && className,
+		opens && !icon && 'select-button link-select',
+		cl(className),
 	];
 
 	if (opens) {
@@ -82,9 +96,9 @@ export function SeeMore({
 		if (external) {
 			icon = icons.external;
 		} else if (iconPlacement == 'left') {
-			icon = icons.arrow_left;
+			icon = icons.chevronLeft;
 		} else if (iconPlacement == 'right') {
-			icon = icons.arrow_right;
+			icon = icons.chevronRight;
 		}
 	}
 
@@ -101,14 +115,11 @@ export function SeeMore({
 				onClick={onClick}
 				data-see-more='true'
 				ref={ref as ReturnType<typeof createRef<HTMLButtonElement>>}
+				{...exclude}
 			>
-				{(iconPlacement == 'left' && icon) && (
-					<Icon name={icon} />
-				)}
+				{iconPlacement == 'left' && icon && <Icon name={icon} />}
 				{children}
-				{(iconPlacement == 'right' && icon) && (
-					<Icon name={icon} />
-				)}
+				{iconPlacement == 'right' && icon && <Icon name={icon} />}
 			</button>
 		) as SeeMoreElement;
 	} else {
@@ -120,37 +131,40 @@ export function SeeMore({
 				onClick={onClick}
 				data-see-more='true'
 				ref={ref as ReturnType<typeof createRef<HTMLAnchorElement>>}
+				{...exclude}
 			>
-				{(iconPlacement == 'left' && icon) && (
-					<Icon name={icon} />
-				)}
+				{iconPlacement == 'left' && icon && <Icon name={icon} />}
 				{children}
-				{(iconPlacement == 'right' && icon) && (
-					<Icon name={icon} />
-				)}
+				{iconPlacement == 'right' && icon && <Icon name={icon} />}
 			</a>
 		) as SeeMoreElement;
 	}
 
 	if (opens) {
-		instance = menu_tooltip(
-			elem,
-			opens,
-		);
+		instance = menu_tooltip(elem, opens);
 	}
 
 	if (chibi) {
-		tip = hover_tooltip(
-			elem,
-			<Tooltip>{children}</Tooltip>,
-			{
-				menu: opens ? instance! : undefined
-			}
-		);
+		tip = hover_tooltip(elem, <Tooltip>{children}</Tooltip>, {
+			menu: opens ? instance! : undefined,
+			delay: TOOLTIP_DELAY,
+		});
+
+		tip.onHide = () => {
+			if (instance?.is_mounted) return;
+
+			elem.removeAttribute('aria-describedby');
+			elem.removeAttribute('aria-expanded');
+		};
 
 		if (instance) {
 			instance.onShow = () => {
 				tip.hide();
+			};
+
+			instance.onHide = () => {
+				elem.removeAttribute('aria-describedby');
+				elem.removeAttribute('aria-expanded');
 			};
 		}
 	}
@@ -168,21 +182,17 @@ interface SeeMoreGroupProps {
 	children: ReactNode;
 }
 
-export function SeeMoreGroup({
-	children,
-}: SeeMoreGroupProps) {
+export function SeeMoreGroup({ children }: SeeMoreGroupProps) {
 	return (
-		<div class='see-more-row'>
+		<div className='see-more-row' {...exclude}>
 			{children}
 		</div>
 	);
 }
 
-export function SeeMoreContainer({
-	children,
-}: WithChildren) {
+export function SeeMoreContainer({ children }: WithChildren) {
 	return (
-		<div class='see-more-cont'>
+		<div className='see-more-cont' {...exclude}>
 			{children}
 		</div>
 	);
@@ -193,12 +203,9 @@ interface PanelTopProps {
 	children: ReactNode;
 }
 
-export function PanelTop({
-	margin = true,
-	children,
-}: PanelTopProps) {
+export function PanelTop({ margin = true, children }: PanelTopProps) {
 	const elem = (
-		<div class={['top-container', !margin && 'no-margin']}>
+		<div className={['top-container', !margin && 'no-margin']} {...exclude}>
 			{children}
 		</div>
 	);
@@ -229,23 +236,22 @@ export function ViewButtons({
 }: ViewButtonsProps) {
 	return (
 		<div
-			class={[
+			className={[
 				'view-buttons',
 				blend && 'blend',
 				blendV2 && 'blend-v2',
 				accompany && 'accompany',
 			]}
+			{...exclude}
 		>
 			{children}
 		</div>
 	);
 }
 
-export function BlendText({
-	children
-}: WithChildren) {
+export function BlendText({ children }: WithChildren) {
 	return (
-		<p class='blend-text'>
+		<p className='blend-text' {...exclude}>
 			{children}
 		</p>
 	);

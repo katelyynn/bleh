@@ -19,17 +19,17 @@ export function accessibility() {
 
 	function update_wordmarks() {
 		wordmarks.current.replaceChildren(
-			<div class='sample-wordmarks'>
-				<h1 class='sample-wordmark-title'>
+			<div className='sample-wordmarks'>
+				<h1 className='sample-wordmark-title'>
 					<Wordmark name='JENNIE' />
 				</h1>
-				<h1 class='sample-wordmark-title'>
+				<h1 className='sample-wordmark-title'>
 					<Wordmark name='Tiffany Day' />
 				</h1>
-				<h1 class='sample-wordmark-title'>
+				<h1 className='sample-wordmark-title'>
 					<Wordmark name='Nirvana' />
 				</h1>
-			</div>
+			</div>,
 		);
 	}
 
@@ -37,10 +37,8 @@ export function accessibility() {
 
 	page.structure.main!.replaceChildren(
 		<>
-			<section class='bleh--panel'>
-				<PanelHead icon={icons.motion}>
-					{tl(trans.motion)}
-				</PanelHead>
+			<section className='bleh--panel'>
+				<PanelHead icon={icons.motion}>{tl(trans.motion)}</PanelHead>
 				<SettingGroup>
 					<SettingSwitch bind='reduced_motion' />
 					<SettingSwitch bind='reduced_flashing' />
@@ -49,11 +47,12 @@ export function accessibility() {
 					<SettingSwitch bind='show_scroller' />
 				</SettingGroup>
 			</section>
-			<section class='bleh--panel'>
-				<PanelHead icon={icons.text}>
-					{tl(trans.text)}
-				</PanelHead>
-				<div class={['inner-preview', 'pad', 'flex']} ref={wordmarks} />
+			<section className='bleh--panel'>
+				<PanelHead icon={icons.text}>{tl(trans.text)}</PanelHead>
+				<div
+					className={['inner-preview', 'pad', 'flex']}
+					ref={wordmarks}
+				/>
 				<SettingGroup>
 					<SettingSwitch bind='artist_wordmarks' />
 				</SettingGroup>

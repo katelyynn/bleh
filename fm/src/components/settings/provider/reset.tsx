@@ -6,11 +6,11 @@
 
 import { setting_value } from '@/build/config.ts';
 import { tl, trans } from '@/build/trans.ts';
-import tippy from 'tippy.js';
-import { createRef } from 'jsx-dom';
-import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { Button } from '@/components/button/button.tsx';
 import { Icon, icons } from '@/components/shared/icon.tsx';
+import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
+import { exclude } from '@/types/generic';
+import { createRef } from 'jsx-dom';
 
 interface SettingResetProps {
 	ref?: ReturnType<typeof createRef<HTMLButtonElement>>;
@@ -37,16 +37,14 @@ export function SettingReset({
 				setValue(defaultValue);
 			}}
 			ref={ref}
+			{...exclude}
 		>
 			<Icon name={icons.reset} identifier='reset-setting' />
 			{tl(trans.reset)}
 		</Button>
 	) as SettingResetElement;
 
-	hover_tooltip(
-		reset,
-		<Tooltip>{tl(trans.reset)}</Tooltip>,
-	);
+	hover_tooltip(reset, <Tooltip>{tl(trans.reset)}</Tooltip>);
 
 	Object.defineProperty(reset, 'value', {
 		set(val: setting_value) {
@@ -60,18 +58,12 @@ export function SettingReset({
 			'setting: inspecting if modified',
 			String(value),
 			String(defaultValue),
-			String(
-				JSON.stringify(value) !=
-				JSON.stringify(defaultValue),
-			)
+			String(JSON.stringify(value) != JSON.stringify(defaultValue)),
 		);
 
 		reset.setAttribute(
 			'data-modified',
-			String(
-				JSON.stringify(value) !=
-				JSON.stringify(defaultValue),
-			),
+			String(JSON.stringify(value) != JSON.stringify(defaultValue)),
 		);
 	}
 

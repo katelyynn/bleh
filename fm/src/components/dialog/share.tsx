@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { html } from 'lighterhtml';
-import { notify } from '@/components/dialog/notify';
-import { dialog } from '@/components/dialog/dialog';
-import { tl, trans } from '@/build/trans';
 import { log } from '@/build/log.ts';
 import { copy } from '@/build/tools';
+import { tl, trans } from '@/build/trans';
+import { dialog } from '@/components/dialog/dialog';
+import { notify } from '@/components/dialog/notify';
 import { icons } from '@/components/shared/icon.tsx';
+import { html } from 'lighterhtml';
 
 export function share(url) {
 	let is_url = false;
@@ -41,54 +41,54 @@ export function share(url) {
 		title: tl(trans.share),
 		body: html.node`
             ${
-			is_url
-				? html.node`
+				is_url
+					? html.node`
                 <div class="external-warn-input">
                     <span class="scheme">
                         ${scheme}//
                     </span>
                     ${
-					hostname
-						? html.node`
+						hostname
+							? html.node`
                     <span class="hostname">
                         ${hostname}
                     </span>
                     `
-						: html.node`
+							: html.node`
                     <span class="hostname">
                         ${path}
                     </span>
                     `
-				}
+					}
                     ${
-					path != '/' && hostname
-						? html.node`
+						path != '/' && hostname
+							? html.node`
                     <span class="path">
                         ${path}
                     </span>
                     `
-						: ''
-				}
+							: ''
+					}
                 </div>
             `
-				: html.node`
+					: html.node`
                 <div class="external-warn-input">
                     <span class="hostname">
                         ${url}
                     </span>
                 </div>
             `
-		}
+			}
             <div class="modal-footer center">
                 <button class="btn primary icon fill-btn" data-type="share" onclick=${() =>
-			(navigator && navigator.share)
-				? navigator.share(share_object)
-				: log('share failed', 'share', 'error')}>
+					navigator && navigator.share
+						? navigator.share(share_object)
+						: log('share failed', 'share', 'error')}>
                     ${tl(trans.share_via_device)}
                 </button>
                 <button class="btn primary icon copy" onclick=${() => {
-			copy(url);
-		}}
+					copy(url);
+				}}
                 >${tl(is_url ? trans.copy_link : trans.copy_text)}</button>
             </div>
         `,
@@ -98,7 +98,7 @@ export function share(url) {
 export function download(url: string, filename?: string) {
 	log(`downloading ${filename}`, 'download');
 
-	const link = <a href={url} download={filename} /> as HTMLAnchorElement;
+	const link = (<a href={url} download={filename} />) as HTMLAnchorElement;
 
 	link.click();
 	notify({

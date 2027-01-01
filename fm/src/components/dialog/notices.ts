@@ -73,14 +73,13 @@ function load_notices(res: notice[]) {
 
 	document.body.appendChild(html.node`
       <div class="bleh-notices">
-          ${
-		res.map((notice) => {
-			const date = DateTime.fromISO(notice.date);
-			const id = `notice-${notice.type}-${notice.date}`;
+          ${res.map((notice) => {
+				const date = DateTime.fromISO(notice.date);
+				const id = `notice-${notice.type}-${notice.date}`;
 
-			if (seen.includes(id)) return html.node``;
+				if (seen.includes(id)) return html.node``;
 
-			const elem = html.node`
+				const elem = html.node`
                   <div class="bleh-notice colourful">
                       <div class="notice-header" data-type=${notice.type}>
                           <span>${tl(trans.notice)}</span>
@@ -90,19 +89,21 @@ function load_notices(res: notice[]) {
                           ${markdown(notice.message)}
                       </div>
                       <div class="notice-close" onclick=${() => {
-				seen.push(id);
-				set_storage(keys.notices_seen, JSON.stringify(seen));
+							seen.push(id);
+							set_storage(
+								keys.notices_seen,
+								JSON.stringify(seen),
+							);
 
-				elem.remove();
-			}}>
+							elem.remove();
+						}}>
                         ${tl(trans.close)}
                       </div>
                   </div>
               `;
 
-			return elem;
-		})
-	}
+				return elem;
+			})}
       </div>
   `);
 }

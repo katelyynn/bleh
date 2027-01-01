@@ -4,8 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactNode } from 'jsx-dom';
 import { SettingLabel } from '@/components/settings/provider/main.tsx';
+import { exclude } from '@/types/generic';
+import { ReactNode } from 'jsx-dom';
 
 interface SettingActionProps {
 	id?: string;
@@ -21,9 +22,9 @@ export function SettingAction({
 	children,
 }: SettingActionProps) {
 	return (
-		<div class='setting' data-type='action' id={id}>
+		<div className='setting' data-type='action' id={id} {...exclude}>
 			<SettingLabel name={name} body={body} />
-			<div class='toggle-wrap'>
+			<div className='toggle-wrap' {...exclude}>
 				{children}
 			</div>
 		</div>

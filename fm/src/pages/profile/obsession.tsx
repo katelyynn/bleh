@@ -4,33 +4,34 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { avatar, patch_avatar } from '@/components/shared/avatar';
 import { log } from '@/build/log';
 import { auth, page, root } from '@/build/page';
 import { romanise } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
+import { Separator } from '@/components/divider/separator';
+import { hoshino } from '@/components/music/hoshino';
+import { correct_artist, name_includes } from '@/components/music/lotus';
+import { SmartArtist, SmartTitle } from '@/components/music/smart_title';
+import { colourFromImage } from '@/components/page/colour';
 import {
-	correct_artist,
-	name_includes,
-} from '@/components/music/lotus';
+	PageHeader,
+	PageHeaderArtist,
+	PageHeaderTitle,
+} from '@/components/page/header';
 import { checkup_page_structure } from '@/components/page/structure';
+import { avatar, patch_avatar } from '@/components/shared/avatar';
+import { Icon, icon, icons } from '@/components/shared/icon';
+import { hover_tooltip, Tooltip } from '@/components/shared/tooltips';
+import { PanelHead } from '@/components/text/head.tsx';
+import { Mention } from '@/components/text/mention';
+import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
+import { SubText } from '@/components/text/sub';
+import { IconLabel } from '@/components/text/text';
 import { register_background, update_page } from '@/page';
+import { useSettings } from '@/page.tsx';
+import { createRef } from 'jsx-dom';
 import { html } from 'lighterhtml';
 import tippy from 'tippy.js';
-import { hoshino } from '@/components/music/hoshino';
-import { header_colour } from '@/components/page/colour';
-import { Icon, icon, icons } from '@/components/shared/icon';
-import { useSettings } from '@/page.tsx';
-import { PanelTop, SeeMore, ViewButtons } from '@/components/text/see_more.tsx';
-import { PanelHead } from '@/components/text/head.tsx';
-import { PageHeader, PageHeaderArtist, PageHeaderTitle } from '@/components/page/header';
-import { SmartArtist, SmartTitle } from '@/components/music/smart_title';
-import { Separator } from '@/components/divider/separator';
-import { Mention } from '@/components/text/mention';
-import { IconLabel } from '@/components/text/text';
-import { SubText } from '@/components/text/sub';
-import { createRef } from 'jsx-dom';
-import { hover_tooltip, Tooltip } from '@/components/shared/tooltips';
 
 export function bleh_obsession() {
 	const obsession_container = document.querySelector('.obsession-container');
@@ -67,8 +68,10 @@ export function bleh_obsession() {
 	if (!background.endsWith('/4128a6eb29f94943c9d206c08e625904.jpg')) {
 		register_background(background);
 
-		header_colour(
-			<img src={avatar(background, 'avatar300s')} /> as HTMLImageElement,
+		colourFromImage(
+			(
+				<img src={avatar(background, 'avatar300s')} />
+			) as HTMLImageElement,
 			true,
 		);
 	} else {
@@ -84,18 +87,17 @@ export function bleh_obsession() {
 	const scrobbles = obsession_container.querySelector(
 		'.obsession-meta-scrobbles',
 	);
+	const scrobblesLink = scrobbles.firstElementChild as HTMLAnchorElement;
 
 	const link = track_title.querySelector('a').getAttribute('href');
 
 	// correct artist
 	const artist_name = track_artist.querySelector('a');
 
-	const name = (
-		<a href={link} />
-	);
+	const name = <a href={link} />;
 	const artist = (
 		<span>
-			<a class='header-new-crumb'>
+			<a className='header-new-crumb'>
 				{romanise(correct_artist(artist_name.textContent.trim()))}
 			</a>
 		</span>
@@ -112,27 +114,30 @@ export function bleh_obsession() {
 		// combine
 		name.classList.add('smart-title');
 		name.replaceChildren(
-			<SmartTitle title={formatted.song_title} tags={formatted.song_tags} />
+			<SmartTitle
+				title={formatted.song_title}
+				tags={formatted.song_tags}
+			/>,
 		);
 
 		artist.classList.add('smart-artist');
 		artist.replaceChildren(
-			<SmartArtist artist={formatted.song_artist} guests={formatted.song_guests} className='header-new-crumb' />
+			<SmartArtist
+				artist={formatted.song_artist}
+				guests={formatted.song_guests}
+				className='header-new-crumb'
+			/>,
 		);
 	}
 
 	const track_header = (
-		<PageHeader
-			type='obsession'
-		>
+		<PageHeader type='obsession'>
 			<PageHeaderTitle>
-				<h1 class={['header-new-title', 'page-header-title']}>
+				<h1 className={['header-new-title', 'page-header-title']}>
 					{name}
 				</h1>
 			</PageHeaderTitle>
-			<PageHeaderArtist type='track'>
-				{artist}
-			</PageHeaderArtist>
+			<PageHeaderArtist type='track'>{artist}</PageHeaderArtist>
 		</PageHeader>
 	);
 
@@ -147,9 +152,8 @@ export function bleh_obsession() {
 	if (video) track_header.after(video);
 
 	// remove quotations
-	const obsession_reason = obsession_container.querySelector(
-		'.obsession-reason',
-	);
+	const obsession_reason =
+		obsession_container.querySelector('.obsession-reason');
 	if (obsession_reason) {
 		const obsession_reason_text = obsession_reason.textContent;
 		obsession_reason.textContent = obsession_reason_text
@@ -175,40 +179,49 @@ export function bleh_obsession() {
 	const firstStar = createRef();
 
 	const quote = (
-		<section class={['obsession-quote', 'sour']}>
+		<section className={['obsession-quote', 'sour']}>
 			{first && (
-				<div class={[
-					'grid-item-icon',
-					'grid-item-icon-first',
-					'colourful',
-					'obsession-first-icon'
-				]} ref={firstStar}>
+				<div
+					className={[
+						'grid-item-icon',
+						'grid-item-icon-first',
+						'colourful',
+						'obsession-first-icon',
+					]}
+					ref={firstStar}
+				>
 					<Icon name={icons.star} />
 				</div>
 			)}
 			{obsession_reason ? (
-				<div class='quote'>
+				<div className='quote'>
 					{obsession_reason.textContent.trim()}
 				</div>
 			) : (
-				<div class={['quote', 'no-quote']}>
-					...
-				</div>
+				<div className={['quote', 'no-quote']}>...</div>
 			)}
-			<SubText>
-				<div class='obsession-author'>
+			<SubText flex>
+				<div className='obsession-author'>
 					{obsession_avatar}
-					<strong class='name'>{obsession_author}</strong>
-					<a class='link-block-cover-link' href={`${root}user/${obsession_author}`} />
+					<strong className='name'>{obsession_author}</strong>
+					<a
+						className={[
+							'link-block-cover-link',
+							'obsession-author-link',
+						]}
+						href={`${root}user/${obsession_author}`}
+					/>
 				</div>
 				{scrobbles && (
-					<SeeMore iconPlacement='left' icon={icons.play} href={scrobbles.getAttribute('href')}>
+					<SeeMore
+						iconPlacement='left'
+						icon={icons.play}
+						href={scrobblesLink.getAttribute('href')}
+					>
 						{scrobbles.textContent.trim()}
 					</SeeMore>
 				)}
-				<div class='obsession-date'>
-					{date.textContent}
-				</div>
+				<div className='obsession-date'>{date.textContent}</div>
 			</SubText>
 		</section>
 	);
@@ -216,7 +229,7 @@ export function bleh_obsession() {
 	if (firstStar.current) {
 		hover_tooltip(
 			firstStar.current,
-			<Tooltip>{tl(trans.obsession_first)}</Tooltip>
+			<Tooltip>{tl(trans.obsession_first)}</Tooltip>,
 		);
 	}
 
@@ -234,7 +247,7 @@ export function bleh_obsession() {
 		trash.replaceChildren(
 			<IconLabel icon={icons.trash}>
 				{tl(trans.delete_obsession)}
-			</IconLabel>
+			</IconLabel>,
 		);
 	}
 
@@ -261,17 +274,17 @@ export function bleh_obsession() {
 		);
 	}
 
-	const related = (
-		<section class={['obsession-related', 'sour']} />
-	);
+	const related = <section className={['obsession-related', 'sour']} />;
 
 	const other_tracks = document.body.querySelector('.other-obsessions');
 
 	if (other_tracks) {
 		related.appendChild(
 			<PanelHead icon={icons.profile}>
-				{tl(trans.others_from_profile, { user: <Mention user={obsession_author} /> })}
-			</PanelHead>
+				{tl(trans.others_from_profile, {
+					user: <Mention user={obsession_author} />,
+				})}
+			</PanelHead>,
 		);
 
 		const see_more = other_tracks.nextElementSibling;
@@ -290,15 +303,13 @@ export function bleh_obsession() {
 
 	if (shared_users) {
 		if (other_tracks) {
-			related.appendChild(
-				<Separator />
-			);
+			related.appendChild(<Separator />);
 		}
 
 		related.appendChild(
 			<PanelHead icon={icons.users}>
 				{tl(trans.shared_with_others)}
-			</PanelHead>
+			</PanelHead>,
 		);
 
 		const users = shared_users.querySelectorAll('.avatar');
@@ -324,9 +335,8 @@ export function bleh_obsession() {
 }
 
 export function obsession_list() {
-	const section_controls = page.structure.container!.querySelector(
-		'.section-controls',
-	);
+	const section_controls =
+		page.structure.container!.querySelector('.section-controls');
 
 	let play: HTMLButtonElement | undefined;
 	let count = '0';
@@ -340,35 +350,26 @@ export function obsession_list() {
 
 		if (play) {
 			play.classList = 'blend-v2-btn left-icon';
-			play.insertBefore(
-				<Icon name={icons.play} />,
-				play.firstChild,
-			);
+			play.insertBefore(<Icon name={icons.play} />, play.firstChild);
 		}
 
-		const header = section_controls.querySelector(
-			'.content-top-header',
-		);
+		const header = section_controls.querySelector('.content-top-header');
 
 		const count_text = header.textContent.trim() || '';
 		const chr = count_text.indexOf('(');
 
 		if (chr != -1) {
-			count = count_text
-				.substring(chr)
-				.replace('(', '')
-				.replace(')', '');
+			count = count_text.substring(chr).replace('(', '').replace(')', '');
 		}
 	}
 
-	page.structure.nav!.querySelector(
-		'.secondary-nav-item--obsessions > a',
-	)!.appendChild(html.node`
+	page.structure.nav!.querySelector('.secondary-nav-item--obsessions > a')!
+		.appendChild(html.node`
         <div class="new-badge count-badge">${count}</div>
     `);
 
 	const new_panel = (
-		<section class='obsessions-panel'>
+		<section className='obsessions-panel'>
 			<PanelTop>
 				<PanelHead top icon={icons.obsessions}>
 					{tl(trans.obsessions)}
@@ -385,11 +386,7 @@ export function obsession_list() {
 						</SeeMore>
 					</ViewButtons>
 				)}
-				{play && (
-					<ViewButtons>
-						{play}
-					</ViewButtons>
-				)}
+				{play && <ViewButtons>{play}</ViewButtons>}
 			</PanelTop>
 		</section>
 	);
@@ -398,23 +395,15 @@ export function obsession_list() {
 	//
 
 	const grid = document.createElement('ol');
-	grid.classList.add(
-		'grid-items',
-		'grid-items--numbered',
-		'obsessions-grid',
-	);
+	grid.classList.add('grid-items', 'grid-items--numbered', 'obsessions-grid');
 
 	const items = page.structure.container!.querySelectorAll(
 		'.obsession-history-item',
 	);
 	items.forEach((item) => {
-		let link = item.querySelector(
-			'.obsession-history-item-heading-link',
-		);
+		let link = item.querySelector('.obsession-history-item-heading-link');
 
-		let artist = item.querySelector(
-			'.obsession-history-item-artist a',
-		);
+		let artist = item.querySelector('.obsession-history-item-artist a');
 		const artist_link = artist.getAttribute('href');
 		artist = artist.textContent.trim();
 
@@ -435,8 +424,7 @@ export function obsession_list() {
 				.substring(cover_substr)
 				.replace('url("', '')
 				.replace('")', '')
-				.trim()
-			}
+				.trim()}
             alt=${title} loading="lazy">
         `;
 
@@ -446,21 +434,26 @@ export function obsession_list() {
 			item.querySelector('.obsession-first') != null;
 
 		const grid_item = html.node`
-            <li class="grid-items-item obsessions-item ${obsession_is_first ? 'first' : ''
+            <li class="grid-items-item obsessions-item ${
+				obsession_is_first ? 'first' : ''
 			}">
-                ${obsession_is_first
-				? html.node`
+                ${
+					obsession_is_first
+						? html.node`
                     <div class="grid-item-icon grid-item-icon-first colourful">
                         ${icon({ name: icons.star })}
                     </div>
                 `
-				: ''
-			}
+						: ''
+				}
                 <div class="grid-items-cover-image">
-                    <div class="grid-items-cover-image-image ${cover.src.endsWith('4128a6eb29f94943c9d206c08e625904.jpg')
-				? 'grid-items-cover-default'
-				: ''
-			}">
+                    <div class="grid-items-cover-image-image ${
+						cover.src.endsWith(
+							'4128a6eb29f94943c9d206c08e625904.jpg',
+						)
+							? 'grid-items-cover-default'
+							: ''
+					}">
                         ${cover}
                     </div>
                     <div class="grid-items-item-details">

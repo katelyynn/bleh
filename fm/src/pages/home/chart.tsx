@@ -4,278 +4,131 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { settings } from '@/build/config';
-import { api_key, page, root } from '@/build/page';
+import { api_key, page } from '@/build/page';
+import { romanise } from '@/build/tools';
 import { lang, tl, trans } from '@/build/trans';
+import { Div } from '@/components/jsx/elements';
+import { Section } from '@/components/jsx/page';
 import {
 	correct_artist,
 	correct_item_by_artist,
 } from '@/components/music/lotus';
-import { html, render } from 'lighterhtml';
-import tippy from 'tippy.js';
-import { DateTime } from 'luxon';
-import { setting } from '@/components/settings/settings';
-import { bind_link_block } from '@/components/shared/link_block';
-import { ff } from '@/components/settings/sku';
-import { beta_indicator, new_indicator } from '@/components/shared/indicator';
+import { colourFromImage } from '@/components/page/colour';
+import { convertToSeeMore } from '@/components/page/see_more';
 import { select } from '@/components/settings/select';
 import { flag } from '@/components/shared/flag';
-import { header_colour } from '@/components/page/colour';
-import { chart_top_tracks, chart_track } from '@/types/chart';
+import { Icon, icons } from '@/components/shared/icon';
+import { beta_indicator } from '@/components/shared/indicator';
 import { error } from '@/types/api';
-import { romanise } from '@/build/tools';
-import { PageHeaderPosition } from '@/components/page/header';
-import { createRef } from 'jsx-dom';
-import { SeeMore, ViewButtons } from '@/components/text/see_more';
-import { icons } from '@/components/shared/icon';
-import { MenuContents } from '@/components/menu/menu';
-import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox';
-import { useSettings } from '@/page';
+import { chart_top_tracks, chart_track } from '@/types/chart';
+import { html, render } from 'lighterhtml';
 
 export function bleh_charts() {
-	if (page.type == 'explore_charts') {
-		bleh_explore_charts();
-	} else if (page.type == 'geo_charts') {
-		bleh_geo_charts();
-	}
-
-	const charts = page.structure.main.querySelector('.charts');
-
-	if (ff('aihara')) {
-		const new_nav = html.node`
-            <div class="toolbar">
-                <nav class="navlist secondary-nav navlist--more redesigned-navigation ${ff('header_refresh') ? 'header-refresh' : ''
-			}">
-                    <ul class="navlist-items">
-                        <li class="navlist-item secondary-nav-item secondary-nav-item--daily">
-                            <a href="${root}charts" class="secondary-nav-item-link ${page.subpage == 'overview' ? 'secondary-nav-item-link--active' : ''
-			}">
-                                ${tl(trans.daily)}
-                            </a>
-                        </li>
-                        <li class="navlist-item secondary-nav-item secondary-nav-item--weekly">
-                            <a href="${root}charts/weekly" class="secondary-nav-item-link ${page.subpage == 'weekly' ? 'secondary-nav-item-link--active' : ''
-			}">
-                                ${tl(trans.weekly)}
-                            </a>
-                        </li>
-                        <li class="navlist-item secondary-nav-item secondary-nav-item--explore">
-                            <a href="${root}charts/explore" class="secondary-nav-item-link ${page.type == 'explore_charts'
-				? 'secondary-nav-item-link--active'
-				: ''
-			}">
-                                ${tl(trans.explore)}
-                                ${new_indicator()}
-                            </a>
-                        </li>
-                        <li class="navlist-item secondary-nav-item secondary-nav-item--geo">
-                            <a href="${root}charts/geo" class="secondary-nav-item-link ${page.type == 'geo_charts' ? 'secondary-nav-item-link--active' : ''
-			}">
-                                ${tl(trans.country)}
-                                ${new_indicator()}
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
-        `;
-
-		if (page.structure.toolbar) {
-			page.structure.toolbar.remove();
-			page.structure.toolbar = new_nav;
-		}
-
-		page.structure.row.insertBefore(new_nav, page.structure.content);
-	} else {
-		const daily_tab = page.structure.container.querySelector(
-			'.secondary-nav-item--overview',
-		);
-		if (daily_tab) {
-			daily_tab.classList.remove('secondary-nav-item--overview');
-			daily_tab.classList.add('secondary-nav-item--daily');
-		}
-	}
-
-	if (page.subpage == 'weekly') {
-		const head = charts.querySelector(':scope > h3');
-		if (!head) return;
-
-		head.replaceWith(
-			<div class={['charts-header', 'top-header']}>
-				<div class='left' />
-				<div class='middle'>
-					<div class='sub-text'>{tl(trans.weekly_charts)}</div>
-					<h2 class='chart-heading'>{head.textContent.trim()}</h2>
-				</div>
-				<div class='right' />
-				<div class='charts-header-bg' />
-			</div>
+	if (page.subpage == 'overview') {
+		const buttons = document.body.querySelectorAll(
+			'.charts-header-artist-link, .charts-header-view-link',
 		);
 
-		const items = page.structure.main.querySelectorAll('.weeklychart-item');
-		items.forEach((item) => {
-			const change = item.querySelector('.weeklychart-change');
-			if (!change) return;
+		buttons.forEach((button) => {
+			button.classList.add('btn', 'big-chart-button');
 
-			change.classList.add('colourful');
-
-			render(change, html.node`<span class="bleh-icon" />`);
-		});
-	}
-
-	if (page.subpage != 'overview') return;
-
-	charts.classList.add('legacy-charts');
-	const chart_rows = charts.querySelectorAll(
-		'.charts-col:not(.charts-col--mobile-ad)',
-	);
-
-	const out_now = page.structure.side.querySelector(
-		'.more-link-fullwidth-right a',
-	);
-	if (out_now) out_now.classList.add('btn', 'out-now-btn', 'icon', 'icon-r');
-
-	let settings_btn;
-
-	const new_panel = (
-		<section class='charts-panel'>
-			<div class={['charts-header', 'top-header']}>
-				<div class='left' />
-				<div class='middle'>
-					<div class='sub-text'>{tl(trans.charts_for)}</div>
-					<h2 class='chart-heading'>{DateTime.now().toLocaleString(DateTime.DATE_FULL)}</h2>
-				</div>
-				<div class='right'>
-					<ViewButtons>
-						<SeeMore blend iconPlacement='left' icon={icons.settings} opens={(
-							<MenuContents>
-								<MenuCheckbox bind='simulate_scroll' />
-							</MenuContents>
-						)}>
-							{tl(trans.settings)}
-						</SeeMore>
-					</ViewButtons>
-				</div>
-				<div class='charts-header-bg' />
-			</div>
-		</section>
-	);
-
-	chart_rows.forEach((row, index) => {
-		const chart_row = html.node`
-            <div class="charts-new-row" data-index=${index}>
-                ${row.querySelector('h2')}
-            </div>
-        `;
-
-		const list = html.node`
-            <ol class="music-bookmarks-artists charts-list" />
-        `;
-
-		list.addEventListener('wheel', (e) => {
-			if (!useSettings.get('simulate_scroll')) return;
-
-			e.preventDefault();
-
-			if (e.deltaY > 0) {
-				list.scrollBy({
-					top: 0,
-					left: +600,
-					behavior: 'smooth',
-				});
-			} else {
-				list.scrollBy({
-					top: 0,
-					left: -600,
-					behavior: 'smooth',
-				});
+			if (button.classList.contains('charts-header-artist-link')) {
+				button.classList.add('primary');
 			}
+
+			button.appendChild(<Icon name={icons.chevronRight} />);
 		});
 
-		const items = row.querySelectorAll('.globalchart-item');
-		items.forEach((item, item_index) => {
-			let list_item;
+		const stations = document.body.querySelectorAll('.stationlink');
+		stations.forEach((station) => {
+			station.classList.add('chart-station-button', 'icon-mask', 'chibi');
+		});
 
-			const image = item.querySelector('.globalchart-image img') as HTMLImageElement;
-			const rank = item.querySelector('.globalchart-rank') as HTMLElement;
-			const name = item.querySelector('.globalchart-name a') as HTMLAnchorElement;
-
-			const link = name.getAttribute('href');
-
-			image.setAttribute(
-				'src',
-				image.getAttribute('src').replace(
-					'/avatar70s/',
-					'/avatar300s/',
-				),
+		const tiles = document.body.querySelectorAll('.chart-tile');
+		tiles.forEach((tile) => {
+			const listeners = tile.querySelector(
+				'.chart-tile__content__listeners',
 			);
+			if (!listeners) return;
 
-			const link_block = createRef();
+			const svg = listeners.querySelector(':scope>svg'); // icon
+			svg?.remove();
 
-			if (index == 1) {
-				name.textContent = correct_artist(name.textContent);
-
-				list_item = (
-					<li class={['music-bookmarks-artists-item-wrap', 'charts-list-item']}>
-						<div class={['music-bookmarks-artists-item', 'charts-list-item-inner']}>
-							<h3 class='music-bookmarks-artists-item-name'>
-								{name}
-							</h3>
-							<div class='media-item'>
-								<span class={['music-bookmarks-albums-item-image', 'cover-art']}>
-									{image}
-								</span>
-								<PageHeaderPosition text={rank.textContent.trim()} />
-							</div>
-							<a class='link-block-cover-link' href={link} ref={link_block} />
-						</div>
-					</li>
-				);
-			} else {
-				const artist = item.querySelector(
-					'.globalchart-track-artist-name a',
-				) as HTMLAnchorElement;
-				artist.textContent = correct_artist(artist.textContent);
-				name.textContent = correct_item_by_artist(
-					name.textContent,
-					artist.textContent,
-				);
-
-				list_item = (
-					<li class={['music-bookmarks-artists-item-wrap', 'charts-list-item']}>
-						<div class={['music-bookmarks-artists-item', 'charts-list-item-inner']}>
-							<h3 class='music-bookmarks-artists-item-name'>
-								{name}
-							</h3>
-							<p class='music-bookmarks-albums-item-artist'>
-								{artist}
-							</p>
-							<div class='media-item'>
-								<span class={['music-bookmarks-albums-item-image', 'cover-art']}>
-									{image}
-								</span>
-								<PageHeaderPosition text={rank.textContent.trim()} />
-							</div>
-							<a class='link-block-cover-link' href={link} ref={link_block} />
-						</div>
-					</li>
-				);
-			}
-
-			bind_link_block(link_block.current, list_item);
-
-			list.appendChild(list_item);
+			const count = listeners.firstChild.nextSibling;
+			count?.remove();
+			listeners.insertBefore(
+				<Div className='chart-tile-listeners-block'>
+					<Icon name={icons.listeners} />
+					{count.textContent}
+				</Div>,
+				listeners.firstChild,
+			);
 		});
 
-		chart_row.appendChild(list);
+		const links = document.body.querySelectorAll('.leaderboard-link');
+		links.forEach((link: HTMLAnchorElement) => {
+			convertToSeeMore(link);
 
-		new_panel.appendChild(chart_row);
+			if (link.classList.contains('visible-xs')) {
+				link.remove();
+			}
+		});
+
+		const images = document.body.querySelectorAll(
+			'.charts-header-thumbnail',
+		);
+		images.forEach((image: HTMLImageElement) => {
+			image.parentElement.appendChild(
+				<Div className='chart-header-thumbnail-container'>{image}</Div>,
+			);
+		});
+
+		const slides = document.body.querySelectorAll('.charts-header-item');
+		slides.forEach((slide) => {
+			const image = slide.querySelector(
+				'.charts-header-thumbnail',
+			) as HTMLImageElement;
+
+			colourFromImage(image, false, [slide]);
+			slide.classList.add('colourful');
+		});
+
+		return;
+	}
+
+	const elements = page.structure.container.querySelectorAll(':scope>*');
+
+	const panel = <Section className='charts-panel-v2' />;
+
+	elements.forEach((e, i) => {
+		if (i < 3) return;
+
+		panel.appendChild(e);
 	});
 
-	page.structure.main!.insertBefore(
-		new_panel,
-		page.structure.main!.firstElementChild,
-	);
+	page.structure.main.appendChild(panel);
+
+	const rankChanges =
+		page.structure.container.querySelectorAll('.rank-change');
+	rankChanges.forEach((rank) => {
+		const second = rank.classList[1];
+		if (!second) return;
+
+		rank.classList.add('colourful');
+
+		rank.firstElementChild.remove();
+
+		if (second == 'rank-change--up') {
+			rank.insertBefore(<Icon name={icons.arrow_up} />, rank.firstChild);
+		} else if (second == 'rank-change--down') {
+			rank.insertBefore(
+				<Icon name={icons.arrow_down} />,
+				rank.firstChild,
+			);
+		} else if (second == 'rank-change--new-entry') {
+			rank.insertBefore(<Icon name={icons.star} />, rank.firstChild);
+		}
+	});
 }
 
 function bleh_explore_charts() {
@@ -296,29 +149,28 @@ function bleh_explore_charts() {
             <div class="middle">
                 <div class="sub-text">${tl(trans.charts_for)}</div>
                 <h2 class="chart-heading">${{
-			html: tl(trans.hot_100, { b: '<i>bleh</i>' }),
-		}}${beta_indicator()}</h2>
+					html: tl(trans.hot_100, { b: '<i>bleh</i>' }),
+				}}${beta_indicator()}</h2>
             </div>
             <div class="right">
 
             </div>
             <div class="charts-header-bg" />
         </div>
-        <div class="charts-content charts-row" ref=${(el) => content = el} />
+        <div class="charts-content charts-row" ref=${(el) => (content = el)} />
     `);
 
 	page.structure.main.appendChild(new_panel);
 
-	const url =
-		`https://ws.audioscrobbler.com/2.0/?method=chart.gettoptracks&api_key=${api_key}&format=json&limit=100`;
+	const url = `https://ws.audioscrobbler.com/2.0/?method=chart.gettoptracks&api_key=${api_key}&format=json&limit=100`;
 
 	render(
 		content,
 		html`
 			<div class="loading-data-container">
-				<div class="loading-data-text">${tl(
-			trans.gathering_plays,
-		)}</div>
+				<div class="loading-data-text">
+					${tl(trans.gathering_plays)}
+				</div>
 			</div>
 		`,
 	);
@@ -333,9 +185,7 @@ function bleh_explore_charts() {
 					content,
 					html`
 						<div class="loading-data-container">
-							<div class="alert alert-error">
-						        ${data.message}
-						    </div>
+							<div class="alert alert-error">${data.message}</div>
 						</div>
 					`,
 				);
@@ -357,10 +207,10 @@ function bleh_explore_charts() {
 							</tr>
 						</thead>
 						<tbody>
-					        ${data.tracks.track.map((track, index) =>
-					chart_item(track, index)
-				)}
-					    </tbody>
+							${data.tracks.track.map((track, index) =>
+								chart_item(track, index),
+							)}
+						</tbody>
 					</table>
 				`,
 			);
@@ -369,22 +219,30 @@ function bleh_explore_charts() {
 	function chart_item(track: chart_track, index: number) {
 		return html.node`
             <tr class="weeklychart-item">
-                <td class="weeklychart-rank weeklychart-rank-bigger">${index + 1
-			}</td>
+                <td class="weeklychart-rank weeklychart-rank-bigger">${
+					index + 1
+				}</td>
                 <td class="weeklychart-track-info">
                     <div class="weeklychart-track-name">
-                        <a href=${track.url}>${romanise(correct_item_by_artist(track.name, track.artist.name))
-			}</a>
+                        <a href=${track.url}>${romanise(
+							correct_item_by_artist(
+								track.name,
+								track.artist.name,
+							),
+						)}</a>
                     </div>
                     <div class="weeklychart-track-artist">
-                        <a href=${track.artist.url}>${romanise(correct_artist(track.artist.name))
-			}</a>
+                        <a href=${track.artist.url}>${romanise(
+							correct_artist(track.artist.name),
+						)}</a>
                     </div>
                 </td>
-                <td class="weeklychart-listeners">${Number(track.listeners).toLocaleString(lang)
-			}</td>
-                <td class="weeklychart-scrobblers">${Number(track.playcount).toLocaleString(lang)
-			}</td>
+                <td class="weeklychart-listeners">${Number(
+					track.listeners,
+				).toLocaleString(lang)}</td>
+                <td class="weeklychart-scrobblers">${Number(
+					track.playcount,
+				).toLocaleString(lang)}</td>
             </tr>
         `;
 	}
@@ -436,25 +294,25 @@ function bleh_geo_charts() {
 	let bg;
 
 	new_panel.appendChild(html.node`
-        <div class="charts-header top-header colourful" ref=${(el) => bg = el}>
+        <div class="charts-header top-header colourful" ref=${(el) => (bg = el)}>
             <div class="left">
 
             </div>
             <div class="middle">
                 <div class="sub-text">${tl(trans.charts_for)}</div>
                 <h2 class="chart-heading chart-heading-geo">
-                    ${selector = select({
-		values: geos,
-		func: render_geo,
-		title_func: (val) =>
-			html.node`
+                    ${(selector = select({
+						values: geos,
+						func: render_geo,
+						title_func: (val) =>
+							html.node`
                             <span class="language-header-chart chart-heading">
                                 ${flag(val.flag, 'geo-chart-flag')}
                                 <p>${val.text}</p>
                             </span>
                         `,
-		hide: true,
-	})}
+						hide: true,
+					}))}
                 </h2>
             </div>
             <div class="right">
@@ -462,13 +320,13 @@ function bleh_geo_charts() {
             </div>
             <div class="charts-header-bg" />
         </div>
-        <div class="charts-content" ref=${(el) => content = el} />
+        <div class="charts-content" ref=${(el) => (content = el)} />
     `);
 
 	function render_geo(val: string) {
 		const flag_code = geos.find((g) => g.value == val).flag;
 
-		header_colour(
+		colourFromImage(
 			html.node`
             <img src="https://purecatamphetamine.github.io/country-flag-icons/3x2/${flag_code}.svg" />
         ` as HTMLImageElement,
@@ -476,12 +334,7 @@ function bleh_geo_charts() {
 			[bg],
 		);
 
-		render(
-			content,
-			html`
-				${val}
-			`,
-		);
+		render(content, html` ${val} `);
 	}
 
 	render_geo(selector.value);
@@ -492,9 +345,9 @@ function bleh_geo_charts() {
 		content,
 		html`
 			<div class="loading-data-container">
-				<div class="loading-data-text">${tl(
-			trans.gathering_plays,
-		)}</div>
+				<div class="loading-data-text">
+					${tl(trans.gathering_plays)}
+				</div>
 			</div>
 		`,
 	);

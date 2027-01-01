@@ -10,11 +10,9 @@ interface SettingIconProps {
 	name: string;
 }
 
-export function SettingIcon({
-	name,
-}: SettingIconProps) {
+export function SettingIcon({ name }: SettingIconProps) {
 	return (
-		<div class='setting-icon'>
+		<div className='setting-icon'>
 			<Icon name={name} />
 		</div>
 	);

@@ -1,62 +1,68 @@
-import { romanise } from "@/build/tools";
-import { useSettings } from "@/page";
-import { createRef } from "jsx-dom";
-import { correct_artist } from "./lotus";
+/**
+ * bleh, an extension for the music site Last.fm
+ * Copyright (c) 2024-2026 katelyn and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import { romanise } from '@/build/tools';
+import { useSettings } from '@/page';
+import { createRef } from 'jsx-dom';
+import { correct_artist } from './lotus';
 
 export const validWordmarks: Record<string, string> = {
 	'ariana grande': 'ariana',
-	'brakence': 'brakence',
+	brakence: 'brakence',
 	'camila cabello': 'camila',
 	'charli xcx': 'charli',
 	'denzel curry': 'denzel',
 	'don toliver': 'don',
-	'future': 'future',
+	future: 'future',
 	'j. cole': 'jcole',
 	'juice wrld': 'juice',
-	'nirvana': 'nirvana',
-	'slayyyter': 'slayyyter',
+	nirvana: 'nirvana',
+	slayyyter: 'slayyyter',
 	'taylor swift': 'taylor',
 	'tiffany day': 'tiff',
-	'glaive': 'glaive',
+	glaive: 'glaive',
 	'sabrina carpenter': 'sabrina',
 	'playboi carti': 'carti',
-	'julie': 'julie',
+	julie: 'julie',
 	'olivia rodrigo': 'olivia',
 	'chappell roan': 'chappell',
 	'tate mcrae': 'tate',
 	'harry styles': 'harry',
-	'jennie': 'jennie',
+	jennie: 'jennie',
 	'tame impala': 'impala',
 	'bruno mars': 'bruno',
 	'jhené aiko': 'jheneaiko',
 	'justin bieber': 'justin',
-	'katseye': 'katseye',
-	'skepta': 'skepta',
-	'gunna': 'gunna',
-	'offset': 'offset',
-	'eminem': 'eminem',
-	'illit': 'illit',
+	katseye: 'katseye',
+	skepta: 'skepta',
+	gunna: 'gunna',
+	offset: 'offset',
+	eminem: 'eminem',
+	illit: 'illit',
 	'le sserafim': 'sserafim',
-	'bts': 'bts',
-	'lisa': 'lisa',
-	'ninajirachi': 'ninajirachi',
+	bts: 'bts',
+	lisa: 'lisa',
+	ninajirachi: 'ninajirachi',
 	'a$ap rocky': 'rocky',
 	'21 savage': '21',
 	'billie eilish': 'billie',
 	'miley cyrus': 'miley',
-	'tyla': 'tyla',
+	tyla: 'tyla',
 	'morgan wallen': 'wallen',
 	'ice spice': 'icespice',
 	'baby keem': 'keem',
-	'dababy': 'dababy',
+	dababy: 'dababy',
 	'young thug': 'thug',
-	'dave': 'dave',
+	dave: 'dave',
 	'travi$ scott': 'scott',
-	'beabadoobee': 'bea',
+	beabadoobee: 'bea',
 	'girl in red': 'girlinred',
 	'the kid laroi': 'laroi',
-	'aespa': 'aespa',
-	'wisp': 'wisp',
+	aespa: 'aespa',
+	wisp: 'wisp',
 	'maroon 5': 'maroon',
 	'foo fighters': 'foo',
 	'red hot chili peppers': 'peppers',
@@ -64,17 +70,17 @@ export const validWordmarks: Record<string, string> = {
 	'green day': 'green',
 	'the smashing pumpkins': 'pumpkins',
 	'american football': 'americanfootball',
-	'beyoncé': 'beyonce',
+	beyoncé: 'beyonce',
 	'britney spears': 'britney',
 	'cardi b': 'cardi',
-	'destiny\'s child': 'destinyschild',
+	"destiny's child": 'destinyschild',
 	'doja cat': 'dojacat',
-	'jade': 'jadethirwall',
+	jade: 'jadethirwall',
 	'linkin park': 'linkinpark',
 	'mariah carey': 'mariah',
 	'twenty one pilots': 'top',
 	'zara larsson': 'zara',
-	'pinkpantheress': 'pink'
+	pinkpantheress: 'pink',
 };
 
 export const longWordmarks = [
@@ -100,7 +106,7 @@ export const longWordmarks = [
 	'sserafim',
 	'jennie',
 	'girlinred',
-	'mariah'
+	'mariah',
 ];
 
 // these are excluded from inversion in light theme
@@ -111,7 +117,7 @@ const colouredWordmarks = [
 	'jennie',
 	'ninajirachi',
 	'icespice',
-	'sabrina'
+	'sabrina',
 ];
 
 export function retrieveWordmark(name: string) {
@@ -126,36 +132,45 @@ interface WordmarkProps {
 	smallest?: boolean;
 }
 
-export function Wordmark({
-	name,
-	small,
-	smallest
-}: WordmarkProps) {
+export function Wordmark({ name, small, smallest }: WordmarkProps) {
 	const wordmark = retrieveWordmark(name);
 	const enabled = useSettings.get('artist_wordmarks');
 
 	if (!wordmark || !enabled) return romanise(correct_artist(name));
 
 	const long = longWordmarks.includes(validWordmarks[name.toLowerCase()]);
-	const coloured = colouredWordmarks.includes(validWordmarks[name.toLowerCase()]);
+	const coloured = colouredWordmarks.includes(
+		validWordmarks[name.toLowerCase()],
+	);
 
 	const image = createRef();
 
 	const elem = (
-		<span class='artist-wordmark'>
-			<img class={[
-				'artist-wordmark-image',
-				long && 'is-long',
-				small && 'prefer-smaller',
-				smallest && 'prefer-smallest',
-				coloured && 'is-coloured'
-			]} src={wordmark} ref={image} alt={name} />
+		<span className='artist-wordmark'>
+			<img
+				className={[
+					'artist-wordmark-image',
+					long && 'is-long',
+					small && 'prefer-smaller',
+					smallest && 'prefer-smallest',
+					coloured && 'is-coloured',
+				]}
+				src={wordmark}
+				ref={image}
+				alt={name}
+			/>
 		</span>
 	);
 
 	function update() {
-		elem.setAttribute('data-theme-type', useSettings.get('theme_type') as string);
-		image.current.setAttribute('data-theme-type', useSettings.get('theme_type') as string);
+		elem.setAttribute(
+			'data-theme-type',
+			useSettings.get('theme_type') as string,
+		);
+		image.current.setAttribute(
+			'data-theme-type',
+			useSettings.get('theme_type') as string,
+		);
 	}
 
 	update();

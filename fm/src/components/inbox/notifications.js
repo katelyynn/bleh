@@ -6,13 +6,13 @@
 
 import { auth, root } from '@/build/page';
 import { desanitise } from '@/build/tools';
+import { tl, trans } from '@/build/trans';
 import {
 	correct_artist,
 	correct_item_by_artist,
 } from '@/components/music/lotus';
-import { html, render } from 'lighterhtml';
-import { tl, trans } from '@/build/trans';
 import { patch_avatar } from '@/components/shared/avatar';
+import { html, render } from 'lighterhtml';
 import { icon, icons } from '../shared/icon';
 
 export function bleh_notification_list(list, mini = false) {
@@ -176,64 +176,65 @@ export function bleh_notification_list(list, mini = false) {
 				${icon({ name: icons[type] })}
 				<div class="notification-content">
 					<div class="notification-title">
-				        ${type == 'shoutbox'
-					? html.node`
+						${
+							type == 'shoutbox'
+								? html.node`
                     ${
 						others_included == 0
 							? html.node`
                         ${
-								is_reply
-									? tl(trans.user_replied).replace(
+							is_reply
+								? tl(trans.user_replied).replace(
 										'{u}',
 										involved.join(', '),
 									)
-									: tl(trans.user_commented).replace(
+								: tl(trans.user_commented).replace(
 										'{u}',
 										involved.join(', '),
 									)
-							}
+						}
                     `
 							: html.node`
                         ${
-								is_reply
-									? tl(trans.users_replied).replace(
-										'{u}',
-										involved.join(', '),
-									).replace('{c}', others_included)
-									: tl(trans.users_commented).replace(
-										'{u}',
-										involved.join(', '),
-									).replace('{c}', others_included)
-							}
+							is_reply
+								? tl(trans.users_replied)
+										.replace('{u}', involved.join(', '))
+										.replace('{c}', others_included)
+								: tl(trans.users_commented)
+										.replace('{u}', involved.join(', '))
+										.replace('{c}', others_included)
+						}
                     `
 					}
                     `
-					: type == 'obsession'
-					? tl(trans.obsession_expired)
-					: type == 'listening_report'
-					? tl(trans.listening_report_available).replace(
-						'{m}',
-						involved[0],
-					)
-					: ''}
-				    </div>
+								: type == 'obsession'
+									? tl(trans.obsession_expired)
+									: type == 'listening_report'
+										? tl(
+												trans.listening_report_available,
+											).replace('{m}', involved[0])
+										: ''
+						}
+					</div>
 					<div class="notification-context">
-				        ${icon({ name: icons.indent })}
-				        <span
-				            class="notification-type"
-				            data-type=${context.type}
-				        >
-				            <span
-				                class="bleh-icon"
-				                style="--icon: var(--mask)"
-				            />
-				            <span
-				                >${context.sister
-					? `${context.name} ${tl(trans.by)} ${context.sister}`
-					: context.name}</span
-				            >
-				        </span>
-				    </div>
+						${icon({ name: icons.indent })}
+						<span
+							class="notification-type"
+							data-type=${context.type}
+						>
+							<span
+								class="bleh-icon"
+								style="--icon: var(--mask)"
+							/>
+							<span
+								>${
+									context.sister
+										? `${context.name} ${tl(trans.by)} ${context.sister}`
+										: context.name
+								}</span
+							>
+						</span>
+					</div>
 				</div>
 				<div class="notification-time">${time}</div>
 				<a

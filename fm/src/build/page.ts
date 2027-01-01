@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import tippy from 'tippy.js';
-import { season } from '@/components/seasonal';
-import { DateTime } from 'luxon';
-import { ReactElement, ReactNode, RefObject } from 'jsx-dom';
 import { LrcLibResponse } from '@/components/lyrics/retrieve';
+import { ReactElement, ReactNode, RefObject } from 'jsx-dom';
+import { DateTime } from 'luxon';
+import tippy from 'tippy.js';
+import { SnowfallCanvas } from './seasonal';
 // require page reload
 export const reload_pending = {
 	state: false,
@@ -180,6 +180,7 @@ interface page {
 	restricted: boolean;
 	continue: boolean;
 	supports_shoutbox?: boolean;
+	mini?: string;
 	now: {
 		next_fetch: Date | null;
 		name: HTMLElement | null;
@@ -216,6 +217,7 @@ interface page {
 	requested: Record<string, string | null>;
 	header: Record<string, ReactNode>;
 	state: {
+		previous_title: string;
 		replaced_accent?: boolean;
 		settings_reload: boolean;
 		glacier: {
@@ -233,6 +235,7 @@ interface page {
 		artists?: number;
 		loved?: number;
 		snow?: ReactElement;
+		snowCanvas?: SnowfallCanvas;
 		avatar_side?: RefObject<ReactElement>;
 		avatar_side_override?: string;
 		colour_preview?: ReactElement;
@@ -244,7 +247,9 @@ interface page {
 			name: string;
 			sister: string;
 			res: LrcLibResponse;
-		}
+		};
+		settings_page: string;
+		notified_now?: boolean;
 	};
 	previous?: {
 		type: string;
@@ -787,8 +792,7 @@ export const random_list = [
 	},
 	{
 		track: 'Two Girls Kissing',
-		album:
-			'They Spent Their Wild Youthful Days In The Glittering World Of The Salons',
+		album: 'They Spent Their Wild Youthful Days In The Glittering World Of The Salons',
 		artist: 'Swirlies',
 		album_artist: 'Swirlies',
 	},
@@ -1413,8 +1417,7 @@ export const random_list = [
 	{
 		track: 'オレンジ',
 		album: 'オレンジ',
-		artist:
-			'逢坂大河・櫛枝実乃梨・川嶋亜美(釘宮理恵、堀江由衣、喜多村英梨)',
+		artist: '逢坂大河・櫛枝実乃梨・川嶋亜美(釘宮理恵、堀江由衣、喜多村英梨)',
 		album_artist:
 			'逢坂大河・櫛枝実乃梨・川嶋亜美（CV：釘宮理恵・堀江由衣・喜多村英梨）',
 	},

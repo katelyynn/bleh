@@ -3,26 +3,35 @@
 }
 
 .poster-panel {
-	.event-poster-preview {
-		border-radius: var(--item-big-radius);
-	}
-
-	position: relative;
-	z-index: 9;
 	margin: unset;
+}
 
-	.bleh--avatar-clickable-link {
-		position: absolute;
-		inset: 0;
-		z-index: 10;
-		cursor: pointer;
-	}
+.event-poster-inner {
+	display: flex;
+	border-radius: var(--radius-s);
 
-	transition-property: transform;
+	outline: 2px solid transparent;
+
+	transition-property: scale, outline-color;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
-	&:active {
-		transform: scale(0.96);
+	&>.link-block-cover-link {
+		position: absolute;
+		inset: 0;
+		border-radius: var(--radius-s);
 	}
+
+	&:hover {
+		outline-color: oklch(var(--l3-c));
+		transition-property: scale;
+	}
+
+	&:active {
+		scale: 0.98;
+	}
+}
+
+.event-poster-preview {
+	border-radius: var(--radius-s);
 }

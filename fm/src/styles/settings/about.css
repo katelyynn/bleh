@@ -1,0 +1,32 @@
+.bleh-about {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	cursor: default;
+}
+
+.bleh-about-icon {
+	height: unset !important;
+	--icon-size: 24px;
+	color: oklch(var(--l3-c));
+	margin-bottom: 4px;
+}
+.bleh-about-name {
+	color: oklch(var(--l3-c));
+	font-weight: var(--font-weight-bold);
+	font-size: var(--font-size-subheading);
+	line-height: var(--line-height-subheading);
+}
+
+.bleh-about-extra,
+.bleh-about-version {
+	margin: unset;
+	color: oklch(var(--c3));
+	font-size: calc(var(--font-size) - 1px);
+}
+
+.bleh-about-divider {
+	margin: 8px 0;
+	width: 24px;
+}

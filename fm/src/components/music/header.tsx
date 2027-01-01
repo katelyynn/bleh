@@ -4,29 +4,23 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { combined_artists } from '@/build/music';
 import { page, root } from '@/build/page';
-import { html, render } from 'lighterhtml';
-import { avatar, expand_avatar } from '../shared/avatar';
 import { romanise, sanitise } from '@/build/tools';
-import { redirect } from './music';
 import { tl, trans } from '@/build/trans';
-import {
-	correct_artist,
-	correct_item_by_artist,
-	name_includes,
-	smart_title,
-} from './lotus';
-import { artist_corrections, combined_artists } from '@/build/music';
-import { log } from '@/build/log';
-import { useSettings } from '@/page.tsx';
-import { createRef } from 'jsx-dom';
-import { header_colour } from '@/components/page/colour.ts';
-import { context_menu_tooltip } from '@/components/shared/tooltips.tsx';
-import { MenuContents } from '@/components/menu/menu.tsx';
 import { Button } from '@/components/button/button.tsx';
+import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
+import { colourFromImage } from '@/components/page/colour.ts';
 import { Icon, icons } from '@/components/shared/icon.tsx';
-import { SmartArtist, SmartTitle } from './smart_title';
+import { context_menu_tooltip } from '@/components/shared/tooltips.tsx';
+import { useSettings } from '@/page.tsx';
+import { exclude } from '@/types/generic';
+import { createRef } from 'jsx-dom';
 import { MenuRadio } from '../settings/provider/menu/radio';
+import { avatar, expand_avatar } from '../shared/avatar';
+import { correct_artist, correct_item_by_artist, name_includes } from './lotus';
+import { redirect } from './music';
+import { SmartArtist, SmartTitle } from './smart_title';
 
 type PageHeaderAvatarElement = HTMLDivElement & {
 	image: HTMLImageElement;
@@ -61,9 +55,12 @@ export function PageHeaderAvatar({
 	const image = createRef();
 	const glow = createRef();
 
+	//const sizing = type == 'artist' ? '770x0' : 'avatar300s';
+	const sizing = 'avatar300s';
+
 	const elem = (
 		<div
-			class={['page-header-avatar', 'colourful']}
+			className={['page-header-avatar', 'colourful']}
 			onClick={() => {
 				if (!url) return;
 
@@ -75,23 +72,28 @@ export function PageHeaderAvatar({
 			}}
 			data-type={type}
 			ref={ref}
+			{...exclude}
 		>
-			{url
-				? (
-					<img
-						src={avatar(url, 'avatar300s')}
-						crossOrigin='anonymous'
-						ref={image}
-					/>
-				)
-				: (
-					<img
-						class={`missing-${page.type}`}
-						crossOrigin='anonymous'
-						ref={image}
-					/>
-				)}
-			<div class={['page-header-avatar-glow', 'colourful']} ref={glow} />
+			{url ? (
+				<img
+					src={avatar(url, sizing)}
+					crossOrigin='anonymous'
+					ref={image}
+					{...exclude}
+				/>
+			) : (
+				<img
+					class={`missing-${page.type}`}
+					crossOrigin='anonymous'
+					ref={image}
+					{...exclude}
+				/>
+			)}
+			<div
+				className={['page-header-avatar-glow', 'colourful']}
+				ref={glow}
+				{...exclude}
+			/>
 		</div>
 	) as PageHeaderAvatarElement;
 
@@ -107,10 +109,7 @@ export function PageHeaderAvatar({
 		},
 	});
 
-	header_colour(image.current, paint, [
-		elem,
-		glow.current,
-	]);
+	colourFromImage(image.current, paint, [elem, glow.current]);
 
 	const menu = context_menu_tooltip(
 		elem,
@@ -139,12 +138,18 @@ export function PageHeaderAvatar({
 					</Button>
 				</>
 			)}
+			{type == 'artist' && (
+				<>
+					<MenuRadio bind='artist_radius' />
+					<MenuRadio bind='artist_size' />
+				</>
+			)}
 			{['album', 'track'].includes(type) && (
 				<MenuRadio bind='album_radius' />
 			)}
 			{supports_gallery && (
 				<>
-					<div class='sep' />
+					<MenuSeparator />
 					<Button
 						menu
 						href={`${root}music/${redirect()}${link}/+images`}
@@ -178,18 +183,17 @@ export function PageHeaderAvatar({
 	return elem;
 }
 
-export function page_header_disc() {
-	if (!useSettings.get('show_disc_image')) return;
-
-	return <div class='page-header-disc' />;
-}
-
 export function PageHeaderDisc() {
 	if (!useSettings.get('show_disc_image')) return;
 
 	const motion = useSettings.get('reduced_motion');
 
-	return <div class={['page-header-disc', !motion && 'motion']} />;
+	return (
+		<div
+			className={['page-header-disc', !motion && 'motion']}
+			{...exclude}
+		/>
+	);
 }
 
 export function artist_title(header = document.body) {
@@ -249,7 +253,7 @@ export function artist_title(header = document.body) {
 
 			title.appendChild(
 				<a
-					class='multi-artist-part'
+					className='multi-artist-part'
 					href={`${root}music/${redirect()}${sanitise(artist)}`}
 				>
 					{romanise(correct_artist(artist))}
@@ -264,7 +268,8 @@ export function page_header_title(header = document.body) {
 
 	if (
 		!useSettings.get('corrections') &&
-		!useSettings.get('format_guest_features') && !page.multi
+		!useSettings.get('format_guest_features') &&
+		!page.multi
 	) {
 		return;
 	}
@@ -278,12 +283,22 @@ export function page_header_title(header = document.body) {
 	if (!track_title) return;
 
 	track_title.classList.add('page-header-title');
-	track_title.textContent = romanise(correct_item_by_artist(track_title.textContent, track_artist.textContent));
+	track_title.textContent = romanise(
+		correct_item_by_artist(
+			track_title.textContent,
+			track_artist.textContent,
+		),
+	);
 
 	// correct artist
 	if (track_artist) {
-		track_artist.parentElement!.setAttribute('href', `${root}music/${redirect()}${sanitise(track_artist.textContent)}`);
-		track_artist.textContent = romanise(correct_artist(track_artist.textContent));
+		track_artist.parentElement!.setAttribute(
+			'href',
+			`${root}music/${redirect()}${sanitise(track_artist.textContent)}`,
+		);
+		track_artist.textContent = romanise(
+			correct_artist(track_artist.textContent),
+		);
 	}
 
 	if (useSettings.get('format_guest_features')) {
@@ -292,15 +307,21 @@ export function page_header_title(header = document.body) {
 			track_artist.textContent,
 		);
 
-		page.corrected =
-			formatted.corrected_title != track_title.textContent;
+		page.corrected = formatted.corrected_title != track_title.textContent;
 
 		// combine
 		track_title.replaceChildren(
-			<SmartTitle title={formatted.song_title} tags={formatted.song_tags} />
+			<SmartTitle
+				title={formatted.song_title}
+				tags={formatted.song_tags}
+			/>,
 		);
 		artists.replaceChildren(
-			<SmartArtist artist={formatted.song_artist} guests={formatted.song_guests} className='header-new-crumb' />
+			<SmartArtist
+				artist={formatted.song_artist}
+				guests={formatted.song_guests}
+				className='header-new-crumb'
+			/>,
 		);
 
 		// (spotify) / (explicit) / (clean) in title

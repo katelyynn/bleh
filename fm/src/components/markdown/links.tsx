@@ -4,13 +4,15 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactElement } from 'jsx-dom';
-import { social_link } from '@/types/markdown.ts';
-import { tl, trans } from '@/build/trans.ts';
 import { root } from '@/build/page.ts';
-import DOMPurify from 'dompurify';
-import { Icon, icons } from '@/components/shared/icon.tsx';
+import { tl, trans } from '@/build/trans.ts';
 import { SocialLink } from '@/components/text/social_link.tsx';
+import { social_link } from '@/types/markdown.ts';
+import DOMPurify from 'dompurify';
+import { ReactElement } from 'jsx-dom';
+import { Div } from '../jsx/elements';
+import { Icon, icons } from '../shared/icon';
+import { SubText } from '../text/sub';
 
 // retrieves social links if a user supplies them
 export const social_links_extension = (links: social_link[]) => [
@@ -105,29 +107,32 @@ export const link_strings: Record<string, string> = {
 	'bsky.app': 'Bluesky',
 	'reddit.com': 'Reddit',
 	'genius.com': 'Genius',
+	'maps.google.com': 'Google Maps',
 };
 
-export const icons_not_supported = [
-	'reddit.com',
-];
+export const icons_not_supported = ['reddit.com'];
 
 export function social_links(body: ReactElement, links: social_link[]) {
 	if (links.length == 0) return;
 
 	body.appendChild(
-		<div class='social-links-container'>
-			<div class='sub-text music-small-header'>
+		<Div className='social-links-container'>
+			<SubText smallHeader flex>
+				<Icon name={icons.profile_links} />
 				{tl(trans.links)}
-			</div>
-			<div class='music-links social-links'>
+			</SubText>
+			<Div className='music-links social-links'>
 				{links.map((link) => {
 					return (
-						<SocialLink href={link.url}>
+						<SocialLink href={link.url} side>
 							{link.name}
 						</SocialLink>
 					);
 				})}
-			</div>
-		</div>,
+			</Div>
+			<Div className='social-link-disclaimer'>
+				{tl(trans.social_link_disclaimer)}
+			</Div>
+		</Div>,
 	);
 }

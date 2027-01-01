@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ReactElement } from 'jsx-dom';
-import { fetch_status } from '@/components/profile/statuscafe.tsx';
 import { tl, trans } from '@/build/trans.ts';
+import { fetch_status } from '@/components/profile/statuscafe.tsx';
+import { ReactElement } from 'jsx-dom';
 
 export function status_cafe(body: ReactElement, user?: string) {
 	if (!user) return;

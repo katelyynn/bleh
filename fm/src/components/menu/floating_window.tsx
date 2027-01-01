@@ -4,19 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { WithChildren } from '@/types/generic.tsx';
-import { Tooltip } from '@/components/shared/tooltips.tsx';
-import { createRef, ReactNode } from 'jsx-dom';
 import { Icon } from '@/components/shared/icon.tsx';
+import { Tooltip } from '@/components/shared/tooltips.tsx';
+import { exclude, WithChildren } from '@/types/generic.tsx';
+import { createRef, ReactNode } from 'jsx-dom';
 
-export function FloatingWindow({
-	children,
-}: WithChildren) {
-	return (
-		<Tooltip theme='window'>
-			{children}
-		</Tooltip>
-	);
+export function FloatingWindow({ children }: WithChildren) {
+	return <Tooltip theme='window'>{children}</Tooltip>;
 }
 
 interface FloatingWindowHeaderProps {
@@ -29,9 +23,11 @@ export function FloatingWindowHeader({
 	name,
 }: FloatingWindowHeaderProps) {
 	return (
-		<div class='window-header'>
+		<div className='window-header' {...exclude}>
 			<Icon name={icon} identifier='window_header' />
-			<div class='window-title'>{name}</div>
+			<div className='window-title' {...exclude}>
+				{name}
+			</div>
 		</div>
 	);
 }
@@ -48,7 +44,11 @@ export function FloatingWindowContents({
 	children,
 }: FloatingWindowContentsProps) {
 	return (
-		<div class={['window-content', className && className]} ref={ref}>
+		<div
+			className={['window-content', className && className]}
+			ref={ref}
+			{...exclude}
+		>
 			{children}
 		</div>
 	);

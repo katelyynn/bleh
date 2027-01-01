@@ -10,8 +10,8 @@ import {
 	bleh_glacier_insights,
 	bleh_glacier_library_open_index,
 } from '@/pages/profile/glacier.tsx';
-import { bleh_music_chart_render } from './summary.js';
 import { bleh_profile_chart_render } from '../profile/summary.js';
+import { bleh_music_chart_render } from './summary.js';
 
 export function chart_reflow() {
 	if (!document.body) return;
@@ -20,8 +20,10 @@ export function chart_reflow() {
 
 	// trigger re-flow of chart
 	if (
-		(page.type == 'artist' || page.type == 'album' ||
-			page.type == 'track') && page.subpage == 'overview'
+		(page.type == 'artist' ||
+			page.type == 'album' ||
+			page.type == 'track') &&
+		page.subpage == 'overview'
 	) {
 		bleh_music_chart_render();
 	}
@@ -36,7 +38,8 @@ export function chart_reflow() {
 	}
 
 	if (
-		page.type == 'minis' && page.state.update_plot_chart &&
+		page.type == 'minis' &&
+		page.state.update_plot_chart &&
 		page.mini == 'plot'
 	) {
 		page.state.update_plot_chart();
@@ -44,46 +47,30 @@ export function chart_reflow() {
 }
 
 export function prep_chart_colours() {
-	if (page.state.chart_colours.link_col == 'oklch()') {
+	if (
+		page.state.chart_colours?.link_col == 'oklch()' ||
+		!page.state.chart_colours
+	) {
 		load_chart_colours();
 	}
 }
 
 export function load_chart_colours() {
-	const link_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--l3-c')
-	})`;
-	const link_h_col = getComputedStyle(document.body).getPropertyValue(
-		'--h3-s',
-	);
-	const link_bg_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--h4')
-	} / 30%)`;
-	const link_bg_col_2 = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--h4')
-	} / 2%)`;
-	const text_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--c3')
-	})`;
-	const axis_col = `${
-		getComputedStyle(document.body).getPropertyValue('--separator-base')
-	}`;
-	const text_primary_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--c2')
-	})`;
-	const text_secondary_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--c3')
-	})`;
-	const bg_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--b5')
-	})`;
-	const b2 = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--b2')
-	})`;
-	const root_bg_col = `oklch(${
-		getComputedStyle(document.body).getPropertyValue('--b6')
-	} / 92%)`;
-	const hue = getComputedStyle(document.body).getPropertyValue('--hue');
+	const computed = getComputedStyle(document.body);
+
+	const link_col = `oklch(${computed.getPropertyValue('--l3-c')})`;
+	const link_h_col = computed.getPropertyValue('--h3-s');
+	const link_bg_col = `oklch(${computed.getPropertyValue('--h4')} / 30%)`;
+	const link_bg_col_2 = `oklch(${computed.getPropertyValue('--h4')} / 2%)`;
+	const text_col = `oklch(${computed.getPropertyValue('--c3')})`;
+	const axis_col = `${computed.getPropertyValue('--separator-base')}`;
+	const text_primary_col = `oklch(${computed.getPropertyValue('--c2')})`;
+	const text_secondary_col = `oklch(${computed.getPropertyValue('--c3')})`;
+	const bg_col = `oklch(${computed.getPropertyValue('--b5')})`;
+	const b2 = `oklch(${computed.getPropertyValue('--b2')})`;
+	const root_bg_col = `oklch(${computed.getPropertyValue('--b6')} / 92%)`;
+	const hue = computed.getPropertyValue('--hue');
+
 	page.state.chart_colours = {
 		link_col: link_col,
 		link_h_col: link_h_col,
@@ -96,7 +83,7 @@ export function load_chart_colours() {
 		bg_col: bg_col,
 		root_bg_col: root_bg_col,
 		hue: hue,
-		font: getComputedStyle(document.body).getPropertyValue('--font'),
+		font: computed.getPropertyValue('--font'),
 		colours: [
 			graph_colour(0),
 			graph_colour(1),
@@ -189,7 +176,7 @@ export function load_chart_colours() {
 				suggestedMax: 10,
 			},
 		},
-		onClick: (e, active, chart) => {
+		onClick: (e, active) => {
 			//console.info(active[0].index);
 			bleh_glacier_library_open_index(active[0].index);
 		},
@@ -260,7 +247,7 @@ export function load_chart_colours() {
 				min: 0,
 			},
 		},
-		onClick: (e, active, chart) => {
+		onClick: (e, active) => {
 			//console.info(active[0].index);
 			bleh_glacier_library_open_index(active[0].index);
 		},
@@ -322,7 +309,7 @@ export function load_chart_colours() {
 				caretSize: 0,
 			},
 		},
-		onClick: (e, active, chart) => {
+		onClick: (e, active) => {
 			//console.info(active[0].index);
 			bleh_glacier_library_open_index(active[0].index);
 		},
@@ -345,7 +332,7 @@ export function load_chart_colours() {
 				caretSize: 0,
 			},
 		},
-		onClick: (e, active, chart) => {
+		onClick: (e, active) => {
 			//console.info(active[0].index);
 			bleh_glacier_library_open_index(active[0].index);
 		},

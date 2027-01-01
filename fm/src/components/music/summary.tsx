@@ -5,17 +5,17 @@
  */
 
 import { page, root } from '@/build/page';
+import { sanitise } from '@/build/tools';
 import { lang, tl, trans } from '@/build/trans';
+import { HeatmapTooltip } from '@/components/date/heatmap.tsx';
+import { hover_tooltip } from '@/components/shared/tooltips.tsx';
+import { useSettings } from '@/page.tsx';
+import { Chart } from 'chart.js';
 import { html, render } from 'lighterhtml';
-import { icon, icons } from '../shared/icon';
+import { DateTime } from 'luxon';
 import tippy from 'tippy.js';
 import { prep_chart_colours } from '../music/chart';
-import { Chart } from 'chart.js';
-import { DateTime } from 'luxon';
-import { sanitise } from '@/build/tools';
-import { hover_tooltip } from '@/components/shared/tooltips.tsx';
-import { HeatmapTooltip } from '@/components/date/heatmap.tsx';
-import { useSettings } from '@/page.tsx';
+import { icon, icons } from '../shared/icon';
 
 export interface music_stat {
 	text?: string;
@@ -38,20 +38,20 @@ export function music_summary(
 
 	const panel = html.node`
         <section class="profile-summary music-summary">
-            <div class="top-container no-margin" data-theme=${
-		useSettings.get('theme')
-	}>
+            <div class="top-container no-margin" data-theme=${useSettings.get(
+				'theme',
+			)}>
                 <h2 class="summary-title">
                     ${tl(trans.about)}
                     ${
-		on_tour
-			? html.node`
-                    <a class="on-tour colourful" href="${root}music/${
-				sanitise(page.name)
-			}/+events">${tl(trans.on_tour)}</a>
+						on_tour
+							? html.node`
+                    <a class="on-tour colourful" href="${root}music/${sanitise(
+						page.name,
+					)}/+events">${tl(trans.on_tour)}</a>
                     `
-			: ''
-	}
+							: ''
+					}
                 </h2>
                 <div class="summary-blocks">
                     ${summary_block('listeners', listeners)}
@@ -64,19 +64,18 @@ export function music_summary(
                 <div class="summary-aside">
                     <div class="graph-container">
                         <div class="graph-blocks">
-                            ${
-		Array.from({ length: 3 * 10 }).map((_, i) => {
-			const elem = create_graph_block(i + 1);
+                            ${Array.from({ length: 3 * 10 }).map((_, i) => {
+								const elem = create_graph_block(i + 1);
 
-			graph_blocks.push(elem);
+								graph_blocks.push(elem);
 
-			return elem;
-		})
-	}
+								return elem;
+							})}
                         </div>
-                        <p class="subtle-like" ref=${(el) => title = el}>${
-		tl(trans.value_listeners_recently, { v: 0 })
-	}</p>
+                        <p class="subtle-like" ref=${(el) => (title = el)}>${tl(
+							trans.value_listeners_recently,
+							{ v: 0 },
+						)}</p>
                     </div>
                 </div>
             </div>
@@ -124,9 +123,9 @@ function summary_block(type: string, stat: music_stat) {
             </div>
             <div class="summary-info">
                 <h3 class="summary-label">${text}</h3>
-                <p class="summary-value" ref=${(el) => value = el}>${
-		stat.abbr || stat.value?.toLocaleString(lang)
-	}</p>
+                <p class="summary-value" ref=${(el) => (value = el)}>${
+					stat.abbr || stat.value?.toLocaleString(lang)
+				}</p>
             </div>
         </div>
     `;
@@ -138,16 +137,16 @@ function summary_block(type: string, stat: music_stat) {
 	}
 
 	/*(if (typeof stat.value == 'number') {
-        const count = new CountUp(value!, stat.value);
+		const count = new CountUp(value!, stat.value);
 
-        setTimeout(() => {
-            count.start();
+		setTimeout(() => {
+			count.start();
 
-            setTimeout(() => {
-                elem.classList.remove('summary-block-hidden');
-            }, 10);
-        }, 0);
-    }*/
+			setTimeout(() => {
+				elem.classList.remove('summary-block-hidden');
+			}, 10);
+		}, 0);
+	}*/
 
 	return elem;
 }
@@ -198,15 +197,20 @@ function bleh_music_chart() {
 }
 
 export function bleh_music_chart_render() {
+	if (!page.state.chart_colours) {
+		setTimeout(() => {
+			bleh_music_chart_render();
+		}, 50);
+		return;
+	}
+
 	const labels = page.state.labels;
 	const values = page.state.values;
 
 	let aside = page.structure.side!.querySelector('.listen-panel');
 
 	if (!aside) {
-		aside = html.node`
-            <section class="listen-panel" />
-        `;
+		aside = <section className='listen-panel' />;
 		page.structure.side!.appendChild(aside);
 	}
 
@@ -255,12 +259,7 @@ export function bleh_music_chart_render() {
 
 	scrobble_canvas_container.appendChild(scrobble_canvas);
 
-	render(
-		aside,
-		html`
-			${scrobble_canvas_container}
-		`,
-	);
+	render(aside, html` ${scrobble_canvas_container} `);
 }
 
 function fill_graph_blocks(labels: DateTime[], values: number[]) {
@@ -291,9 +290,7 @@ function fill_graph_blocks(labels: DateTime[], values: number[]) {
 		hover_tooltip(
 			elem,
 			<HeatmapTooltip
-				date={label.toLocaleString(
-					DateTime.DATE_MED_WITH_WEEKDAY,
-				)}
+				date={label.toLocaleString(DateTime.DATE_MED_WITH_WEEKDAY)}
 				value={value.toLocaleString(lang)}
 			/>,
 		);

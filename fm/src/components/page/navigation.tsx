@@ -5,114 +5,112 @@
  */
 
 import { settings } from '@/build/config';
-import { auth, discord, page, root } from '@/build/page';
-import { lang, lang_info, lastfm_languages, tl, trans } from '@/build/trans';
-import { create_badge, load_badges } from '@/components/shared/badge';
-import { version } from '@/main';
-import { ff } from '@/components/settings/sku';
-import { html, render } from 'lighterhtml';
-import { news } from '@/components/news';
-import { useSeasons, useSettings } from '@/page.tsx';
-import { setting } from '@/components/settings/settings';
-import { prompt_for_update } from '@/components/page/style';
 import { log } from '@/build/log.ts';
-import {
-	correct_artist,
-	correct_item_by_artist,
-	name_includes,
-	smart_artists,
-	smart_title,
-} from '@/components/music/lotus';
-import { bleh_notification_list } from '@/components/inbox/notifications';
-import tippy from 'tippy.js';
-import {
-	load_profile_cache_externally,
-	open_starred_friend_window,
-} from '@/pages/profile/profile';
-import { is_sponsor, sponsor } from '@/components/sponsor';
-import { GenericLinkMenu, register_menu } from '@/components/menu';
-import { bool, copy, get_language_name, romanise, sanitise } from '@/build/tools';
-import { submit_scrobble } from '@/components/music/scrobble';
-import { DateTime } from 'luxon';
-import { input } from '@/components/settings/input';
-import { bleh_message_list } from '@/components/inbox/messages';
-import { queue_popup } from '@/components/dialog/popup';
-import { Icon, icon, icons } from '../shared/icon';
-import { avatar } from '../shared/avatar';
-import { convert_lang_to_country, Flag } from '../shared/flag';
-import { keys } from '../settings/storage';
-import { notify } from '../dialog/notify';
-import { new_indicator, NewIndicator } from '../shared/indicator';
-import { createRef, CSSProperties, ReactElement, RefObject } from 'jsx-dom';
-import { toggle_theme } from '@/config.tsx';
+import { auth, discord, page, root } from '@/build/page';
 import { dark_themes, getThemes, light_themes, theme } from '@/build/theme.ts';
+import { bool, copy, get_language_name, sanitise } from '@/build/tools';
+import { lang, lang_info, lastfm_languages, tl, trans } from '@/build/trans';
 import {
 	Button,
 	ButtonCombo,
 	ButtonComboSeparator,
 	ButtonInnerContent,
 } from '@/components/button/button.tsx';
+import { queue_popup } from '@/components/dialog/popup';
+import { bleh_message_list } from '@/components/inbox/messages';
+import { bleh_notification_list } from '@/components/inbox/notifications';
+import { GenericLinkMenu } from '@/components/menu';
 import {
-	context_menu_tooltip,
-	hover_tooltip,
-	menu_tooltip,
-	Tooltip,
-	TooltipInstance,
-} from '@/components/shared/tooltips.tsx';
-import { MenuContents, MenuSeparator } from '@/components/menu/menu.tsx';
+	MenuContents,
+	MenuLabel,
+	MenuSeparator,
+} from '@/components/menu/menu.tsx';
 import {
 	NavWindow,
 	NavWindowContents,
 	NavWindowHeader,
 } from '@/components/menu/nav_window.tsx';
+import { submit_scrobble } from '@/components/music/scrobble';
+import { news } from '@/components/news';
+import { prompt_for_update } from '@/components/page/style';
+import { input } from '@/components/settings/input';
+import { setting } from '@/components/settings/settings';
+import { ff } from '@/components/settings/sku';
+import { create_badge, load_badges } from '@/components/shared/badge';
+import {
+	context_menu_tooltip,
+	hover_tooltip,
+	menu_tooltip,
+	Tooltip,
+	TOOLTIP_DELAY,
+	TooltipInstance,
+} from '@/components/shared/tooltips.tsx';
+import { is_sponsor, sponsor } from '@/components/sponsor';
 import { Tabbed } from '@/components/tab/tabbed.tsx';
 import { PanelHead } from '@/components/text/head.tsx';
-import { MenuRadio } from '../settings/provider/menu/radio';
-import { page_search } from './search';
-import { TextFlip } from '../text/text_flip';
+import { toggle_theme } from '@/config.tsx';
+import { version } from '@/main';
+import { useSeasons, useSettings } from '@/page.tsx';
+import {
+	load_profile_cache_externally,
+	open_starred_friend_window,
+} from '@/pages/profile/profile';
+import { isYearOver } from '@/pages/profile/wrapped';
+import { exclude } from '@/types/generic';
+import { createRef, CSSProperties, ReactElement, RefObject } from 'jsx-dom';
+import { html, render } from 'lighterhtml';
+import tippy from 'tippy.js';
 import { InboxButton } from '../button/inbox';
+import { notify } from '../dialog/notify';
+import { Div, Span } from '../jsx/elements';
 import { LoadingData } from '../loading/loading';
-import { Track, Tracklist } from '../track/track';
 import { redirect } from '../music/music';
+import { MenuRadio } from '../settings/provider/menu/radio';
+import { keys } from '../settings/storage';
+import { avatar } from '../shared/avatar';
+import { convert_lang_to_country, Flag } from '../shared/flag';
+import { Icon, icon, icons } from '../shared/icon';
+import { NewIndicator } from '../shared/indicator';
+import { TextFlip } from '../text/text_flip';
+import { Track, Tracklist } from '../track/track';
+import { page_search } from './search';
 
 export function update_branding_type(state = useSettings.get('branding_type')) {
 	const season = useSeasons.get().current?.id || '';
 
-	const logo = (
-		<span class='home-logo-container' />
-	);
+	const logo = <span className='home-logo-container' />;
 
 	page.state.home_link.replaceChildren(logo);
 
 	if (state == 'bleh') {
 		logo.replaceChildren(
-			<div class={['home-logo', 'bleh-logo']} data-season={season}>
-				<div class='brand-inner' data-season={season}>
+			<Div className={['home-logo', 'bleh-logo']} data-season={season}>
+				<Div className='brand-inner' data-season={season}>
 					{version.brand}
-				</div>
-			</div>,
+				</Div>
+			</Div>,
 		);
 	} else if (state == 'lastfm') {
 		logo.replaceChildren(
-			<div class={['home-logo', 'lastfm-logo']} data-season={season}>
-				<div class='brand-inner' data-season={season}>Last.fm</div>
-			</div>,
+			<Div className={['home-logo', 'lastfm-logo']} data-season={season}>
+				<Div className='brand-inner' data-season={season}>
+					Last.fm
+				</Div>
+			</Div>,
 		);
 	}
 
-	const update_required = bool(
-		localStorage.getItem(keys.update_required),
-	);
+	const update_required = bool(localStorage.getItem(keys.update_required));
 
 	if (update_required) {
 		page.state.home_link.setAttribute('href', `${root}bleh?setting=update`);
 
 		page.state.home_link.appendChild(
-			<span class='home-version'>
-				<div class='update-container'>
+			<Span className='home-version'>
+				<Div className='update-container'>
 					<Icon name={icons.update} />
-				</div>
-			</span>,
+				</Div>
+			</Span>,
 		);
 
 		hover_tooltip(
@@ -126,7 +124,7 @@ export function update_branding_type(state = useSettings.get('branding_type')) {
 
 export function append_nav() {
 	if (settings.developer && !page.structure.indicator) {
-		const page_indicator = <div class='page-indicator' />;
+		const page_indicator = <div className='page-indicator' />;
 		document.documentElement.appendChild(page_indicator);
 
 		page.structure.indicator = page_indicator;
@@ -134,11 +132,11 @@ export function append_nav() {
 
 	if (!page.structure.loader) {
 		const loader = (
-			<div class='page-loader'>
-				<div class='page-loader-bar'>
-					<div class='page-loader-bar-fill' />
-				</div>
-			</div>
+			<Div className='page-loader'>
+				<Div className='page-loader-bar'>
+					<Div className='page-loader-bar-fill' />
+				</Div>
+			</Div>
 		);
 		document.body.appendChild(loader);
 		page.structure.loader = loader;
@@ -147,7 +145,7 @@ export function append_nav() {
 	if (!page.structure.style_warning) {
 		const style_warning = (
 			<div
-				class='style-warning'
+				className='style-warning'
 				style={{
 					position: 'fixed',
 					top: 0,
@@ -162,51 +160,47 @@ export function append_nav() {
 					gap: '30px',
 				}}
 			>
-				{!page.disabled
-					? (
-						<>
-							<strong>{tl(trans.style_warning)}</strong>
-							<button
-								type='button'
-								class='btn-primary'
-								onClick={() => {
-									useSettings.set('branch', 'uwu');
-									useSettings.set('dev', false);
-									window.location.reload();
-								}}
-							>
-								{tl(trans.re_enable_style_loading)}
-							</button>
-							<button
-								type='button'
-								class='btn-primary'
-								onClick={() => {
-									open(
-										`https://bleh.yuzu.pet/download`,
-									);
-								}}
-							>
-								{tl(trans.check_for_updates)}
-							</button>
-						</>
-					)
-					: (
-						<>
-							<strong>
-								This page has bleh automatically disabled.
-							</strong>
-							<button
-								type='button'
-								class='btn-primary'
-								onClick={() => {
-									window.history.back();
-									window.location.reload();
-								}}
-							>
-								Go back one page
-							</button>
-						</>
-					)}
+				{!page.disabled ? (
+					<>
+						<strong>{tl(trans.style_warning)}</strong>
+						<button
+							type='button'
+							className='btn-primary'
+							onClick={() => {
+								useSettings.set('branch', 'uwu');
+								useSettings.set('dev', false);
+								window.location.reload();
+							}}
+						>
+							{tl(trans.re_enable_style_loading)}
+						</button>
+						<button
+							type='button'
+							className='btn-primary'
+							onClick={() => {
+								open(`https://bleh.yuzu.pet/download`);
+							}}
+						>
+							{tl(trans.check_for_updates)}
+						</button>
+					</>
+				) : (
+					<>
+						<strong>
+							This page has bleh automatically disabled.
+						</strong>
+						<button
+							type='button'
+							className='btn-primary'
+							onClick={() => {
+								window.history.back();
+								window.location.reload();
+							}}
+						>
+							Go back one page
+						</button>
+					</>
+				)}
 			</div>
 		);
 		document.body.appendChild(style_warning);
@@ -298,98 +292,122 @@ export function append_nav() {
 	const search_wrap = createRef();
 
 	const new_links = createRef();
+	const minis = createRef();
 
 	masthead_logo.replaceChildren(
 		<>
-			<a class='hidden-link'>
+			<a className='hidden-link' {...exclude}>
 				Last.fm
 			</a>
 			<a
-				class={['btn', 'navigation-item', 'home-link']}
+				className={['btn', 'navigation-item', 'home-link']}
 				href={`${root}music`}
 				ref={home_link}
+				{...exclude}
 			/>
 			<nav
-				class={[
+				className={[
 					'navlist',
 					'navlist--more',
 					'masthead-nav',
 					'masthead-nav-top',
 				]}
 				ref={new_links}
+				{...exclude}
 			>
-				<ul class='navlist-items'>
-					<Button className='masthead-nav-control' href={`${root}charts`}>
+				<ul className='navlist-items' {...exclude}>
+					<Button
+						className='masthead-nav-control'
+						href={`${root}charts`}
+					>
 						<Icon name={icons.charts} />
 						{tl(trans.charts)}
 						{ff('aihara') && <NewIndicator />}
 					</Button>
-					<Button className='masthead-nav-control' href={`${root}music/+bookmarks`} hideBelow='vertical'>
+					<Button
+						className='masthead-nav-control'
+						href={`${root}music/+bookmarks`}
+						hideBelow='vertical'
+					>
 						<Icon name={icons.bookmark} />
 						{tl(trans.bookmarks)}
 					</Button>
-					<Button className='masthead-nav-control' href={`${root}bleh/minis`}>
+					<Button
+						className='masthead-nav-control'
+						href={`${root}bleh/minis`}
+						ref={minis}
+					>
 						<Icon name={icons.minis} />
 						{tl(trans.minis)}
 					</Button>
-					<Button chibi className='masthead-nav-control' tooltip={tl(trans.more)} notSelect opens={
-						<MenuContents>
-							<Button menu href={`${root}music/+bookmarks`} showAbove='vertical'>
-								<Icon name={icons.bookmark} />
-								{tl(trans.bookmarks)}
-							</Button>
-							<MenuSeparator showAbove='vertical' />
-							<Button
-								menu
-								colourful
-								accented
-								href={`https://discord.gg/${discord}`}
-								external
-								data-type='discord'
-							>
-								<Icon />
-								{tl(trans.join_discord)}
-							</Button>
-							<Button
-								menu
-								colourful
-								accented
-								className='sponsor-related'
-								onClick={() => sponsor()}
-							>
-								<Icon name={icons.sponsor} />
-								{tl(trans.sponsor)}
-							</Button>
-							<Button
-								menu
-								colourful
-								accented
-								href='https://github.com/katelyynn/lotus/issues/new/choose'
-								external
-								className='lotus'
-							>
-								<Icon name={icons.lotus} />
-								{tl(trans.suggest_correction)}
-							</Button>
-							<MenuSeparator />
-							<Button menu href={`${root}bleh/general`}>
-								<Icon name={icons.update} />
-								{tl(trans.updates)}
-							</Button>
-							<Button menu onClick={() => news()}>
-								<Icon name={icons.news} />
-								{tl(trans.news)}
-							</Button>
-							<Button
-								menu
-								href='https://bleh.yuzu.pet/issues'
-								external
-							>
-								<Icon name={icons.issue} />
-								{tl(trans.report_issue)}
-							</Button>
-						</MenuContents>
-					}>
+					<Button
+						chibi
+						className='masthead-nav-control'
+						tooltip={tl(trans.more)}
+						notSelect
+						opens={
+							<MenuContents>
+								<Button
+									menu
+									href={`${root}music/+bookmarks`}
+									showAbove='vertical'
+								>
+									<Icon name={icons.bookmark} />
+									{tl(trans.bookmarks)}
+								</Button>
+								<MenuSeparator showAbove='vertical' />
+								<Button
+									menu
+									colourful
+									accented
+									href={`https://discord.gg/${discord}`}
+									external
+									data-type='discord'
+								>
+									<Icon />
+									{tl(trans.join_discord)}
+								</Button>
+								<Button
+									menu
+									colourful
+									accented
+									className='sponsor-related'
+									onClick={() => sponsor()}
+								>
+									<Icon name={icons.sponsor} />
+									{tl(trans.sponsor)}
+								</Button>
+								<Button
+									menu
+									colourful
+									accented
+									href='https://github.com/katelyynn/lotus/issues/new/choose'
+									external
+									className='lotus'
+								>
+									<Icon name={icons.lotus} />
+									{tl(trans.suggest_correction)}
+								</Button>
+								<MenuSeparator />
+								<Button menu href={`${root}bleh/general`}>
+									<Icon name={icons.update} />
+									{tl(trans.updates)}
+								</Button>
+								<Button menu onClick={() => news()}>
+									<Icon name={icons.news} />
+									{tl(trans.news)}
+								</Button>
+								<Button
+									menu
+									href='https://bleh.yuzu.pet/issues'
+									external
+								>
+									<Icon name={icons.issue} />
+									{tl(trans.report_issue)}
+								</Button>
+							</MenuContents>
+						}
+					>
 						<Icon name={icons.more} />
 						{tl(trans.more)}
 					</Button>
@@ -397,9 +415,7 @@ export function append_nav() {
 			</nav>
 		</>,
 	);
-	masthead_logo.after(
-		<span class='navlist-search' ref={search_wrap} />
-	);
+	masthead_logo.after(<Span className='navlist-search' ref={search_wrap} />);
 
 	page.state.home_link = home_link.current;
 
@@ -415,13 +431,27 @@ export function append_nav() {
 				<Icon name={icons.update} />
 				{tl(trans.check_for_updates)}
 			</Button>
-		</MenuContents>
+		</MenuContents>,
 	);
+
+	const year = isYearOver();
+	if (year) {
+		setTimeout(() => {
+			queue_popup(`collage_${year}`, minis.current, 'bottom', {
+				name: tl(trans.collage_yearly.name, { year }),
+				body: tl(trans.collage_yearly.body, { year }),
+			});
+		}, 100);
+	}
 
 	const navs = inner.querySelector('.masthead-nav-wrap');
 
-	const search = inner.querySelector('.masthead-search-form') as HTMLFormElement;
-	const form = search.querySelector('.masthead-search-field') as HTMLInputElement;
+	const search = inner.querySelector(
+		'.masthead-search-form',
+	) as HTMLFormElement;
+	const form = search.querySelector(
+		'.masthead-search-field',
+	) as HTMLInputElement;
 	form.placeholder = tl(trans.search_for_anything) as string;
 
 	page_search(search, form);
@@ -431,9 +461,7 @@ export function append_nav() {
 	submit.setAttribute('data-type', 'search');
 
 	search_wrap.current.replaceChildren(
-		<span class='navlist-search-container'>
-			{search}
-		</span>,
+		<Span className='navlist-search-container'>{search}</Span>,
 	);
 
 	// 2025-04-14
@@ -449,6 +477,7 @@ export function append_nav() {
 	);
 
 	auth_link?.classList.add('select-button', 'select-in-settings');
+	auth_link?.setAttribute('data-no-preload', '');
 
 	function update() {
 		const theme = useSettings.get('theme') as string;
@@ -493,8 +522,9 @@ export function append_nav() {
                 <a class="btn mobile-control icon" data-type="register" href="${root}join">
                     ${tl(trans.sign_up)}
                 </a>
-                <a class="btn mobile-control icon" aria-checked=${page.type == 'settings' || page.type == 'bleh_settings'
-			} data-menu-item="settings" href="${root}bleh">
+                <a class="btn mobile-control icon" aria-checked=${
+					page.type == 'settings' || page.type == 'bleh_settings'
+				} data-menu-item="settings" href="${root}bleh">
                     ${tl(trans.settings)}
                 </a>
                 <a class="btn mobile-control icon" data-type="login" href="${root}login">
@@ -556,7 +586,11 @@ export function append_nav() {
 
 	// configure bleh
 	const bleh_container = (
-		<Button className='masthead-nav-control' shrinkBelow='vertical' href={`${root}bleh`} />
+		<Button
+			className='masthead-nav-control'
+			shrinkBelow='vertical'
+			href={`${root}bleh`}
+		/>
 	);
 	const bleh_container_tooltip = <Tooltip />;
 
@@ -585,40 +619,55 @@ export function append_nav() {
 			bleh_container.setAttribute('href', `${root}bleh/seasonal`);
 			bleh_container.replaceChildren(
 				<>
-					<TextFlip items={[
-						<ButtonInnerContent className='seasonal-inner-text colourful' shrinkBelow='vertical' data-season={state.current ? state.current.id : 'none'}>
-							<Icon
-								className='bleh-seasonal-icon'
-								data-season={state.current ? state.current.id : 'none'}
-							/>
-							{tl(
-								trans.seasonal.listing[
-								state.current ? state.current.id : 'none'
-								],
-							)}
-						</ButtonInnerContent>,
-						<ButtonInnerContent shrinkBelow='vertical'>
-							<Icon name={icons.bleh_settings} />
-							{version.brand}
-						</ButtonInnerContent>
-					]} interval={7000} />
+					<TextFlip
+						items={[
+							<ButtonInnerContent
+								className='seasonal-inner-text colourful'
+								shrinkBelow='vertical'
+								data-season={
+									state.current ? state.current.id : 'none'
+								}
+							>
+								<Icon
+									className='bleh-seasonal-icon'
+									data-season={
+										state.current
+											? state.current.id
+											: 'none'
+									}
+								/>
+								{tl(
+									trans.seasonal.listing[
+										state.current
+											? state.current.id
+											: 'none'
+									],
+								)}
+							</ButtonInnerContent>,
+							<ButtonInnerContent shrinkBelow='vertical'>
+								<Icon name={icons.bleh_settings} />
+								{version.brand}
+							</ButtonInnerContent>,
+						]}
+						interval={7000}
+					/>
 				</>,
 			);
 			bleh_container_tooltip.replaceChildren(
 				<>
-					<div
-						class={['icon-combo', 'colourful']}
+					<Div
+						className={['icon-combo', 'colourful']}
 						data-season={state.current ? state.current.id : 'none'}
 					>
 						<Icon />
 						<p>
 							{tl(
 								trans.seasonal.listing[
-								state.current ? state.current.id : 'none'
+									state.current ? state.current.id : 'none'
 								],
 							)}
 						</p>
-					</div>
+					</Div>
 				</>,
 			);
 		}
@@ -631,10 +680,7 @@ export function append_nav() {
 	// music
 	if (auth.pro) {
 		const music = (
-			<Button
-				className='masthead-nav-control'
-				shrinkBelow='vertical'
-			>
+			<Button className='masthead-nav-control' shrinkBelow='vertical'>
 				<Icon name={icons.now_playing} />
 				{tl(trans.music)}
 			</Button>
@@ -653,9 +699,7 @@ export function append_nav() {
 					className='music-status'
 					ref={status_container}
 				>
-					<LoadingData>
-						{tl(trans.loading)}
-					</LoadingData>
+					<LoadingData>{tl(trans.loading)}</LoadingData>
 				</NavWindowContents>
 			</NavWindow>,
 			{
@@ -663,7 +707,7 @@ export function append_nav() {
 					if (page.now.name) render_status_container(page.now);
 
 					live_status().then((status) =>
-						render_status_container(status)
+						render_status_container(status),
 					);
 				},
 			},
@@ -688,18 +732,30 @@ export function append_nav() {
 							}}
 						/>
 					</Tracklist>
-					<div class='status-time'>
+					<Div className='status-time'>
 						{status.active ? (
-							<p class={['status-text', 'status-time-text', 'chartlist-now-scrobbling']}>
+							<p
+								className={[
+									'status-text',
+									'status-time-text',
+									'chartlist-now-scrobbling',
+								]}
+							>
 								{tl(trans.scrobbling_now)}
 							</p>
 						) : (
-							<p class={['status-text', 'status-time-text', 'inactive']}>
+							<p
+								className={[
+									'status-text',
+									'status-time-text',
+									'inactive',
+								]}
+							>
 								{tl(trans.recent_scrobble)}
 							</p>
 						)}
-					</div>
-				</>
+					</Div>
+				</>,
 			);
 		}
 
@@ -721,7 +777,10 @@ export function append_nav() {
 
 	if (useSettings.get('hybrid_inbox')) {
 		const inbox = (
-			<InboxButton notifications={notif_count} messages={messages_count} />
+			<InboxButton
+				notifications={notif_count}
+				messages={messages_count}
+			/>
 		) as HTMLButtonElement;
 
 		/*hover_tooltip(
@@ -734,12 +793,12 @@ export function append_nav() {
 			notifications: {
 				icon: icons.notifications,
 				label: tl(trans.notifications),
-				content: () => { },
+				content: () => {},
 			},
 			messages: {
 				icon: icons.messages,
 				label: tl(trans.messages),
-				content: () => { },
+				content: () => {},
 			},
 		};
 
@@ -768,12 +827,9 @@ export function append_nav() {
 			{
 				onShow: () => {
 					pages.notifications.content = () => {
-						useSettings.set(
-							'inbox_view',
-							'notifications',
-						);
+						useSettings.set('inbox_view', 'notifications');
 
-						const elem = <div class='inbox-content' />;
+						const elem = <div className='inbox-content' />;
 						page.state.inbox_content = elem;
 						page.state.notifications_content = elem;
 						page.state.messages_content = elem;
@@ -784,7 +840,7 @@ export function append_nav() {
 					pages.messages.content = () => {
 						useSettings.set('inbox_view', 'messages');
 
-						const elem = <div class='inbox-content' />;
+						const elem = <div className='inbox-content' />;
 						page.state.inbox_content = elem;
 						page.state.notifications_content = elem;
 						page.state.messages_content = elem;
@@ -801,12 +857,15 @@ export function append_nav() {
 		const ctx = context_menu_tooltip(
 			inbox,
 			<MenuContents>
-				<Button menu onClick={() => {
-					ctx.hide();
-					if (menu.is_mounted) return;
+				<Button
+					menu
+					onClick={() => {
+						ctx.hide();
+						if (menu.is_mounted) return;
 
-					inbox.click();
-				}}>
+						inbox.click();
+					}}
+				>
 					<Icon name={icons.inbox} />
 					{tl(trans.open)}
 				</Button>
@@ -821,7 +880,7 @@ export function append_nav() {
 					{tl(trans.messages)}
 					<Icon name={icons.external} indicator />
 				</Button>
-			</MenuContents>
+			</MenuContents>,
 		);
 
 		links.appendChild(inbox);
@@ -835,8 +894,8 @@ export function append_nav() {
         `;
 
 		notifications.addEventListener('click', (e) => {
-			const cmd = e.getModifierState('Control') ||
-				e.getModifierState('Meta');
+			const cmd =
+				e.getModifierState('Control') || e.getModifierState('Meta');
 			const new_tab = e.button === 1 || cmd;
 
 			// only allow clicking link if new tab action
@@ -851,8 +910,10 @@ export function append_nav() {
 		tippy(notifications, {
 			content: html.node`
                 <div class="window-header">
-                    ${icon({ name: icons.notifications, identifier: 'window_header' })
-				}
+                    ${icon({
+						name: icons.notifications,
+						identifier: 'window_header',
+					})}
                     <div class="window-title">${tl(trans.notifications)}</div>
                 </div>
                 <div class="window-content" />
@@ -865,8 +926,8 @@ export function append_nav() {
 			appendTo: document.body,
 
 			onShow(instance) {
-				page.state.notifications_content = instance.popper
-					.querySelector('.window-content');
+				page.state.notifications_content =
+					instance.popper.querySelector('.window-content');
 
 				render(
 					page.state.notifications_content,
@@ -874,8 +935,8 @@ export function append_nav() {
 						<div class="mini-notifications content-loading">
 							<div class="loading-data-container">
 								<div class="loading-data-text">
-						            ${tl(trans.loading)}
-						        </div>
+									${tl(trans.loading)}
+								</div>
 							</div>
 						</div>
 					`,
@@ -886,7 +947,7 @@ export function append_nav() {
 				}
 
 				fetch_notifications().then((notifications) =>
-					render_notifications(notifications, true)
+					render_notifications(notifications, true),
 				);
 			},
 		});
@@ -902,24 +963,23 @@ export function append_nav() {
         `;
 
 		messages.addEventListener('click', (e) => {
-			const cmd = e.getModifierState('Control') ||
-				e.getModifierState('Meta');
+			const cmd =
+				e.getModifierState('Control') || e.getModifierState('Meta');
 			const new_tab = e.button === 1 || cmd;
 
 			// only allow clicking link if new tab action
 			if (!new_tab) e.preventDefault();
 		});
 
-		hover_tooltip(
-			messages,
-			<Tooltip>{tl(trans.messages)}</Tooltip>,
-		);
+		hover_tooltip(messages, <Tooltip>{tl(trans.messages)}</Tooltip>);
 
 		tippy(messages, {
 			content: html.node`
                 <div class="window-header">
-                    ${icon({ name: icons.messages, identifier: 'window_header' })
-				}
+                    ${icon({
+						name: icons.messages,
+						identifier: 'window_header',
+					})}
                     <div class="window-title">${tl(trans.messages)}</div>
                 </div>
                 <div class="window-content" />
@@ -932,9 +992,8 @@ export function append_nav() {
 			appendTo: document.body,
 
 			onShow(instance) {
-				page.state.messages_content = instance.popper.querySelector(
-					'.window-content',
-				);
+				page.state.messages_content =
+					instance.popper.querySelector('.window-content');
 
 				render(
 					page.state.messages_content,
@@ -942,8 +1001,8 @@ export function append_nav() {
 						<div class="mini-notifications content-loading">
 							<div class="loading-data-container">
 								<div class="loading-data-text">
-						            ${tl(trans.loading)}
-						        </div>
+									${tl(trans.loading)}
+								</div>
 							</div>
 						</div>
 					`,
@@ -954,7 +1013,7 @@ export function append_nav() {
 				}
 
 				fetch_messages().then((messages) =>
-					render_messages(messages, true)
+					render_messages(messages, true),
 				);
 			},
 		});
@@ -971,12 +1030,12 @@ export function append_nav() {
 			page.state.notifications_content,
 			html`
 				<div class="mini-notifications">
-				    ${notifications}
-				    <p class="more-link">
-				        <a class="see-more" href="${root}inbox/notifications">${tl(
-				trans.read_more,
-			)}</a>
-				    </p>
+					${notifications}
+					<p class="more-link">
+						<a class="see-more" href="${root}inbox/notifications"
+							>${tl(trans.read_more)}</a
+						>
+					</p>
 				</div>
 			`,
 		);
@@ -991,12 +1050,12 @@ export function append_nav() {
 			page.state.messages_content,
 			html`
 				<div class="mini-notifications">
-				    ${messages}
-				    <p class="more-link">
-				        <a class="see-more" href="${root}inbox">${tl(
-				trans.read_more,
-			)}</a>
-				    </p>
+					${messages}
+					<p class="more-link">
+						<a class="see-more" href="${root}inbox"
+							>${tl(trans.read_more)}</a
+						>
+					</p>
 				</div>
 			`,
 		);
@@ -1016,8 +1075,8 @@ export function append_nav() {
 				<div class="mini-notifications content-loading">
 					<div class="loading-data-container">
 						<div class="loading-data-text">
-				            ${tl(trans.loading)}
-				        </div>
+							${tl(trans.loading)}
+						</div>
 					</div>
 				</div>
 			`,
@@ -1029,7 +1088,7 @@ export function append_nav() {
 			}
 
 			fetch_notifications().then((notifications) =>
-				render_notifications(notifications)
+				render_notifications(notifications),
 			);
 		} else {
 			if (page.messages.list) render_messages(page.messages.list);
@@ -1072,6 +1131,13 @@ export function append_nav() {
 					'true',
 				);
 
+				const computed = getComputedStyle(document.body);
+				const menuItemHeight = Number(
+					computed
+						.getPropertyValue('--menu-item-height')
+						.replace('px', ''),
+				);
+
 				const update_required =
 					localStorage.getItem('bleh_update_required') || 'false';
 
@@ -1080,62 +1146,56 @@ export function append_nav() {
 				let length = current.length;
 				if (length < 2) length = 2;
 
-				const show_language = useSettings.get('navigation_language')
+				const showLanguage = useSettings.get('navigation_language')
 					? 1
 					: 0;
 				const gap = 1;
 
 				// user defined + themes + language + minis + settings
-				const height = (length + 3 + show_language) * (28 + gap) - gap;
+				const height =
+					(length + 3 + showLanguage) * (menuItemHeight + gap) - gap;
 
 				instance.replaceChildren(
 					<>
-						{bool(update_required) && (
-							<div
-								class='update-available-banner'
-								onClick={() => {
-									prompt_for_update();
-									auth_menu.hide();
-								}}
-							>
-								<div class='update-available-inner'>
-									<div class='update-container'>
-										<Icon name={icons.update} />
-									</div>
-									<span>
-										{tl(trans.update_available_to_install)}
-									</span>
-								</div>
-							</div>
-						)}
-						<div
-							class='auth-menu-v2'
-							style={{ '--page-height': `${height}px` } as CSSProperties}
+						<Div
+							className='auth-menu-v2'
+							style={
+								{
+									'--page-height': `${height}px`,
+								} as CSSProperties
+							}
 						>
-							<div
-								class={['side', 'primary']}
+							<Div
+								className={['side', 'primary']}
 								onClick={() => {
 									auth_menu.hide();
 								}}
 							>
-								<div class='auth-bg-container' ref={auth_bg}>
+								<Div
+									className='auth-bg-container'
+									ref={auth_bg}
+								>
 									{!auth.avatar.endsWith(
 										'818148bf682d429dc215c1705eb27b98.png',
 									) && (
-											<div
-												class='bg'
-												style={{
-													backgroundImage: `url(${avatar(
-														auth.avatar,
-														'avatar170s',
-													)
-														})`,
-												}}
-											/>
-										)}
-								</div>
-								<div class='auth-menu-header'>
-									<div class='avatar'>
+										<Div
+											className='bg'
+											style={{
+												backgroundImage: `url(${avatar(
+													auth.avatar,
+													'avatar170s',
+												)})`,
+											}}
+										/>
+									)}
+								</Div>
+								<Div className='auth-menu-header'>
+									<Div
+										className={[
+											'avatar',
+											'auth-menu-avatar',
+										]}
+									>
 										<img
 											src={avatar(
 												auth.avatar,
@@ -1143,105 +1203,96 @@ export function append_nav() {
 											)}
 											alt={auth.name!}
 										/>
-									</div>
-									<div class='name' ref={auth_header}>
-										<span class='at'>@</span>
-										{auth.name!}
-									</div>
-									{badges
-										? (
-											<div class='badges'>
-												{create_badge(
-													badges,
-													false,
-													true,
-													true,
-												)}
-											</div>
-										)
-										: auth.pro && (
-											<div class='badges'>
-												{create_badge(
+										{badges
+											? create_badge(badges, true)
+											: auth.pro &&
+												create_badge(
 													{
-														type:
-															'user-status-subscriber',
+														type: 'user-status-subscriber',
 														inbuilt: true,
 													},
-													false,
-													true,
 													true,
 												)}
-											</div>
-										)}
+									</Div>
+									<Div
+										className='auth-menu-name'
+										ref={auth_header}
+									>
+										<span className='at'>@</span>
+										{auth.name!}
+									</Div>
 									<a
-										class='link-block-cover-link'
+										className='link-block-cover-link'
 										href={`${root}user/${auth.name}`}
 										onClick={() => {
 											auth_menu.hide();
 										}}
 									/>
-								</div>
-								<div class={['floating', 'button-group']}>
-									<Button
-										menu
-										chibi
-										href={`${root}settings`}
-										onClick={() => {
-											auth_menu.hide();
-										}}
-										tooltip={tl(trans.edit_profile)}
-									>
-										<Icon name={icons.edit} />
-										{tl(trans.edit_profile)}
-									</Button>
-									{useSettings.get('starred_friend') != ''
-										? (
-											<Button
-												menu
-												chibi
-												colourful
-												accented
-												className='starred-friend'
-												href={`${root}user/${useSettings.get(
+								</Div>
+							</Div>
+							{bool(update_required) && (
+								<Div
+									className='update-available-banner'
+									onClick={() => {
+										prompt_for_update();
+										auth_menu.hide();
+									}}
+								>
+									<div className='update-available-inner'>
+										<div className='update-container'>
+											<Icon name={icons.update} />
+										</div>
+										<span>
+											{tl(
+												trans.update_available_to_install,
+											)}
+										</span>
+									</div>
+								</Div>
+							)}
+							<ButtonCombo>
+								<Button
+									menu
+									href={`${root}settings`}
+									onClick={() => {
+										auth_menu.hide();
+									}}
+								>
+									<Icon name={icons.edit} />
+									{tl(trans.edit_profile)}
+								</Button>
+								{useSettings.get('starred_friend') != '' && (
+									<>
+										<ButtonComboSeparator />
+										<Button
+											menu
+											chibi
+											colourful
+											accented
+											className='starred-friend'
+											href={`${root}user/${useSettings.get('starred_friend')}`}
+											onClick={() => {
+												auth_menu.hide();
+											}}
+											tooltip={
+												useSettings.get(
 													'starred_friend',
-												)
-													}`}
-												onClick={() => {
-													auth_menu.hide();
-												}}
-												tooltip={useSettings.get(
+												) as string
+											}
+											data-starred='true'
+										>
+											<Icon name={icons.starred_friend} />
+											{
+												useSettings.get(
 													'starred_friend',
-												) as string}
-												data-starred='true'
-											>
-												<Icon
-													name={icons.starred_friend}
-												/>
-												{useSettings.get(
-													'starred_friend',
-												) as string}
-											</Button>
-										)
-										: (
-											<Button
-												menu
-												chibi
-												onClick={() => {
-													open_starred_friend_window();
-													auth_menu.hide();
-												}}
-												tooltip={tl(
-													trans.starred_friend.name,
-												)}
-												data-starred='false'
-											>
-												<Icon name={icons.plus} />
-												{tl(trans.starred_friend.name)}
-											</Button>
-										)}
-								</div>
-							</div>
-							<div class='side' data-page='1' ref={side}>
+												) as string
+											}
+										</Button>
+									</>
+								)}
+							</ButtonCombo>
+							<MenuSeparator />
+							<div className='side' data-page='1' ref={side}>
 								<NavigationPage1
 									instance={auth_menu}
 									side={side}
@@ -1251,12 +1302,12 @@ export function append_nav() {
 									token={token!}
 								/>
 								<div
-									class='side-page'
+									className='side-page'
 									data-page='2'
 									ref={next_side}
 								/>
 							</div>
-						</div>
+						</Div>
 					</>,
 				);
 
@@ -1265,7 +1316,7 @@ export function append_nav() {
 						if (cache.banner) {
 							auth_bg.current.replaceChildren(
 								<div
-									class='bg'
+									className='bg'
 									style={{
 										backgroundImage: `url(${cache.banner})`,
 									}}
@@ -1310,7 +1361,7 @@ export function append_nav() {
 				<Icon name={icons.copy} />
 				{tl(trans.copy_username)}
 			</Button>
-			<div class='sep' />
+			<MenuSeparator />
 			<GenericLinkMenu
 				link={`${root}user/${auth.name}`}
 				copy_link={`${root}user/${auth.name}`}
@@ -1337,20 +1388,22 @@ export function append_nav() {
 	masthead.appendChild(html.node`
         <div class="mobile-controls">
             ${() => {
-			const btn = html.node`
-                    <a class="btn mobile-control icon" aria-checked=${page.type == 'inbox'
-				} data-type="inbox">
+				const btn = html.node`
+                    <a class="btn mobile-control icon" aria-checked=${
+						page.type == 'inbox'
+					} data-type="inbox">
                         ${tl(trans.inbox)}
-                        ${count > 0
-					? html.node`<div class="notification-count-badge"></div>`
-					: ''
-				}
+                        ${
+							count > 0
+								? html.node`<div class="notification-count-badge"></div>`
+								: ''
+						}
                     </a>
                 `;
 
-			tippy(btn, {
-				theme: 'mobile',
-				content: html.node`
+				tippy(btn, {
+					theme: 'mobile',
+					content: html.node`
                         <div class="window-header">
                             <div class="bleh-icon" data-type="inbox" style="--icon: var(--mask)" />
                             <div class="window-title">${tl(trans.inbox)}</div>
@@ -1358,195 +1411,208 @@ export function append_nav() {
                         ${setting({ id: 'inbox_view', func: render_inbox })}
                         <div class="window-content" />
                     `,
-				placement: 'top',
-				interactive: true,
-				interactiveBorder: 10,
-				trigger: 'click',
-				appendTo: document.body,
+					placement: 'top',
+					interactive: true,
+					interactiveBorder: 10,
+					trigger: 'click',
+					appendTo: document.body,
 
-				onShow(instance) {
-					console.info(
-						'navigation instance',
-						instance,
-						instance.popper,
-					);
-					page.state.inbox_content = instance.popper.querySelector(
-						'.window-content',
-					);
+					onShow(instance) {
+						console.info(
+							'navigation instance',
+							instance,
+							instance.popper,
+						);
+						page.state.inbox_content =
+							instance.popper.querySelector('.window-content');
 
-					render_inbox();
-				},
-			});
+						render_inbox();
+					},
+				});
 
-			return btn;
-		}}
+				return btn;
+			}}
             ${() => {
-			const btn = html.node`
-                    <a class="btn mobile-control icon" aria-checked=${page.type == 'user' && page.name == auth.name
-				} data-menu-item="profile_mobile">
+				const btn = html.node`
+                    <a class="btn mobile-control icon" aria-checked=${
+						page.type == 'user' && page.name == auth.name
+					} data-menu-item="profile_mobile">
                         <span class="avatar">
                             <img src=${auth.avatar} alt=${auth.name}>
                         </span>
                         ${auth.name}
-                        ${update_required === 'true'
-					? html.node`<div class="notification-count-badge"></div>`
-					: ''
-				}
+                        ${
+							update_required === 'true'
+								? html.node`<div class="notification-count-badge"></div>`
+								: ''
+						}
                     </a>
                 `;
 
-			tippy(btn, {
-				theme: 'mobile',
-				content: html.node`
+				tippy(btn, {
+					theme: 'mobile',
+					content: html.node`
                         <div class="window-menu-items">
                             <a class="btn window-menu-item icon-r window-menu-item-big" href="${root}user/${auth.name}">
                                 <span class="avatar window-menu-avatar">
-                                    <img src=${avatar(auth.avatar, 'avatar170s')
-					} alt=${auth.name}>
+                                    <img src=${avatar(
+										auth.avatar,
+										'avatar170s',
+									)} alt=${auth.name}>
                                 </span>
                                 ${auth.name}
                             </a>
-                            ${useSettings.get('starred_friend') != ''
-						? html.node`
-                                <a class="btn window-menu-item icon-r colourful" data-type="starred_friend" data-starred="true" href="${root}user/${useSettings.get('starred_friend')
-							}">
+                            ${
+								useSettings.get('starred_friend') != ''
+									? html.node`
+                                <a class="btn window-menu-item icon-r colourful" data-type="starred_friend" data-starred="true" href="${root}user/${useSettings.get(
+									'starred_friend',
+								)}">
                                     ${icon({ name: 'inherit' })}
                                     ${useSettings.get('starred_friend')}
                                 </a>
                             `
-						: ''
-					}
+									: ''
+							}
                             <button class="btn window-menu-item icon-r" onclick=${() => {
-						news();
-					}}>
+								news();
+							}}>
                                 ${icon({ name: icons.news })}
                                 ${tl(trans.news)}
                             </button>
-                            ${(useSettings.get('navigation_items') as string[]).map((val) => {
-						let elem;
+                            ${(
+								useSettings.get('navigation_items') as string[]
+							).map((val) => {
+								let elem;
 
-						const formal = page.state.quick_access_items[val];
+								const formal =
+									page.state.quick_access_items[val];
 
-						if (formal.url) {
-							elem = html.node`<a href=${formal.url} />`;
-						} else {
-							elem = html.node`<button onclick=${formal.action} />`;
-						}
+								if (formal.url) {
+									elem = html.node`<a href=${formal.url} />`;
+								} else {
+									elem = html.node`<button onclick=${formal.action} />`;
+								}
 
-						elem.classList = 'btn window-menu-item icon-r';
+								elem.classList = 'btn window-menu-item icon-r';
 
-						render(
-							elem,
-							html`
-							${icon({ name: formal.icon })}
-							${formal.name}
-						`,
-						);
+								render(
+									elem,
+									html`
+										${icon({ name: formal.icon })}
+										${formal.name}
+									`,
+								);
 
-						let count = 0;
+								let count = 0;
 
-						if (val == 'notifications') count = notif_count;
-						else if (val == 'messages') count = messages_count;
+								if (val == 'notifications') count = notif_count;
+								else if (val == 'messages')
+									count = messages_count;
 
-						if (count) {
-							render(
-								elem,
-								html`
-								${icon({ name: formal.icon })}
-								<div class="auth-dropdown-item-row">
-									<span
-										class="auth-dropdown-item-left"
-									>
-								        ${formal.name}
-								    </span>
-									<span
-										class="auth-dropdown-item-right"
-									>
-								        ${count}
-								    </span>
-								</div>
-							`,
-							);
-						}
+								if (count) {
+									render(
+										elem,
+										html`
+											${icon({ name: formal.icon })}
+											<div class="auth-dropdown-item-row">
+												<span
+													class="auth-dropdown-item-left"
+												>
+													${formal.name}
+												</span>
+												<span
+													class="auth-dropdown-item-right"
+												>
+													${count}
+												</span>
+											</div>
+										`,
+									);
+								}
 
-						return elem;
-					})
-					}
-                            <a class="btn window-menu-item icon-r" aria-checked=${page.type == 'bleh_settings'
-					} href="${root}bleh">
+								return elem;
+							})}
+                            <a class="btn window-menu-item icon-r" aria-checked=${
+								page.type == 'bleh_settings'
+							} href="${root}bleh">
                                 ${icon({ name: icons.bleh_settings })}
                                 ${version.brand}
                             </a>
-                            <a class="btn window-menu-item icon-r" aria-checked=${page.type == 'settings'
-					} href="${root}settings">
+                            <a class="btn window-menu-item icon-r" aria-checked=${
+								page.type == 'settings'
+							} href="${root}settings">
                                 ${icon({ name: icons.settings })}
                                 ${tl(trans.settings)}
                             </a>
                             <form>
                                 <input type="hidden" name="csrfmiddlewaretoken" value="${token}">
                                 <a class="btn window-menu-item icon-r colourful" ref=${(
-						el,
-					) => (button = el)} data-menu-item="logout" href="${root}logout">
+									el,
+								) =>
+									(button =
+										el)} data-menu-item="logout" href="${root}logout">
                                     ${icon({ name: icons.logout })}
                                     ${tl(trans.logout)}
                                 </a>
                             </form>
                         </div>
                     `,
-				placement: 'top',
-				interactive: true,
-				interactiveBorder: 10,
-				trigger: 'click',
-				appendTo: document.body,
-			});
+					placement: 'top',
+					interactive: true,
+					interactiveBorder: 10,
+					trigger: 'click',
+					appendTo: document.body,
+				});
 
-			return btn;
-		}}
+				return btn;
+			}}
             ${() => {
-			const btn = html.node`
-                    <a class="btn mobile-control icon" aria-checked=${page.type == 'search'
-				} data-menu-item="search">
+				const btn = html.node`
+                    <a class="btn mobile-control icon" aria-checked=${
+						page.type == 'search'
+					} data-menu-item="search">
                         ${tl(trans.search)}
                     </a>
                 `;
 
-			let search_input;
+				let search_input;
 
-			tippy(btn, {
-				theme: 'mobile',
-				content: html.node`
+				tippy(btn, {
+					theme: 'mobile',
+					content: html.node`
                         <div class="window-header">
                             <div class="bleh-icon" data-type="search" style="--icon: var(--mask)" />
                             <div class="window-title">${tl(trans.search)}</div>
                         </div>
                         ${() => {
-						const form = html.node`
+							const form = html.node`
                                 <form action="${root}search" method="get">
                                     ${(search_input = input({
-							name: 'q',
-							func: () => {
-								form.submit();
-							},
-						}))}
+										name: 'q',
+										func: () => {
+											form.submit();
+										},
+									}))}
                                 </form>
                             `;
 
-						return form;
-					}}
+							return form;
+						}}
                     `,
-				placement: 'top',
-				interactive: true,
-				interactiveBorder: 10,
-				trigger: 'click',
-				appendTo: document.body,
+					placement: 'top',
+					interactive: true,
+					interactiveBorder: 10,
+					trigger: 'click',
+					appendTo: document.body,
 
-				onShow() {
-					search_input.focus();
-				},
-			});
+					onShow() {
+						search_input.focus();
+					},
+				});
 
-			return btn;
-		}}
+				return btn;
+			}}
         </div>
     `);
 }
@@ -1700,7 +1766,7 @@ function NavigationPage1({
 	const items = useSettings.get('navigation_items') as string[];
 
 	const wrap = (
-		<div class='side-page' data-page={1}>
+		<div className='side-page' data-page={1}>
 			{items.map((val: string) => {
 				let elem;
 
@@ -1780,12 +1846,12 @@ function NavigationPage1({
 
 				if (count > 0) {
 					elem.replaceChildren(
-						<div class='auth-dropdown-item-row'>
-							<span class='auth-dropdown-item-left'>
+						<div className='auth-dropdown-item-row'>
+							<span className='auth-dropdown-item-left'>
 								<Icon name={formal.icon} />
 								{formal.name}
 							</span>
-							<span class='auth-dropdown-item-right'>
+							<span className='auth-dropdown-item-right'>
 								{count}
 							</span>
 						</div>,
@@ -1811,9 +1877,7 @@ function NavigationPage1({
 						if (page.subpage.startsWith('listening-report')) return;
 
 						next.current!.replaceChildren(
-							<NavigationThemes
-								side={side}
-							/>,
+							<NavigationThemes side={side} />,
 						);
 						side.current!.setAttribute('data-page', '2');
 					}}
@@ -1896,7 +1960,7 @@ function NavigationPage1({
 					{tl(trans.settings)}
 				</Button>
 				<ButtonComboSeparator />
-				<form class='chibi'>
+				<form className='chibi'>
 					<input
 						type='hidden'
 						name='csrfmiddlewaretoken'
@@ -1942,14 +2006,11 @@ interface NavigationFriendsProps {
 	side: RefObject<ReactElement>;
 }
 
-function NavigationFriends({
-	instance,
-	side,
-}: NavigationFriendsProps) {
+function NavigationFriends({ instance, side }: NavigationFriendsProps) {
 	const starred = useSettings.get('starred_friend');
-	const friends = useSettings.get('friends').filter((
-		friend: string,
-	) => friend != starred);
+	const friends = useSettings
+		.get('friends')
+		.filter((friend: string) => friend != starred);
 
 	return (
 		<>
@@ -1959,7 +2020,7 @@ function NavigationFriends({
 					side.current!.setAttribute('data-page', '1');
 				}}
 			>
-				<Icon name={icons.arrow_left} />
+				<Icon name={icons.chevronLeft} />
 				{tl(trans.back)}
 			</Button>
 			{starred && (
@@ -1972,7 +2033,7 @@ function NavigationFriends({
 			{friends.map((friend: string, i: number) => (
 				<NavigationFriend name={friend} key={i} instance={instance} />
 			))}
-			<div class='sep' />
+			<MenuSeparator />
 			<Button
 				menu
 				onClick={() => {
@@ -1993,28 +2054,24 @@ interface NavigationFriendProps {
 	starred?: boolean;
 }
 
-function NavigationFriend({
-	instance,
-	name,
-	starred,
-}: NavigationFriendProps) {
+function NavigationFriend({ instance, name, starred }: NavigationFriendProps) {
 	const valid = is_sponsor(name);
 
 	const elem = (
 		<a
 			href={`${root}user/${name}`}
-			class={['dropdown-menu-clickable-item', 'v2']}
+			className={['dropdown-menu-clickable-item', 'v2']}
 			onClick={() => {
 				instance.hide();
 			}}
 		>
 			<Icon name={icons.user} />
 			<span>
-				<span class='at'>@</span>
+				<span className='at'>@</span>
 				{name}
 			</span>
 			{starred && (
-				<span class={['star-icon', 'colourful']}>
+				<span className={['star-icon', 'colourful']}>
 					<Icon name={icons.starred_friend} />
 				</span>
 			)}
@@ -2025,26 +2082,24 @@ function NavigationFriend({
 		elem.replaceChildren(
 			<>
 				<Icon name={icons.user} />
-				{(cache.username && valid)
-					? (
-						<span class='username-combo'>
-							<span class='username-custom'>
-								{cache.username}
-							</span>
-							<span class='username-original'>
-								<span class='at'>@</span>
-								{name}
-							</span>
+				{cache.username && valid ? (
+					<span className='username-combo'>
+						<span className='username-custom'>
+							{cache.username}
 						</span>
-					)
-					: (
-						<span>
-							<span class='at'>@</span>
+						<span className='username-original'>
+							<span className='at'>@</span>
 							{name}
 						</span>
-					)}
+					</span>
+				) : (
+					<span>
+						<span className='at'>@</span>
+						{name}
+					</span>
+				)}
 				{starred && (
-					<span class={['star-icon', 'colourful']}>
+					<span className={['star-icon', 'colourful']}>
 						<Icon name={icons.starred_friend} />
 					</span>
 				)}
@@ -2059,9 +2114,7 @@ interface NavigationThemesProps {
 	side: RefObject<ReactElement>;
 }
 
-function NavigationThemes({
-	side,
-}: NavigationThemesProps) {
+function NavigationThemes({ side }: NavigationThemesProps) {
 	const uuid = crypto.randomUUID();
 
 	useSettings.on('theme', (val) => {
@@ -2080,7 +2133,7 @@ function NavigationThemes({
 					side.current!.setAttribute('data-page', '1');
 				}}
 			>
-				<Icon name={icons.arrow_left} />
+				<Icon name={icons.chevronLeft} />
 				{tl(trans.back)}
 			</Button>
 			{light_themes.map((id) => {
@@ -2152,9 +2205,8 @@ function NavigationTheme({
 	let active = false;
 
 	const elem = (
-		<button
-			type='button'
-			class={['dropdown-menu-clickable-item', 'v2', 'flex-button']}
+		<Button
+			menu
 			onClick={() => {
 				useSettings.set('theme_schedule', false, uuid);
 				useSettings.set('theme', id, uuid);
@@ -2163,7 +2215,7 @@ function NavigationTheme({
 		>
 			<Icon name={item.icon} />
 			{tl(item.name)}
-		</button>
+		</Button>
 	) as NavigationThemeElement;
 
 	list.push(elem);
@@ -2193,24 +2245,20 @@ interface NavigationLanguagesProps {
 	side: RefObject<ReactElement>;
 }
 
-function NavigationLanguages({
-	instance,
-	side,
-}: NavigationLanguagesProps) {
+function NavigationLanguages({ instance, side }: NavigationLanguagesProps) {
 	const languages = lastfm_languages.filter((l) => l != lang);
 
 	return (
 		<>
-			<button
-				type='button'
-				class='dropdown-menu-clickable-item'
-				data-type='back'
+			<Button
+				menu
 				onClick={() => {
 					side.current!.setAttribute('data-page', '1');
 				}}
 			>
+				<Icon name={icons.chevronLeft} />
 				{tl(trans.back)}
-			</button>
+			</Button>
 			<NavigationLanguage
 				code={lang}
 				active
@@ -2218,7 +2266,8 @@ function NavigationLanguages({
 					instance.hide();
 				}}
 			/>
-			<div class='sep' />
+			<MenuSeparator />
+			<MenuLabel>{tl(trans.all)}</MenuLabel>
 			{languages.map((code, i) => (
 				<NavigationLanguage
 					code={code}
@@ -2248,31 +2297,47 @@ function NavigationLanguage({
 	onChange,
 	active,
 }: NavigationLanguageProps) {
+	const checkmark = createRef();
+
 	const button = (
 		<button
 			name={code}
 			type='submit'
-			class={['dropdown-menu-clickable-item', 'v2', 'flex-button']}
+			className={['dropdown-menu-clickable-item', 'v2', 'flex-button']}
 			onClick={onChange}
 			aria-selected={active}
+			{...exclude}
 		>
-			<div class='auth-dropdown-item-row'>
-				<span class='auth-dropdown-item-left'>
+			<Div className='auth-dropdown-item-row'>
+				<Span className='auth-dropdown-item-left'>
 					<Flag
-						code={(convert_lang_to_country[code] || code)
-							.toUpperCase()}
+						code={(
+							convert_lang_to_country[code] || code
+						).toUpperCase()}
 						className='small-flag'
 					/>
 					{get_language_name(code)}
-				</span>
+				</Span>
 				{code in lang_info && (
-					<span class='auth-dropdown-item-right'>
-						<div class='bleh-icon checkmark' />
-					</span>
+					<Span className='auth-dropdown-item-right'>
+						<Div className='bleh-icon checkmark' ref={checkmark} />
+					</Span>
 				)}
-			</div>
+			</Div>
 		</button>
 	);
+
+	if (checkmark.current) {
+		hover_tooltip(
+			checkmark.current,
+			<Tooltip>
+				{tl(trans.amount_translated, {
+					c: `${lang_info[code].percent}%`,
+				})}
+			</Tooltip>,
+			{ delay: TOOLTIP_DELAY },
+		);
+	}
 
 	if (active || code == 'fae') return button;
 
@@ -2299,6 +2364,7 @@ function NavigationLanguage({
 					window.location.href = res.url;
 				});
 			}}
+			{...exclude}
 		>
 			<input type='hidden' name='language' value={code} />
 			{button}

@@ -568,6 +568,12 @@
 	inset: unset !important;
 
 	--icon-size: 20px;
+
+	&[data-theme="yuzu"] {
+		height: unset;
+		border-radius: unset;
+		box-shadow: 0 0 0 1px #fff, 0 0 0 2px #ccc;
+	}
 }
 
 .shout-user-avatar-link {

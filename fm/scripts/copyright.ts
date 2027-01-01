@@ -1,7 +1,9 @@
-#!/usr/bin/env -S deno run --allow-read --allow-write
+#!/usr/bin/env node
 
-import { walk } from '@std/fs';
-import { bold, cyan, dim, green, red, yellow } from '@std/fmt/colors';
+import fg from 'fast-glob';
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import pc from 'picocolors';
 
 const cfg = {
 	project: 'bleh',
@@ -95,17 +97,17 @@ function validate(header: string): { correct: boolean; reasons: string[] } {
 }
 
 async function processFile(
-	path: string,
+	file: string,
 	dry: boolean,
 ): Promise<{ status: string; msg: string }> {
-	const raw = await Deno.readTextFile(path);
+	const raw = await readFile(file, 'utf8');
 	const content = raw.replaceAll('\r\n', '\n');
 	const detected = detect(content);
 
 	if (!detected.exists) {
 		if (!dry) {
 			const header = generate();
-			await Deno.writeTextFile(path, `${header}\n\n${detected.rest}`);
+			await writeFile(file, `${header}\n\n${detected.rest}`);
 		}
 		return { status: 'added', msg: 'added copyright header' };
 	}
@@ -136,74 +138,87 @@ async function processFile(
 }
 
 async function main() {
-	const args = Deno.args;
+	const args = process.argv.slice(2);
+
 	const dry = args.includes('--dry') || args.includes('-n');
 	const verbose = args.includes('--verbose') || args.includes('-v');
 	const dir = args.find((a) => !a.startsWith('-')) || './';
 
-	console.log(cyan(bold(`${cfg.project} copyright header management`)));
-	console.log(dim(`  target: ${dir}`));
-	console.log(dim(`  year range: ${cfg.yearRange}`));
-	console.log(dim(`  author: ${cfg.author}`));
-	console.log(dim(`  license: ${cfg.license}`));
-	console.log(dim(`  preferred style: ${cfg.preferredStyle}`));
-	console.log(dim(`  mode: ${dry ? 'dry run' : 'live'}\n`));
+	console.log(pc.cyan(pc.bold(`${cfg.project} copyright header management`)));
+	console.log(pc.dim(`  target: ${dir}`));
+	console.log(pc.dim(`  year range: ${cfg.yearRange}`));
+	console.log(pc.dim(`  author: ${cfg.author}`));
+	console.log(pc.dim(`  license: ${cfg.license}`));
+	console.log(pc.dim(`  preferred style: ${cfg.preferredStyle}`));
+	console.log(pc.dim(`  mode: ${dry ? 'dry run' : 'live'}\n`));
 
 	const stats = { added: 0, updated: 0, ok: 0, errors: 0 };
 
-	const walkOptions = {
-		includeDirs: false,
-		followSymlinks: false,
-		exts: cfg.extensions,
-		skip: cfg.skip,
-	};
+	const files = await fg('**/*', {
+		cwd: dir,
+		onlyFiles: true,
+		dot: true,
+		followSymbolicLinks: false,
+	});
 
-	for await (const entry of walk(dir, walkOptions)) {
+	for (const relativePath of files) {
+		const normalizedPath = relativePath.replaceAll('\\', '/');
+
+		if (
+			!cfg.extensions.some((ext) => normalizedPath.endsWith(ext)) ||
+			cfg.skip.some((pattern) => pattern.test(normalizedPath))
+		) {
+			continue;
+		}
+
+		const file = path.join(dir, relativePath);
+
 		try {
-			const result = await processFile(entry.path, dry);
+			const result = await processFile(file, dry);
+
 			stats[result.status as keyof typeof stats] =
 				(stats[result.status as keyof typeof stats] || 0) + 1;
 
 			if (verbose || result.status !== 'ok') {
-				const color = result.status === 'added'
-					? green
-					: result.status === 'updated'
-					? yellow
-					: dim;
-				const sym = result.status === 'added'
-					? '+'
-					: result.status === 'updated'
-					? '~'
-					: '·';
+				const color =
+					result.status === 'added'
+						? pc.green
+						: result.status === 'updated'
+							? pc.yellow
+							: pc.dim;
+				const sym =
+					result.status === 'added'
+						? '+'
+						: result.status === 'updated'
+							? '~'
+							: '·';
 				console.log(
-					`  ${color(sym)} ${result.msg.padEnd(25)} ${
-						dim(entry.path)
-					}`,
+					`  ${color(sym)} ${result.msg.padEnd(25)} ${pc.dim(file)}`,
 				);
 			}
 		} catch (err) {
 			stats.errors++;
 			console.log(
-				`  ${red('!')} ${red((err as Error).message)} ${
-					dim(entry.path)
-				}`,
+				`  ${pc.red('!')} ${pc.red((err as Error).message)} ${pc.dim(
+					file,
+				)}`,
 			);
 		}
 	}
 
-	console.log(cyan(bold('\nsummary')));
-	console.log(`  ${green('+')} ${stats.added} added`);
-	console.log(`  ${yellow('~')} ${stats.updated} updated`);
-	console.log(`  ${dim('·')} ${stats.ok} ok`);
-	console.log(`  ${red('!')} ${stats.errors} errors`);
+	console.log(pc.cyan(pc.bold('\nsummary')));
+	console.log(`  ${pc.green('+')} ${stats.added} added`);
+	console.log(`  ${pc.yellow('~')} ${stats.updated} updated`);
+	console.log(`  ${pc.dim('·')} ${stats.ok} ok`);
+	console.log(`  ${pc.red('!')} ${stats.errors} errors`);
 
 	if (dry && (stats.added || stats.updated)) {
 		console.log(
-			yellow('\n  (this was a dry run, run without --dry to apply)'),
+			pc.yellow('\n  (this was a dry run, run without --dry to apply)'),
 		);
 	}
 
-	if (stats.errors) Deno.exit(1);
+	if (stats.errors) process.exit();
 }
 
-if (import.meta.main) await main();
+main();

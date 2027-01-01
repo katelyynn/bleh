@@ -4,27 +4,29 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import {
-	patch_avatar,
-	style_name_from_badge,
-} from '@/components/shared/avatar';
 import { log } from '@/build/log';
 import { auth, page, root } from '@/build/page';
 import { clean_number } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
+import { PageHeader } from '@/components/page/header';
 import {
 	checkup_page_structure,
 	convert_to_toolbar,
 } from '@/components/page/structure';
-import { register_background, update_page } from '../page';
-import { bleh_home } from '@/pages/home';
-import { html, render } from 'lighterhtml';
-import { DateTime } from 'luxon';
+import {
+	avatar,
+	patch_avatar,
+	style_name_from_badge,
+} from '@/components/shared/avatar';
 import { icons } from '@/components/shared/icon';
-import { settings } from '@/build/config';
-import { setting } from '@/components/settings/settings';
-import { PageHeader } from '@/components/page/header';
 import { page_with_users } from '@/components/shared/users';
+import { PanelHead } from '@/components/text/head';
+import { SocialLink } from '@/components/text/social_link';
+import { SubText } from '@/components/text/sub';
+import { bleh_home } from '@/pages/home';
+import { html } from 'lighterhtml';
+import { DateTime } from 'luxon';
+import { register_background, update_page } from '../page';
 
 export function bleh_events() {
 	if (page.subpage == 'overview') {
@@ -39,7 +41,8 @@ export function bleh_events() {
 	if (auth.pro) {
 		// pro
 
-		page.structure.container = document.body.querySelector('.page-content')!;
+		page.structure.container =
+			document.body.querySelector('.page-content')!;
 	} else {
 		// not pro
 
@@ -48,9 +51,8 @@ export function bleh_events() {
 				'.page-content:not(header + .page-content)',
 			)!;
 		} else {
-			page.structure.container = document.body.querySelector(
-				'.page-content',
-			)!;
+			page.structure.container =
+				document.body.querySelector('.page-content')!;
 		}
 	}
 	page.structure.row = page.structure.container.querySelector('.row')!;
@@ -74,22 +76,25 @@ export function bleh_events() {
 	}
 
 	page.name = event_header.querySelector('.header-title')!.textContent.trim();
-	page.sister = event_header.querySelector('.header-title')!.textContent
-		.trim();
+	page.sister = event_header
+		.querySelector('.header-title')!
+		.textContent.trim();
 
 	//const same_page = is_same_page();
 
-	const redesigned_event_header = <PageHeader icon={icons.events} type='event' name={page.name} />;
+	const redesigned_event_header = (
+		<PageHeader icon={icons.events} type='event' name={page.name} />
+	);
 
 	const background = document.body.querySelector(
 		'.header-background--has-image',
 	) as HTMLElement;
 	if (background) {
 		register_background(
-			background.style.getPropertyValue('background-image').replace(
-				'url("',
-				'',
-			).replace('")', ''),
+			background.style
+				.getPropertyValue('background-image')
+				.replace('url("', '')
+				.replace('")', ''),
 		);
 	} else {
 		register_background(null);
@@ -106,7 +111,9 @@ export function bleh_events() {
 		header_meta.classList.add('profile-header-metadata-legacy');
 
 		// acquire info
-		const metadata = header_meta.querySelectorAll('.header-metadata-display');
+		const metadata = header_meta.querySelectorAll(
+			'.header-metadata-display',
+		);
 
 		let going = 0;
 		let maybe = 0;
@@ -163,8 +170,8 @@ export function bleh_events() {
 		let maps;
 
 		details.forEach((detail) => {
-			const type = detail.classList?.[0]?.replace('event-detail-', '') ||
-				'';
+			const type =
+				detail.classList?.[0]?.replace('event-detail-', '') || '';
 
 			if (type == 'address') {
 				address = {
@@ -181,8 +188,9 @@ export function bleh_events() {
 						?.textContent,
 				};
 			} else if (type == 'tel') {
-				tel =
-					detail.querySelector('[itemprop="telephone"]').textContent;
+				tel = detail.querySelector(
+					'[itemprop="telephone"]',
+				).textContent;
 			} else if (type == 'web') {
 				web = detail.querySelector('a').href;
 			} else {
@@ -190,96 +198,102 @@ export function bleh_events() {
 			}
 		});
 
-		const added_by = main_panel.querySelector('.event-metadata a')
-			?.textContent;
+		const added_by =
+			main_panel.querySelector('.event-metadata a')?.textContent;
 
-		const new_panel = html.node`
-            <section class="events-panel">
-                <div class="metadata-and-wiki-row full-w">
-                    <div class="metadata-column">
-                        <div class="metadata-group primary">
-                            <dt class="catalogue-metadata-heading">${tl(trans.located)
-			}</dt>
-                            <dd class="catalogue-metadata-description address">
-                                <strong>${address.head}</strong>
-                                <p>${address.street ? `${address.street}, ` : ''
-			}${address.locality}</p>
-                                <p>${address.postal ? `${address.postal}, ` : ''
-			}${address.country}</p>
-                            </dd>
-                        </div>
-                        <div class="metadata-group">
-                            <dt class="catalogue-metadata-heading">${tl(trans.date)
-			}</dt>
-                            <dd class="catalogue-metadata-description address">
-                                ${() => {
-				const date_object = DateTime.fromISO(date.getAttribute('content'));
+		const date_object = DateTime.fromISO(date.getAttribute('content'));
 
-				const values = date.querySelectorAll('strong');
-				let hour;
-				if (values.length > 1) {
-					hour = values[1];
-				}
+		const values = date.querySelectorAll('strong');
+		let hour;
+		if (values.length > 1) {
+			hour = values[1];
+		}
 
-				const elem = html.node`
-                                        <strong>${date_object.toLocaleString(DateTime.DATE_FULL)
-					}</strong>
-                                        ${hour ? html.node`<p>${hour.textContent}</p>` : ''
-					}
-                                    `;
-
-				return elem;
-			}}
-                            </dd>
-                        </div>
-                        ${tel
-				? html.node`
-                            <div class="metadata-group">
-                                <dt class="catalogue-metadata-heading">${tl(trans.contact)
-					}</dt>
-                                <dd class="catalogue-metadata-description">${tel}</dd>
-                            </div>
-                        `
-				: ''
-			}
-                    </div>
-                </div>
-                <div class="metadata-row">
-                    <div class="metadata-group">
-                        <div class="sub-text music-small-header">${tl(trans.find_on)
-			}</div>
-                        <div class="music-links">
-                            ${web
-				? html.node`
-                                <a class="btn resource-external-link resource-external-link--homepage music-link colourful icon" href=${web} target="_blank">
-                                    ${address.head}
-                                </a>
-                            `
-				: ''
-			}
-                            ${maps
-				? html.node`
-                                <a class="btn music-link colourful social-link icon" data-host="maps.google.com" data-host-unknown="false" href=${maps} target="_blank">
-                                    ${tl(trans.show_on_map)}
-                                </a>
-                            `
-				: ''
-			}
-                        </div>
-                    </div>
-                </div>
-            </section>
-        `;
+		const new_panel = (
+			<section className='events-panel'>
+				<div className={['metadata-and-wiki-row', 'full-w']}>
+					<div className='metadata-column'>
+						<div className={['metadata-group', 'primary']}>
+							<dt className='catalogue-metadata-heading'>
+								{tl(trans.located)}
+							</dt>
+							<dd
+								className={[
+									'catalogue-metadata-description',
+									'address',
+								]}
+							>
+								<strong>{address.head}</strong>
+								<p>
+									{address.street
+										? `${address.street}${tl(trans.comma)}`
+										: ''}
+									{address.locality}
+								</p>
+								<p>
+									{address.postal
+										? `${address.postal}${tl(trans.comma)}`
+										: ''}
+									{address.country}
+								</p>
+							</dd>
+						</div>
+						<div className={['metadata-group']}>
+							<dt className='catalogue-metadata-heading'>
+								{tl(trans.date)}
+							</dt>
+							<dd className={['catalogue-metadata-description']}>
+								<strong>
+									{date_object.toLocaleString(
+										DateTime.DATE_FULL,
+									)}
+								</strong>
+								{hour && <p>{hour.textContent}</p>}
+							</dd>
+						</div>
+						{tel && (
+							<div className={['metadata-group']}>
+								<dt className='catalogue-metadata-heading'>
+									{tl(trans.contact)}
+								</dt>
+								<dd className={['catalogue-metadata-description']}>
+									<p>{tel}</p>
+								</dd>
+							</div>
+						)}
+					</div>
+				</div>
+				<div className='metadata-row'>
+					<div className='metadata-group'>
+						<SubText className='music-small-header'>
+							{tl(trans.find_on)}
+						</SubText>
+						<div className='music-links'>
+							{web && (
+								<SocialLink href={web}>
+									{address.head}
+								</SocialLink>
+							)}
+							{maps && (
+								<SocialLink href={maps}>
+									{tl(trans.show_on_map)}
+								</SocialLink>
+							)}
+						</div>
+					</div>
+				</div>
+			</section>
+		);
 		main_panel.replaceWith(new_panel);
 
 		if (added_by) {
 			page.structure.side.appendChild(html.node`
                 <section>
                     <p class="card-tip">${{
-					html: tl(trans.added_by, {
-						u: `<a class="mention" href="${root}user/${added_by}">@${added_by}</a>`,
-					}),
-				}}</p>
+						html: tl(trans.added_by, {
+							u: `<a class="mention" href="${root}user/${added_by}">@${added_by}</a>`,
+						}),
+					}}</p>
                 </section>
             `);
 		}
@@ -295,22 +309,29 @@ export function bleh_events() {
 		}
 
 		// move poster
-		const poster = main_panel.querySelector('.event-poster-preview');
-		let poster_panel;
+		const poster = main_panel.querySelector(
+			'.event-poster-preview',
+		) as HTMLImageElement;
 		if (poster) {
-			poster_panel = document.createElement('section');
-			poster_panel.classList.add('poster-panel');
+			const src = poster.getAttribute('src');
 
-			poster.setAttribute(
-				'src',
-				poster.getAttribute('src').replace('/arXL/', '/ar0/'),
+			poster.setAttribute('src', avatar(src, 'ar0'));
+
+			side_actions.after(
+				<section className='poster-panel'>
+					<PanelHead icon={icons.image}>
+						{tl(trans.artwork)}
+					</PanelHead>
+					<div className='event-poster-inner'>
+						{poster}
+						<a
+							className='link-block-cover-link'
+							href={avatar(src, 'ar0')}
+							target='_blank'
+						/>
+					</div>
+				</section>,
 			);
-
-			poster_panel.innerHTML =
-				`${poster.outerHTML}<a onclick="_expand_avatar('${poster.getAttribute('src')
-				}')" class="bleh--avatar-clickable-link"></a>`;
-
-			side_actions.after(poster_panel);
 		}
 
 		// attendees
@@ -370,8 +391,9 @@ function bleh_events_manage() {
 	}
 
 	const content_top = document.body.querySelector('.content-top');
-	const header_text =
-		content_top.querySelector('.content-top-header').textContent;
+	const header_text = content_top.querySelector(
+		'.content-top-header',
+	).textContent;
 
 	checkup_page_structure(false, content_top);
 	log('status is', 'page', 'info', page);
@@ -416,8 +438,9 @@ function bleh_events_edit() {
 	nav.insertBefore(
 		html.node`
         <li class="navlist-item secondary-nav-item secondary-nav-item--back">
-            <a class="secondary-nav-item-link" href="${back.getAttribute('href')
-			}">
+            <a class="secondary-nav-item-link" href="${back.getAttribute(
+				'href',
+			)}">
                 ${tl(trans.back)}
             </a>
         </li>
