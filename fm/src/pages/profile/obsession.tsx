@@ -87,6 +87,7 @@ export function bleh_obsession() {
 	const scrobbles = obsession_container.querySelector(
 		'.obsession-meta-scrobbles',
 	);
+	const scrobblesLink = scrobbles.firstElementChild as HTMLAnchorElement;
 
 	const link = track_title.querySelector('a').getAttribute('href');
 
@@ -193,16 +194,21 @@ export function bleh_obsession() {
 				</div>
 			)}
 			{obsession_reason ? (
-				<div className='quote'>{obsession_reason.textContent.trim()}</div>
+				<div className='quote'>
+					{obsession_reason.textContent.trim()}
+				</div>
 			) : (
 				<div className={['quote', 'no-quote']}>...</div>
 			)}
-			<SubText>
+			<SubText flex>
 				<div className='obsession-author'>
 					{obsession_avatar}
 					<strong className='name'>{obsession_author}</strong>
 					<a
-						className='link-block-cover-link'
+						className={[
+							'link-block-cover-link',
+							'obsession-author-link',
+						]}
 						href={`${root}user/${obsession_author}`}
 					/>
 				</div>
@@ -210,7 +216,7 @@ export function bleh_obsession() {
 					<SeeMore
 						iconPlacement='left'
 						icon={icons.play}
-						href={scrobbles.getAttribute('href')}
+						href={scrobblesLink.getAttribute('href')}
 					>
 						{scrobbles.textContent.trim()}
 					</SeeMore>

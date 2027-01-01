@@ -117535,6 +117535,7 @@ var bleh = (() => {
     const scrobbles = obsession_container.querySelector(
       ".obsession-meta-scrobbles"
     );
+    const scrobblesLink = scrobbles.firstElementChild;
     const link = track_title.querySelector("a").getAttribute("href");
     const artist_name = track_artist.querySelector("a");
     const name = /* @__PURE__ */ jsx("a", { href: link });
@@ -117610,14 +117611,17 @@ var bleh = (() => {
         }
       ),
       obsession_reason ? /* @__PURE__ */ jsx("div", { className: "quote", children: obsession_reason.textContent.trim() }) : /* @__PURE__ */ jsx("div", { className: ["quote", "no-quote"], children: "..." }),
-      /* @__PURE__ */ jsx(SubText, { children: [
+      /* @__PURE__ */ jsx(SubText, { flex: true, children: [
         /* @__PURE__ */ jsx("div", { className: "obsession-author", children: [
           obsession_avatar,
           /* @__PURE__ */ jsx("strong", { className: "name", children: obsession_author }),
           /* @__PURE__ */ jsx(
             "a",
             {
-              className: "link-block-cover-link",
+              className: [
+                "link-block-cover-link",
+                "obsession-author-link"
+              ],
               href: `${root}user/${obsession_author}`
             }
           )
@@ -117627,7 +117631,7 @@ var bleh = (() => {
           {
             iconPlacement: "left",
             icon: icons.play,
-            href: scrobbles.getAttribute("href"),
+            href: scrobblesLink.getAttribute("href"),
             children: scrobbles.textContent.trim()
           }
         ),
