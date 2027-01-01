@@ -259,14 +259,14 @@ function apply_season(current?: processedSeason) {
 	const decrease = useSettings.get('seasonal_particles') == 'less';
 
 	if (
-		page.state.snowflakes == current.snowflakes.count &&
+		page.state.snowflakes == current.snowflakes?.count &&
 		page.state.snowflakes_decrease == decrease
 	) {
 		return;
 	}
 
 	if (
-		current.snowflakes.state &&
+		current.snowflakes?.state &&
 		useSettings.get('seasonal_particles') != 'none'
 	) {
 		page.state.snowflakes = current.snowflakes.count;
