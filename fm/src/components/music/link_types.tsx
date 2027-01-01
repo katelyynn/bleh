@@ -28,7 +28,7 @@ export function create_music_links(col_main: HTMLElement) {
 	const link_group = (
 		<div className='metadata-row'>
 			<div className='metadata-group'>
-				<SubText smallHeader spaceBetween>
+				<SubText smallHeader flex spaceBetween>
 					{tl(trans.find_on)}
 					<SeeMore
 						className='wiki-lower'
