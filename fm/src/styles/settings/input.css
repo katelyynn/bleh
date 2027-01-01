@@ -30,7 +30,11 @@ input {
 	--mask-colour: color-mix(in oklch, oklch(var(--c2)), oklch(var(--c3)) 50%);
 	background-color: var(--bg) !important;
 	color: var(--col) !important;
-	padding: var(--padding, var(--button-verts) var(--button-sides)) !important;
+	padding: var(
+		--padding,
+		var(--input-verts, var(--button-verts))
+			var(--input-sides, var(--button-sides))
+	) !important;
 	line-height: var(--line-height);
 	font-size: var(--font-size) !important;
 	font-weight: var(--font-weight) !important;

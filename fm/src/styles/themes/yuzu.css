@@ -39,23 +39,16 @@ body,
 			inset -1px 0 0 0 oklch(0.6 0 0) /* right */,
 			inset 0 2px 0 0 oklch(1 0 0) /* top inner */,
 			inset 0 -10px 8px 0 oklch(0.78 0 0 / 40%) /* gradient */;
-		--input-shadow:
-			inset 0 1px 0 0 oklch(0.64 0 0) /* top */,
-			inset 0 -1px 0 0 oklch(0.82 0 0) /* bottom */,
-			inset 1px 0 0 0 oklch(0.82 0 0) /* left */,
-			inset -1px 0 0 0 oklch(0.82 0 0) /* right */,
-			inset 0 -2px 0 0 oklch(1 0 0) /* top inner */,
-			inset 0 10px 8px 0 oklch(0.83 0 0 / 40%) /* gradient */;
+		--input-shadow: inset 0 0 0 1px #ccc;
 		--focused-input-shadow:
-			0 0 0 1px oklch(var(--l3-c) / 40%),
-			0 0 6px oklch(var(--l3-c) / 30%), var(--input-shadow);
+			var(--input-shadow), 0 0 8px oklch(var(--l3-c) / 40%),
+			inset 0 0 10px #fff;
 		--group-shadow:
 			inset 0 1px 0 0 oklch(0.9 0 0) /* top */,
 			inset 0 -1px 0 0 oklch(0.8 0 0) /* bottom */,
 			inset 1px 0 0 0 oklch(0.9 0 0) /* left */,
 			inset -1px 0 0 0 oklch(0.9 0 0) /* right */,
-			inset 0 2px 0 0 oklch(1 0 0) /* top inner */,
-			0 1px 3px oklch(0 0 0 / 5%);
+			inset 0 2px 0 0 oklch(1 0 0) /* top inner */;
 
 		--menu-shadow:
 			inset 0 0 0 1px var(--menu-border), 3px 3px 4px oklch(0 0 0 / 10%);
@@ -91,8 +84,8 @@ body,
 
 		--lastfm-logo-filter: none;
 
-		--textarea: oklch(var(--b6) / 10%);
-		--textarea-hov: oklch(var(--b6) / 30%);
+		--textarea: #eee;
+		--textarea-hov: var(--textarea);
 
 		--view-buttons: oklch(var(--b6) / 25%);
 		--view-buttons-hov: oklch(var(--b4) / 60%);
@@ -132,11 +125,14 @@ body,
 		--button-radius: 5px;
 		--button-height: 24px;
 
+		--input-verts: 3px;
+		--input-sides: 4px;
+
 		--card-radius: 3px;
 
-		--input-radius: 5px;
+		--input-radius: 0px;
 		--menu-item-radius: 2px;
-		--setting-group-padding: 8px;
+		--setting-group-padding: 10px;
 		--setting-inner-gap: 12px;
 		--setting-label-height: none;
 		--chart-cover-radius: 0;
@@ -146,10 +142,13 @@ body,
 		--vertical-menu-padding: 4px;
 		--horizontal-menu-padding: 2px;
 
-		--card-padding: 12px;
+		--card-padding: 18px;
+		--card-padding-v: 25px;
 		--card-gap: 15px;
 
 		--side-action-bg: transparent;
+		--side-action-hover: var(--side-action-bg);
+		--side-action-active: var(--side-action-bg);
 		--side-action-padding: 0;
 		--side-action-margin: 0 var(--card-padding);
 		--side-action-sep: #ccc;

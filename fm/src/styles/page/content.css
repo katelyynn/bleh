@@ -20,7 +20,7 @@
 		margin-bottom: unset;
 	}
 
-	&[data-theme="nier"] {
+	&[data-theme='nier'] {
 		background: var(--nier-selected);
 		--c1: var(--b5);
 		--c3: var(--b6);
@@ -33,6 +33,11 @@
 		section:first-child > & {
 			margin-top: calc(-1 * var(--card-padding));
 		}
+	}
+
+	&[data-theme='yuzu'] {
+		border-bottom: 1px solid #ccc;
+		padding: 5px 0;
 	}
 
 	& > h2 {

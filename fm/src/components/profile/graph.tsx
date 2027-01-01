@@ -82,7 +82,7 @@ export async function collect_last_60(
 	});
 
 	title.replaceChildren(
-		<PanelHead icon={icons.insight} margin={false}>
+		<PanelHead icon={icons.insight} margin={false} top>
 			{tl(trans.insight)}
 			<PanelHeadExtra>
 				{tl(trans.value_this_month, {

@@ -31,7 +31,6 @@ import {
 } from '@/components/settings/clickables/keybind.tsx';
 import { MenuCheckbox } from '@/components/settings/provider/menu/checkbox.tsx';
 import {
-	avatar,
 	patch_avatar,
 	style_name_from_badge,
 } from '@/components/shared/avatar';
@@ -252,6 +251,8 @@ export function patch_shouts() {
 				}
 			});
 
+			const body = shout.querySelector('.shout-body');
+
 			menu.insertBefore(
 				<>
 					<Button
@@ -309,16 +310,19 @@ export function patch_shouts() {
 			function update() {
 				const theme = useSettings.get('theme') as string;
 
+				shout.setAttribute('data-theme', theme);
 				top.setAttribute('data-theme', theme);
+				body?.setAttribute('data-theme', theme);
+				action_list?.setAttribute('data-theme', theme);
 				shout_avatar.setAttribute('data-theme', theme);
 
-				const src = img.src;
+				/*const src = img.src;
 
 				if (theme == 'yuzu') {
 					img.src = avatar(src, 'arXL');
 				} else if (src == avatar(src, 'arXL')) {
 					img.src = avatar(src, 'avatar70s');
-				}
+				}*/
 			}
 
 			update();

@@ -530,7 +530,19 @@ hr {
 	}
 
 	&[data-theme='yuzu'] {
-		color: oklch(var(--l4-c)) !important;
+		color: #666 !important;
+		font-size: var(--font-size) !important;
+		line-height: var(--line-height) !important;
+		font-weight: normal;
+		gap: 2px;
+
+		--icon-size: 12px;
+		--icon-colour: #666;
+
+		&:not(.is-top) {
+			border-bottom: 1px solid #ccc;
+			padding: 5px 0;
+		}
 	}
 
 	&.with-margin {

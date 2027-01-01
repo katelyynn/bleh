@@ -9,6 +9,7 @@ import { page, root } from '@/build/page';
 import { tl, trans } from '@/build/trans';
 import { chart_reflow } from '@/components/music/chart';
 import { ff } from '@/components/settings/sku';
+import { useSettings } from '@/page';
 import { exclude } from '@/types/generic';
 import { html, render } from 'lighterhtml';
 import { SideActions } from '../button/side';
@@ -30,6 +31,8 @@ export function basic_page_structure() {
 
 // ensures general health of page structure
 export function checkup_page_structure(is_subpage = false, header?: Element) {
+	const theme = useSettings.get('theme') as string;
+
 	if (document.body.style.getPropertyValue('--hue-album')) {
 		page.state.replaced_accent = false;
 
@@ -106,6 +109,7 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 	page.structure.row.setAttribute('data-assigned', 'true');
 	page.structure.row.setAttribute('data-roxy', String(ff('roxy')));
 	page.structure.row.setAttribute('data-ifrita', String(ff('ifrita')));
+	page.structure.row?.setAttribute('data-theme', theme);
 
 	page.structure.row.appendChild(
 		<div
@@ -164,12 +168,14 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 				data-lacrimosa={String(ff('lacrimosa'))}
 				data-roxy={ff('roxy')}
 				data-ifrita={ff('ifrita')}
+				data-theme={theme}
 				{...exclude}
 			>
 				<Div
 					className='content-main'
 					data-roxy={ff('roxy')}
 					data-ifrita={ff('ifrita')}
+					data-theme={theme}
 				>
 					{page.structure.main}
 					{ff('roxy') && (
@@ -185,6 +191,7 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 					className='content-side'
 					data-roxy={ff('roxy')}
 					data-ifrita={ff('ifrita')}
+					data-theme={theme}
 				>
 					{page.structure.side}
 					{ff('roxy') && (
@@ -205,6 +212,9 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 
 		page.structure.main?.setAttribute('data-lacrimosa', ff('lacrimosa'));
 		page.structure.side?.setAttribute('data-lacrimosa', ff('lacrimosa'));
+
+		page.structure.main?.setAttribute('data-theme', theme);
+		page.structure.side?.setAttribute('data-theme', theme);
 
 		single_column();
 	}

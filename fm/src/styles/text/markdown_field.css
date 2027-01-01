@@ -20,7 +20,7 @@
 		--shadow: var(--focused-input-shadow) !important;
 	}
 
-	&[disabled]:not([disabled="false"]),
+	&[disabled]:not([disabled='false']),
 	&[readonly] {
 		--bg-hov: var(--bg) !important;
 		--bg-atv: var(--bg) !important;
@@ -55,13 +55,13 @@
 
 .markdown-field-text {
 	position: relative;
-	--padding: var(--button-sides);
+	--padding: var(--input-sides, var(--button-sides));
 
-	&>.content-form {
+	& > .content-form {
 		width: 100% !important;
 		margin: unset !important;
 
-		&>textarea {
+		& > textarea {
 			--bg-hov: transparent !important;
 			--bg-atv: transparent !important;
 
@@ -101,12 +101,12 @@
 	padding: var(--button-sides);
 	margin: -3px;
 
-	&>.group {
+	& > .group {
 		display: flex;
 		gap: 2px;
 	}
 
-	&>.group-sep {
+	& > .group-sep {
 		display: block;
 		width: 2px;
 		height: 10px;
@@ -136,7 +136,7 @@
 		--right: none !important;
 	}
 
-	&[aria-checked="true"] {
+	&[aria-checked='true'] {
 		--bg: oklch(var(--h4) / 20%) !important;
 		--bg-hov: oklch(var(--h4) / 30%) !important;
 		--bg-atv: oklch(var(--h4) / 40%) !important;

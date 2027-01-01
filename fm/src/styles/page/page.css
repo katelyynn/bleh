@@ -317,6 +317,10 @@
 	&[data-roxy] {
 		padding-top: 10px !important;
 		gap: 10px;
+
+		&[data-theme='yuzu'] {
+			gap: unset !important;
+		}
 	}
 }
 
@@ -363,6 +367,29 @@
 
 		&[data-ifrita] {
 			background: unset;
+		}
+
+		&[data-theme='yuzu'] {
+			&:after {
+				background: linear-gradient(
+					90deg,
+					rgba(0, 0, 0, 0.12),
+					rgba(0, 0, 0, 0.08) 1px,
+					rgba(0, 0, 0, 0.08) 1px,
+					rgba(0, 0, 0, 0) 30px,
+					transparent 100%
+				) !important;
+
+				--mask: linear-gradient(
+					180deg,
+					transparent,
+					white 60px,
+					white calc(100% - 60px),
+					transparent
+				);
+				mask-image: var(--mask);
+				-webkit-mask-image: var(--mask);
+			}
 		}
 	}
 

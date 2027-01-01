@@ -53,7 +53,7 @@ export function profile_summary(
 		<ProfileSummary>
 			<PanelTop margin={false}>
 				<ProfileSummaryTitle ref={title}>
-					<PanelHead icon={icons.insight} margin={false}>
+					<PanelHead icon={icons.insight} margin={false} top>
 						{tl(trans.insight)}
 					</PanelHead>
 				</ProfileSummaryTitle>

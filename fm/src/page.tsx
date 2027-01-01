@@ -216,6 +216,22 @@ function body() {
 	useSeasons.on(() => update_branding_type());
 
 	document.body.addEventListener('keydown', onBodyInput);
+
+	useSettings.on('theme', (v: string) => {
+		if (page.structure.main) {
+			page.structure.main.setAttribute('data-theme', v);
+			page.structure.main.parentElement?.setAttribute('data-theme', v);
+		}
+
+		if (page.structure.side) {
+			page.structure.side.setAttribute('data-theme', v);
+			page.structure.side.parentElement?.setAttribute('data-theme', v);
+		}
+
+		page.structure.row?.setAttribute('data-theme', v);
+		page.structure.container?.setAttribute('data-theme', v);
+		page.structure.content?.setAttribute('data-theme', v);
+	});
 }
 
 function solarium() {

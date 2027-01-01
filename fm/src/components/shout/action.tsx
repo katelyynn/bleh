@@ -13,7 +13,9 @@ import {
 	menu_tooltip,
 	TooltipInstance,
 } from '@/components/shared/tooltips.tsx';
+import { useSettings } from '@/page';
 import { ReactElement, ReactNode } from 'jsx-dom';
+import { Div } from '../jsx/elements';
 
 interface ShoutActionProps {
 	name: string;
@@ -31,7 +33,7 @@ export function ShoutAction({
 	let menu: TooltipInstance<ReactElement, ReactElement>;
 
 	const elem = (
-		<div
+		<Div
 			className='shout-avatar-action-opener'
 			onMouseEnter={() => {
 				wrap.classList.add('hovering-avatar');
@@ -47,7 +49,7 @@ export function ShoutAction({
 				<Icon name={icons.more} />
 				{tl(trans.more)}
 			</Button>
-		</div>
+		</Div>
 	);
 
 	if (interact) {
@@ -92,6 +94,14 @@ export function ShoutAction({
 			},
 		);
 	}
+
+	function update() {
+		const theme = useSettings.get('theme') as string;
+
+		elem.setAttribute('data-theme', theme);
+	}
+
+	update();
 
 	return elem;
 }
