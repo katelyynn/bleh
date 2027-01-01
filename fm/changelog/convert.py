@@ -10,6 +10,7 @@ def parse_markdown(md_file):
     with open(md_file, encoding="utf-8") as f:
         lines = f.read().splitlines()
     title = None
+    image = None
     mtype = None
     bio = ""
     # front matter
@@ -23,6 +24,8 @@ def parse_markdown(md_file):
             for m in lines[1:end]:
                 if m.lower().startswith("title:"):
                     title = m.split(":", 1)[1].strip()
+                if m.lower().startswith("image:"):
+                    image = m.split(":", 1)[1].strip()
                 if m.lower().startswith("type:"):
                     mtype = m.split(":", 1)[1].strip()
             body = lines[end + 1 :]
@@ -44,7 +47,7 @@ def parse_markdown(md_file):
             bio += "\n" + raw
     if bio.startswith("\n"):
         bio = bio[1:]
-    return bio, title, mtype
+    return bio, title, image, mtype
 
 
 def main():
@@ -53,12 +56,14 @@ def main():
         return
     md_file = sys.argv[1]
     version = os.path.splitext(os.path.basename(md_file))[0]
-    bio, title, mtype = parse_markdown(md_file)
+    bio, title, image, mtype = parse_markdown(md_file)
     with open("changelog.json", encoding="utf-8") as f:
         data = json.load(f, object_pairs_hook=OrderedDict)
     entry = {"type": mtype, "force": False, "bio": bio}
     if title:
         entry["name"] = title
+    if image:
+        entry["image"] = image
     new_data = OrderedDict()
     for key in ("updated", "latest"):
         if key in data:

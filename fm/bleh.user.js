@@ -138729,7 +138729,7 @@ ${version.build} (${version.sku})`;
     bio: "bleh!!! ^-^",
     author: "katelyn",
     url: "https://bleh.yuzu.pet/download",
-    built_on: "2026-12-04T16:44:01.273Z"
+    built_on: "2027-01-01T14:54:45.302Z"
   };
 
   // node_modules/.pnpm/chartjs-adapter-luxon@1.3.1_chart.js@4.6.3_luxon@3.7.2/node_modules/chartjs-adapter-luxon/dist/chartjs-adapter-luxon.esm.js
