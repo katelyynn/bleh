@@ -231,7 +231,7 @@ body {
 }
 
 .carousel-backgrounds {
-	opacity: 0.4;
+	opacity: 0.3;
 
 	&:after {
 		background: linear-gradient(
@@ -240,6 +240,9 @@ body {
 			oklch(var(--b6))
 		) !important;
 	}
+}
+.carousel-background {
+	filter: blur(6px) !important;
 }
 
 .chart-tile__content__listeners {
