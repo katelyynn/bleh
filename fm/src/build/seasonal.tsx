@@ -205,7 +205,14 @@ export class Seasons {
 	}
 
 	private apply() {
-		apply_season(this.current);
+		try {
+			apply_season(this.current);
+		} catch (e) {
+			log('failed to apply', 'season', 'error', {
+				e,
+				current: this.current,
+			});
+		}
 
 		this.listeners.forEach((cb) => {
 			cb({

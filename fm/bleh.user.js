@@ -125187,7 +125187,14 @@ var bleh = (() => {
       };
     }
     apply() {
-      apply_season(this.current);
+      try {
+        apply_season(this.current);
+      } catch (e4) {
+        log("failed to apply", "season", "error", {
+          e: e4,
+          current: this.current
+        });
+      }
       this.listeners.forEach((cb) => {
         cb({
           now: this.now,
