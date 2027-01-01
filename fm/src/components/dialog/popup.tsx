@@ -38,7 +38,7 @@ export function queue_popup(
 	prefer: Placement = 'top',
 	details?: PopupDetails,
 ) {
-	if (!host || !host.isConnected) {
+	if (!host || !host.isConnected || !host.checkVisibility()) {
 		log(
 			`skipped adding ${key} as the host is not accessible (probably intentional)`,
 			'popup',

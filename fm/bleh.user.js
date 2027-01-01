@@ -62916,7 +62916,7 @@ var bleh = (() => {
   // src/components/dialog/popup.tsx
   var popup_queue = [];
   function queue_popup(key, host, prefer = "top", details) {
-    if (!host || !host.isConnected) {
+    if (!host || !host.isConnected || !host.checkVisibility()) {
       log(
         `skipped adding ${key} as the host is not accessible (probably intentional)`,
         "popup",
