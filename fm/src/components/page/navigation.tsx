@@ -488,6 +488,7 @@ export function append_nav() {
 		search_wrap.current?.setAttribute('data-theme', theme);
 		search?.setAttribute('data-theme', theme);
 		new_links.current?.setAttribute('data-theme', theme);
+		links.parentElement?.setAttribute('data-theme', theme);
 	}
 
 	update();
