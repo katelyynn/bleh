@@ -359,10 +359,7 @@
 		margin-left: unset !important;
 
 		&:after {
-			box-shadow: var(
-				--sidebar-border,
-				inset 0 0 0 1px var(--separator-base)
-			);
+			box-shadow: inset 0 0 0 1px var(--separator-base);
 		}
 
 		&[data-ifrita] {
@@ -379,6 +376,7 @@
 					rgba(0, 0, 0, 0) 30px,
 					transparent 100%
 				) !important;
+				box-shadow: unset;
 
 				--mask: linear-gradient(
 					180deg,

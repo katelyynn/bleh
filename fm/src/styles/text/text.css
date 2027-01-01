@@ -8,6 +8,11 @@
 	font-weight: var(--font-weight);
 	cursor: default;
 
+	&[data-theme='yuzu'] {
+		font-size: 11px;
+		line-height: 13px;
+	}
+
 	&.no-margin {
 		margin: unset;
 	}

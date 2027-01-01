@@ -6,6 +6,7 @@
 
 import { exclude } from '@/types/generic';
 import { ReactNode } from 'jsx-dom';
+import { colourful } from '../shared/theme';
 
 interface SubTextProps {
 	className?: string;
@@ -24,7 +25,7 @@ export function SubText({
 	smallHeader,
 	children,
 }: SubTextProps) {
-	return (
+	const elem = (
 		<label
 			className={[
 				'sub-text',
@@ -39,4 +40,8 @@ export function SubText({
 			{children}
 		</label>
 	);
+
+	colourful(elem);
+
+	return elem;
 }

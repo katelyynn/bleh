@@ -56,7 +56,7 @@ export function PageHeaderAvatar({
 	const glow = createRef();
 
 	//const sizing = type == 'artist' ? '770x0' : 'avatar300s';
-	const sizing = 'avatar300s';
+	let sizing = 'avatar300s';
 
 	const elem = (
 		<div
@@ -174,7 +174,19 @@ export function PageHeaderAvatar({
 	);
 
 	function update() {
-		elem.setAttribute('data-theme', useSettings.get('theme') as string);
+		const theme = useSettings.get('theme') as string;
+
+		elem.setAttribute('data-theme', theme);
+
+		if (type != 'album' && type != 'track') {
+			if (theme == 'yuzu') {
+				sizing = '770x0';
+			} else {
+				sizing = 'avatar300s';
+			}
+
+			image.current.src = avatar(url, sizing);
+		}
 	}
 
 	update();

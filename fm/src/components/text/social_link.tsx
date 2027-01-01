@@ -19,6 +19,7 @@ import { can_trust_link } from '@/pages/music/wiki.tsx';
 import { exclude } from '@/types/generic';
 import { ReactNode } from 'jsx-dom';
 import { Span } from '../jsx/elements';
+import { colourful } from '../shared/theme';
 
 interface SocialLinkProps {
 	className?: string;
@@ -50,7 +51,7 @@ export function SocialLink({
 			icons_not_supported.includes(link.host)) &&
 		className != 'search-similar';
 
-	return (
+	const elem = (
 		<a
 			className={[
 				'music-link',
@@ -92,6 +93,10 @@ export function SocialLink({
 			)}
 		</a>
 	);
+
+	colourful(elem);
+
+	return elem;
 }
 
 export function music_links_edit() {
