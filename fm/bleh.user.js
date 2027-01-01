@@ -116717,9 +116717,15 @@ var bleh = (() => {
           {
             top: true,
             icon: icons.about,
-            hover: uses_md ? /* @__PURE__ */ jsx(Tooltip, { children: /* @__PURE__ */ jsx(MarkdownUsage, { children: [
-              cache2.banner && /* @__PURE__ */ jsx(MarkdownUsageItem, { type: "banner", value: "" }),
-              cache2.hue && cache2.sat && cache2.lit && /* @__PURE__ */ jsx(
+            hover: uses_md ? /* @__PURE__ */ jsx(Tooltip, { children: /* @__PURE__ */ jsx(MarkdownUsage, { children: /* @__PURE__ */ jsx(Fragment, { children: [
+              cache2.banner && /* @__PURE__ */ jsx(
+                MarkdownUsageItem,
+                {
+                  type: "banner",
+                  value: ""
+                }
+              ),
+              cache2.hue != void 0 && cache2.sat != void 0 && cache2.lit != void 0 && /* @__PURE__ */ jsx(
                 MarkdownUsageItem,
                 {
                   type: "accent",
@@ -116733,7 +116739,7 @@ var bleh = (() => {
                   value: `${cache2.username} ${cache2.font} ${cache2.font_style}`
                 }
               )
-            ] }) }) : void 0,
+            ] }) }) }) : void 0,
             children: tl2(trans.about)
           }
         ),

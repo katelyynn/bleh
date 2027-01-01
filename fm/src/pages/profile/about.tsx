@@ -78,21 +78,28 @@ export function profile_about(
 					uses_md ? (
 						<Tooltip>
 							<MarkdownUsage>
-								{cache.banner && (
-									<MarkdownUsageItem type='banner' value='' />
-								)}
-								{cache.hue && cache.sat && cache.lit && (
-									<MarkdownUsageItem
-										type='accent'
-										value={`${cache.hue}, ${cache.sat}, ${cache.lit}`}
-									/>
-								)}
-								{(cache.username || cache.font) && (
-									<MarkdownUsageItem
-										type='font'
-										value={`${cache.username} ${cache.font} ${cache.font_style}`}
-									/>
-								)}
+								<>
+									{cache.banner && (
+										<MarkdownUsageItem
+											type='banner'
+											value=''
+										/>
+									)}
+									{cache.hue != undefined &&
+										cache.sat != undefined &&
+										cache.lit != undefined && (
+											<MarkdownUsageItem
+												type='accent'
+												value={`${cache.hue}, ${cache.sat}, ${cache.lit}`}
+											/>
+										)}
+									{(cache.username || cache.font) && (
+										<MarkdownUsageItem
+											type='font'
+											value={`${cache.username} ${cache.font} ${cache.font_style}`}
+										/>
+									)}
+								</>
 							</MarkdownUsage>
 						</Tooltip>
 					) : undefined
