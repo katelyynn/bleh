@@ -1,5 +1,5 @@
-import { className, ClassNames } from 'jsx-dom';
+import { ClassNames, className as normalise } from 'jsx-dom';
 
-export function cl(value: ClassNames) {
-	return className(value);
+export function cl(className: ClassNames) {
+	return normalise(className);
 }

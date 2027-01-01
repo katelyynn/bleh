@@ -48584,6 +48584,11 @@ var bleh = (() => {
     return /* @__PURE__ */ jsx("div", { "data-theme": theme4, className: ["tippy-box", className2], ...props, children: /* @__PURE__ */ jsx("div", { className: "tippy-content", children }) });
   }
 
+  // src/components/jsx/class.tsx
+  function cl(className2) {
+    return className(className2);
+  }
+
   // src/components/responsive/responsive.tsx
   var hideScreenSizeClasses = {
     vertical: "hide-size-vertical",
@@ -48640,7 +48645,7 @@ var bleh = (() => {
       hideBelow && hideScreenSizeClasses[hideBelow],
       shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
       showAbove && showScreenSizeClasses[showAbove],
-      className2 && className2
+      cl(className2)
     ];
     let elem;
     let instance;
@@ -56605,11 +56610,6 @@ var bleh = (() => {
       );
     }
     return /* @__PURE__ */ jsx("section", { className: ["cta", colourful && "colourful", className2], children: /* @__PURE__ */ jsx("strong", { children }) });
-  }
-
-  // src/components/jsx/class.tsx
-  function cl(value) {
-    return className(value);
   }
 
   // src/components/text/see_more.tsx

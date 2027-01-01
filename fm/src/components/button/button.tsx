@@ -15,6 +15,7 @@ import {
 } from '@/components/shared/tooltips.tsx';
 import { exclude, WithChildren } from '@/types/generic';
 import { ClassNames, createRef, ReactElement, ReactNode } from 'jsx-dom';
+import { cl } from '../jsx/class';
 import { Span } from '../jsx/elements';
 import {
 	hideScreenSizeClasses,
@@ -38,7 +39,7 @@ type ButtonProps = {
 	href?: string;
 	external?: boolean;
 	onClick?: () => void;
-	className?: string;
+	className?: ClassNames;
 	children?: ReactNode;
 	tooltip?: ReactNode;
 	tooltipConfig?: TooltipConfig;
@@ -106,7 +107,7 @@ export function Button({
 		hideBelow && hideScreenSizeClasses[hideBelow],
 		shrinkBelow && shrinkScreenSizeClasses[shrinkBelow],
 		showAbove && showScreenSizeClasses[showAbove],
-		className && className,
+		cl(className),
 	];
 
 	let elem: ButtonElement | ButtonLinkElement;
