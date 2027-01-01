@@ -107,6 +107,28 @@ export function bleh_charts() {
 	});
 
 	page.structure.main.appendChild(panel);
+
+	const rankChanges =
+		page.structure.container.querySelectorAll('.rank-change');
+	rankChanges.forEach((rank) => {
+		const second = rank.classList[1];
+		if (!second) return;
+
+		rank.classList.add('colourful');
+
+		rank.firstElementChild.remove();
+
+		if (second == 'rank-change--up') {
+			rank.insertBefore(<Icon name={icons.arrow_up} />, rank.firstChild);
+		} else if (second == 'rank-change--down') {
+			rank.insertBefore(
+				<Icon name={icons.arrow_down} />,
+				rank.firstChild,
+			);
+		} else if (second == 'rank-change--new-entry') {
+			rank.insertBefore(<Icon name={icons.star} />, rank.firstChild);
+		}
+	});
 }
 
 function bleh_explore_charts() {
