@@ -87,7 +87,7 @@ export function bleh_gallery() {
 
 	image_details.insertBefore(
 		<Div class='image-title-container'>
-			<SubText>
+			<SubText flex spaceBetween>
 				<Breadcrumb
 					items={[
 						{

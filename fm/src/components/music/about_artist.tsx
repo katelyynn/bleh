@@ -12,6 +12,7 @@ import { redirect } from '@/components/music/music';
 import { avatar } from '@/components/shared/avatar';
 import { bleh_tags_mini } from '@/pages/tag';
 import { Button } from '../button/button';
+import { Div } from '../jsx/elements';
 import { Icon, icons } from '../shared/icon';
 import { SubText } from '../text/sub';
 import { Wordmark } from './wordmark';
@@ -40,15 +41,15 @@ export function aboutArtist() {
 	bleh_tags_mini(tags);
 
 	about_artist_container.replaceChildren(
-		<div class='about-artist-panel'>
-			<div class='about-artist-avatar'>
+		<Div class='about-artist-panel'>
+			<Div class='about-artist-avatar'>
 				{image ? (
 					<img src={avatar(image.src, 'avatar300s')} />
 				) : (
 					<img class='missing-artist' />
 				)}
-			</div>
-			<div class='about-artist-info'>
+			</Div>
+			<Div class='about-artist-info'>
 				<SubText>{tl(trans.about)}</SubText>
 				<a
 					class='about-artist-name'
@@ -68,8 +69,8 @@ export function aboutArtist() {
 					class='link-block-cover-link'
 					href={`${root}music/${redirect()}${sanitise(page.sister)}`}
 				/>
-			</div>
-			<div class='about-artist-actions'>
+			</Div>
+			<Div class='about-artist-actions'>
 				<Button
 					className='about-artist-action'
 					href={`${root}music/${redirect()}${sanitise(page.sister)}/+tracks`}
@@ -96,8 +97,8 @@ export function aboutArtist() {
 						{tl(trans.explore_in_library)}
 					</Button>
 				)}
-			</div>
-		</div>,
+			</Div>
+		</Div>,
 	);
 
 	page.structure.side.appendChild(about_artist_container);

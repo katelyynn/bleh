@@ -18,7 +18,7 @@ interface SubTextProps {
 
 export function SubText({
 	className,
-	flex = true,
+	flex,
 	spaceBelow,
 	spaceBetween,
 	smallHeader,

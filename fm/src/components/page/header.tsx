@@ -101,6 +101,7 @@ export function PageHeader({
 								className={`header-label ${
 									refresh && 'header-refresh'
 								}`}
+								flex
 							>
 								{tl(trans.artists)}
 								<InfoTip>{tl(trans.artists_tooltip)}</InfoTip>

@@ -9,6 +9,7 @@ import { desanitise, is_link_external } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
 import { SideAction, SideActions } from '@/components/button/side';
 import { external_url_prompt } from '@/components/dialog/external_link.tsx';
+import { Span } from '@/components/jsx/elements';
 import { Section } from '@/components/jsx/page';
 import { link_strings } from '@/components/markdown/links.tsx';
 import { patch_avatar } from '@/components/shared/avatar';
@@ -94,7 +95,7 @@ export function bleh_wiki() {
 				<PanelHead icon={icons.wiki} top>
 					{h2.textContent.trim()}
 				</PanelHead>
-				<SubText flex={false}>{wiki_author.childNodes}</SubText>
+				<SubText>{wiki_author.childNodes}</SubText>
 			</PanelTop>,
 			wiki_panel.firstElementChild,
 		);
@@ -158,7 +159,7 @@ export function bleh_wiki_history() {
 	// put this in col-main
 	page.structure.main.appendChild(
 		<Section class='wiki-history-panel'>
-			<SubText>
+			<SubText flex spaceBetween>
 				<Breadcrumb
 					items={[
 						{
@@ -257,7 +258,7 @@ export function bleh_wiki_editor() {
 
 	page.structure.main.appendChild(
 		<Section class='wiki-edit-panel'>
-			<SubText>
+			<SubText flex spaceBetween>
 				<Breadcrumb
 					items={[
 						{
@@ -409,7 +410,7 @@ export function patch_wiki() {
 
 	wiki_col.appendChild(
 		<SubText className='wiki-sub-text'>
-			<span class='right-links'>
+			<Span class='right-links'>
 				<SeeMore
 					className='wiki-lower'
 					href={`${window.location.href}/+wiki/edit`}
@@ -425,7 +426,7 @@ export function patch_wiki() {
 						{(tl(trans.read_more) as string).toLowerCase()}
 					</SeeMore>
 				)}
-			</span>
+			</Span>
 		</SubText>,
 	);
 

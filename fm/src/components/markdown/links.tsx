@@ -117,7 +117,7 @@ export function social_links(body: ReactElement, links: social_link[]) {
 
 	body.appendChild(
 		<Div class='social-links-container'>
-			<SubText smallHeader>
+			<SubText smallHeader flex>
 				<Icon name={icons.profile_links} />
 				{tl(trans.links)}
 			</SubText>

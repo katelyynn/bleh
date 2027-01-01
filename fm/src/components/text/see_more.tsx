@@ -16,6 +16,7 @@ import { useSettings } from '@/page.tsx';
 import { exclude, WithChildren } from '@/types/generic.tsx';
 import type { ClassNames, createRef, ReactElement } from 'jsx-dom';
 import { ReactNode } from 'jsx-dom';
+import { cl } from '../jsx/class';
 
 interface SeeMoreRowProps {
 	spaceBetween?: boolean;
@@ -52,7 +53,7 @@ interface SeeMoreProps {
 	iconPlacement?: 'left' | 'right';
 	colourful?: boolean;
 	blend?: boolean;
-	className?: string;
+	className?: ClassNames;
 	children: ReactNode;
 	opens?: ReactElement;
 	type?: 'submit' | 'button';
@@ -84,7 +85,7 @@ export function SeeMore({
 		colourful && 'colourful',
 		chibi && 'btn chibi-see-more',
 		opens && !icon && 'select-button link-select',
-		className && className,
+		cl(className),
 	];
 
 	if (opens) {
