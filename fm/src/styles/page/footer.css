@@ -25,7 +25,7 @@
 		align-items: center;
 		gap: var(--card-padding);
 
-		&>.footer-credit-text {
+		& > .footer-credit-text {
 			margin: unset;
 		}
 
@@ -86,7 +86,7 @@
 	}
 
 	&:before {
-		content: "";
+		content: '';
 		position: absolute;
 		left: 0;
 		bottom: 0;
@@ -110,6 +110,54 @@
 
 		transform: rotate(180deg);
 	}
+
+	&[data-theme='yuzu'] {
+		margin-top: 60px;
+		padding-top: unset;
+		padding-bottom: 80px;
+		border-top: 1px solid #ddd;
+		background: unset;
+
+		width: calc(var(--content-width) - (var(--card-padding) * 2));
+		margin-left: auto;
+		margin-right: auto;
+
+		& > .footer-top {
+			padding-top: 40px !important;
+			border-top: 1px solid #fff !important;
+		}
+
+		&:after {
+			content: '';
+			position: absolute;
+			display: block !important;
+			left: 0;
+			right: 0;
+			top: -80px !important;
+			height: 80px !important;
+			pointer-events: none;
+
+			background: linear-gradient(
+				0deg,
+				rgba(0, 0, 0, 0.12),
+				rgba(0, 0, 0, 0.08) 1px,
+				rgba(0, 0, 0, 0.08) 4px,
+				rgba(0, 0, 0, 0) 50px,
+				transparent 100%
+			) !important;
+			box-shadow: unset;
+
+			--mask: linear-gradient(
+				90deg,
+				transparent,
+				white 60px,
+				white calc(100% - 60px),
+				transparent
+			);
+			mask-image: var(--mask);
+			-webkit-mask-image: var(--mask);
+		}
+	}
 }
 
 .footer-bleh-top,
@@ -124,7 +172,7 @@
 }
 
 /* TODO: investigate performance of this selector */
-.footer-legal-item>a,
+.footer-legal-item > a,
 .footer-link {
 	--col: currentColor !important;
 	color: oklch(var(--c3)) !important;
@@ -133,9 +181,13 @@
 
 .footer-top,
 .footer-bottom {
-	&>.container {
-		min-width: calc(var(--cards-width) - (var(--card-padding) * 2)) !important;
-		max-width: calc(var(--cards-width) - (var(--card-padding) * 2)) !important;
+	& > .container {
+		min-width: calc(
+			var(--cards-width) - (var(--card-padding) * 2)
+		) !important;
+		max-width: calc(
+			var(--cards-width) - (var(--card-padding) * 2)
+		) !important;
 		width: calc(var(--cards-width) - (var(--card-padding) * 2)) !important;
 	}
 }

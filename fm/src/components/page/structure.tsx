@@ -226,6 +226,7 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 
 		if (navlist) {
 			navlist.classList.add('redesigned-navigation');
+			navlist.setAttribute('data-theme', theme);
 
 			if (ff('header_refresh')) {
 				navlist.classList.add('header-refresh');
@@ -251,7 +252,7 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 				}
 			}
 
-			if (overview) overview.textContent = tl(trans.home);
+			if (overview) overview.textContent = tl(trans.home) as string;
 		}
 
 		if (is_subpage) {

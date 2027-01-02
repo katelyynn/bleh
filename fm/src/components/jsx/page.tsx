@@ -5,16 +5,18 @@
  */
 
 import { exclude } from '@/types/generic';
+import { ClassNames } from 'jsx-dom';
+import { cl } from './class';
 
 type SectionProps = {
-	class?: string;
+	className?: ClassNames;
 	bleh?: boolean;
 } & Omit<JSX.IntrinsicElements['section'], 'class' | 'className'>;
 
-export function Section({ class: className, bleh, ...props }: SectionProps) {
+export function Section({ className, bleh, ...props }: SectionProps) {
 	return (
 		<section
-			className={[bleh && 'bleh--panel', className]}
+			className={[bleh && 'bleh--panel', cl(className)]}
 			{...props}
 			{...exclude}
 		/>

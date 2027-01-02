@@ -18,6 +18,7 @@ import { exclude } from '@/types/generic';
 import { createRef } from 'jsx-dom';
 import { MenuRadio } from '../settings/provider/menu/radio';
 import { avatar, expand_avatar } from '../shared/avatar';
+import { colourful } from '../shared/theme';
 import { correct_artist, correct_item_by_artist, name_includes } from './lotus';
 import { redirect } from './music';
 import { SmartArtist, SmartTitle } from './smart_title';
@@ -200,12 +201,16 @@ export function PageHeaderDisc() {
 
 	const motion = useSettings.get('reduced_motion');
 
-	return (
+	const elem = (
 		<div
 			className={['page-header-disc', !motion && 'motion']}
 			{...exclude}
 		/>
 	);
+
+	colourful(elem);
+
+	return elem;
 }
 
 export function artist_title(header = document.body) {

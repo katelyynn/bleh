@@ -217,6 +217,7 @@ export function bleh_settings() {
 					'bleh-settings-navigation',
 					ff('header_refresh') ? 'header-refresh' : '',
 				]}
+				data-theme={useSettings.get('theme') as string}
 			>
 				<ul className='navlist-items'>
 					{Object.entries(tabs).map(([id, tab]) => {
@@ -227,7 +228,12 @@ export function bleh_settings() {
 						}
 
 						return (
-							<li className={['navlist-item', 'secondary-nav-item']}>
+							<li
+								className={[
+									'navlist-item',
+									'secondary-nav-item',
+								]}
+							>
 								<a
 									className={[
 										'secondary-nav-item-link',

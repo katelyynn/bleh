@@ -231,6 +231,7 @@ function body() {
 		page.structure.row?.setAttribute('data-theme', v);
 		page.structure.container?.setAttribute('data-theme', v);
 		page.structure.content?.setAttribute('data-theme', v);
+		page.structure.nav?.setAttribute('data-theme', v);
 	});
 }
 

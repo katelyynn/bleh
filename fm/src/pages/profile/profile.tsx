@@ -46,6 +46,7 @@ import { avatar } from '@/components/shared/avatar';
 import { create_badge, load_badges } from '@/components/shared/badge';
 import { icons } from '@/components/shared/icon.tsx';
 import { beta_indicator } from '@/components/shared/indicator';
+import { colourful } from '@/components/shared/theme.tsx';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { page_with_users } from '@/components/shared/users.tsx';
 import { is_sponsor } from '@/components/sponsor.ts';
@@ -156,7 +157,9 @@ export function bleh_profiles() {
 			about_me_sidebar = (
 				<section className='about-me-sidebar'>
 					<h2>{tl(trans.about)}</h2>
-					<p className='subtle'>{tl(trans.no_about, { u: page.name })}</p>
+					<p className='subtle'>
+						{tl(trans.no_about, { u: page.name })}
+					</p>
 				</section>
 			);
 
@@ -357,6 +360,8 @@ export function bleh_profiles() {
 
 	//const same_page = is_same_page();
 
+	const secondary = createRef();
+
 	const redesigned_profile_header = (
 		<PageHeader
 			type='profile'
@@ -375,7 +380,10 @@ export function bleh_profiles() {
 						? sub_wrap
 						: cache.created &&
 							render_sub_text(
-								<p className='header-title-secondary' />,
+								<p
+									className='header-title-secondary'
+									ref={secondary}
+								/>,
 								cache.aka,
 								cache.created,
 								cache.username,
@@ -391,6 +399,9 @@ export function bleh_profiles() {
 			<PageHeaderTitle>{profile_name as ReactElement}</PageHeaderTitle>
 		</PageHeader>
 	);
+
+	if (secondary.current) colourful(secondary.current);
+	if (sub_wrap) colourful(sub_wrap);
 
 	if (page.name == auth.name && !settings.profile_header_own) {
 		register_background(null, 'hidden');

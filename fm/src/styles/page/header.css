@@ -165,8 +165,26 @@
 	}
 
 	&[data-theme='yuzu'] {
-		margin: 0 0 30px 0 !important;
-		padding: 0 var(--card-padding);
+		width: calc(var(--cards-width) - (var(--card-padding) * 2));
+		margin: 0 var(--card-padding) -6px var(--card-padding) !important;
+		padding: 10px 10px 16px 10px;
+
+		background: linear-gradient(0deg, #222, #4f4f4f 70%);
+		box-shadow:
+			inset 0 0 0 1px rgb(34, 34, 34),
+			0 1px 0 #fff;
+		border-radius: 5px;
+
+		gap: 10px;
+
+		--header-filter-shadow: none !important;
+		--header-shadow: none !important;
+
+		color: #eee;
+
+		--page-header-font-size: 15px !important;
+		--page-header-line-height: 18px !important;
+		--page-header-font-size-generic: 15px !important;
 	}
 }
 
@@ -341,6 +359,10 @@
 		animation: disc 8s linear infinite;
 		animation-play-state: var(--disc-play, running);
 	}
+
+	&[data-theme='yuzu'] {
+		display: none;
+	}
 }
 
 @keyframes disc {
@@ -454,6 +476,14 @@
 		box-shadow: unset;
 
 		width: unset;
+		margin-bottom: -10px;
+		border-bottom-left-radius: 0px;
+		border-bottom-right-radius: 0px;
+
+		& > img {
+			border-bottom-left-radius: 0px;
+			border-bottom-right-radius: 0px;
+		}
 
 		min-height: var(--page-header-avatar-size);
 
@@ -641,6 +671,11 @@
 	}
 
 	margin-bottom: -2px;
+
+	&[data-theme='yuzu'] {
+		display: block;
+		margin-bottom: 2px;
+	}
 }
 
 .page-header-title {
@@ -686,6 +721,13 @@
 	-webkit-line-clamp: 1;
 	-webkit-box-orient: vertical;
 	position: relative;
+
+	&[data-theme='yuzu'] {
+		color: #999;
+		font-size: 13px !important;
+		line-height: 20px !important;
+		margin: unset !important;
+	}
 }
 
 .title-container {
@@ -695,8 +737,12 @@
 	cursor: default;
 	color: oklch(var(--c1));
 
+	&[data-theme='yuzu'] {
+		color: inherit;
+	}
+
 	& > .page-header-title {
-		color: oklch(var(--c1));
+		color: inherit;
 
 		& > a {
 			text-decoration: var(--force-underline, none) !important;
@@ -731,13 +777,6 @@
 					margin-left: var(--item-list-gap);
 				}
 			}
-		}
-	}
-
-	&[data-theme='yuzu'] {
-		& > .page-header-title {
-			font-size: calc(16px * var(--custom-font-size-multiplier, 1));
-			line-height: 20px;
 		}
 	}
 }

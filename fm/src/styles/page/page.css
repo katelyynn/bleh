@@ -708,6 +708,67 @@
 				}
 			}
 
+			&[data-theme='yuzu'] {
+				padding: unset !important;
+				width: calc(
+					var(--cards-width) - (var(--card-padding) * 2)
+				) !important;
+				margin: unset !important;
+				background: linear-gradient(0deg, #121212, #323232 70%);
+				box-shadow:
+					inset 0 1px 2px rgb(34, 34, 34),
+					0 1px 0 #fff;
+
+				--button-sides-icon: var(--button-sides);
+
+				--tab-size: 30px;
+				border-radius: 5px !important;
+
+				& > .navlist-items {
+					width: 100% !important;
+					max-width: 100% !important;
+					gap: unset !important;
+
+					& > .navlist-item {
+						& > .secondary-nav-item-link {
+							--s: 10px;
+
+							--padding: 0 var(--s) 0
+								calc(var(--s) + var(--icon-size) + 3px) !important;
+							--left: var(--s) !important;
+
+							--col: #ddd !important;
+							--mask-colour: currentColor !important;
+							text-shadow: 0 1px 0 #333 !important;
+							border-radius: unset !important;
+
+							--icon-size: 14px !important;
+
+							&:hover {
+								background: linear-gradient(
+									0deg,
+									transparent,
+									#666
+								) !important;
+							}
+
+							&.secondary-nav-item-link--active {
+								--col: oklch(var(--l2-c)) !important;
+								background: linear-gradient(
+									180deg,
+									transparent,
+									oklch(var(--k4) / 20%)
+								) !important;
+							}
+
+							&:after {
+								display: none !important;
+							}
+						}
+					}
+				}
+			}
+
 			&:after {
 				left: var(--card-padding);
 				right: var(--card-padding);

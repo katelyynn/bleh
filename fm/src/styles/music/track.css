@@ -168,11 +168,9 @@
 		--artist-name-size: 10px;
 		--artist-name-height: 12px;
 
-		& > .chartlist-image {
-			--w: 36px;
-			width: var(--w) !important;
-			height: var(--w) !important;
+		--track-image-size: 40px !important;
 
+		& > .chartlist-image {
 			&:before {
 				display: none !important;
 			}

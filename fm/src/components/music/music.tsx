@@ -247,6 +247,11 @@ export function show_your_scrobbles() {
 		page.structure.tabs = tabs;
 	}
 
+	page.structure.tabs?.setAttribute(
+		'data-theme',
+		useSettings.get('theme') as string,
+	);
+
 	const main = summary.querySelector('.summary-aside')!;
 
 	// create container

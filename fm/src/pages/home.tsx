@@ -114,7 +114,7 @@ export async function bleh_home() {
 		nav = html.node`
             <nav class="navlist secondary-nav navlist--more redesigned-navigation ${
 				ff('header_refresh') ? 'header-refresh' : ''
-			}">
+			}" data-theme="${useSettings.get('theme') as string}">
                 <ul class="navlist-items">
                     <li class="navlist-item secondary-nav-item secondary-nav-item--home">
                         <a href="${root}music" class="secondary-nav-item-link ${
@@ -204,7 +204,7 @@ export async function bleh_home() {
 		nav = html.node`
             <nav class="navlist secondary-nav navlist--more redesigned-navigation ${
 				ff('header_refresh') ? 'header-refresh' : ''
-			}">
+			}" data-theme="${useSettings.get('theme') as string}">
                 <ul class="navlist-items">
                     <li class="navlist-item secondary-nav-item secondary-nav-item--home">
                         <a href="${root}music" class="secondary-nav-item-link ${

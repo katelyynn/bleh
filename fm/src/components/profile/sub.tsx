@@ -7,6 +7,7 @@
 import { Icon, icons } from '@/components/shared/icon.tsx';
 import { hover_tooltip, Tooltip } from '@/components/shared/tooltips.tsx';
 import { ReactNode } from 'jsx-dom';
+import { colourful } from '../shared/theme';
 
 interface SubTextPairProps {
 	type: string;
@@ -44,9 +45,13 @@ export function SubTextPair({
 	const elem = (
 		<dl className={['sub-text-pair', `sub-text-${type}`]}>
 			<SubTextLabel icon={icon} text={label} />
-			<dd className={['sub-text-item', !isText && 'not-text']}>{value}</dd>
+			<dd className={['sub-text-item', !isText && 'not-text']}>
+				{value}
+			</dd>
 		</dl>
 	);
+
+	colourful(elem);
 
 	hover_tooltip(elem, <Tooltip>{label}</Tooltip>);
 

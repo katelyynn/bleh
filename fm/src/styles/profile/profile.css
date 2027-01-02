@@ -28,7 +28,6 @@
 	align-items: center;
 	position: relative;
 
-
 	width: fit-content;
 
 	padding: 4px 5px;
@@ -43,10 +42,26 @@
 		backdrop-filter: var(--blur);
 		-webkit-backdrop-filter: var(--blur);
 
-		--mask: linear-gradient(180deg, transparent, white 40%, white 60%, transparent);
+		--mask: linear-gradient(
+			180deg,
+			transparent,
+			white 40%,
+			white 60%,
+			transparent
+		);
 		mask-image: var(--mask);
 		-webkit-mask-image: var(--mask);
 		border-radius: 50px;
+	}
+
+	&[data-theme='yuzu'] {
+		padding: unset !important;
+		margin: 4px 0 0 0 !important;
+		text-shadow: 0 1px 0 #222;
+
+		&:before {
+			display: none;
+		}
 	}
 }
 
@@ -79,6 +94,18 @@
 	--icon-size: 14px;
 
 	z-index: 10;
+
+	&[data-theme='yuzu'] {
+		text-shadow: unset;
+
+		color: #999;
+		--mask-colour: #888;
+		font-size: 11px;
+
+		& > .sub-text-label {
+			filter: unset;
+		}
+	}
 }
 
 .sub-text-dot {
@@ -102,7 +129,7 @@
 	z-index: 10;
 	position: relative;
 
-	&>.sep {
+	& > .sep {
 		margin-top: var(--card-gap);
 	}
 
@@ -137,10 +164,12 @@
 	gap: var(--icon-gap);
 	text-align: left;
 
-	&>.bleh-icon {
-		--icon-colour: color-mix(in oklch,
-				oklch(var(--c2)),
-				oklch(var(--c3)) 50%);
+	& > .bleh-icon {
+		--icon-colour: color-mix(
+			in oklch,
+			oklch(var(--c2)),
+			oklch(var(--c3)) 50%
+		);
 	}
 }
 
@@ -161,15 +190,16 @@
 	width: 100% !important;
 	justify-content: center;
 	height: fit-content;
-	margin: calc(-1 * (var(--side-action-side) + (var(--button-height) / 2))) 0 0 0 !important;
+	margin: calc(-1 * (var(--side-action-side) + (var(--button-height) / 2))) 0
+		0 0 !important;
 
-	&>li {
+	& > li {
 		font: inherit;
 		flex: unset;
 	}
 }
 
-.tab-container>.selector {
+.tab-container > .selector {
 	display: none;
 }
 
@@ -179,7 +209,7 @@
 	border-radius: unset;
 	--mask: var(--icon-16-plus);
 
-	&>.header-avatar-add-label {
+	& > .header-avatar-add-label {
 		display: none;
 	}
 }
@@ -200,7 +230,7 @@
 	margin: var(--side-action-side) 0 0 0;
 }
 
-.buffer-3>h4 {
+.buffer-3 > h4 {
 	color: oklch(var(--c3));
 	text-align: center;
 	font-size: calc(var(--font-size) - 1px);
@@ -214,7 +244,7 @@
 	padding: var(--card-padding);
 	margin: calc(-1 * var(--card-padding));
 
-	&>.profile-badges {
+	& > .profile-badges {
 		flex-wrap: unset;
 	}
 

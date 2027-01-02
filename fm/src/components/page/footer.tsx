@@ -12,6 +12,7 @@ import { version } from '@/main';
 import { useSettings } from '@/page.tsx';
 import { ReactNode } from 'jsx-dom';
 import { Icon, icons } from '../shared/icon';
+import { colourful } from '../shared/theme';
 
 export function bleh_footer() {
 	const footer = document.body.querySelector('footer.footer');
@@ -59,7 +60,10 @@ export function bleh_footer() {
 							trans.made_with_love,
 							{
 								u: (
-									<a className='b' href={`${root}user/${kate}`}>
+									<a
+										className='b'
+										href={`${root}user/${kate}`}
+									>
 										{kate}
 									</a>
 								),
@@ -133,6 +137,8 @@ export function bleh_footer() {
 			)}
 		</>,
 	);
+
+	colourful(footer);
 }
 
 interface FooterLinkProps {
