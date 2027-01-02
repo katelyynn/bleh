@@ -1,3 +1,9 @@
+/**
+ * bleh, an extension for the music site Last.fm
+ * Copyright (c) 2024-2027 katelyn and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 /* TODO: rework how 'colourful' works to be something that has an innate theme attribute */
 body,
 .theme-preview,

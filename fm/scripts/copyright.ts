@@ -131,7 +131,7 @@ async function processFile(
 	if (needsUpdate) {
 		if (!dry) {
 			const header = generate();
-			await Deno.writeTextFile(path, `${header}\n\n${detected.rest}`);
+			await writeFile(file, `${header}\n\n${detected.rest}`);
 		}
 		return { status: 'updated', msg: `${reasons.join(',')}` };
 	}

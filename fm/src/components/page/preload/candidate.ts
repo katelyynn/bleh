@@ -1,4 +1,10 @@
 /**
+ * bleh, an extension for the music site Last.fm
+ * Copyright (c) 2024-2027 katelyn and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/**
  * Decides if a link anchor should support preload on hover
  */
 export function isPreloadCandidate(link: HTMLAnchorElement) {

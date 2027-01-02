@@ -1,3 +1,9 @@
+/**
+ * bleh, an extension for the music site Last.fm
+ * Copyright (c) 2024-2027 katelyn and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 .seasonal-timeline-wrapper {
 	padding: var(--card-padding) 0 0;
 	margin: calc(-1 * var(--card-padding)) 0 0;

@@ -1,3 +1,9 @@
+/**
+ * bleh, an extension for the music site Last.fm
+ * Copyright (c) 2024-2027 katelyn and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 .gallery-section {
 	padding: 0 var(--card-padding) !important;
 	margin: 10px 0 0 0 !important;
