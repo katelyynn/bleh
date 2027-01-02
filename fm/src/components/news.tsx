@@ -9,7 +9,7 @@ import { page } from '@/build/page';
 import { set_storage } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
 import { dialog_rm, modal } from '@/components/dialog/dialog';
-import { markdown } from '@/components/markdown/markdown';
+import { Markdown } from '@/components/markdown/markdown';
 import { NewsAction } from '@/components/news/news.tsx';
 import { createRef } from 'jsx-dom';
 import { Div } from './jsx/elements';
@@ -38,7 +38,7 @@ export function news() {
 		dialog_rm({ id: 'rabbit' });
 	} else {
 		if (changelog_expire < current_time) request_changelog();
-		else open_changelog(JSON.parse(list));
+		else openNews(JSON.parse(list));
 	}
 }
 
@@ -66,7 +66,7 @@ export function request_changelog(open_after = true) {
 		if (xhr.status == 200) {
 			if (open_after) {
 				try {
-					open_changelog(JSON.parse(this.response));
+					openNews(JSON.parse(this.response));
 
 					// save to cache for next page load
 					set_storage(
@@ -89,7 +89,7 @@ export function request_changelog(open_after = true) {
 	xhr.send();
 }
 
-function open_changelog(list: News) {
+function openNews(list: News) {
 	/*const sponsor_name =
 		sponsor_list.related.special.length > 0
 			? sponsor_list.related.special[0]
@@ -118,21 +118,21 @@ function open_changelog(list: News) {
 		if (!can_go_forward) return;
 
 		focused_version++;
-		render_update();
+		renderUpdate();
 	}
 	function tryNext() {
 		if (!can_go_back) return;
 
 		focused_version--;
-		render_update();
+		renderUpdate();
 	}
 
 	page.state.newsPrev = tryPrev;
 	page.state.newsNext = tryNext;
 
-	render_update();
+	renderUpdate();
 
-	function render_update() {
+	function renderUpdate() {
 		const title = versions[focused_version];
 		const version = list[title];
 
@@ -186,11 +186,14 @@ function open_changelog(list: News) {
 								/>
 							</Div>
 						)}
-						{markdown(version.bio, {
-							allow_lists: true,
-							allow_headers: true,
-							starting_header: 5,
-						})}
+						<Markdown
+							text={version.bio}
+							options={{
+								allow_lists: true,
+								allow_headers: true,
+								starting_header: 5,
+							}}
+						/>
 					</Div>
 				</Div>
 			</>,

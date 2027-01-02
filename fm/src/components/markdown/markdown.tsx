@@ -25,14 +25,42 @@ import { is_sponsor } from '@/components/sponsor';
 import { useSettings } from '@/page.tsx';
 import { patch_wiki_contents } from '@/pages/music/wiki';
 import { save_profile_cache } from '@/pages/profile/profile';
-import { exclude } from '@/types/generic';
 import { markdown_options, social_link } from '@/types/markdown';
 import { profile_cache_list } from '@/types/profile';
 import DOMPurify from 'dompurify';
 import { html, render } from 'lighterhtml';
 import showdown from 'showdown';
 import tippy from 'tippy.js';
+import { Div } from '../jsx/elements';
 import { keys } from '../settings/storage';
+
+interface MarkdownOptions {
+	text: string;
+	options?: markdown_options;
+}
+
+export function Markdown({ text, options = {} }: MarkdownOptions) {
+	options = {
+		allow_headers: false,
+		starting_header: 3,
+		allow_links: true,
+		line_breaks: true,
+		allow_banners: false,
+		in_dialog: false,
+		allow_icons: true,
+		allow_hue: false,
+		allow_fonts: false,
+		take_effect: false,
+		cache: false,
+		allow_socials: false,
+		allow_lists: false,
+		allow_alignment: false,
+		name: page.name,
+		...options,
+	};
+
+	return markdown(text, options);
+}
 
 export function markdown(
 	text: string,
@@ -395,10 +423,9 @@ export function markdown(
 	});
 
 	const body = (
-		<div
+		<Div
 			className={['parsed-markdown', 'markdown-body']}
 			dangerouslySetInnerHTML={{ __html: parsed }}
-			{...exclude}
 		/>
 	) as HTMLDivElement;
 
