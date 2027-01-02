@@ -166,23 +166,17 @@
 
 	&[data-theme='yuzu'] {
 		width: calc(var(--cards-width) - (var(--card-padding) * 2));
-		margin: 0 var(--card-padding) -6px var(--card-padding) !important;
-		padding: 10px 10px 16px 10px;
+		margin: 0 var(--card-padding) 10px var(--card-padding) !important;
+		padding: unset;
 
-		background: linear-gradient(0deg, #222, #4f4f4f 70%);
-		box-shadow:
-			inset 0 0 0 1px rgb(34, 34, 34),
-			0 1px 0 #fff;
 		border-radius: 5px;
 
 		gap: 10px;
 
 		--header-filter-shadow: none !important;
-		--header-shadow: none !important;
+		--header-shadow: 0 1px 0 #fff !important;
 
-		color: #eee;
-
-		--page-header-font-size: 15px !important;
+		--page-header-font-size: 17px !important;
 		--page-header-line-height: 18px !important;
 		--page-header-font-size-generic: 15px !important;
 	}
@@ -472,18 +466,10 @@
 
 	&[data-theme='yuzu'] {
 		--page-header-avatar-radius: 6px;
-		--page-header-avatar-size: 90px;
+		--page-header-avatar-size: 110px;
 		box-shadow: unset;
 
 		width: unset;
-		margin-bottom: -10px;
-		border-bottom-left-radius: 0px;
-		border-bottom-right-radius: 0px;
-
-		& > img {
-			border-bottom-left-radius: 0px;
-			border-bottom-right-radius: 0px;
-		}
 
 		min-height: var(--page-header-avatar-size);
 

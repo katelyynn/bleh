@@ -57,7 +57,7 @@
 	&[data-theme='yuzu'] {
 		padding: unset !important;
 		margin: 4px 0 0 0 !important;
-		text-shadow: 0 1px 0 #222;
+		text-shadow: 0 1px 0 #fff;
 
 		&:before {
 			display: none;
@@ -98,7 +98,7 @@
 	&[data-theme='yuzu'] {
 		text-shadow: unset;
 
-		color: #999;
+		color: #555;
 		--mask-colour: #888;
 		font-size: 11px;
 

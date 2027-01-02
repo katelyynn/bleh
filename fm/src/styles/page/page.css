@@ -182,6 +182,10 @@
 		&:after {
 			display: none !important;
 		}
+
+		&[data-theme='yuzu'] {
+			--tab-line-helper: none;
+		}
 	}
 }
 
@@ -319,6 +323,8 @@
 		gap: 10px;
 
 		&[data-theme='yuzu'] {
+			padding-top: unset !important;
+			margin-top: calc(-1 * var(--card-padding)) !important;
 			gap: unset !important;
 		}
 	}
@@ -368,6 +374,7 @@
 
 		&[data-theme='yuzu'] {
 			&:after {
+				display: block !important;
 				background: linear-gradient(
 					90deg,
 					rgba(0, 0, 0, 0.12),
@@ -709,56 +716,55 @@
 			}
 
 			&[data-theme='yuzu'] {
-				padding: unset !important;
-				width: calc(
-					var(--cards-width) - (var(--card-padding) * 2)
-				) !important;
+				padding: 0 var(--card-padding) 0 0 !important;
+				width: calc(120px + var(--card-padding)) !important;
 				margin: unset !important;
-				background: linear-gradient(0deg, #121212, #323232 70%);
-				box-shadow:
-					inset 0 1px 2px rgb(34, 34, 34),
-					0 1px 0 #fff;
+				border-right: 1px solid #ccc !important;
 
 				--button-sides-icon: var(--button-sides);
 
-				--tab-size: 30px;
-				border-radius: 5px !important;
+				--tab-size: 28px;
+
+				position: absolute;
+				top: 0;
+				left: calc(
+					((100vw - var(--cards-width)) / 2) -
+						(120px + var(--card-padding))
+				);
 
 				& > .navlist-items {
 					width: 100% !important;
 					max-width: 100% !important;
-					gap: unset !important;
+					gap: 4px !important;
+					flex-direction: column;
 
 					& > .navlist-item {
+						width: 100%;
+
 						& > .secondary-nav-item-link {
-							--s: 10px;
+							--s: 7px;
 
 							--padding: 0 var(--s) 0
 								calc(var(--s) + var(--icon-size) + 3px) !important;
 							--left: var(--s) !important;
 
-							--col: #ddd !important;
+							--col: #888 !important;
 							--mask-colour: currentColor !important;
-							text-shadow: 0 1px 0 #333 !important;
-							border-radius: unset !important;
+							text-shadow: 0 1px 0 #fff !important;
+							border-radius: 4px !important;
 
 							--icon-size: 14px !important;
 
 							&:hover {
-								background: linear-gradient(
-									0deg,
-									transparent,
-									#666
-								) !important;
+								--col: #fff !important;
+								background: #999 !important;
+								text-shadow: unset !important;
 							}
 
 							&.secondary-nav-item-link--active {
-								--col: oklch(var(--l2-c)) !important;
-								background: linear-gradient(
-									180deg,
-									transparent,
-									oklch(var(--k4) / 20%)
-								) !important;
+								--col: #fff !important;
+								background: #666 !important;
+								text-shadow: unset !important;
 							}
 
 							&:after {
