@@ -444,7 +444,7 @@ export function append_nav() {
 		}, 100);
 	}
 
-	const navs = inner.querySelector('.masthead-nav-wrap');
+	//const navs = inner.querySelector('.masthead-nav-wrap');
 
 	const search = inner.querySelector(
 		'.masthead-search-form',

@@ -6,7 +6,6 @@
 
 import { log } from '@/build/log';
 import { page } from '@/build/page';
-import { sponsor_list } from '@/build/sponsor';
 import { set_storage } from '@/build/tools';
 import { tl, trans } from '@/build/trans';
 import { dialog_rm, modal } from '@/components/dialog/dialog';
@@ -17,22 +16,29 @@ import { Div } from './jsx/elements';
 import { proxy_image } from './markdown/proxy';
 import { keys } from './settings/storage';
 
+interface NewsItem {
+	type: 'major' | 'minor';
+	name: string;
+	image?: string;
+	bio: string;
+	force: boolean;
+}
+type News = Record<string, NewsItem>;
+
 export function news() {
-	const changelog = localStorage.getItem('bleh_changelog');
-	const changelog_expire = new Date(
-		localStorage.getItem('bleh_changelog_expire'),
-	);
+	const list = localStorage.getItem(keys.news);
+	const changelog_expire = new Date(localStorage.getItem(keys.news_expire));
 
 	const current_time = new Date();
 
-	if (!changelog) {
+	if (!list) {
 		log('not cached, fetching', 'changelog');
 		request_changelog();
 
 		dialog_rm({ id: 'rabbit' });
 	} else {
 		if (changelog_expire < current_time) request_changelog();
-		else open_changelog(JSON.parse(changelog));
+		else open_changelog(JSON.parse(list));
 	}
 }
 
@@ -63,11 +69,14 @@ export function request_changelog(open_after = true) {
 					open_changelog(JSON.parse(this.response));
 
 					// save to cache for next page load
-					set_storage('bleh_changelog', this.response);
+					set_storage(
+						keys.news,
+						JSON.stringify(JSON.parse(this.response)),
+					);
 					api_expire.setHours(api_expire.getHours() + 2);
 					log(`cached until ${api_expire}`, 'changelog');
 
-					set_storage('bleh_changelog_expire', api_expire);
+					set_storage(keys.news_expire, api_expire);
 				} catch (e) {
 					console.error(e);
 				}
@@ -80,14 +89,14 @@ export function request_changelog(open_after = true) {
 	xhr.send();
 }
 
-function open_changelog(changelog) {
-	const sponsor_name =
+function open_changelog(list: News) {
+	/*const sponsor_name =
 		sponsor_list.related.special.length > 0
 			? sponsor_list.related.special[0]
-			: 'dressupdarling';
+			: 'dressupdarling';*/
 	const newsList = createRef();
 
-	const versions = Object.keys(changelog);
+	const versions = Object.keys(list);
 
 	let focused_version = 0;
 
@@ -124,10 +133,8 @@ function open_changelog(changelog) {
 	render_update();
 
 	function render_update() {
-		console.info('news', versions, changelog, focused_version);
-
 		const title = versions[focused_version];
-		const version = changelog[title];
+		const version = list[title];
 
 		can_go_back = focused_version > 0;
 		can_go_forward = focused_version < versions.length - 1;

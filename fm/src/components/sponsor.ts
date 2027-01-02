@@ -185,7 +185,7 @@ function sponsor_request(should_notify = false, func = null) {
 
 	xhr.send();
 }
-export function sponsor(replace = false) {
+export function sponsor() {
 	if (sponsor_list.version) {
 		open(sponsor_list.related.link);
 		return;

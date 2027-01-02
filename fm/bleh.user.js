@@ -64032,7 +64032,7 @@ var bleh = (() => {
     };
     xhr.send();
   }
-  function sponsor(replace = false) {
+  function sponsor() {
     if (sponsor_list.version) {
       open(sponsor_list.related.link);
       return;
@@ -66209,7 +66209,7 @@ var bleh = (() => {
             } else navlist.after(content_top);
             try {
               page.structure.main.removeChild(subpage_title);
-            } catch (e4) {
+            } catch {
             }
           }
           navlist = page.structure.main.querySelector(".navlist");
@@ -102994,18 +102994,16 @@ var bleh = (() => {
 
   // src/components/news.tsx
   function news() {
-    const changelog = localStorage.getItem("bleh_changelog");
-    const changelog_expire = new Date(
-      localStorage.getItem("bleh_changelog_expire")
-    );
+    const list = localStorage.getItem(keys3.news);
+    const changelog_expire = new Date(localStorage.getItem(keys3.news_expire));
     const current_time = /* @__PURE__ */ new Date();
-    if (!changelog) {
+    if (!list) {
       log("not cached, fetching", "changelog");
       request_changelog();
       dialog_rm({ id: "rabbit" });
     } else {
       if (changelog_expire < current_time) request_changelog();
-      else open_changelog(JSON.parse(changelog));
+      else open_changelog(JSON.parse(list));
     }
   }
   function request_changelog(open_after = true) {
@@ -103028,10 +103026,13 @@ var bleh = (() => {
         if (open_after) {
           try {
             open_changelog(JSON.parse(this.response));
-            set_storage("bleh_changelog", this.response);
+            set_storage(
+              keys3.news,
+              JSON.stringify(JSON.parse(this.response))
+            );
             api_expire.setHours(api_expire.getHours() + 2);
             log(`cached until ${api_expire}`, "changelog");
-            set_storage("bleh_changelog_expire", api_expire);
+            set_storage(keys3.news_expire, api_expire);
           } catch (e4) {
             console.error(e4);
           }
@@ -103041,10 +103042,9 @@ var bleh = (() => {
     };
     xhr.send();
   }
-  function open_changelog(changelog) {
-    const sponsor_name = sponsor_list.related.special.length > 0 ? sponsor_list.related.special[0] : "dressupdarling";
+  function open_changelog(list) {
     const newsList = createRef();
-    const versions = Object.keys(changelog);
+    const versions = Object.keys(list);
     let focused_version = 0;
     page.state.newsOpen = true;
     modal({
@@ -103071,9 +103071,8 @@ var bleh = (() => {
     page.state.newsNext = tryNext;
     render_update();
     function render_update() {
-      console.info("news", versions, changelog, focused_version);
       const title = versions[focused_version];
-      const version5 = changelog[title];
+      const version5 = list[title];
       can_go_back = focused_version > 0;
       can_go_forward = focused_version < versions.length - 1;
       newsList.current.replaceChildren(
@@ -105777,7 +105776,6 @@ var bleh = (() => {
         });
       }, 100);
     }
-    const navs = inner.querySelector(".masthead-nav-wrap");
     const search = inner.querySelector(
       ".masthead-search-form"
     );
@@ -122173,7 +122171,6 @@ var bleh = (() => {
         const shout_avatar = shout.querySelector(
           ".shout-user-avatar"
         );
-        const img = shout_avatar.querySelector("img");
         const badge = patch_avatar(shout_avatar, shout_name_text, "shout");
         shout.appendChild(
           /* @__PURE__ */ jsx(ShoutAction, { name: shout_name_text, wrap: shout, children: shout_avatar })
@@ -122332,8 +122329,10 @@ var bleh = (() => {
           ] }),
           menu.firstElementChild
         );
-        const send_button = shout.querySelector(".form-group--submit");
-        shout_send(send_button);
+        const sendForm = shout.querySelector(
+          ".form-group--submit"
+        );
+        shout_send(sendForm);
         update();
         useSettings.on("theme", update);
       } catch (e4) {
@@ -122350,26 +122349,28 @@ var bleh = (() => {
     if (settings.shout_markdown && shout_parse_queue.length > 0) {
       parse_shout_queue();
     }
-    const shout_forms = document.querySelectorAll(
+    const shoutForms = document.querySelectorAll(
       ".shout-form:not([data-shout-form])"
     );
-    shout_forms.forEach((shout_form) => {
-      shout_form.setAttribute("data-shout-form", "true");
-      const avatar4 = shout_form.querySelector(
+    shoutForms.forEach((shoutForm) => {
+      shoutForm.setAttribute("data-shout-form", "true");
+      const avatar4 = shoutForm.querySelector(
         ".shout-user-avatar"
       );
       patch_avatar(avatar4, auth.name, "shout");
-      shout_form.appendChild(
-        /* @__PURE__ */ jsx(ShoutAction, { name: auth.name, wrap: shout_form, children: avatar4 })
+      shoutForm.appendChild(
+        /* @__PURE__ */ jsx(ShoutAction, { name: auth.name, wrap: shoutForm, children: avatar4 })
       );
-      const send_button = shout_form.querySelector(".form-group--submit");
-      shout_send(send_button);
-      const help_text = shout_form.querySelector(".form-row-help-text");
-      help_text.classList.add("dual-tip", "shout-help-text");
-      const legacy_textarea = shout_form.querySelector("textarea");
-      let placeholder = legacy_textarea.placeholder;
-      const is_reply = placeholder.includes(auth.name);
-      if (!is_reply) {
+      const sendForm = shoutForm.querySelector(
+        ".form-group--submit"
+      );
+      shout_send(sendForm);
+      const helpText = shoutForm.querySelector(".form-row-help-text");
+      helpText.classList.add("dual-tip", "shout-help-text");
+      const originalTextarea = shoutForm.querySelector("textarea");
+      let placeholder = originalTextarea.placeholder;
+      const isReply = placeholder.includes(auth.name);
+      if (!isReply) {
         if (page.type == "user") {
           placeholder = tl2(trans.shoutbox_placeholder_user, {
             u: auth.name,
@@ -122387,19 +122388,20 @@ var bleh = (() => {
           });
         }
       }
+      originalTextarea.placeholder = placeholder;
       const chars = createRef();
       const preview = createRef();
-      legacy_textarea.parentElement.appendChild(
+      originalTextarea.parentElement.appendChild(
         /* @__PURE__ */ jsx(
           MarkdownField,
           {
-            elem: legacy_textarea,
+            elem: originalTextarea,
             shoutbox: true
           }
         )
       );
-      legacy_textarea.addEventListener("input", () => {
-        const val = legacy_textarea.value;
+      originalTextarea.addEventListener("input", () => {
+        const val = originalTextarea.value;
         chars.current.textContent = tl2(trans.value_characters_max, {
           v: `${val.length}/1000`
         });
@@ -122411,28 +122413,28 @@ var bleh = (() => {
           preview.current.toggleAttribute("disabled", val.length <= 0);
         }
       });
-      help_text.replaceChildren(
+      helpText.replaceChildren(
         /* @__PURE__ */ jsx(Fragment, { children: [
           use_md && /* @__PURE__ */ jsx(
-            "div",
+            Div,
             {
               className: "tip preview icon-mask",
-              onClick: () => markdown_preview(legacy_textarea.value),
+              onClick: () => markdown_preview(originalTextarea.value),
               ref: preview,
-              disabled: legacy_textarea.value.length <= 0,
+              disabled: originalTextarea.value.length <= 0,
               children: tl2(trans.preview)
             }
           ),
-          /* @__PURE__ */ jsx("div", { className: "tip characters colourful", ref: chars, children: tl2(trans.value_characters_max, {
-            v: `${legacy_textarea.value.length}/1000`
+          /* @__PURE__ */ jsx(Div, { className: "tip characters colourful", ref: chars, children: tl2(trans.value_characters_max, {
+            v: `${originalTextarea.value.length}/1000`
           }) })
         ] })
       );
-      shout_form.addEventListener("keydown", (e4) => {
+      shoutForm.addEventListener("keydown", (e4) => {
         const input2 = e4;
         if (input2.ctrlKey && input2.keyCode == 13) {
           input2.preventDefault();
-          const button2 = send_button.querySelector(
+          const button2 = sendButton.querySelector(
             ".btn-post-shout"
           );
           button2.click();
@@ -122446,9 +122448,9 @@ var bleh = (() => {
       });
     });
   }
-  function shout_send(send_button) {
-    if (!send_button) return;
-    const button2 = send_button.querySelector(".btn-post-shout");
+  function shout_send(form) {
+    if (!form) return;
+    const button2 = form.querySelector(".btn-post-shout");
     if (!button2) return;
     button2.classList.add("btn", "btn-send-shout-generic", "icon");
     button2.textContent = tl2(trans.send);
@@ -128265,7 +128267,7 @@ var bleh = (() => {
         });
       });
       table.replaceWith(
-        /* @__PURE__ */ jsx(EventList, { children: events.map((event3, i2) => /* @__PURE__ */ jsx(
+        /* @__PURE__ */ jsx(EventList, { children: events.map((event3) => /* @__PURE__ */ jsx(
           EventItem,
           {
             date: event3.date,
@@ -128623,7 +128625,6 @@ var bleh = (() => {
     if (new_album) {
       const name = new_album.querySelector(".artist-header-featured-items-item-name")?.textContent.trim() || "";
       const aux = new_album.querySelector(".artist-header-featured-items-item-aux-text")?.textContent.trim();
-      const href = new_album.querySelector(".link-block-cover-link")?.getAttribute("href") || "";
       const image2 = new_album.querySelector("img").src;
       carousel.insertBefore(
         /* @__PURE__ */ jsx(

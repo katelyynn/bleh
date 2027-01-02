@@ -86,7 +86,7 @@ export function bleh_event_artist() {
 
 		table.replaceWith(
 			<EventList>
-				{events.map((event, i) => (
+				{events.map((event) => (
 					<EventItem
 						date={event.date}
 						title={event.title}

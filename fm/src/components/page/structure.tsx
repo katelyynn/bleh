@@ -315,7 +315,7 @@ export function checkup_page_structure(is_subpage = false, header?: Element) {
 
 					try {
 						page.structure.main.removeChild(subpage_title);
-					} catch (e) {}
+					} catch {}
 				}
 
 				// is there another navlist?

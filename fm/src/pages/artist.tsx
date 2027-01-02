@@ -457,10 +457,6 @@ export function artistOverview() {
 		const aux = new_album
 			.querySelector('.artist-header-featured-items-item-aux-text')
 			?.textContent.trim();
-		const href =
-			new_album
-				.querySelector('.link-block-cover-link')
-				?.getAttribute('href') || '';
 		const image = new_album.querySelector('img')!.src;
 
 		carousel.insertBefore(

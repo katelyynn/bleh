@@ -45,7 +45,6 @@ interface input_element extends HTMLElement {
 }
 
 /**
- *
  * @deprecated
  */
 export function input({

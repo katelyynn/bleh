@@ -97,7 +97,7 @@ export function patch_shouts() {
 			const shout_avatar = shout.querySelector(
 				'.shout-user-avatar',
 			) as HTMLDivElement;
-			const img = shout_avatar.querySelector('img') as HTMLImageElement;
+			//const img = shout_avatar.querySelector('img') as HTMLImageElement;
 
 			const badge = patch_avatar(shout_avatar, shout_name_text, 'shout');
 			shout.appendChild(
@@ -307,8 +307,10 @@ export function patch_shouts() {
 				menu.firstElementChild,
 			);
 
-			const send_button = shout.querySelector('.form-group--submit');
-			shout_send(send_button);
+			const sendForm = shout.querySelector(
+				'.form-group--submit',
+			) as HTMLElement;
+			shout_send(sendForm);
 
 			function update() {
 				const theme = useSettings.get('theme') as string;
@@ -357,41 +359,43 @@ export function patch_shouts() {
 	}
 
 	// enter a shout field
-	const shout_forms = document.querySelectorAll(
+	const shoutForms = document.querySelectorAll(
 		'.shout-form:not([data-shout-form])',
 	);
-	shout_forms.forEach((shout_form) => {
-		shout_form.setAttribute('data-shout-form', 'true');
+	shoutForms.forEach((shoutForm) => {
+		shoutForm.setAttribute('data-shout-form', 'true');
 
-		const avatar = shout_form.querySelector(
+		const avatar = shoutForm.querySelector(
 			'.shout-user-avatar',
 		) as HTMLDivElement;
 
 		patch_avatar(avatar, auth.name, 'shout');
-		shout_form.appendChild(
-			<ShoutAction name={auth.name!} wrap={shout_form}>
+		shoutForm.appendChild(
+			<ShoutAction name={auth.name!} wrap={shoutForm}>
 				{avatar}
 			</ShoutAction>,
 		);
 
-		const send_button = shout_form.querySelector('.form-group--submit')!;
-		shout_send(send_button);
+		const sendForm = shoutForm.querySelector(
+			'.form-group--submit',
+		) as HTMLElement;
+		shout_send(sendForm);
 
-		const help_text = shout_form.querySelector('.form-row-help-text')!;
-		help_text.classList.add('dual-tip', 'shout-help-text');
+		const helpText = shoutForm.querySelector('.form-row-help-text')!;
+		helpText.classList.add('dual-tip', 'shout-help-text');
 
-		const legacy_textarea = shout_form.querySelector('textarea')!;
+		const originalTextarea = shoutForm.querySelector('textarea')!;
 
-		let placeholder = legacy_textarea.placeholder;
+		let placeholder = originalTextarea.placeholder;
 
-		const is_reply = placeholder.includes(auth.name!);
+		const isReply = placeholder.includes(auth.name!);
 
-		if (!is_reply) {
+		if (!isReply) {
 			if (page.type == 'user') {
 				placeholder = tl(trans.shoutbox_placeholder_user, {
 					u: auth.name,
 					v: page.name,
-				});
+				}) as string;
 			} else {
 				placeholder = tl(trans.shoutbox_placeholder, {
 					u: auth.name,
@@ -406,22 +410,23 @@ export function patch_shouts() {
 										),
 									)
 								: page.name,
-				});
+				}) as string;
 			}
 		}
+		originalTextarea.placeholder = placeholder;
 
 		const chars = createRef();
 		const preview = createRef();
 
-		legacy_textarea.parentElement!.appendChild(
+		originalTextarea.parentElement!.appendChild(
 			<MarkdownField
-				elem={legacy_textarea as HTMLTextAreaElement}
+				elem={originalTextarea as HTMLTextAreaElement}
 				shoutbox
 			/>,
 		);
 
-		legacy_textarea.addEventListener('input', () => {
-			const val = legacy_textarea.value;
+		originalTextarea.addEventListener('input', () => {
+			const val = originalTextarea.value;
 
 			chars.current.textContent = tl(trans.value_characters_max, {
 				v: `${val.length}/1000`,
@@ -436,33 +441,33 @@ export function patch_shouts() {
 			}
 		});
 
-		help_text.replaceChildren(
+		helpText.replaceChildren(
 			<>
 				{use_md && (
-					<div
+					<Div
 						className='tip preview icon-mask'
-						onClick={() => markdown_preview(legacy_textarea.value)}
+						onClick={() => markdown_preview(originalTextarea.value)}
 						ref={preview}
-						disabled={legacy_textarea.value.length <= 0}
+						disabled={originalTextarea.value.length <= 0}
 					>
 						{tl(trans.preview)}
-					</div>
+					</Div>
 				)}
-				<div className='tip characters colourful' ref={chars}>
+				<Div className='tip characters colourful' ref={chars}>
 					{tl(trans.value_characters_max, {
-						v: `${legacy_textarea.value.length}/1000`,
+						v: `${originalTextarea.value.length}/1000`,
 					})}
-				</div>
+				</Div>
 			</>,
 		);
 
-		shout_form.addEventListener('keydown', (e) => {
+		shoutForm.addEventListener('keydown', (e) => {
 			const input = e as KeyboardEvent;
 			// CTRL + ENTER
 			if (input.ctrlKey && input.keyCode == 13) {
 				input.preventDefault();
 
-				const button = send_button.querySelector(
+				const button = sendButton.querySelector(
 					'.btn-post-shout',
 				) as HTMLButtonElement;
 				button.click();
@@ -478,14 +483,14 @@ export function patch_shouts() {
 	});
 }
 
-function shout_send(send_button) {
-	if (!send_button) return;
+function shout_send(form: HTMLElement) {
+	if (!form) return;
 
-	const button = send_button.querySelector('.btn-post-shout');
+	const button = form.querySelector('.btn-post-shout') as HTMLButtonElement;
 	if (!button) return;
 
 	button.classList.add('btn', 'btn-send-shout-generic', 'icon');
-	button.textContent = tl(trans.send);
+	button.textContent = tl(trans.send) as string;
 	button.removeAttribute('disabled');
 
 	/* this is a joke */
