@@ -165,8 +165,14 @@ export function visual() {
 				</SettingGroup>
 				<SettingGroup>
 					<SettingSwitch bind='show_disc_image' />
-					<SettingRadio bind='avatar_radius' />
 					<SettingRadio bind='album_radius' />
+				</SettingGroup>
+				<SettingGroup>
+					<SettingRadio bind='artist_radius' />
+					<SettingRadio bind='artist_size' />
+				</SettingGroup>
+				<SettingGroup>
+					<SettingRadio bind='avatar_radius' />
 				</SettingGroup>
 			</section>
 			<section className='bleh--panel'>

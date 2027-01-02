@@ -510,6 +510,7 @@ export const settings_store: Record<string, setting_instance> = {
 			},
 		},
 		bubble: true,
+		incompatible: { theme: 'yuzu' },
 	},
 	artist_size: {
 		default: 'wide',
@@ -526,6 +527,7 @@ export const settings_store: Record<string, setting_instance> = {
 		},
 		bubble: true,
 		new_release: true,
+		incompatible: { theme: 'yuzu' },
 	},
 	artist_radius: {
 		default: 'squircle',
@@ -542,6 +544,7 @@ export const settings_store: Record<string, setting_instance> = {
 		},
 		bubble: true,
 		new_release: true,
+		incompatible: { theme: 'yuzu' },
 	},
 	album_radius: {
 		default: 'squircle',
@@ -558,6 +561,7 @@ export const settings_store: Record<string, setting_instance> = {
 		},
 		bubble: true,
 		new_release: true,
+		incompatible: { theme: 'yuzu' },
 	},
 	hue_from_album: {
 		default: true,

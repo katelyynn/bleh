@@ -49424,7 +49424,8 @@ var bleh = (() => {
           name: trans.square
         }
       },
-      bubble: true
+      bubble: true,
+      incompatible: { theme: "yuzu" }
     },
     artist_size: {
       default: "wide",
@@ -49440,7 +49441,8 @@ var bleh = (() => {
         }
       },
       bubble: true,
-      new_release: true
+      new_release: true,
+      incompatible: { theme: "yuzu" }
     },
     artist_radius: {
       default: "squircle",
@@ -49456,7 +49458,8 @@ var bleh = (() => {
         }
       },
       bubble: true,
-      new_release: true
+      new_release: true,
+      incompatible: { theme: "yuzu" }
     },
     album_radius: {
       default: "squircle",
@@ -49472,7 +49475,8 @@ var bleh = (() => {
         }
       },
       bubble: true,
-      new_release: true
+      new_release: true,
+      incompatible: { theme: "yuzu" }
     },
     hue_from_album: {
       default: true,
@@ -113889,9 +113893,13 @@ var bleh = (() => {
           ] }),
           /* @__PURE__ */ jsx(SettingGroup, { children: [
             /* @__PURE__ */ jsx(SettingSwitch, { bind: "show_disc_image" }),
-            /* @__PURE__ */ jsx(SettingRadio, { bind: "avatar_radius" }),
             /* @__PURE__ */ jsx(SettingRadio, { bind: "album_radius" })
-          ] })
+          ] }),
+          /* @__PURE__ */ jsx(SettingGroup, { children: [
+            /* @__PURE__ */ jsx(SettingRadio, { bind: "artist_radius" }),
+            /* @__PURE__ */ jsx(SettingRadio, { bind: "artist_size" })
+          ] }),
+          /* @__PURE__ */ jsx(SettingGroup, { children: /* @__PURE__ */ jsx(SettingRadio, { bind: "avatar_radius" }) })
         ] }),
         /* @__PURE__ */ jsx("section", { className: "bleh--panel", children: [
           /* @__PURE__ */ jsx(PanelHead, { icon: icons.more, children: tl2(trans.miscellaneous) }),
