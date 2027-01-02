@@ -15,7 +15,7 @@ const cfg = {
 	yearRange: `2024-${new Date().getFullYear()}`,
 	preferredStyle: 'jsdoc' as 'jsdoc' | 'slash',
 	description: 'an extension for the music site Last.fm',
-	extensions: ['.ts', '.tsx', '.js'],
+	extensions: ['.ts', '.tsx', '.js', '.css'],
 	skip: [
 		/node_modules/,
 		/\.git/,
@@ -23,6 +23,8 @@ const cfg = {
 		/(static|assets)\//,
 		/bleh.user\.js$/,
 		/bleh\.js$/,
+		/bleh.user\.css$/,
+		/bleh\.css$/,
 	],
 };
 
