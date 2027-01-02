@@ -562,8 +562,8 @@ body {
 
 	@media (min-width: 981px) {
 		&[data-bleh--theme='yuzu'] {
-			--cards-main-width: 750px;
-			--cards-sidebar-width: 330px;
+			--cards-main-width: 680px;
+			--cards-sidebar-width: 300px;
 		}
 	}
 
